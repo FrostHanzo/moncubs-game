@@ -21,12 +21,57 @@ namespace MonsterGame
     {
         public readonly string Name;
         public readonly ElementType Type;
-        public readonly int Power;
+        public readonly int Power;      // 0 = a status move
         public readonly int Accuracy;
+        public readonly string Effect;  // see Tools/gen_content.py: brn psn par slp frz flinch atk+ def+ ... heal drain recoil priority highcrit twice
+        public readonly int Chance;     // % chance of the effect (recoil: % of damage)
+        public readonly int Amount;     // stat stages
 
-        public MoveData(string name, ElementType type, int power, int accuracy)
+        public MoveData(string name, ElementType type, int power, int accuracy, string effect = "", int chance = 0, int amount = 0)
         {
-            Name = name; Type = type; Power = power; Accuracy = accuracy;
+            Name = name; Type = type; Power = power; Accuracy = accuracy; Effect = effect ?? ""; Chance = chance; Amount = amount;
+        }
+
+        public bool IsStatus { get { return Power <= 0; } }
+        public bool TargetsSelf
+        {
+            get
+            {
+                return Effect == "atk+" || Effect == "def+" || Effect == "spd+" || Effect == "crit+" || Effect == "bulk" || Effect == "dance" || Effect == "heal";
+            }
+        }
+        public int Priority { get { return Effect == "priority" ? 1 : 0; } }
+
+        public string EffectText
+        {
+            get
+            {
+                switch (Effect)
+                {
+                    case "brn": return Chance >= 100 ? "Burns the target." : "May burn (" + Chance + "%).";
+                    case "psn": return Chance >= 100 ? "Poisons the target." : "May poison (" + Chance + "%).";
+                    case "par": return Chance >= 100 ? "Paralyzes the target." : "May paralyze (" + Chance + "%).";
+                    case "slp": return "Puts the target to sleep.";
+                    case "frz": return "May freeze (" + Chance + "%).";
+                    case "flinch": return "May make the target flinch (" + Chance + "%).";
+                    case "atk+": return Chance >= 100 ? "Raises your Attack." : "May raise your Attack.";
+                    case "def+": return "Raises your Defense.";
+                    case "spd+": return "Raises your Speed.";
+                    case "crit+": return "Makes critical hits likelier.";
+                    case "bulk": return "Raises your Attack and Defense.";
+                    case "dance": return "Raises your Attack and Speed.";
+                    case "foeatk-": return Chance >= 100 ? "Lowers the target's Attack." : "May lower the target's Attack.";
+                    case "foedef-": return Chance >= 100 ? "Lowers the target's Defense." : "May lower the target's Defense.";
+                    case "foespd-": return Chance >= 100 ? "Lowers the target's Speed." : "May lower the target's Speed.";
+                    case "heal": return "Restores half your HP.";
+                    case "drain": return "Heals you by half the damage dealt.";
+                    case "recoil": return "You take some damage too.";
+                    case "priority": return "Always goes first.";
+                    case "highcrit": return "High critical-hit ratio.";
+                    case "twice": return "Hits twice.";
+                    default: return "";
+                }
+            }
         }
     }
 
@@ -50,6 +95,7 @@ namespace MonsterGame
         public float Size = 1f;
         public string[] Moves;
         public int[] LearnAt;
+        public int[] LMs;          // LM numbers it can learn
         public float CatchRate;
         public int Rarity;         // 0 = never in tall grass, 1 rare .. 3 common
         public bool Legendary;
@@ -59,7 +105,7 @@ namespace MonsterGame
     }
 
     // ---- JSON file layout (must match moncubs.json) ----
-    [Serializable] class MoveJson { public string name; public string type; public int power; public int accuracy; }
+    [Serializable] class MoveJson { public string name; public string type; public int power; public int accuracy; public string effect; public int chance; public int amount; }
 
     [Serializable]
     class SpeciesJson
@@ -69,7 +115,7 @@ namespace MonsterGame
         public int hp; public int atk; public int def; public int spd;
         public string main; public string accent; public string feature; public string body;
         public string[] parts; public string pattern; public string eyes; public float size;
-        public string[] moves; public int[] learnAt;
+        public string[] moves; public int[] learnAt; public int[] lms;
         public float catchRate; public int rarity; public bool legendary; public string blurb;
     }
 
@@ -92,7 +138,7 @@ namespace MonsterGame
             var file = JsonUtility.FromJson<DexFile>(ta.text);
 
             foreach (var m in file.moves)
-                Moves[m.name] = new MoveData(m.name, ParseType(m.type), m.power, m.accuracy);
+                Moves[m.name] = new MoveData(m.name, ParseType(m.type), m.power, m.accuracy, m.effect, m.chance, m.amount);
 
             foreach (var j in file.species)
             {
@@ -105,7 +151,7 @@ namespace MonsterGame
                     Main = Hex(j.main), Accent = Hex(j.accent), Feature = j.feature ?? "",
                     Body = j.body ?? "", Parts = j.parts ?? new string[0], Pattern = j.pattern ?? "none",
                     Eyes = j.eyes ?? "normal", Size = j.size <= 0 ? 1f : j.size,
-                    Moves = j.moves, LearnAt = j.learnAt, CatchRate = j.catchRate,
+                    Moves = j.moves, LearnAt = j.learnAt, LMs = j.lms ?? new int[0], CatchRate = j.catchRate,
                     Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb
                 };
                 if (s.HasType2) s.Type2 = ParseType(j.type2);
@@ -211,25 +257,33 @@ namespace MonsterGame
         public int xp;
         public int hp;
         public bool following;   // walks behind you in the overworld
+        public List<string> moves = new List<string>();   // the (up to 4) moves it knows
+        public string status = "";                         // "", brn, psn, par, slp, frz
+        public int sleepTurns;
+        public string held = "";                           // held item id
+        public int evHp, evAtk, evDef, evSpd;              // permanent boosts from Drops and Feathers (0-100 each)
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
         public string Name { get { return Species.Name; } }
-        public int MaxHp { get { return Species.BaseHp * 2 * level / 50 + level + 10; } }
-        public int Atk { get { return Species.BaseAtk * 2 * level / 50 + 5; } }
-        public int Def { get { return Species.BaseDef * 2 * level / 50 + 5; } }
-        public int Spd { get { return Species.BaseSpd * 2 * level / 50 + 5; } }
+        int Bonus(int ev) { return ev * level / 400; }
+        public int MaxHp { get { return Species.BaseHp * 2 * level / 50 + level + 10 + Bonus(evHp); } }
+        public int Atk { get { return Species.BaseAtk * 2 * level / 50 + 5 + Bonus(evAtk); } }
+        public int Def { get { return Species.BaseDef * 2 * level / 50 + 5 + Bonus(evDef); } }
+        public int Spd { get { return Species.BaseSpd * 2 * level / 50 + 5 + Bonus(evSpd); } }
         public bool Fainted { get { return hp <= 0; } }
         public int XpToNext { get { return level * 20; } }
-        public bool CanEvolve { get { return Species.EvolvesTo >= 0 && level >= Species.EvolveLevel && !Fainted; } }
+        public bool CanEvolveAtAll { get { return Species.EvolvesTo >= 0; } }
+        public bool CanEvolve { get { return Species.EvolvesTo >= 0 && level >= Species.EvolveLevel && !Fainted && held != "still_stone"; } }
 
         public static Creature Create(int id, int lvl)
         {
             var c = new Creature { speciesId = id, level = lvl, xp = 0 };
             c.hp = c.MaxHp;
+            c.moves = c.LevelMoves();
             return c;
         }
 
-        public void Heal() { hp = MaxHp; }
+        public void Heal() { hp = MaxHp; status = ""; sleepTurns = 0; }
 
         public void Evolve()
         {
@@ -238,15 +292,57 @@ namespace MonsterGame
             hp = Mathf.Max(1, hp + MaxHp - oldMax);
         }
 
-        // The (up to 4) newest moves it knows at its level.
-        public List<string> KnownMoves()
+        // The 4 newest moves it would know from levelling up alone.
+        public List<string> LevelMoves()
         {
             var list = new List<string>();
             for (int i = 0; i < Species.Moves.Length; i++)
-                if (Species.LearnAt[i] <= level && Dex.Moves.ContainsKey(Species.Moves[i])) list.Add(Species.Moves[i]);
+                if (Species.LearnAt[i] <= level && Dex.Moves.ContainsKey(Species.Moves[i]) && !list.Contains(Species.Moves[i])) list.Add(Species.Moves[i]);
             if (list.Count == 0) list.Add("Tackle");
             while (list.Count > 4) list.RemoveAt(0);
             return list;
+        }
+
+        // Older saves didn't store moves: work them out once.
+        public void EnsureMoves()
+        {
+            if (moves == null) moves = new List<string>();
+            moves.RemoveAll(m => !Dex.Moves.ContainsKey(m));
+            if (moves.Count == 0) moves = LevelMoves();
+            if (status == null) status = "";
+            if (held == null) held = "";
+        }
+
+        public List<string> KnownMoves()
+        {
+            EnsureMoves();
+            return moves;
+        }
+
+        public bool CanLearnLM(int lmNumber)
+        {
+            return Species.LMs != null && System.Array.IndexOf(Species.LMs, lmNumber) >= 0;
+        }
+
+        // Learns a move; with 4 already, forgets the weakest one (used when levelling up).
+        public string LearnAuto(string move)
+        {
+            EnsureMoves();
+            if (moves.Contains(move)) return "";
+            if (moves.Count < 4) { moves.Add(move); return Name + " learned " + move + "!"; }
+            int worst = 0;
+            for (int i = 1; i < moves.Count; i++)
+                if (Strength(moves[i]) < Strength(moves[worst])) worst = i;
+            string old = moves[worst];
+            moves[worst] = move;
+            return Name + " forgot " + old + " and learned " + move + "!";
+        }
+
+        static int Strength(string m)
+        {
+            MoveData d;
+            if (!Dex.Moves.TryGetValue(m, out d)) return -1;
+            return d.IsStatus ? 50 : d.Power;
         }
 
         public List<string> GainXp(int amount)
@@ -260,10 +356,34 @@ namespace MonsterGame
                 level++;
                 hp += MaxHp - oldMax;
                 msgs.Add(Name + " grew to level " + level + "!");
-                for (int i = 0; i < Species.Moves.Length; i++)
-                    if (Species.LearnAt[i] == level) msgs.Add(Name + " learned " + Species.Moves[i] + "!");
+                msgs.AddRange(LearnLevelMoves());
             }
             return msgs;
+        }
+
+        public List<string> LearnLevelMoves()
+        {
+            var msgs = new List<string>();
+            for (int i = 0; i < Species.Moves.Length; i++)
+                if (Species.LearnAt[i] == level && Dex.Moves.ContainsKey(Species.Moves[i]))
+                {
+                    string m = LearnAuto(Species.Moves[i]);
+                    if (m != "") msgs.Add(m);
+                }
+            return msgs;
+        }
+
+        public static string StatusName(string s)
+        {
+            switch (s)
+            {
+                case "brn": return "burned";
+                case "psn": return "poisoned";
+                case "par": return "paralyzed";
+                case "slp": return "asleep";
+                case "frz": return "frozen";
+                default: return "";
+            }
         }
     }
 
@@ -293,6 +413,7 @@ namespace MonsterGame
         public int healX, healY;
         public int repelSteps;
         public bool surfing;
+        public int whistle;                             // 1 Black Whistle (fewer wild MonCubs), 2 White Whistle (more)
         public List<Creature> party = new List<Creature>();
         public List<Creature> box = new List<Creature>();
         public List<int> seenIds = new List<int>();
@@ -311,8 +432,8 @@ namespace MonsterGame
             if (bag == null) bag = new List<BagItem>();
             if (string.IsNullOrEmpty(playerName)) playerName = "Trainer";
             if (trainerId == 0) trainerId = UnityEngine.Random.Range(10000, 99999);
-            foreach (var c in party) MarkCaught(c.speciesId);
-            foreach (var c in box) MarkCaught(c.speciesId);
+            foreach (var c in party) { MarkCaught(c.speciesId); c.EnsureMoves(); }
+            foreach (var c in box) { MarkCaught(c.speciesId); c.EnsureMoves(); }
             if (version < 3)
             {
                 // upgrade from the single-map version

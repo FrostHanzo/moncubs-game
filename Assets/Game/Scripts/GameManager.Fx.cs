@@ -14,7 +14,7 @@ namespace MonsterGame
         {
             Tackle, Slam, Charge, Bite, Claw, Punch, Kick, Peck, Whip, Sting,
             Projectile, Spray, Beam, Bolt, Rain, Burst, Wave, Quake, Rocks,
-            Gust, Cloud, Psychic, Shadow, Sparkle, Dig, Dive, Ambush, Spin
+            Gust, Cloud, Psychic, Shadow, Sparkle, Dig, Dive, Ambush, Spin, Buff
         }
 
         class FxSpec
@@ -135,7 +135,53 @@ namespace MonsterGame
             FxSpec s;
             if (MoveFx.TryGetValue(mv.Name, out s)) return s;
             var c = Dex.TypeColor(mv.Type);
-            return new FxSpec { Kind = mv.Power >= 75 ? Fx.Burst : Fx.Tackle, A = c, B = Color.white, Count = 8, Size = 1f };
+            var spec = new FxSpec { Kind = DefaultFx(mv), A = c, B = Color.Lerp(c, Color.white, 0.6f), Count = 8, Size = mv.Power >= 100 ? 1.3f : mv.Power > 0 && mv.Power < 50 ? 0.8f : 1f, Big = mv.Power >= 100 };
+            if (spec.Kind == Fx.Projectile || spec.Kind == Fx.Sting) spec.Count = mv.Effect == "twice" ? 2 : mv.Power >= 80 ? 5 : 3;
+            if (spec.Kind == Fx.Rain || spec.Kind == Fx.Spray || spec.Kind == Fx.Gust || spec.Kind == Fx.Cloud) spec.Count = 14;
+            if (spec.Kind == Fx.Rocks) spec.Count = mv.Power >= 100 ? 5 : 3;
+            MoveFx[mv.Name] = spec;
+            return spec;
+        }
+
+        // Animations for moves without a hand-picked one, chosen by type, power and effect (Gen 1-5 style).
+        static Fx DefaultFx(MoveData mv)
+        {
+            if (mv.IsStatus)
+            {
+                if (mv.TargetsSelf) return Fx.Buff;
+                switch (mv.Effect)
+                {
+                    case "par": return Fx.Bolt;
+                    case "slp": return Fx.Sparkle;
+                    case "psn": return Fx.Cloud;
+                    case "brn": return Fx.Projectile;
+                    default: return Fx.Psychic;
+                }
+            }
+            if (mv.Effect == "priority") return mv.Type == ElementType.Fighting || mv.Type == ElementType.Steel ? Fx.Punch : Fx.Charge;
+            if (mv.Effect == "drain") return mv.Type == ElementType.Fighting ? Fx.Punch : Fx.Psychic;
+            bool big = mv.Power >= 90;
+            switch (mv.Type)
+            {
+                case ElementType.Fire: return big ? Fx.Burst : mv.Effect == "recoil" ? Fx.Charge : Fx.Projectile;
+                case ElementType.Water: return big ? Fx.Wave : Fx.Spray;
+                case ElementType.Grass: return big ? Fx.Beam : Fx.Whip;
+                case ElementType.Electric: return mv.Effect == "flinch" ? Fx.Charge : Fx.Bolt;
+                case ElementType.Ice: return big ? Fx.Rain : Fx.Projectile;
+                case ElementType.Fighting: return mv.Effect == "flinch" ? Fx.Kick : Fx.Punch;
+                case ElementType.Poison: return big ? Fx.Cloud : mv.Effect == "twice" ? Fx.Sting : Fx.Projectile;
+                case ElementType.Ground: return big ? Fx.Quake : mv.Power >= 75 ? Fx.Dig : Fx.Rocks;
+                case ElementType.Flying: return big ? Fx.Gust : mv.Effect == "highcrit" ? Fx.Claw : Fx.Peck;
+                case ElementType.Psychic: return Fx.Psychic;
+                case ElementType.Bug: return mv.Effect == "twice" ? Fx.Sting : big ? Fx.Charge : Fx.Bite;
+                case ElementType.Rock: return Fx.Rocks;
+                case ElementType.Ghost: return Fx.Shadow;
+                case ElementType.Dragon: return big ? Fx.Beam : mv.Effect == "highcrit" ? Fx.Claw : Fx.Tackle;
+                case ElementType.Dark: return mv.Effect == "highcrit" ? Fx.Claw : Fx.Ambush;
+                case ElementType.Steel: return big ? Fx.Slam : Fx.Spin;
+                case ElementType.Fairy: return big ? Fx.Burst : Fx.Sparkle;
+                default: return big ? Fx.Slam : Fx.Tackle;
+            }
         }
 
         static float FxDuration(Fx k)
@@ -655,6 +701,19 @@ namespace MonsterGame
                     float al = Bump(p, 0.5f, 0.9f);
                     if (p > 0.45f && p < 0.62f) Line(b + new Vector2(0, -300f), b, 20f * s, A(cb, 0.7f));
                     Star(b, 44f * s * al, A(Color.white, al * 1.3f));
+                    break;
+                }
+
+                case Fx.Buff:
+                {
+                    float al = Bump(p, 0f, 1f);
+                    Dot(a, 70f * s * al, A(ca, 0.35f * al));
+                    for (int i = 0; i < 10; i++)
+                    {
+                        float q = Mathf.Repeat(p * 1.6f + Hash(i), 1f);
+                        Vector2 pt = a + new Vector2((Hash(i + 3) - 0.5f) * 110f * s, 50f - q * 130f);
+                        Star(pt, 9f * s * (1f - q), A(i % 2 == 0 ? ca : cb, al * 1.2f));
+                    }
                     break;
                 }
 

@@ -12,7 +12,10 @@ namespace MonsterGame
         const int DexCols = 8, DexRows = 4;
 
         // Satchel / Mart state
-        static readonly string[] BagTabs = { "Orbs", "Medicine", "Battle", "Other", "Key" };
+        static readonly string[] BagTabs = { "Orbs", "Medicine", "Berries", "Battle", "Items", "LMs", "Treasure", "Key" };
+        string bagAction = "";   // "use", "give" or "teach" while picking a MonCub
+        int lmForget = -1;       // party index being taught an LM while choosing a move to forget
+        bool shopSelling;
         int bagTab;
         string bagSel;
         bool bagInBattle, bagPickTarget;
@@ -284,7 +287,9 @@ namespace MonsterGame
 
             var eb = new Rect(ox + 60, 40, 360, 82);
             Panel(eb);
-            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : ""), label);
+            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", label);
+            string fst = StageTags(enAtk, enDef, enSpd, enCrit);
+            if (fst != "") GUI.Label(new Rect(eb.x + 12, eb.yMax - 2, 340, 22), "<size=12>" + fst + "</size>", small);
             GUI.Label(new Rect(eb.x + 270, eb.y + 6, 80, 28), "Lv " + foe.level, label);
             float bw = TypeBadges(eb.x + 12, eb.y + 50, foe.Species, 80, 20);
             HpBar(new Rect(eb.x + 20 + bw, eb.y + 50, eb.width - 32 - bw, 18), dispEnemyHp, foe.MaxHp);
@@ -321,10 +326,10 @@ namespace MonsterGame
 
             var pb = new Rect(ox + 560, 270, 360, 108);
             Panel(pb);
-            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>", label);
+            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b><size=13>" + StatusTag(me.status) + "</size>", label);
             GUI.Label(new Rect(pb.x + 270, pb.y + 6, 80, 28), "Lv " + me.level, label);
             HpBar(new Rect(pb.x + 12, pb.y + 42, 336, 18), dispPlayerHp, me.MaxHp);
-            string boosts = (stAtk > 0 ? " ATK+" : "") + (stDef > 0 ? " DEF+" : "") + (stSpd > 0 ? " SPD+" : "") + (stCrit > 0 ? " CRIT+" : "");
+            string boosts = StageTags(stAtk, stDef, stSpd, stCrit);
             GUI.Label(new Rect(pb.x + 12, pb.y + 62, 336, 24), Mathf.CeilToInt(dispPlayerHp) + " / " + me.MaxHp + " HP" + (boosts.Length > 0 ? "  <color=#FFB74D><size=12>" + boosts + "</size></color>" : ""), small);
             Fill(new Rect(pb.x + 12, pb.y + 92, 336, 6), new Color(0.2f, 0.2f, 0.25f));
             Fill(new Rect(pb.x + 12, pb.y + 92, 336 * Mathf.Clamp01(me.xp / (float)me.XpToNext), 6), new Color(0.35f, 0.65f, 1f));
@@ -354,7 +359,8 @@ namespace MonsterGame
                     var mv = Dex.Moves[moves[i]];
                     float eff = Dex.Effectiveness(mv.Type, foe.Species);
                     string hint = eff == 0 ? " · <color=#999999>no effect</color>" : eff > 1 ? " · <color=#7CFF7C>strong!</color>" : eff < 1 ? " · <color=#FF9A9A>weak</color>" : "";
-                    string txt = "<b>" + mv.Name + "</b>\n<size=12>" + mv.Type.ToString().ToUpper() + " · " + mv.Power + hint + "</size>";
+                    if (mv.IsStatus) hint = "";
+                    string txt = "<b>" + mv.Name + "</b>\n<size=12>" + mv.Type.ToString().ToUpper() + " · " + (mv.IsStatus ? "status" : mv.Power.ToString()) + hint + "</size>";
                     string pick = moves[i];
                     if (GUI.Button(slots[i], txt, button)) StartCoroutine(UseMove(pick));
                 }
@@ -377,6 +383,12 @@ namespace MonsterGame
             }
         }
 
+        static string StageTags(int a, int d, int s, int c)
+        {
+            System.Func<string, int, string> t = (n, v) => v == 0 ? "" : (v > 0 ? " <color=#7CFF7C>" + n + "+" + v + "</color>" : " <color=#FF9A9A>" + n + v + "</color>");
+            return (t("ATK", a) + t("DEF", d) + t("SPD", s) + (c > 0 ? " <color=#FFB74D>CRIT+</color>" : "")).Trim();
+        }
+
         // pickTarget: choosing who gets a Satchel item (fainted ones allowed for Revives)
         void DrawSwapList(Rect area, bool pickTarget)
         {
@@ -389,7 +401,7 @@ namespace MonsterGame
                 var r = new Rect(area.x + 10, area.y + 40 + i * 52, area.width - 20, 48);
                 bool can = pickTarget || (!c.Fainted && i != activeIdx);
                 GUI.enabled = can;
-                string status = c.Fainted ? "fainted" : (!pickTarget && i == activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP");
+                string status = c.Fainted ? "fainted" : (!pickTarget && i == activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
                 if (GUI.Button(r, "<b>" + c.Name + "</b>  Lv " + c.level + "   <size=14>" + status + "</size>", button))
                 {
                     int pick = i;
@@ -417,10 +429,26 @@ namespace MonsterGame
             switch (k)
             {
                 case ItemKind.Orb: return 0;
-                case ItemKind.Medicine: case ItemKind.Revive: return 1;
-                case ItemKind.Battle: return 2;
-                case ItemKind.Key: return 4;
-                default: return 3;
+                case ItemKind.Medicine: case ItemKind.Revive: case ItemKind.Vitamin: case ItemKind.Treat: return 1;
+                case ItemKind.Berry: return 2;
+                case ItemKind.Battle: return 3;
+                case ItemKind.LM: return 5;
+                case ItemKind.Valuable: return 6;
+                case ItemKind.Key: return 7;
+                default: return 4;   // held items, evolution stones, field items
+            }
+        }
+
+        static string StatusTag(string st)
+        {
+            switch (st)
+            {
+                case "brn": return "  <color=#FF7043><b>BRN</b></color>";
+                case "psn": return "  <color=#BA68C8><b>PSN</b></color>";
+                case "par": return "  <color=#FFD54F><b>PAR</b></color>";
+                case "slp": return "  <color=#90A4AE><b>SLP</b></color>";
+                case "frz": return "  <color=#81D4FA><b>FRZ</b></color>";
+                default: return "";
             }
         }
 
@@ -431,15 +459,18 @@ namespace MonsterGame
             GUI.Label(new Rect(area.x + 14, area.y + 8, 300, 34), "<size=26><b>Satchel</b></size>", label);
             GUI.Label(new Rect(area.xMax - 200, area.y + 12, 186, 26), "Coins: " + save.coins, small);
 
+            float tw = (area.width - 28) / BagTabs.Length;
             for (int i = 0; i < BagTabs.Length; i++)
             {
-                var tr = new Rect(area.x + 14 + i * 108, area.y + 46, 102, 34);
+                var tr = new Rect(area.x + 14 + i * tw, area.y + 46, tw - 4, 34);
                 Fill(tr, i == bagTab ? new Color(0.35f, 0.45f, 0.8f) : new Color(0.2f, 0.23f, 0.33f));
-                if (GUI.Button(tr, BagTabs[i], new GUIStyle(labelCenter) { fontSize = 16 })) { bagTab = i; bagSel = null; bagPickTarget = false; bagMsg = ""; }
+                if (GUI.Button(tr, BagTabs[i], new GUIStyle(labelCenter) { fontSize = 15 })) { bagTab = i; bagSel = null; bagPickTarget = false; bagMsg = ""; lmForget = -1; bagScroll = Vector2.zero; }
             }
 
+            // this pocket's items, in a steady order (LMs by number)
             var items = new List<BagItem>();
-            foreach (var b in save.bag) { var d = Items.Get(b.id); if (d != null && TabOf(d.Kind) == bagTab) items.Add(b); }
+            foreach (var b in save.bag) { var d = Items.Get(b.id); if (d != null && b.count > 0 && TabOf(d.Kind) == bagTab) items.Add(b); }
+            items.Sort((x, y) => Items.All.IndexOf(Items.Get(x.id)).CompareTo(Items.All.IndexOf(Items.Get(y.id))));
 
             var listR = new Rect(area.x + 14, area.y + 88, area.width * 0.5f - 20, area.height - 100);
             Fill(listR, new Color(0.08f, 0.1f, 0.16f));
@@ -450,10 +481,10 @@ namespace MonsterGame
                 var r = new Rect(4, i * 40 + 2, listR.width - 28, 36);
                 Fill(r, items[i].id == bagSel ? new Color(0.35f, 0.45f, 0.8f) : new Color(0.16f, 0.19f, 0.28f));
                 if (d.Kind == ItemKind.Orb) GUI.DrawTexture(new Rect(r.x + 4, r.y + 6, 24, 24), OrbTex(d.Id));
-                else Fill(new Rect(r.x + 6, r.y + 10, 16, 16), Items.KindColor(d.Kind));
+                else Fill(new Rect(r.x + 6, r.y + 10, 16, 16), d.Kind == ItemKind.LM && Dex.Moves.ContainsKey(d.Move) ? Dex.TypeColor(Dex.Moves[d.Move].Type) : Items.KindColor(d.Kind));
                 GUI.Label(new Rect(r.x + 30, r.y + 6, r.width - 90, 26), d.Name, small);
-                GUI.Label(new Rect(r.xMax - 60, r.y + 6, 56, 26), "x" + items[i].count, small);
-                if (GUI.Button(r, "", GUIStyle.none)) { bagSel = items[i].id; bagPickTarget = false; bagMsg = ""; }
+                if (d.Kind != ItemKind.LM && !d.Reusable) GUI.Label(new Rect(r.xMax - 60, r.y + 6, 56, 26), "x" + items[i].count, small);
+                if (GUI.Button(r, "", GUIStyle.none)) { bagSel = items[i].id; bagPickTarget = false; bagMsg = ""; lmForget = -1; }
             }
             if (items.Count == 0) GUI.Label(new Rect(8, 8, listR.width - 30, 60), "Nothing in this pocket yet.", small);
             GUI.EndScrollView();
@@ -467,10 +498,17 @@ namespace MonsterGame
                 if (!bagInBattle && GUI.Button(new Rect(dr.xMax - 130, dr.yMax - 44, 130, 40), "Close (B)", button)) CloseBag();
                 return;
             }
-            GUI.Label(new Rect(dr.x, dr.y, dr.width, 30), "<b>" + sel.Name + "</b>  x" + save.Count(bagSel), label);
+            GUI.Label(new Rect(dr.x, dr.y, dr.width - 70, 30), "<b>" + sel.Name + "</b>" + (sel.Kind == ItemKind.LM || sel.Reusable ? "" : "  x" + save.Count(bagSel)), label);
             if (sel.Kind == ItemKind.Orb) GUI.DrawTexture(new Rect(dr.xMax - 70, dr.y - 4, 64, 64), OrbTex(sel.Id));
-            GUI.Label(new Rect(dr.x, dr.y + 32, dr.width, 60), sel.Desc, small);
-            if (!string.IsNullOrEmpty(bagMsg)) GUI.Label(new Rect(dr.x, dr.y + 90, dr.width, 60), "<color=#FFD54F>" + bagMsg + "</color>", small);
+            string desc = sel.Desc;
+            if (sel.Kind == ItemKind.LM && Dex.Moves.ContainsKey(sel.Move))
+            {
+                var mv = Dex.Moves[sel.Move];
+                desc += "\n<color=#B0BEC5>" + mv.Type + " · " + (mv.IsStatus ? "Status" : "Power " + mv.Power) + " · Accuracy " + mv.Accuracy + "\n" + mv.EffectText + "</color>";
+            }
+            else if (Items.CanSell(sel) && !bagInBattle) desc += "\n<color=#B0BEC5>Sells for " + sel.Sell + " Coins.</color>";
+            GUI.Label(new Rect(dr.x, dr.y + 32, dr.width, 90), desc, small);
+            if (!string.IsNullOrEmpty(bagMsg)) GUI.Label(new Rect(dr.x, dr.y + 118, dr.width, 50), "<color=#FFD54F>" + bagMsg + "</color>", small);
 
             if (bagInBattle)
             {
@@ -478,23 +516,90 @@ namespace MonsterGame
                 return;
             }
 
+            if (lmForget >= 0 && lmForget < save.party.Count) { DrawLMForget(dr, sel); return; }
+
             if (bagPickTarget)
             {
                 for (int i = 0; i < save.party.Count; i++)
                 {
                     var c = save.party[i];
-                    var r = new Rect(dr.x, dr.y + 150 + i * 36, dr.width, 32);
-                    if (GUI.Button(r, "<size=15>" + c.Name + "  Lv " + c.level + "  " + (c.Fainted ? "fainted" : c.hp + "/" + c.MaxHp + " HP") + "</size>", button))
-                    {
-                        string msg;
-                        if (ApplyItem(sel, c, false, out msg)) { save.TakeItem(sel.Id); Save(); }
-                        bagMsg = msg;
-                        if (save.Count(sel.Id) <= 0) bagPickTarget = false;
-                    }
+                    var r = new Rect(dr.x, dr.y + 168 + i * 34, dr.width, 30);
+                    string extra = c.Fainted ? "fainted" : c.hp + "/" + c.MaxHp + " HP";
+                    if (bagAction == "teach")
+                        extra = c.KnownMoves().Contains(sel.Move) ? "<color=#B0BEC5>already knows it</color>" : c.CanLearnLM(sel.LMNumber) ? "<color=#7CFF7C>able</color>" : "<color=#FF9A9A>not able</color>";
+                    else if (bagAction == "give") extra = string.IsNullOrEmpty(c.held) ? "holding nothing" : "holding " + ItemName(c.held);
+                    if (GUI.Button(r, "<size=14>" + c.Name + "  Lv " + c.level + "   " + extra + StatusTag(c.status) + "</size>", button)) PickBagTarget(sel, i);
                 }
             }
-            else if (GUI.Button(new Rect(dr.x, dr.yMax - 44, 140, 40), "Use", button)) UseInWorld(sel);
+            else
+            {
+                float bx = dr.x;
+                if (CanUseFromBag(sel) && GUI.Button(new Rect(bx, dr.yMax - 44, 120, 40), sel.Kind == ItemKind.LM ? "Teach" : "Use", button)) { UseInWorld(sel); }
+                if (CanUseFromBag(sel)) bx += 128;
+                if ((sel.Kind == ItemKind.Held || sel.Kind == ItemKind.Berry) && GUI.Button(new Rect(bx, dr.yMax - 44, 120, 40), "Give", button))
+                { bagAction = "give"; bagPickTarget = true; bagMsg = "Give it to which MonCub?"; }
+            }
             if (GUI.Button(new Rect(dr.xMax - 130, dr.yMax - 44, 130, 40), "Close (B)", button)) CloseBag();
+        }
+
+        static bool CanUseFromBag(ItemData d)
+        {
+            switch (d.Kind)
+            {
+                case ItemKind.Medicine: case ItemKind.Revive: case ItemKind.Treat: case ItemKind.Vitamin: case ItemKind.Berry:
+                case ItemKind.Evolution: case ItemKind.LM: case ItemKind.Field: case ItemKind.Key: return true;
+                default: return false;
+            }
+        }
+
+        void PickBagTarget(ItemData sel, int i)
+        {
+            var c = save.party[i];
+            if (bagAction == "give")
+            {
+                string old = c.held;
+                if (!save.TakeItem(sel.Id)) return;
+                c.held = sel.Id;
+                if (!string.IsNullOrEmpty(old)) save.AddItem(old, 1);
+                bagMsg = c.Name + " is now holding the " + sel.Name + "." + (string.IsNullOrEmpty(old) ? "" : " You put its " + ItemName(old) + " back in the Satchel.");
+                bagPickTarget = false;
+                Save();
+                return;
+            }
+            if (bagAction == "teach")
+            {
+                if (c.KnownMoves().Contains(sel.Move)) { bagMsg = c.Name + " already knows " + sel.Move + "."; return; }
+                if (!c.CanLearnLM(sel.LMNumber)) { bagMsg = c.Name + " can't learn " + sel.Move + "."; return; }
+                if (c.moves.Count < 4) { c.moves.Add(sel.Move); bagMsg = c.Name + " learned " + sel.Move + "!"; bagPickTarget = false; Save(); return; }
+                lmForget = i;
+                bagPickTarget = false;
+                bagMsg = c.Name + " already knows 4 moves. Forget one to learn " + sel.Move + "?";
+                return;
+            }
+            string msg;
+            if (ApplyItem(sel, c, false, out msg)) { if (!sel.Reusable) save.TakeItem(sel.Id); Save(); }
+            bagMsg = msg;
+            if (save.Count(sel.Id) <= 0) bagPickTarget = false;
+        }
+
+        void DrawLMForget(Rect dr, ItemData sel)
+        {
+            var c = save.party[lmForget];
+            for (int k = 0; k < c.moves.Count; k++)
+            {
+                var mv = Dex.Moves[c.moves[k]];
+                var r = new Rect(dr.x, dr.y + 168 + k * 34, dr.width, 30);
+                if (GUI.Button(r, "<size=14>Forget <b>" + mv.Name + "</b>  (" + mv.Type + (mv.IsStatus ? ", status" : ", " + mv.Power) + ")</size>", button))
+                {
+                    string old = c.moves[k];
+                    c.moves[k] = sel.Move;
+                    bagMsg = "1, 2, and... Poof! " + c.Name + " forgot " + old + " and learned " + sel.Move + "!";
+                    lmForget = -1;
+                    Save();
+                    return;
+                }
+            }
+            if (GUI.Button(new Rect(dr.x, dr.y + 168 + 4 * 34 + 6, 200, 30), "<size=14>Don't learn it</size>", button)) { lmForget = -1; bagMsg = c.Name + " did not learn " + sel.Move + "."; }
         }
 
         void UseInBattle(ItemData it)
@@ -503,7 +608,10 @@ namespace MonsterGame
             {
                 case ItemKind.Orb: StartCoroutine(ThrowOrb(it.Id)); break;
                 case ItemKind.Medicine:
-                case ItemKind.Revive: menu = Menu.BagTarget; break;
+                case ItemKind.Revive:
+                case ItemKind.Berry:
+                    if (it.Kind == ItemKind.Revive && it.AllParty) { StartCoroutine(UseBattleItem(it.Id, -1)); break; }
+                    menu = Menu.BagTarget; break;
                 case ItemKind.Battle: StartCoroutine(UseBattleItem(it.Id, -1)); break;
                 default: bagMsg = "You can't use that in battle."; break;
             }
@@ -516,11 +624,33 @@ namespace MonsterGame
                 case ItemKind.Medicine:
                 case ItemKind.Revive:
                 case ItemKind.Treat:
+                case ItemKind.Vitamin:
+                case ItemKind.Berry:
+                case ItemKind.Evolution:
+                    if (it.Kind == ItemKind.Revive && it.AllParty)
+                    {
+                        string m;
+                        if (ApplyItem(it, null, false, out m)) { save.TakeItem(it.Id); Save(); }
+                        bagMsg = m;
+                        return;
+                    }
+                    bagAction = "use";
                     bagPickTarget = true;
                     bagMsg = "Choose a MonCub.";
                     break;
+                case ItemKind.LM:
+                    bagAction = "teach";
+                    bagPickTarget = true;
+                    bagMsg = "Teach " + it.Move + " to which MonCub?";
+                    break;
                 case ItemKind.Field:
-                    if (it.Id == "escape_rope")
+                    if (it.Whistle > 0)
+                    {
+                        save.whistle = save.whistle == it.Whistle ? 0 : it.Whistle;
+                        bagMsg = save.whistle == 0 ? "You stopped playing the whistle." : save.whistle == 1 ? "You'll meet fewer wild MonCubs now." : "You'll meet more wild MonCubs now.";
+                        Save();
+                    }
+                    else if (it.Id == "escape_rope")
                     {
                         if (World.Cur.id == save.healMap) { bagMsg = "You're already near the Rest Center."; return; }
                         save.TakeItem(it.Id);
@@ -550,7 +680,19 @@ namespace MonsterGame
         {
             shopStock = Items.MartStock(World.Cur.id, BadgeCount);
             shopMsg = "Welcome! What would you like?";
+            shopSelling = false;
+            shopScroll = Vector2.zero;
             mode = Mode.Shop;
+        }
+
+        void SellItem(ItemData d, int n)
+        {
+            n = Mathf.Min(n, save.Count(d.Id));
+            if (n <= 0) return;
+            for (int i = 0; i < n; i++) save.TakeItem(d.Id);
+            save.coins += d.Sell * n;
+            shopMsg = "Sold " + n + " " + d.Name + (n > 1 ? "s" : "") + " for " + d.Sell * n + " Coins.";
+            Save();
         }
 
         void Buy(ItemData d, int n)
@@ -573,7 +715,11 @@ namespace MonsterGame
             GUI.Label(new Rect(area.xMax - 220, area.y + 12, 206, 26), "Your Coins: " + save.coins, small);
             GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + shopMsg + "</color>", small);
 
+            if (GUI.Button(new Rect(area.xMax - 340, area.y + 8, 100, 32), shopSelling ? "Buy" : "<b>Buy</b>", button)) { shopSelling = false; shopScroll = Vector2.zero; }
+            if (GUI.Button(new Rect(area.xMax - 236, area.y + 8, 100, 32), shopSelling ? "<b>Sell</b>" : "Sell", button)) { shopSelling = true; shopScroll = Vector2.zero; shopMsg = "What would you like to sell?"; }
             var listR = new Rect(area.x + 14, area.y + 78, area.width - 28, area.height - 140);
+            if (shopSelling) { DrawSellList(listR); }
+            else {
             shopScroll = GUI.BeginScrollView(listR, shopScroll, new Rect(0, 0, listR.width - 20, shopStock.Count * 46));
             for (int i = 0; i < shopStock.Count; i++)
             {
@@ -591,8 +737,34 @@ namespace MonsterGame
                 if (GUI.Button(new Rect(r.xMax - 68, r.y + 6, 64, 30), "<size=14>Buy 10</size>", button)) Buy(d, 10);
             }
             GUI.EndScrollView();
+            }
             GUI.Label(new Rect(area.x + 14, area.yMax - 52, 600, 40), "<size=13>Earn more badges and the Mart will stock stronger items. Buy 10 Catch Orbs and get a free Super Orb!</size>", small);
             if (GUI.Button(new Rect(area.xMax - 150, area.yMax - 54, 136, 44), "Leave (Esc)", button)) mode = Mode.World;
+        }
+
+        void DrawSellList(Rect listR)
+        {
+            var sell = new List<BagItem>();
+            foreach (var b in save.bag) { var d = Items.Get(b.id); if (b.count > 0 && Items.CanSell(d)) sell.Add(b); }
+            sell.Sort((x, y) => Items.All.IndexOf(Items.Get(x.id)).CompareTo(Items.All.IndexOf(Items.Get(y.id))));
+            shopScroll = GUI.BeginScrollView(listR, shopScroll, new Rect(0, 0, listR.width - 20, Mathf.Max(listR.height, sell.Count * 46)));
+            for (int i = 0; i < sell.Count; i++)
+            {
+                var d = Items.Get(sell[i].id);
+                var r = new Rect(0, i * 46, listR.width - 24, 42);
+                Fill(r, new Color(0.16f, 0.19f, 0.28f));
+                if (d.Kind == ItemKind.Orb) GUI.DrawTexture(new Rect(r.x + 4, r.y + 9, 24, 24), OrbTex(d.Id));
+                else Fill(new Rect(r.x + 8, r.y + 13, 16, 16), Items.KindColor(d.Kind));
+                GUI.Label(new Rect(r.x + 32, r.y + 2, 300, 22), "<b>" + d.Name + "</b>", small);
+                GUI.Label(new Rect(r.x + 32, r.y + 21, 430, 20), "<size=12>You have " + sell[i].count + "</size>", small);
+                GUI.Label(new Rect(r.x + 470, r.y + 10, 160, 24), d.Sell + " C each", small);
+                var dd = d;
+                if (GUI.Button(new Rect(r.xMax - 200, r.y + 6, 60, 30), "<size=14>Sell 1</size>", button)) SellItem(dd, 1);
+                if (GUI.Button(new Rect(r.xMax - 134, r.y + 6, 60, 30), "<size=14>Sell 5</size>", button)) SellItem(dd, 5);
+                if (GUI.Button(new Rect(r.xMax - 68, r.y + 6, 64, 30), "<size=14>Sell all</size>", button)) SellItem(dd, sell[i].count);
+            }
+            if (sell.Count == 0) GUI.Label(new Rect(8, 8, listR.width - 30, 60), "You don't have anything the Mart will buy. Treasures, berries and spare items sell well!", small);
+            GUI.EndScrollView();
         }
 
         // ---------------- team ----------------
@@ -611,9 +783,15 @@ namespace MonsterGame
                 GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level, label);
                 TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
                 HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
-                GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : ""), small);
+                GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : StatusTag(c.status)), small);
                 GUI.Label(new Rect(r.x + 125, r.y + 94, 200, 30), "<size=12>" + string.Join(" · ", c.KnownMoves().ToArray()) + "</size>", small);
-                if (c.Species.EvolvesTo >= 0)
+                if (!string.IsNullOrEmpty(c.held))
+                {
+                    GUI.Label(new Rect(r.x + 6, r.y + 100, 112, 22), "<size=11>Holds: " + ItemName(c.held) + "</size>", small);
+                    var cc = c;
+                    if (GUI.Button(new Rect(r.x + 300, r.y + 34, 60, 22), "<size=11>Take</size>", button)) { save.AddItem(cc.held, 1); cc.held = ""; Save(); }
+                }
+                else if (c.Species.EvolvesTo >= 0)
                     GUI.Label(new Rect(r.x + 300, r.y + 72, 125, 22), "<size=12>Evolves at Lv " + c.Species.EvolveLevel + "</size>", small);
                 var fb = new Rect(r.x + 330, r.y + 6, 94, 26);
                 if (c.following) Fill(new Rect(fb.x - 2, fb.y - 2, fb.width + 4, fb.height + 4), new Color(0.95f, 0.8f, 0.3f));

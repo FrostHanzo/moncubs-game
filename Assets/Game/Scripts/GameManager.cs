@@ -741,7 +741,8 @@ namespace MonsterGame
             }
             if (c == 'm') { OpenShop(); return; }
             if (CheckTrainerSight()) return;
-            if (SpriteFactory.IsTallGrass(c) && Random.value < EncounterChance && TryWildBattle(c)) return;
+            float rate = EncounterChance * (save.whistle == 1 ? 0.5f : save.whistle == 2 ? 1.5f : 1f);   // Black / White Whistle
+            if (SpriteFactory.IsTallGrass(c) && Random.value < rate && TryWildBattle(c)) return;
             if (save.surfing && c == '~' && Random.value < 0.08f && TryWaterBattle("surf")) return;
             if (steps % 20 == 0) Save();
         }

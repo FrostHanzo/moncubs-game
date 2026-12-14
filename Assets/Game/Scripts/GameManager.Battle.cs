@@ -22,7 +22,12 @@ namespace MonsterGame
         bool evolving;
         int evoFrom, evoTo;
         float evoT;
-        int stAtk, stDef, stSpd, stCrit;   // your active MonCub's boosts from tonics (reset on switch)
+        int stAtk, stDef, stSpd, stCrit;   // your active MonCub's stat stages (reset on switch)
+        int enAtk, enDef, enSpd, enCrit;   // the foe's stat stages (reset when a new foe comes out)
+        bool aimOn, mistOn;                // Aim Tonic / Mist Spray, for the rest of the battle
+        bool flinchP, flinchE;             // your MonCub / the foe flinched this turn
+        bool turnStop;                     // set when someone faints and the turn can't go on
+        string encounterMethod = "grass";  // grass, surf, rod1..rod3, trainer
 
         Creature Enemy { get { return enemyIdx < enemyTeam.Count ? enemyTeam[enemyIdx] : null; } }
         Creature Active { get { return save.party[activeIdx]; } }
@@ -64,6 +69,7 @@ namespace MonsterGame
             enemyIdx = 0;
             trainer = null;
             BeginBattle();
+            encounterMethod = "grass";
             StartCoroutine(Intro("A wild " + Enemy.Name + " appeared!"));
             return true;
         }
@@ -81,6 +87,7 @@ namespace MonsterGame
             enemyIdx = 0;
             trainer = null;
             BeginBattle();
+            encounterMethod = method;
             StartCoroutine(Intro(method == "surf" ? "A wild " + Enemy.Name + " popped out of the water!" : "You hooked a wild " + Enemy.Name + "!"));
             return true;
         }
@@ -93,6 +100,7 @@ namespace MonsterGame
             enemyIdx = 0;
             trainer = n;
             BeginBattle();
+            encounterMethod = "trainer";
             StartCoroutine(Intro(n.D.name + " sent out " + Enemy.Name + "!"));
         }
 
@@ -104,6 +112,8 @@ namespace MonsterGame
             dispEnemyHp = Enemy.hp;
             dispPlayerHp = Active.hp;
             enemyIntro = 0; playerIntro = 0; faintE = 0; faintP = 0; fx = null;
+            ResetFoeBoosts();
+            aimOn = mistOn = flinchP = flinchE = false;
             menu = Menu.Main;
             forcedSwap = false;
             orbShown = false;
@@ -115,6 +125,7 @@ namespace MonsterGame
         }
 
         void ResetBoosts() { stAtk = stDef = stSpd = stCrit = 0; }
+        void ResetFoeBoosts() { enAtk = enDef = enSpd = enCrit = 0; }
 
         IEnumerator Intro(string first)
         {
@@ -162,7 +173,84 @@ namespace MonsterGame
             return moves[Random.Range(0, moves.Count)];
         }
 
+        // The foe mostly attacks, sometimes uses a status move when it makes sense.
+        static string FoeMove(Creature foe, Creature target)
+        {
+            var moves = foe.KnownMoves();
+            var good = new List<string>();
+            foreach (var m in moves)
+            {
+                var d = Dex.Moves[m];
+                if (d.IsStatus)
+                {
+                    if (d.Effect == "heal" && foe.hp > foe.MaxHp * 0.6f) continue;
+                    if (IsStatusEffect(d.Effect) && target.status != "") continue;
+                    if (Random.value < 0.6f) continue;
+                }
+                else if (Dex.Effectiveness(d.Type, target.Species) == 0f) continue;
+                good.Add(m);
+            }
+            if (good.Count == 0) return moves[Random.Range(0, moves.Count)];
+            return good[Random.Range(0, good.Count)];
+        }
+
+        static bool IsStatusEffect(string e) { return e == "brn" || e == "psn" || e == "par" || e == "slp" || e == "frz"; }
+
         string FoeName(Creature c) { return trainer == null ? "Wild " + c.Name : "Foe " + c.Name; }
+        string SideName(bool player) { return player ? Active.Name : FoeName(Enemy); }
+
+        // ---------------- stats in battle ----------------
+        int GetStage(bool player, string stat)
+        {
+            switch (stat)
+            {
+                case "atk": return player ? stAtk : enAtk;
+                case "def": return player ? stDef : enDef;
+                case "spd": return player ? stSpd : enSpd;
+                default: return player ? stCrit : enCrit;
+            }
+        }
+
+        void SetStage(bool player, string stat, int v)
+        {
+            switch (stat)
+            {
+                case "atk": if (player) stAtk = v; else enAtk = v; break;
+                case "def": if (player) stDef = v; else enDef = v; break;
+                case "spd": if (player) stSpd = v; else enSpd = v; break;
+                default: if (player) stCrit = v; else enCrit = v; break;
+            }
+        }
+
+        static string StatLabel(string stat) { return stat == "atk" ? "Attack" : stat == "def" ? "Defense" : stat == "spd" ? "Speed" : "focus"; }
+
+        IEnumerator ChangeStage(bool player, string stat, int delta)
+        {
+            if (delta < 0 && player && mistOn) { yield return Say("The mist protects " + Active.Name + "!"); yield break; }
+            int cur = GetStage(player, stat);
+            int lo = stat == "crit" ? 0 : -6, hi = stat == "crit" ? 3 : 6;
+            int nv = Mathf.Clamp(cur + delta, lo, hi);
+            string who = SideName(player);
+            if (nv == cur) { yield return Say(who + "'s " + StatLabel(stat) + " won't go any " + (delta > 0 ? "higher" : "lower") + "!"); yield break; }
+            SetStage(player, stat, nv);
+            if (stat == "crit") yield return Say(who + " is getting pumped!");
+            else yield return Say(who + "'s " + StatLabel(stat) + (delta > 0 ? (delta > 1 ? " rose sharply!" : " rose!") : (delta < -1 ? " harshly fell!" : " fell!")));
+            var c = player ? Active : Enemy;
+            if (nv < cur && c.held == "calming_herb")
+            {
+                foreach (var st in new[] { "atk", "def", "spd" }) if (GetStage(player, st) < 0) SetStage(player, st, 0);
+                c.held = "";
+                yield return Say(who + " used its Calming Herb to return its stats to normal!");
+            }
+        }
+
+        float EffSpd(Creature c, bool player)
+        {
+            float s = c.Spd * Stage(GetStage(player, "spd"));
+            if (c.status == "par") s *= 0.5f;
+            if (c.held == "dash_scarf") s *= 1.5f;
+            return s;
+        }
 
         // ---------------- turns ----------------
         IEnumerator UseMove(string move)
@@ -171,76 +259,303 @@ namespace MonsterGame
             menu = Menu.Main;
             var me = Active;
             var foe = Enemy;
-            string foeMove = RandomMove(foe);
-            float mySpd = me.Spd * Stage(stSpd);
-            bool meFirst = mySpd > foe.Spd || (Mathf.Approximately(mySpd, foe.Spd) && Random.value < 0.5f);
+            string foeMove = FoeMove(foe, me);
+            flinchP = flinchE = false;
+
+            int pp = Dex.Moves[move].Priority, ep = Dex.Moves[foeMove].Priority;
+            bool meFirst;
+            if (pp != ep) meFirst = pp > ep;
+            else
+            {
+                bool qp = me.held == "swift_charm" && Random.value < 0.2f, qe = foe.held == "swift_charm" && Random.value < 0.2f;
+                float ms = EffSpd(me, true), fs = EffSpd(foe, false);
+                meFirst = qp != qe ? qp : (ms > fs || (Mathf.Approximately(ms, fs) && Random.value < 0.5f));
+            }
 
             if (meFirst)
             {
                 yield return Attack(me, foe, move, true);
-                if (foe.Fainted) { yield return EnemyFainted(); yield break; }
+                yield return ResolveFaints(); if (turnStop) yield break;
                 yield return Attack(foe, me, foeMove, false);
-                if (me.Fainted) { yield return PlayerFainted(); yield break; }
+                yield return ResolveFaints(); if (turnStop) yield break;
             }
             else
             {
                 yield return Attack(foe, me, foeMove, false);
-                if (me.Fainted) { yield return PlayerFainted(); yield break; }
+                yield return ResolveFaints(); if (turnStop) yield break;
                 yield return Attack(me, foe, move, true);
-                if (foe.Fainted) { yield return EnemyFainted(); yield break; }
+                yield return ResolveFaints(); if (turnStop) yield break;
             }
+            yield return EndOfTurn();
+            yield return ResolveFaints(); if (turnStop) yield break;
             EndTurn();
         }
 
         // The foe gets a free attack (after you use an item, switch, or fail to run).
         IEnumerator FoeTurn()
         {
-            yield return Attack(Enemy, Active, RandomMove(Enemy), false);
-            if (Active.Fainted) { yield return PlayerFainted(); yield break; }
+            flinchP = flinchE = false;
+            yield return Attack(Enemy, Active, FoeMove(Enemy, Active), false);
+            yield return ResolveFaints(); if (turnStop) yield break;
+            yield return EndOfTurn();
+            yield return ResolveFaints(); if (turnStop) yield break;
             EndTurn();
+        }
+
+        // If anyone fainted, handle it and tell the caller to stop the turn.
+        IEnumerator ResolveFaints()
+        {
+            turnStop = false;
+            if (Enemy != null && Enemy.Fainted)
+            {
+                turnStop = true;
+                yield return EnemyFainted();
+                if (mode == Mode.Battle && Enemy != null && Active.Fainted) yield return PlayerFainted();
+                yield break;
+            }
+            if (Active.Fainted) { turnStop = true; yield return PlayerFainted(); }
+        }
+
+        // Burns, poison, Snack Pouches and berries, after both sides have moved.
+        IEnumerator EndOfTurn()
+        {
+            for (int side = 0; side < 2; side++)
+            {
+                bool player = side == 0;
+                var c = player ? Active : Enemy;
+                if (c == null || c.Fainted) continue;
+                string who = SideName(player);
+                if (c.status == "brn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is hurt by its burn!"); }
+                else if (c.status == "psn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 8)); Shake(player); yield return Say(who + " is hurt by poison!"); }
+                if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
+                if (c.held == "snack_pouch" && c.hp < c.MaxHp)
+                {
+                    c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
+                    yield return Say(who + " restored a little HP with its Snack Pouch!");
+                }
+                yield return CheckBerry(c, player);
+            }
+        }
+
+        void Shake(bool player) { if (player) playerShake = 0.4f; else enemyShake = 0.4f; }
+
+        // A held berry gets eaten when it's needed.
+        IEnumerator CheckBerry(Creature c, bool player)
+        {
+            if (c == null || c.Fainted || string.IsNullOrEmpty(c.held)) yield break;
+            var b = Items.Get(c.held);
+            if (b == null || b.Kind != ItemKind.Berry) yield break;
+            string who = SideName(player);
+            if (b.Trigger == "status" && c.status != "" && (b.Cure == "all" || b.Cure == c.status))
+            {
+                string was = Creature.StatusName(c.status);
+                c.status = ""; c.sleepTurns = 0; c.held = "";
+                yield return Say(who + " ate its " + b.Name + " and is no longer " + was + "!");
+            }
+            else if ((b.Trigger == "half" && c.hp <= c.MaxHp / 2) || (b.Trigger == "pinch" && c.hp <= c.MaxHp / 4))
+            {
+                c.held = "";
+                if (b.Heal != 0)
+                {
+                    int amt = b.Heal > 0 ? b.Heal : Mathf.Max(1, c.MaxHp * -b.Heal / 100);
+                    c.hp = Mathf.Min(c.MaxHp, c.hp + amt);
+                    yield return Say(who + " ate its " + b.Name + " and restored HP!");
+                }
+                else if (!string.IsNullOrEmpty(b.Stat))
+                {
+                    yield return Say(who + " ate its " + b.Name + "!");
+                    if (b.Stat == "random") yield return ChangeStage(player, new[] { "atk", "def", "spd" }[Random.Range(0, 3)], 2);
+                    else yield return ChangeStage(player, b.Stat, b.Stat == "crit" ? 2 : 1);
+                }
+            }
+        }
+
+        IEnumerator TryStatus(Creature target, string st, bool targetIsPlayer, bool fromStatusMove)
+        {
+            string who = SideName(targetIsPlayer);
+            if (target.status != "") { if (fromStatusMove) yield return Say("But it failed! " + who + " is already " + Creature.StatusName(target.status) + "."); yield break; }
+            var sp = target.Species;
+            System.Func<ElementType, bool> has = t => sp.Type == t || (sp.HasType2 && sp.Type2 == t);
+            bool immune = (st == "brn" && has(ElementType.Fire)) || (st == "psn" && (has(ElementType.Poison) || has(ElementType.Steel)))
+                          || (st == "par" && has(ElementType.Electric)) || (st == "frz" && has(ElementType.Ice));
+            if (immune) { if (fromStatusMove) yield return Say("It doesn't affect " + who + "..."); yield break; }
+            target.status = st;
+            if (st == "slp") target.sleepTurns = Random.Range(1, 4);
+            switch (st)
+            {
+                case "brn": yield return Say(who + " was burned!"); break;
+                case "psn": yield return Say(who + " was poisoned!"); break;
+                case "par": yield return Say(who + " is paralyzed! It may be unable to move!"); break;
+                case "slp": yield return Say(who + " fell asleep!"); break;
+                case "frz": yield return Say(who + " was frozen solid!"); break;
+            }
+            yield return CheckBerry(target, targetIsPlayer);
+        }
+
+        IEnumerator ApplyEffect(MoveData mv, Creature atk, Creature def, bool playerSide, int dealt)
+        {
+            string e = mv.Effect;
+            bool roll = mv.IsStatus || mv.Chance >= 100 || Random.Range(0, 100) < mv.Chance;
+            string who = SideName(playerSide);
+            switch (e)
+            {
+                case "brn": case "psn": case "par": case "slp": case "frz":
+                    if (!def.Fainted && roll) yield return TryStatus(def, e, !playerSide, mv.IsStatus);
+                    break;
+                case "flinch":
+                    if (!def.Fainted && roll) { if (playerSide) flinchE = true; else flinchP = true; }
+                    break;
+                case "atk+": case "def+": case "spd+": case "crit+":
+                    if (roll) yield return ChangeStage(playerSide, e.Substring(0, e.Length - 1), Mathf.Max(1, mv.Amount));
+                    break;
+                case "bulk":
+                    yield return ChangeStage(playerSide, "atk", Mathf.Max(1, mv.Amount));
+                    yield return ChangeStage(playerSide, "def", Mathf.Max(1, mv.Amount));
+                    break;
+                case "dance":
+                    yield return ChangeStage(playerSide, "atk", Mathf.Max(1, mv.Amount));
+                    yield return ChangeStage(playerSide, "spd", Mathf.Max(1, mv.Amount));
+                    break;
+                case "foeatk-": case "foedef-": case "foespd-":
+                    if (!def.Fainted && roll) yield return ChangeStage(!playerSide, e.Substring(3, 3), -Mathf.Max(1, mv.Amount));
+                    break;
+                case "heal":
+                    if (atk.hp >= atk.MaxHp) { yield return Say("But " + who + "'s HP is already full!"); break; }
+                    atk.hp = Mathf.Min(atk.MaxHp, atk.hp + atk.MaxHp / 2);
+                    yield return Say(who + " restored its HP!");
+                    break;
+                case "drain":
+                    if (dealt > 0 && atk.hp < atk.MaxHp) { atk.hp = Mathf.Min(atk.MaxHp, atk.hp + Mathf.Max(1, dealt / 2)); yield return Say(who + " drained the foe's energy!"); }
+                    break;
+                case "recoil":
+                    if (dealt > 0) { atk.hp = Mathf.Max(0, atk.hp - Mathf.Max(1, dealt * mv.Chance / 100)); Shake(playerSide); yield return Say(who + " is hit with recoil!"); }
+                    break;
+            }
         }
 
         IEnumerator Attack(Creature atk, Creature def, string moveName, bool playerSide)
         {
             var mv = Dex.Moves[moveName];
-            battleText = (playerSide ? atk.Name : FoeName(atk)) + " used " + mv.Name + "!";
+            string an = SideName(playerSide), dn = SideName(!playerSide);
+
+            // can it act this turn?
+            if (atk.status == "slp")
+            {
+                if (atk.sleepTurns > 0) { atk.sleepTurns--; yield return Say(an + " is fast asleep."); yield break; }
+                atk.status = "";
+                yield return Say(an + " woke up!");
+            }
+            if (atk.status == "frz")
+            {
+                if (Random.value < 0.2f || mv.Type == ElementType.Fire) { atk.status = ""; yield return Say(an + " thawed out!"); }
+                else { yield return Say(an + " is frozen solid!"); yield break; }
+            }
+            if (playerSide ? flinchP : flinchE) { yield return Say(an + " flinched and couldn't move!"); yield break; }
+            if (atk.status == "par" && Random.value < 0.25f) { yield return Say(an + " is paralyzed! It can't move!"); yield break; }
+
+            battleText = an + " used " + mv.Name + "!";
             yield return new WaitForSeconds(BattleAnimsOn ? 0.45f : 0f);
             if (!BattleAnimsOn) yield return Say(battleText);
-            if (Random.Range(0, 100) >= mv.Accuracy) { yield return Say("But it missed!"); yield break; }
+
+            if (!mv.TargetsSelf)
+            {
+                int acc = mv.Accuracy + (atk.held == "wide_lens" ? 10 : 0) - (def.held == "haze_dust" ? 10 : 0);
+                if (!(playerSide && aimOn) && Random.Range(0, 100) >= acc) { yield return Say("But it missed!"); yield break; }
+            }
             yield return PlayFx(mv, playerSide);
 
-            float mult = Dex.Effectiveness(mv.Type, def.Species);
-            if (mult == 0f) { yield return Say("It doesn't affect " + def.Name + "..."); yield break; }
+            if (mv.IsStatus) { yield return ApplyEffect(mv, atk, def, playerSide, 0); yield break; }
 
-            float stab = (mv.Type == atk.Species.Type || (atk.Species.HasType2 && mv.Type == atk.Species.Type2)) ? 1.5f : 1f;
-            float critChance = playerSide ? new[] { 0.0625f, 0.125f, 0.25f, 0.5f }[Mathf.Clamp(stCrit, 0, 3)] : 0.0625f;
-            bool crit = Random.value < critChance;
-            float a = atk.Atk * (playerSide ? Stage(stAtk) : 1f);
-            float d = def.Def * (playerSide ? 1f : Stage(stDef));
-            float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
-            int dmg = Mathf.Max(1, Mathf.RoundToInt(baseDmg * stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f)));
-            def.hp = Mathf.Max(0, def.hp - dmg);
-            if (playerSide) enemyShake = 0.4f; else playerShake = 0.4f;
-            yield return new WaitForSeconds(0.5f);
+            float mult = Dex.Effectiveness(mv.Type, def.Species);
+            if (mv.Type == ElementType.Ground && def.held == "float_balloon") mult = 0f;
+            if (mult == 0f) { yield return Say("It doesn't affect " + dn + "..."); yield break; }
+
+            var held = Items.Get(atk.held);
+            var dheld = Items.Get(def.held);
+            var notes = new List<string>();
+            int hits = mv.Effect == "twice" ? 2 : 1, total = 0, landed = 0;
+            bool anyCrit = false;
+            for (int h = 0; h < hits && !def.Fainted; h++)
+            {
+                float stab = (mv.Type == atk.Species.Type || (atk.Species.HasType2 && mv.Type == atk.Species.Type2)) ? 1.5f : 1f;
+                int critStage = Mathf.Clamp(GetStage(playerSide, "crit") + (mv.Effect == "highcrit" ? 1 : 0) + (atk.held == "keen_lens" ? 1 : 0), 0, 3);
+                bool crit = Random.value < new[] { 0.0625f, 0.125f, 0.25f, 0.5f }[critStage];
+                anyCrit |= crit;
+                float a = atk.Atk * Stage(GetStage(playerSide, "atk"));
+                if (atk.status == "brn") a *= 0.5f;
+                float d = def.Def * Stage(GetStage(!playerSide, "def"));
+                if (def.held == "growth_vest" && def.CanEvolveAtAll) d *= 1.5f;
+                float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
+                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f);
+                if (held != null)
+                {
+                    if (held.Boost == mv.Type.ToString()) mod *= 1.2f;
+                    if (held.Gem == mv.Type.ToString()) { mod *= 1.5f; atk.held = ""; held = null; notes.Add("The " + mv.Type + " Gem strengthened " + an + "'s power!"); }
+                    else if (held.Effect == "lifeorb") mod *= 1.3f;
+                    else if (held.Effect == "power") mod *= 1.2f;
+                    else if (held.Effect == "expert" && mult > 1f) mod *= 1.2f;
+                }
+                if (dheld != null && dheld.Kind == ItemKind.Berry && dheld.Resist == mv.Type.ToString() && (mult > 1f || mv.Type == ElementType.Normal))
+                {
+                    mod *= 0.5f; def.held = ""; notes.Add(dn + " ate its " + dheld.Name + " to weaken the hit!"); dheld = null;
+                }
+                int dmg = Mathf.Max(1, Mathf.RoundToInt(baseDmg * mod));
+                if (dmg >= def.hp)
+                {
+                    if (def.held == "grit_ribbon" && def.hp == def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.Add(dn + " held on using its Grit Ribbon!"); }
+                    else if (def.held == "tough_headband" && Random.value < 0.1f) { dmg = def.hp - 1; notes.Add(dn + " hung on using its Tough Headband!"); }
+                }
+                def.hp = Mathf.Max(0, def.hp - dmg);
+                total += dmg;
+                landed++;
+                if (def.held == "float_balloon") { def.held = ""; notes.Add(dn + "'s Float Balloon popped!"); }
+                Shake(!playerSide);
+                yield return new WaitForSeconds(hits > 1 ? 0.35f : 0.5f);
+            }
             if (def.Fainted && BattleAnimsOn) yield return Faint(playerSide);
 
-            if (crit) yield return Say("A critical hit!");
+            if (hits > 1) yield return Say("Hit " + landed + " time" + (landed == 1 ? "" : "s") + "!");
+            if (anyCrit) yield return Say("A critical hit!");
             if (mult > 1f) yield return Say("It's super effective!");
             else if (mult < 1f) yield return Say("It's not very effective...");
-            if (def.Fainted) yield return Say(playerSide ? FoeName(def) + " fainted!" : def.Name + " fainted!");
+            foreach (var n in notes) yield return Say(n);
+
+            // the move's extra effect, then held items
+            yield return ApplyEffect(mv, atk, def, playerSide, total);
+            if (!def.Fainted && atk.held == "daunt_crown" && Random.value < 0.1f) { if (playerSide) flinchE = true; else flinchP = true; }
+            if (atk.held == "echo_shell" && !atk.Fainted && atk.hp < atk.MaxHp) { atk.hp = Mathf.Min(atk.MaxHp, atk.hp + Mathf.Max(1, total / 8)); yield return Say(an + " restored a little HP with its Echo Shell!"); }
+            if (atk.held == "power_charm" && !atk.Fainted) { atk.hp = Mathf.Max(0, atk.hp - Mathf.Max(1, atk.MaxHp / 10)); Shake(playerSide); yield return Say(an + " lost some HP to its Power Charm!"); }
+            if (def.held == "spike_helmet" && !atk.Fainted) { atk.hp = Mathf.Max(0, atk.hp - Mathf.Max(1, atk.MaxHp / 8)); Shake(playerSide); yield return Say(an + " was hurt by " + dn + "'s Spike Helmet!"); }
+
+            if (def.Fainted) yield return Say(dn + " fainted!");
+            else yield return CheckBerry(def, !playerSide);
+            if (atk.Fainted) { if (BattleAnimsOn) yield return Faint(!playerSide); yield return Say(an + " fainted!"); }
+            else yield return CheckBerry(atk, playerSide);
         }
 
         IEnumerator EnemyFainted()
         {
             var foe = Enemy;
             int gain = foe.level * (trainer != null ? 14 : 10) + 5;
-            yield return Say(Active.Name + " gained " + gain + " XP!");
-            foreach (var msg in Active.GainXp(gain))
+            if (!Active.Fainted)
             {
-                dispPlayerHp = Active.hp;
-                yield return Say(msg);
+                int g = Active.held == "lucky_charm" ? gain * 3 / 2 : gain;
+                yield return Say(Active.Name + " gained " + g + " XP!");
+                foreach (var msg in Active.GainXp(g))
+                {
+                    dispPlayerHp = Active.hp;
+                    yield return Say(msg);
+                }
+                if (Active.CanEvolve) yield return Evolve(Active);
             }
-            if (Active.CanEvolve) yield return Evolve(Active);
+            // MonCubs holding a Share Ribbon learn from watching
+            for (int i = 0; i < save.party.Count; i++)
+            {
+                var c = save.party[i];
+                if (i == activeIdx || c.Fainted || c.held != "share_ribbon") continue;
+                yield return Say(c.Name + " gained " + gain / 2 + " XP from its Share Ribbon!");
+                foreach (var msg in c.GainXp(gain / 2)) yield return Say(msg);
+            }
 
             if (trainer != null && enemyIdx + 1 < enemyTeam.Count)
             {
@@ -248,6 +563,7 @@ namespace MonsterGame
                 save.MarkSeen(Enemy.speciesId);
                 dispEnemyHp = Enemy.hp;
                 enemyIntro = 0; faintE = 0;
+                ResetFoeBoosts();
                 yield return Say(trainer.D.name + " sent out " + Enemy.Name + "!");
                 EndTurn();
                 yield break;
@@ -261,8 +577,9 @@ namespace MonsterGame
                 if (!save.defeated.Contains(d.id)) save.defeated.Add(d.id);
                 if (d.reward > 0)
                 {
-                    save.coins += d.reward;
-                    yield return Say("You got " + d.reward + " Coins for winning!");
+                    int r = save.party.Exists(c => c.held == "coin_charm") ? d.reward * 2 : d.reward;
+                    save.coins += r;
+                    yield return Say("You got " + r + " Coins for winning!");
                 }
                 if (d.kind == "leader" && d.badge >= 0 && !save.badges.Contains(d.badge))
                 {
@@ -270,6 +587,9 @@ namespace MonsterGame
                     yield return Say("You received the " + World.BadgeNames[d.badge] + "!");
                     if (save.badges.Count == 1) { save.AddItem("super_orb", 5); yield return Say("The Leader also gave you 5 Super Orbs!"); }
                     if (save.badges.Count == 4) { save.AddItem("ultra_orb", 3); yield return Say("The Leader also gave you 3 Ultra Orbs!"); }
+                    // like Gen 5, every Gym Leader hands over an LM of their type
+                    var lm = GymLM(World.Cur.theme);
+                    if (lm != null && save.Count(lm.Id) == 0) { save.AddItem(lm.Id, 1); yield return Say("The Leader also gave you " + lm.Name + "!"); }
                 }
                 if (d.kind == "champion")
                 {
@@ -280,6 +600,21 @@ namespace MonsterGame
                 }
             }
             EndBattle();
+        }
+
+        static ItemData GymLM(string theme)
+        {
+            if (string.IsNullOrEmpty(theme) || !theme.StartsWith("gym_")) return null;
+            string ty = theme.Substring(4);
+            ItemData best = null;
+            foreach (var d in Items.All)
+            {
+                if (d.Kind != ItemKind.LM || !Dex.Moves.ContainsKey(d.Move)) continue;
+                var m = Dex.Moves[d.Move];
+                if (!string.Equals(m.Type.ToString(), ty, System.StringComparison.OrdinalIgnoreCase)) continue;
+                if (best == null || m.Power > Dex.Moves[best.Move].Power) best = d;
+            }
+            return best;
         }
 
         IEnumerator Evolve(Creature c)
@@ -339,9 +674,29 @@ namespace MonsterGame
                 case "nest_orb": return Mathf.Max(1f, (41f - foe.level) / 10f);
                 case "timer_orb": return Mathf.Min(4f, 1f + turnCount * 0.3f);
                 case "repeat_orb": return save.Caught(foe.speciesId) ? 3f : 1f;
+                case "deep_orb": return encounterMethod == "surf" || encounterMethod.StartsWith("rod") ? 3.5f : 1f;
+                case "lure_orb": return encounterMethod.StartsWith("rod") ? 3f : 1f;
+                case "rank_orb":
+                    if (Active.level >= foe.level * 4) return 8f;
+                    if (Active.level >= foe.level * 2) return 4f;
+                    return Active.level > foe.level ? 2f : 1f;
+                case "dash_orb": return foe.Species.BaseSpd >= 100 ? 4f : 1f;
+                case "weight_orb": return foe.Species.Size >= 1.2f ? 2.5f : 1f;
+                case "charm_orb":
+                {
+                    var a = Active.Species; var f = foe.Species;
+                    bool share = a.Type == f.Type || (f.HasType2 && a.Type == f.Type2) || (a.HasType2 && (a.Type2 == f.Type || (f.HasType2 && a.Type2 == f.Type2)));
+                    return share ? 3f : 1f;
+                }
+                case "lunar_orb": return HasType(foe, ElementType.Fairy) || HasType(foe, ElementType.Psychic) ? 3.5f : 1f;
+                case "field_orb": return HasType(foe, ElementType.Bug) ? 2f : 1f;
+                case "wild_orb": return 1.5f;
+                case "dream_orb": return foe.status == "slp" ? 4f : 1f;
                 default: return it.OrbBonus;
             }
         }
+
+        static bool HasType(Creature c, ElementType t) { return c.Species.Type == t || (c.Species.HasType2 && c.Species.Type2 == t); }
 
         IEnumerator ThrowOrb(string orbId)
         {
@@ -357,7 +712,8 @@ namespace MonsterGame
             orbShown = true;
 
             float hpFactor = 1f - 0.7f * foe.hp / (float)foe.MaxHp;
-            float chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6f * OrbMultiplier(it, foe) + 0.05f);
+            float statusBonus = foe.status == "slp" || foe.status == "frz" ? 2f : foe.status != "" ? 1.5f : 1f;
+            float chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6f * OrbMultiplier(it, foe) * statusBonus + 0.05f);
             bool caught = orbId == "prime_orb" || Random.value < chance;
             int wobbles = caught ? 3 : Random.Range(0, 3);
             for (int i = 0; i < wobbles; i++) yield return Say("The orb wobbles...");
@@ -393,9 +749,17 @@ namespace MonsterGame
             menu = Menu.Main;
             var it = Items.Get(id);
             var c = target >= 0 ? save.party[target] : Active;
+            if (it.Kind == ItemKind.Battle && it.Stat == "escape")
+            {
+                if (trainer != null) { yield return Say("You can't run from a trainer battle!"); EndTurn(); yield break; }
+                save.TakeItem(id);
+                yield return Say("You used the " + it.Name + " and got away safely!");
+                EndBattle();
+                yield break;
+            }
             string msg;
             if (!ApplyItem(it, c, true, out msg)) { yield return Say(msg); EndTurn(); yield break; }
-            save.TakeItem(id);
+            if (!it.Reusable) save.TakeItem(id);
             if (c == Active) dispPlayerHp = Active.hp;
             yield return Say("You used a " + it.Name + ". " + msg);
             yield return FoeTurn();
@@ -408,34 +772,84 @@ namespace MonsterGame
             switch (it.Kind)
             {
                 case ItemKind.Medicine:
+                case ItemKind.Berry:
+                {
                     if (c.Fainted) { msg = c.Name + " has fainted. Use a Revive instead."; return false; }
-                    if (c.hp >= c.MaxHp) { msg = c.Name + "'s HP is already full."; return false; }
-                    int before = c.hp;
-                    c.hp = Mathf.Min(c.MaxHp, c.hp + it.Heal);
-                    msg = c.Name + " recovered " + (c.hp - before) + " HP!";
+                    bool cures = !string.IsNullOrEmpty(it.Cure) && c.status != "" && (it.Cure == "all" || it.Cure == c.status);
+                    bool heals = it.Heal != 0 && c.hp < c.MaxHp;
+                    if (!cures && !heals)
+                    {
+                        msg = it.Heal != 0 ? c.Name + "'s HP is already full." : c.status == "" ? c.Name + " is perfectly healthy." : "That won't help " + c.Name + " right now.";
+                        return false;
+                    }
+                    var parts = new List<string>();
+                    if (heals)
+                    {
+                        int before = c.hp;
+                        int amt = it.Heal > 0 ? it.Heal : Mathf.Max(1, c.MaxHp * -it.Heal / 100);
+                        c.hp = Mathf.Min(c.MaxHp, c.hp + amt);
+                        parts.Add(c.Name + " recovered " + (c.hp - before) + " HP!");
+                    }
+                    if (cures) { parts.Add(c.Name + " is no longer " + Creature.StatusName(c.status) + "!"); c.status = ""; c.sleepTurns = 0; }
+                    msg = string.Join(" ", parts.ToArray());
                     return true;
+                }
                 case ItemKind.Revive:
+                    if (it.AllParty)
+                    {
+                        bool any = false;
+                        foreach (var p in save.party) if (p.Fainted) { p.Heal(); any = true; }
+                        msg = any ? "All your fainted MonCubs were revived!" : "None of your MonCubs have fainted.";
+                        return any;
+                    }
                     if (!c.Fainted) { msg = c.Name + " hasn't fainted."; return false; }
                     c.hp = Mathf.Max(1, c.MaxHp * it.Heal / 100);
+                    c.status = "";
                     msg = c.Name + " was revived!";
                     return true;
                 case ItemKind.Battle:
-                    if (!inBattle) { msg = "Tonics can only be used in battle."; return false; }
+                    if (!inBattle) { msg = "That can only be used in battle."; return false; }
                     if (it.Stat == "atk") { stAtk = Mathf.Min(6, stAtk + 2); msg = Active.Name + "'s Attack rose sharply!"; }
                     else if (it.Stat == "def") { stDef = Mathf.Min(6, stDef + 2); msg = Active.Name + "'s Defense rose sharply!"; }
                     else if (it.Stat == "spd") { stSpd = Mathf.Min(6, stSpd + 2); msg = Active.Name + "'s Speed rose sharply!"; }
+                    else if (it.Stat == "aim") { aimOn = true; msg = Active.Name + "'s moves won't miss now!"; }
+                    else if (it.Stat == "guard") { mistOn = true; msg = "A mist protects your team from stat drops!"; }
                     else { stCrit = Mathf.Min(3, stCrit + 2); msg = Active.Name + " is getting pumped!"; }
                     return true;
+                case ItemKind.Vitamin:
+                {
+                    if (inBattle) { msg = "You can't use that in battle."; return false; }
+                    int cur = it.Stat == "hp" ? c.evHp : it.Stat == "atk" ? c.evAtk : it.Stat == "def" ? c.evDef : c.evSpd;
+                    if (cur >= 100) { msg = "It won't have any effect on " + c.Name + "."; return false; }
+                    int nv = Mathf.Min(100, cur + it.Amount), oldMax = c.MaxHp;
+                    if (it.Stat == "hp") c.evHp = nv; else if (it.Stat == "atk") c.evAtk = nv; else if (it.Stat == "def") c.evDef = nv; else c.evSpd = nv;
+                    if (!c.Fainted) c.hp = Mathf.Min(c.MaxHp, c.hp + c.MaxHp - oldMax);
+                    msg = c.Name + "'s " + (it.Stat == "hp" ? "HP" : StatLabel(it.Stat)) + " went up!";
+                    return true;
+                }
+                case ItemKind.Evolution:
+                {
+                    if (inBattle) { msg = "You can't use that in battle."; return false; }
+                    bool fits = it.Types.Length == 0;
+                    foreach (var t in it.Types)
+                        if (t == c.Species.Type.ToString() || (c.Species.HasType2 && t == c.Species.Type2.ToString())) fits = true;
+                    if (!fits || !c.CanEvolveAtAll || c.Fainted) { msg = "It won't have any effect on " + c.Name + "."; return false; }
+                    if (c.held == "still_stone") { msg = c.Name + " is holding a Still Stone, so it won't evolve."; return false; }
+                    string oldName = c.Name;
+                    c.Evolve();
+                    save.MarkCaught(c.speciesId);
+                    msg = "What? " + oldName + " evolved into " + c.Name + "!";
+                    return true;
+                }
                 case ItemKind.Treat:
                     if (inBattle) { msg = "You can't use that in battle."; return false; }
                     if (c.level >= 100) { msg = c.Name + " is already at the top level."; return false; }
-                    int oldMax = c.MaxHp;
+                    int oldMax2 = c.MaxHp;
                     c.level++;
                     c.xp = 0;
-                    c.hp = Mathf.Min(c.MaxHp, c.hp + c.MaxHp - oldMax);
+                    c.hp = Mathf.Min(c.MaxHp, c.hp + c.MaxHp - oldMax2);
                     msg = c.Name + " grew to level " + c.level + "!";
-                    for (int i = 0; i < c.Species.Moves.Length; i++)
-                        if (c.Species.LearnAt[i] == c.level) msg += " It learned " + c.Species.Moves[i] + "!";
+                    foreach (var l in c.LearnLevelMoves()) msg += " " + l;
                     if (c.CanEvolve)
                     {
                         string oldName = c.Name;
@@ -457,6 +871,7 @@ namespace MonsterGame
             if (trainer != null) { yield return Say("You can't run from a trainer battle!"); EndTurn(); yield break; }
             var foe = Enemy;
             float chance = Mathf.Clamp(0.7f + 0.02f * (Active.Spd * Stage(stSpd) - foe.Spd), 0.3f, 0.95f);
+            if (Active.held == "smoke_bell") chance = 1f;
             if (Random.value < chance)
             {
                 yield return Say("You got away safely!");

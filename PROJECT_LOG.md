@@ -114,6 +114,29 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — 379 items, 201 moves, 95 LMs, status conditions, held items, items on the ground
+For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 12 Mail and many story-only key items), 559 moves and 95 TMs.
+- **Moves: 72 -> 201.** 129 new original moves, 7-9 per type, and effects on many old ones: burn/poison/paralysis/sleep/freeze, flinch, raise your stats, lower the foe's, heal, drain, recoil, priority (always first), high crit, hits twice. Every family learns ~14 moves by level now (was 5). Made by `Tools/gen_content.py`.
+- **Status conditions** in battle: burn (halves Attack, hurts each turn), poison (hurts each turn), paralysis (half Speed, 25% can't move), sleep (1-3 turns), freeze (20% thaw a turn). They stay after battle until healed (Rest Center, Mom, status items, berries). Fire can't be burned, Poison/Steel can't be poisoned, Electric can't be paralyzed, Ice can't freeze.
+- **Stat changes for both sides** (the foe can raise/lower stats too), shown under each HP box. Turn order now uses priority moves, paralysis and the Dash Scarf.
+- **LMs (Learn Moves) = TMs.** 95 LMs, reusable like Gen 5. Satchel → LMs → Teach; each MonCub can learn ~21 (its own types, most Normal ones, plus some coverage). With 4 moves you pick one to forget. Every Gym Leader gives a strong LM of their type; 12 are sold in the Marts of town5 and town11; 12 more are lying on routes.
+- **Each MonCub now remembers its own 4 moves** (old saves fill them in automatically from level-up moves), and level-up moves replace the weakest move when it already knows 4.
+- **Items: 35 -> 379**, all with working effects (data in `Resources/items.json`):
+  - 25 orbs (new: Deep, Lure, Rank, Dash, Weight, Charm, Pal, Lunar, Field, Wild, Dream, Lavish, Honor, Keepsake). Asleep/frozen MonCubs are 2x easier to catch, other statuses 1.5x.
+  - Medicine: status cures (Venom Rinse, Zap Ease, Wake Mist, Burn Salve, Thaw Wrap, Cure Spray), town snacks, herbal medicines, Phoenix Herb, Ember Ash, Blue Whistle (reusable), more drinks. Full Restore now cures status too.
+  - Vitamins (Life/Might/Shell/Dash Drop) and Feathers: permanent stat boosts.
+  - 64 berries: HP berries, cure berries, pinch stat berries, 18 type-resist berries, snack berries. Usable from the Satchel or **held** (eaten automatically when needed).
+  - Held items (Give from the Satchel; Take on the team screen): 18 type boosters, 18 Slates, 18 Gems, Snack Pouch, Echo Shell, Power Charm, Brawn Band, Dash Scarf, Expert Sash, Grit Ribbon, Tough Headband, Swift Charm, Keen Lens, Daunt Crown, Haze Dust, Wide Lens, Spike Helmet, Growth Vest, Float Balloon, Calming Herb, Lucky Charm (+50% XP), Coin Charm (2x Coins), Share Ribbon (XP without battling), Still Stone (no evolving), Smoke Bell.
+  - 10 evolution stones by type + Evo Crystal (any type): evolve right away.
+  - Battle items: Aim Tonic (never miss), Mist Spray (no stat drops), Smoke Doll / Fluff Tail (escape).
+  - Treasures, fossils and letters to **sell**: Marts now have a **Sell** tab.
+  - Black/White Whistle: fewer/more wild encounters.
+  - Not added: PP items (there's no PP), Mail writing, contest/breeding items.
+- **Satchel** now has 8 pockets: Orbs, Medicine, Berries, Battle, Items, LMs, Treasure, Key.
+- **78 more items on the ground** (6 per route, 2 per town, better items further along; an LM on every route), placed so they never block a path.
+- New moves get animations picked by type/power/effect; self-boosting moves show rising sparkles.
+- Checked: compiles; simulated real battles (burn + end-of-turn damage, recoil, berry eaten at half HP, stat raises/drops, priority, paralysis, sleep, poison, two-hit moves, heal), LM teaching with the forget picker, a stone evolution, selling, Mart stock, Gym Leader LM rewards, all 119 pickups valid. **UI not yet seen in Play mode.**
+
 ### 2026-12-14 — Newest input always wins, even mid-step
 - Pressing the opposite direction mid-step turns you around on the next frame and walks you straight back from where you are (no waiting for the tile to finish). Your follower backs up with you.
 - A direction tapped mid-step is now your next step (it used to only turn you).
