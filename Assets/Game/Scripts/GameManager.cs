@@ -285,7 +285,45 @@ namespace MonsterGame
             if (save == null) return true;
             if (d.kind == "pickup" && save.defeated.Contains(d.id)) return false;
             if (d.kind == "gate" && BadgeCount >= d.needBadges) return false;
+            // story conditions
+            if (!string.IsNullOrEmpty(d.needFlag) && !save.HasFlag(d.needFlag)) return false;
+            if (!string.IsNullOrEmpty(d.hideFlag) && save.HasFlag(d.hideFlag)) return false;
+            if (BadgeCount < d.showBadges) return false;
             return true;
+        }
+
+        // ---- story flags ----
+        bool storyChanged;   // a flag changed: refresh who's on the map at the next calm moment
+
+        void SetFlag(string f)
+        {
+            if (string.IsNullOrEmpty(f) || save.flags.Contains(f)) return;
+            save.flags.Add(f);
+            storyChanged = true;
+            Save();
+        }
+
+        void RefreshStory()
+        {
+            if (!storyChanged) return;
+            storyChanged = false;
+            SpawnNpcs();
+        }
+
+        NpcData legendFight;     // the legendary being battled (its setFlag is set when you win or catch it)
+        bool caughtThisBattle;
+
+        void StartLegendBattle(NpcRt n)
+        {
+            if (n.D.team == null || n.D.team.Length == 0) return;
+            enemyTeam.Clear();
+            enemyTeam.Add(Creature.Create(n.D.team[0].id, n.D.team[0].level));
+            enemyIdx = 0;
+            trainer = null;
+            legendFight = n.D;
+            BeginBattle();
+            encounterMethod = "legend";
+            StartCoroutine(Intro(Enemy.Name + " appeared!"));
         }
 
         void SpawnNpcs()
@@ -304,6 +342,13 @@ namespace MonsterGame
                 if (d.kind == "pickup")
                 {
                     rt.Sr.sprite = itemBallSprite;
+                    rt.Sprites = null;
+                }
+                else if (d.kind == "legend" && d.team != null && d.team.Length > 0)
+                {
+                    // a legendary MonCub waiting on the map, drawn big
+                    rt.Sr.sprite = SpriteFactory.ToSprite(Front(d.team[0].id), new Vector2(0.5f, 0.12f));
+                    rt.T.localScale = Vector3.one * 0.75f;
                     rt.Sprites = null;
                 }
                 else
@@ -805,8 +850,17 @@ namespace MonsterGame
                     if (save.party.Count == 0) ShowDialog(d.name, d.lines, null);
                     else ShowDialog(d.name, new[] { d.after }, null);
                     break;
+                case "legend":
+                    ShowDialog("", d.lines, () => StartLegendBattle(n));
+                    break;
                 default:
-                    ShowDialog(d.name, d.lines, null);
+                    if (string.IsNullOrEmpty(d.setFlag)) { ShowDialog(d.name, d.lines, null); break; }
+                    // story talkers set a flag when you've heard them out (and may leave right after)
+                    ShowDialog(d.name, d.lines, () =>
+                    {
+                        SetFlag(d.setFlag);
+                        RefreshStory();
+                    });
                     break;
             }
         }

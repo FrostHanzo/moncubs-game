@@ -114,6 +114,17 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Team Eventide and the story of the Long Night
+- **The full story is in `STORY.md`**: the legend of Nocturnis and Solarmane, Team Eventide (Master Vesper, Admins Hemlock and Morrow, the grunts), allies Ranger Cass and Dr. Hazel, and the story step by step.
+- Like Pokémon's villain teams, Eventide uses **signature MonCubs**: Duskkin, Venombud, Wisppip and Umbrapip families (basic for grunts, evolved for Admins, final forms for Vesper).
+- **3 new places** (5 maps): the **Eventide Hideout** in Emberfall (cages of stolen MonCubs, crates, an Admin), the **Sparkton Broadcast Tower** (2 floors, takeover and Vesper's speech), the **Umbral Spire** in Drakespire (2 floors, final battles). Each is reached through a house in its town.
+- **Nocturnis** (Lv 50) is a real legendary encounter at the top of the Spire, and you can catch it.
+- **Story roadblocks**: Eventide grunts close the roads out of Emberfall, Sparkton and Drakespire until you deal with them (after you've earned that town's badge).
+- **46 story characters**, plus lore characters (Old Sailor, Historian, Fortune Teller, Elder...) and an epilogue.
+- **New story system**: flags in the save; characters can need a flag, hide after a flag, set a flag when beaten or talked to, or need a number of badges; a talker can leave right after speaking; kind `legend` battles a legendary MonCub. New tiles: `x` stairs, `g` crate, `n` cage. New themes: `hideout` (dark metal) and `spire` (night violet) with crescent banners.
+- Made by `Tools/gen_story.py` (run order: gen_region → gen_houses → gen_content → gen_story).
+- Checked: compiles; the whole story played through in the simulation (every flag set in order, blockers and characters appearing and disappearing correctly, Nocturnis battle, epilogue); the new maps rendered. **Not yet played in Unity.**
+
 ### 2026-12-14 — Rounder faces from the side
 - Side view of every person redrawn: the face is a smooth oval with a puffed-out cheek and a curved jaw (no more flat front, pointy nose pixel or square chin); hair curves round the back of the head with a small ear; caps sit a little higher with a short rounded bill; the eye and rosy cheek moved to fit.
 - Front view: the flat chin-shadow line is now a soft curve.

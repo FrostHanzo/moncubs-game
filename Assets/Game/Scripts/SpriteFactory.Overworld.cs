@@ -48,6 +48,8 @@ namespace MonsterGame
             }
             if (name == "lab") { t.Floor = H("#E8F1F5"); t.FloorLine = H("#CFDDE5"); t.WallC = H("#5F6B78"); }
             if (name == "house") { t.Wood = true; t.Floor = H("#DDAA6C"); t.FloorLine = H("#B27E48"); t.WallC = H("#F3E3C0"); }
+            if (name == "hideout") { t.Floor = H("#4E4A5E"); t.FloorLine = H("#3C384A"); t.WallC = H("#2A2338"); }      // Team Eventide's dark metal base
+            if (name == "spire") { t.Floor = H("#2C2142"); t.FloorLine = H("#4A3570"); t.WallC = H("#150D26"); }        // the Umbral Spire
             if (name.StartsWith("gym_"))
             {
                 string ty = name.Substring(4);
@@ -141,6 +143,9 @@ namespace MonsterGame
                 case 'i': Floor(cv, ox, oy, col, r); Bed(cv, ox, oy, false, At(rows, col, r - 1) == 'I' ? col : col + 3); break;
                 case 'k': Floor(cv, ox, oy, col, r); Statue(cv, ox, oy); break;
                 case 'E': Floor(cv, ox, oy, col, r); Mat(cv, ox, oy); break;
+                case 'x': Floor(cv, ox, oy, col, r); Stairs(cv, ox, oy); break;
+                case 'g': Floor(cv, ox, oy, col, r); Crate(cv, ox, oy); break;
+                case 'n': InWall(cv, rows, col, r, ox, oy); Cage(cv, ox, oy, col, f); break;
 
                 case '#': Cliff(cv, rows, col, r, ox, oy, rng); break;
                 case 'P': ForestFloor(cv, ox, oy, rng); Pine(cv, ox, oy, false); break;
@@ -680,6 +685,21 @@ namespace MonsterGame
             cv.Rect(ox, oy, ox + 15, oy + 15, th.WallC);
             cv.Rect(ox, oy + 14, ox + 15, oy + 15, Mix((Color)th.WallC, Color.white, 0.25f));
             if (face) cv.Rect(ox, oy, ox + 15, oy + 1, Dk(th.WallC, 0.25f));
+            if (face && (th.WallC.Equals(H("#150D26")) || th.WallC.Equals(H("#2A2338"))))
+            {
+                // Team Eventide's crescent banners on their walls
+                if (col % 4 == 1)
+                {
+                    // a hanging violet banner with a pale crescent moon
+                    cv.Rect(ox + 3, oy + 2, ox + 12, oy + 13, Ink);
+                    cv.Rect(ox + 4, oy + 3, ox + 11, oy + 13, H("#3D2E6B"));
+                    cv.Tri(ox + 4, oy + 3, ox + 7.5f, oy + 3, ox + 4, oy + 1, H("#3D2E6B"));
+                    cv.Tri(ox + 11, oy + 3, ox + 7.5f, oy + 3, ox + 11, oy + 1, H("#3D2E6B"));
+                    cv.Ellipse(ox + 7.5f, oy + 8.5f, 3.4f, 3.4f, H("#E6DDF5"));
+                    cv.Ellipse(ox + 9f, oy + 9.4f, 3f, 3f, H("#3D2E6B"));
+                    cv.Rect(ox + 3, oy + 13, ox + 12, oy + 13, H("#B39DDB"));
+                }
+            }
         }
 
         static void InWindow(Canvas cv, int ox, int oy)
@@ -836,6 +856,42 @@ namespace MonsterGame
             cv.Ellipse(ox + 8, oy + 14, 3.4f, 2.4f, Ink);
             cv.Ellipse(ox + 8, oy + 14, 2.6f, 1.8f, H("#C8C8C8"));
             cv.Set(ox + 7, oy + 10, H("#555555")); cv.Set(ox + 9, oy + 10, H("#555555")); cv.Set(ox + 6, oy + 11, H("#E8E8E8"));
+        }
+
+        static void Stairs(Canvas cv, int ox, int oy)
+        {
+            cv.Rect(ox + 1, oy, ox + 14, oy + 15, Ink);
+            for (int st = 0; st < 5; st++)
+            {
+                int y = oy + 1 + st * 3;
+                Color32 c = Lt(th.Floor, 0.08f * (4 - st));
+                cv.Rect(ox + 2, y, ox + 13, y + 1, c);
+                cv.Rect(ox + 2, y + 2, ox + 13, y + 2, Dk(th.Floor, 0.3f));
+            }
+            cv.Rect(ox + 1, oy, ox + 1, oy + 15, H("#8A8A9A")); cv.Rect(ox + 14, oy, ox + 14, oy + 15, H("#8A8A9A"));   // rails
+        }
+
+        static void Crate(Canvas cv, int ox, int oy)
+        {
+            cv.Rect(ox + 1, oy + 1, ox + 14, oy + 1, new Color32(0, 0, 0, 70));
+            cv.Rect(ox + 1, oy + 2, ox + 14, oy + 14, Ink);
+            cv.Rect(ox + 2, oy + 3, ox + 13, oy + 13, H("#A87A48"));
+            cv.Rect(ox + 2, oy + 3, ox + 13, oy + 4, H("#8A5E34")); cv.Rect(ox + 2, oy + 12, ox + 13, oy + 13, H("#C49460"));
+            cv.Line(ox + 3, oy + 4, ox + 12, oy + 12, H("#7A5028")); cv.Line(ox + 3, oy + 12, ox + 12, oy + 4, H("#7A5028"));
+            cv.Rect(ox + 6, oy + 7, ox + 9, oy + 9, H("#5E35B1"));   // Eventide's crescent stamp
+            cv.Set(ox + 7, oy + 8, H("#D1C4E9"));
+        }
+
+        // a cage on the wall with a frightened little MonCub inside (until the cages are opened)
+        static void Cage(Canvas cv, int ox, int oy, int col, int f)
+        {
+            cv.Rect(ox + 1, oy, ox + 14, oy + 13, Ink);
+            cv.Rect(ox + 2, oy + 1, ox + 13, oy + 12, H("#1E1A2A"));
+            int blink = (f + col) % 4 == 0 ? 0 : 1;
+            cv.Ellipse(ox + 8, oy + 5, 3.5f, 3f, H("#3949AB"));
+            if (blink == 1) { cv.Set(ox + 7, oy + 6, H("#FFFFFF")); cv.Set(ox + 9, oy + 6, H("#FFFFFF")); }
+            for (int x = 3; x < 14; x += 3) cv.Rect(ox + x, oy + 1, ox + x, oy + 12, H("#9E9EAE"));
+            cv.Rect(ox + 2, oy + 12, ox + 13, oy + 12, H("#9E9EAE")); cv.Rect(ox + 2, oy + 1, ox + 13, oy + 1, H("#9E9EAE"));
         }
 
         static void Mat(Canvas cv, int ox, int oy)

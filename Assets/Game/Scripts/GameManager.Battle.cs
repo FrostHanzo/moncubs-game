@@ -157,6 +157,10 @@ namespace MonsterGame
 
         void EndBattle()
         {
+            // beating or catching a legendary moves the story on
+            if (legendFight != null && ((Enemy != null && Enemy.Fainted) || caughtThisBattle)) SetFlag(legendFight.setFlag);
+            legendFight = null;
+            caughtThisBattle = false;
             enemyTeam.Clear();
             trainer = null;
             orbShown = false;
@@ -165,6 +169,7 @@ namespace MonsterGame
             ResetBoosts();
             mode = Mode.World;
             Save();
+            RefreshStory();
         }
 
         static string RandomMove(Creature c)
@@ -575,6 +580,7 @@ namespace MonsterGame
                 yield return Say("You defeated " + d.name + "!");
                 yield return Say(d.name + ": \"" + d.defeat + "\"");
                 if (!save.defeated.Contains(d.id)) save.defeated.Add(d.id);
+                if (!string.IsNullOrEmpty(d.setFlag)) SetFlag(d.setFlag);
                 if (d.reward > 0)
                 {
                     int r = save.party.Exists(c => c.held == "coin_charm") ? d.reward * 2 : d.reward;
@@ -721,6 +727,7 @@ namespace MonsterGame
             if (caught)
             {
                 yield return Say("Gotcha! " + foe.Name + " was caught!");
+                caughtThisBattle = true;
                 if (orbId == "heal_orb") foe.Heal();
                 save.caught++;
                 save.MarkCaught(foe.speciesId);

@@ -27,6 +27,10 @@ namespace MonsterGame
         public string defeat, after;
         public TeamSlot[] team;
         public int reward;        // Coins
+        // story (Tools/gen_story.py): only shown once needFlag is set / hidden once hideFlag is set /
+        // sets setFlag when beaten or talked to / only shown with at least showBadges badges
+        public string needFlag, hideFlag, setFlag;
+        public int showBadges;
         public int badge;         // leaders: badge index (0-7), champion: 8
         public int needBadges;    // gates
         public string item;       // gifts and pickups
@@ -159,7 +163,7 @@ namespace MonsterGame
             switch (c)
             {
                 case '.': case ',': case ';': case ':': case '"': case '=': case 'S': case 'B': case 'F':
-                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': return true;
+                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': case 'x': return true;
                 default: return false;
             }
         }
@@ -177,6 +181,6 @@ namespace MonsterGame
         }
 
         // Dark places make Dusk Orbs stronger.
-        public static bool IsDark { get { return Cur.theme == "forest" || Cur.theme == "marsh" || Cur.theme == "volcanic"; } }
+        public static bool IsDark { get { return Cur.theme == "forest" || Cur.theme == "marsh" || Cur.theme == "volcanic" || Cur.theme == "hideout" || Cur.theme == "spire"; } }
     }
 }

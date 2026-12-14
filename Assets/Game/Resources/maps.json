@@ -237,6 +237,35 @@
 "item": "berry_juice",
 "count": 1,
 "ground": true
+},
+{
+"id": 9046,
+"name": "Neighbor",
+"kind": "talker",
+"x": 9,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#AED581",
+"hair": "#FFE082",
+"lines": [
+"Dr. Hazel has been worried sick ever since that broadcast. She says she knew the man in charge...",
+"I hope everything turns out alright."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_vesper",
+"hideFlag": "spire_done",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -1216,6 +1245,35 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9005,
+"name": "Worried Mom",
+"kind": "talker",
+"x": 12,
+"y": 9,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#F06292",
+"hair": "#4E342E",
+"lines": [
+"Have you seen the people in dark violet coats? They were in the woods last night with lanterns.",
+"They kept talking about 'the Long Night'. It gave me the shivers."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -1787,6 +1845,142 @@
 "needBadges": 2,
 "item": "surfboard",
 "count": 1
+},
+{
+"id": 9006,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 13,
+"y": 3,
+"facing": 1,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Keep away from the shrine! The Dusk Shard belongs to Team Eventide now!"
+],
+"defeat": "No way! Admin Hemlock is going to be furious...",
+"after": "We already sent the shard to Emberfall. Go cry about it.",
+"team": [
+{
+"id": 130,
+"level": 15
+},
+{
+"id": 253,
+"level": 16
+}
+],
+"reward": 560,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "coral_grunt1",
+"showBadges": 1,
+"story": true
+},
+{
+"id": 9007,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 16,
+"y": 2,
+"facing": 1,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"You beat my partner? Then you'll have to deal with me!"
+],
+"defeat": "Retreat! Retreat to the hideout!",
+"after": "Our hideout in Emberfall is a secret! ...Oops.",
+"team": [
+{
+"id": 262,
+"level": 16
+},
+{
+"id": 234,
+"level": 16
+}
+],
+"reward": 560,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "coral_done",
+"showBadges": 1,
+"story": true
+},
+{
+"id": 9008,
+"name": "Old Sailor",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#263238",
+"shirt": "#90A4AE",
+"hair": "#ECEFF1",
+"lines": [
+"Ever heard of the Long Night, youngster? My grandpa told me the tale.",
+"Long ago, a MonCub called Nocturnis swallowed the sun. The region was dark for a hundred years.",
+"Then Solarmane rose from the mountains, and the day came back.",
+"The shrine here kept a shard of that old darkness. A Dusk Shard. Or it did, until last night..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9009,
+"name": "Ranger Cass",
+"kind": "talker",
+"x": 20,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#E8EEF5",
+"hair": "#8D6E63",
+"lines": [
+"You drove them off! But they got away with the Dusk Shard.",
+"There are four Dusk Shards hidden around the region. Together they can wake Nocturnis.",
+"Team Eventide's leader wants the Long Night back. I don't know why yet.",
+"One of those grunts let slip a hideout in Emberfall. I'll scout ahead. Win your next badge and meet me there!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "coral_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -1922,16 +2116,8 @@
 {
 "x": 6,
 "y": 5,
-"to": "house_town4_1",
-"tx": 5,
-"ty": 2,
-"face": 1
-},
-{
-"x": 25,
-"y": 5,
-"to": "house_town4_2",
-"tx": 5,
+"to": "eventide_hideout",
+"tx": 10,
 "ty": 2,
 "face": 1
 }
@@ -2029,6 +2215,73 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9017,
+"name": "Miner",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "#FFB300",
+"shirt": "#795548",
+"hair": "#3E2723",
+"lines": [
+"See that house with the dark windows? Folks in violet coats go in, but they never come out the front.",
+"Must be a tunnel down to the old mines."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "hideout_done",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9018,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Road's closed. Team Eventide is 'inspecting' it.",
+"Want to pass? Ha! Go bother the Admin in our hideout first. If you can find it."
+],
+"defeat": "Fine, fine! But you still can't pass until the Admin says so!",
+"after": "Road's closed till the Admin says otherwise.",
+"team": [
+{
+"id": 254,
+"level": 22
+},
+{
+"id": 131,
+"level": 22
+}
+],
+"reward": 770,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "hideout_done",
+"setFlag": "",
+"showBadges": 3,
+"story": true
 }
 ],
 "signs": [
@@ -2104,16 +2357,8 @@
 {
 "x": 6,
 "y": 5,
-"to": "house_town5_1",
-"tx": 5,
-"ty": 2,
-"face": 1
-},
-{
-"x": 25,
-"y": 5,
-"to": "house_town5_2",
-"tx": 5,
+"to": "tower_1f",
+"tx": 7,
 "ty": 2,
 "face": 1
 }
@@ -2211,6 +2456,72 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9026,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Nobody leaves Sparkton during the broadcast!"
+],
+"defeat": "Okay, okay! But the road stays shut until the broadcast is over!",
+"after": "Shut. Until. The broadcast. Is. Over.",
+"team": [
+{
+"id": 263,
+"level": 27
+},
+{
+"id": 254,
+"level": 27
+}
+],
+"reward": 945,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 4,
+"story": true
+},
+{
+"id": 9027,
+"name": "Reporter",
+"kind": "talker",
+"x": 4,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "#E53935",
+"shirt": "#FAFAFA",
+"hair": "#FFCC80",
+"lines": [
+"I was about to go on air when Team Eventide stormed the Broadcast Tower!",
+"Somebody needs to get them out of there!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 3,
+"story": true
 }
 ],
 "signs": [
@@ -2757,6 +3068,35 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9028,
+"name": "Historian",
+"kind": "talker",
+"x": 11,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#8D6E63",
+"hair": "#BDBDBD",
+"lines": [
+"The carvings in these mountains show two great MonCubs: one that swallows the sun, and one that brings it back.",
+"Nocturnis and Solarmane. Night and day. One can't exist without the other, they say."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -2998,6 +3338,38 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9029,
+"name": "Dr. Hazel",
+"kind": "talker",
+"x": 16,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#6D4C41",
+"lines": [
+"There you are! I came all the way up here when I heard about the broadcast.",
+"Vesper... I knew that voice the moment I heard it.",
+"Years ago we studied the Long Night legend together, in my lab in Pebble Town.",
+"He became obsessed with the idea that darkness could make MonCubs obey. I told him a bond can't be forced. He never forgave me.",
+"If he gets all four Dusk Shards, he'll try to wake Nocturnis at the Umbral Spire. Please, stop him."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_vesper",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -3240,6 +3612,111 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9032,
+"name": "Admin Hemlock",
+"kind": "trainer",
+"x": 16,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A2D82",
+"hair": "#7CB342",
+"lines": [
+"We meet again. I've been brewing something special for you.",
+"The fog here hides everything. Even your defeat."
+],
+"defeat": "...Again? How?!",
+"after": "Go on to Drakespire, then. The Spire has already risen. You're too late.",
+"team": [
+{
+"id": 132,
+"level": 38
+},
+{
+"id": 264,
+"level": 38
+},
+{
+"id": 137,
+"level": 39
+},
+{
+"id": 134,
+"level": 40
+}
+],
+"reward": 4000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "hemlock2_done",
+"showBadges": 6,
+"story": true
+},
+{
+"id": 9033,
+"name": "Ranger Cass",
+"kind": "talker",
+"x": 19,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#E8EEF5",
+"hair": "#8D6E63",
+"lines": [
+"You beat Hemlock again! She won't be poisoning anything for a while.",
+"Bad news, though: a black tower rose out of the ground near Drakespire overnight.",
+"The Umbral Spire. Vesper is up there with all four Dusk Shards. Earn your last badge and let's end this."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "hemlock2_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9034,
+"name": "Fortune Teller",
+"kind": "talker",
+"x": 8,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "#6A1B9A",
+"shirt": "#AB47BC",
+"hair": "#212121",
+"lines": [
+"I see... a long shadow over the mountains. And a small light walking straight into it.",
+"That light is you, I think."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -3375,16 +3852,8 @@
 {
 "x": 6,
 "y": 5,
-"to": "house_town10_1",
-"tx": 5,
-"ty": 2,
-"face": 1
-},
-{
-"x": 25,
-"y": 5,
-"to": "house_town10_2",
-"tx": 5,
+"to": "spire_1f",
+"tx": 8,
 "ty": 2,
 "face": 1
 }
@@ -3482,6 +3951,73 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9043,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"The road to Summit City is sealed by order of Master Vesper!",
+"Nobody reaches the League while the Long Night is coming."
+],
+"defeat": "You can beat me, but the road stays sealed!",
+"after": "Only the Master can open this road.",
+"team": [
+{
+"id": 255,
+"level": 44
+},
+{
+"id": 264,
+"level": 44
+}
+],
+"reward": 1540,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "spire_done",
+"setFlag": "",
+"showBadges": 8,
+"story": true
+},
+{
+"id": 9044,
+"name": "Drakespire Elder",
+"kind": "talker",
+"x": 4,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5D4037",
+"hair": "#FAFAFA",
+"lines": [
+"That black tower appeared overnight, right where the old shrine used to be.",
+"The legend says Nocturnis sleeps beneath it. Whoever wakes it had better be ready."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "spire_done",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -3715,6 +4251,35 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 9045,
+"name": "Cheering Fan",
+"kind": "talker",
+"x": 10,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#FDD835",
+"shirt": "#42A5F5",
+"hair": "#6D4C41",
+"lines": [
+"Did you hear? A young trainer stopped Team Eventide at the Umbral Spire!",
+"Wait... was that YOU?! Can I have your autograph?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "spire_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -4133,6 +4698,133 @@
 "item": "venom_rinse",
 "count": 3,
 "ground": true
+},
+{
+"id": 9001,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 25,
+"y": 6,
+"facing": 0,
+"sight": 4,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Hey, you! This route is closed for Team Eventide business.",
+"We're... collecting wild MonCubs. For their own good!",
+"And that MonCub of yours looks like it needs 'collecting' too!"
+],
+"defeat": "What?! Beaten by a kid who just got a MonCub?",
+"after": "Laugh while you can. When night falls, it falls for everyone.",
+"team": [
+{
+"id": 253,
+"level": 7
+},
+{
+"id": 130,
+"level": 7
+}
+],
+"reward": 245,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "met_eventide",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9002,
+"name": "Scared Kid",
+"kind": "talker",
+"x": 23,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#5D4037",
+"lines": [
+"Th-those people in the dark coats tried to grab my Wisppip!",
+"They said their 'Master' needs every MonCub in the region..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "met_eventide",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9003,
+"name": "Scared Kid",
+"kind": "talker",
+"x": 23,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#5D4037",
+"lines": [
+"You chased them off! Thank you!",
+"They called themselves Team Eventide. I've never been so scared..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_eventide",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9004,
+"name": "Ranger Cass",
+"kind": "talker",
+"x": 28,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#E8EEF5",
+"hair": "#8D6E63",
+"lines": [
+"Nice battling back there! I'm Cass, a MonCub Ranger.",
+"I've been tailing Team Eventide for weeks. They steal MonCubs and dig up old ruins.",
+"Something big is going on. If you run into them again... be careful. I'll be around."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_eventide",
+"hideFlag": "met_cass",
+"setFlag": "met_cass",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -7357,6 +8049,80 @@
 "item": "shell_feather",
 "count": 2,
 "ground": true
+},
+{
+"id": 9030,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 18,
+"y": 15,
+"facing": 0,
+"sight": 4,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"The Frost Shard is ours! Out of the way!"
+],
+"defeat": "My hands are too cold to throw orbs properly!",
+"after": "Brr... the Master better appreciate this.",
+"team": [
+{
+"id": 255,
+"level": 32
+},
+{
+"id": 132,
+"level": 32
+}
+],
+"reward": 1120,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_vesper",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9031,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 33,
+"y": 15,
+"facing": 0,
+"sight": 4,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"That's the last shard we need! You can't stop us now!"
+],
+"defeat": "No... we were so close!",
+"after": "Doesn't matter. The shard's already gone to the Spire.",
+"team": [
+{
+"id": 236,
+"level": 34
+},
+{
+"id": 263,
+"level": 33
+}
+],
+"reward": 1190,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "met_vesper",
+"hideFlag": "",
+"setFlag": "frost_done",
+"showBadges": 0,
+"story": true
 }
 ],
 "signs": [
@@ -11217,187 +11983,6 @@
 "grass": []
 },
 {
-"id": "house_town4_1",
-"name": "Emberfall House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wOwwbbbwOww",
-"wIoooooooUw",
-"wioooooooIw",
-"woooAAoooiw",
-"woooccoooow",
-"wUoooooooVw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town4",
-"tx": 6,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2030,
-"name": "Grandma",
-"kind": "talker",
-"x": 2,
-"y": 6,
-"facing": 3,
-"sight": 0,
-"cap": "",
-"shirt": "#81C784",
-"hair": "#C62828",
-"lines": [
-"Face the water and press F to fish. Some MonCubs only live underwater!",
-"I'm reading a book about the history of MonCubs. It's fascinating!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2031,
-"name": "Cook",
-"kind": "talker",
-"x": 8,
-"y": 5,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#90A4AE",
-"hair": "#3E2723",
-"lines": [
-"Isn't it cozy in here? I just cleaned up."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town4_2",
-"name": "Emberfall House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wbbbbOwbbbw",
-"wooooooooow",
-"woAAoooAAow",
-"wocooooocow",
-"wooooooooow",
-"wUoouuuooUw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town4",
-"tx": 25,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2032,
-"name": "Collector",
-"kind": "talker",
-"x": 5,
-"y": 5,
-"facing": 2,
-"sight": 0,
-"cap": "",
-"shirt": "#90A4AE",
-"hair": "#212121",
-"lines": [
-"I went for a walk on Route 6 and saw a wild Slypip!",
-"If you want one, look in the tall grass. Or try fishing!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2033,
-"name": "Little Girl",
-"kind": "talker",
-"x": 8,
-"y": 3,
-"facing": 2,
-"sight": 0,
-"cap": "#F57C00",
-"shirt": "#81C784",
-"hair": "#F5D06F",
-"lines": [
-"The Emberfall Gym uses Fire-type MonCubs.",
-"If you want to win, bring MonCubs with Water, Ground or Rock-type moves!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2034,
-"name": "Grandpa",
-"kind": "talker",
-"x": 2,
-"y": 6,
-"facing": 2,
-"sight": 0,
-"cap": "#388E3C",
-"shirt": "#90A4AE",
-"hair": "#F5D06F",
-"lines": [
-"I went for a walk on Route 5 and saw a wild Blighttot!",
-"If you want one, look in the tall grass. Or try fishing!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
 "id": "house_town5_0",
 "name": "Sparkton House",
 "theme": "house",
@@ -11462,209 +12047,6 @@
 "lines": [
 "Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!",
 "Dinner's almost ready! Oh, you're not my son..."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town5_1",
-"name": "Sparkton House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wbbOwwwOKKw",
-"wooooooooow",
-"woAAAooooow",
-"wococooooUw",
-"wUoouuuooVw",
-"wooouuuooow",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town5",
-"tx": 6,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2037,
-"name": "Gentleman",
-"kind": "talker",
-"x": 2,
-"y": 2,
-"facing": 2,
-"sight": 0,
-"cap": "#1976D2",
-"shirt": "#4DB6AC",
-"hair": "#F5D06F",
-"lines": [
-"I went for a walk on Route 6 and saw a wild Slypip!",
-"If you want one, look in the tall grass. Or try fishing!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2038,
-"name": "Old Man",
-"kind": "talker",
-"x": 3,
-"y": 4,
-"facing": 0,
-"sight": 0,
-"cap": "#7B1FA2",
-"shirt": "#FFD54F",
-"hair": "#3E2723",
-"lines": [
-"Different orbs are better at catching different MonCubs. A Net Orb works great on Water and Bug types.",
-"My dream is to see every MonCub in the region."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2039,
-"name": "Fisherman",
-"kind": "talker",
-"x": 8,
-"y": 2,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#BA68C8",
-"hair": "#C62828",
-"lines": [
-"MonCubs grow stronger and sometimes evolve as they level up. Isn't that amazing?"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town5_2",
-"name": "Sparkton House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wbbbbOwbbbw",
-"wooooooooow",
-"woAAoooAAow",
-"wocooooocow",
-"wooooooooow",
-"wUoouuuooUw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town5",
-"tx": 25,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2040,
-"name": "Collector",
-"kind": "talker",
-"x": 8,
-"y": 6,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#64B5F6",
-"hair": "#C62828",
-"lines": [
-"The Sparkton Gym uses Electric-type MonCubs.",
-"If you want to win, bring MonCubs with Ground-type moves!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2041,
-"name": "Student",
-"kind": "talker",
-"x": 5,
-"y": 5,
-"facing": 0,
-"sight": 0,
-"cap": "#D32F2F",
-"shirt": "#FFB74D",
-"hair": "#C62828",
-"lines": [
-"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2042,
-"name": "Gentleman",
-"kind": "talker",
-"x": 8,
-"y": 3,
-"facing": 2,
-"sight": 0,
-"cap": "#F57C00",
-"shirt": "#E57373",
-"hair": "#E0E0E0",
-"lines": [
-"Shh! My little brother is sleeping."
 ],
 "defeat": "",
 "after": "",
@@ -13037,210 +13419,6 @@
 "grass": []
 },
 {
-"id": "house_town10_1",
-"name": "Drakespire House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wOwwbbbwOww",
-"wIoooooooUw",
-"wioooooooIw",
-"woooAAoooiw",
-"woooccoooow",
-"wUoooooooVw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town10",
-"tx": 6,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2082,
-"name": "Fisherman",
-"kind": "talker",
-"x": 8,
-"y": 5,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#F06292",
-"hair": "#F5D06F",
-"lines": [
-"Face the water and press F to fish. Some MonCubs only live underwater!",
-"Shh! My little brother is sleeping."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2083,
-"name": "Little Girl",
-"kind": "talker",
-"x": 3,
-"y": 3,
-"facing": 2,
-"sight": 0,
-"cap": "",
-"shirt": "#BA68C8",
-"hair": "#E0E0E0",
-"lines": [
-"If your MonCubs get tired, rest at a Rest Center. Look for the red roof with the white cross."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2084,
-"name": "Grandma",
-"kind": "talker",
-"x": 6,
-"y": 3,
-"facing": 0,
-"sight": 0,
-"cap": "#7B1FA2",
-"shirt": "#FFD54F",
-"hair": "#8D6E63",
-"lines": [
-"The Drakespire Gym uses Dragon-type MonCubs.",
-"If you want to win, bring MonCubs with Ice, Dragon or Fairy-type moves!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town10_2",
-"name": "Drakespire House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wbbbbOwbbbw",
-"wooooooooow",
-"woAAoooAAow",
-"wocooooocow",
-"wooooooooow",
-"wUoouuuooUw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town10",
-"tx": 25,
-"ty": 4,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 2085,
-"name": "Grandma",
-"kind": "talker",
-"x": 8,
-"y": 3,
-"facing": 0,
-"sight": 0,
-"cap": "#F57C00",
-"shirt": "#4DB6AC",
-"hair": "#B0BEC5",
-"lines": [
-"I went for a walk on Route 11 and saw a wild Scraptot!",
-"If you want one, look in the tall grass. Or try fishing!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2086,
-"name": "Lady",
-"kind": "talker",
-"x": 5,
-"y": 5,
-"facing": 2,
-"sight": 0,
-"cap": "",
-"shirt": "#4DB6AC",
-"hair": "#C62828",
-"lines": [
-"The Drakespire Gym uses Dragon-type MonCubs.",
-"If you want to win, bring MonCubs with Ice, Dragon or Fairy-type moves!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 2087,
-"name": "Old Man",
-"kind": "talker",
-"x": 8,
-"y": 6,
-"facing": 2,
-"sight": 0,
-"cap": "#388E3C",
-"shirt": "#F06292",
-"hair": "#8D6E63",
-"lines": [
-"I collect pretty stones. This one sparkles when the sun hits it."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
 "id": "house_town11_0",
 "name": "Summit City House",
 "theme": "house",
@@ -13496,6 +13674,965 @@
 ],
 "signs": [],
 "grass": []
+},
+{
+"id": "eventide_hideout",
+"name": "Eventide Hideout",
+"theme": "hideout",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwwwwwwwww",
+"wzzbbzzwnnnnnwzzkzzzw",
+"woooooowooooowoooooow",
+"wogoooooooooooooooogw",
+"woooooowooooowoooooow",
+"wwwowwwwwwowwwwwwowww",
+"wooooooooooooooooooow",
+"wogogooooooooooooogow",
+"woooooooooEooooooooow",
+"wwwwwwwwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 10,
+"y": 1,
+"to": "town4",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 9010,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 3,
+"y": 5,
+"facing": 0,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Intruder! How did you find our hideout?!"
+],
+"defeat": "Gah! Somebody stop this kid!",
+"after": "The caged MonCubs? They're 'volunteers'. Ha!",
+"team": [
+{
+"id": 254,
+"level": 20
+},
+{
+"id": 131,
+"level": 20
+}
+],
+"reward": 700,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9011,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 9,
+"y": 6,
+"facing": 3,
+"sight": 4,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Not one step further! This is a restricted area!"
+],
+"defeat": "Restricted... from me, apparently.",
+"after": "Admin Hemlock is in the back room. She's really scary.",
+"team": [
+{
+"id": 235,
+"level": 21
+}
+],
+"reward": 735,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9012,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 6,
+"y": 3,
+"facing": 2,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"You'll never reach the Admin!"
+],
+"defeat": "...You reached me, at least.",
+"after": "Every MonCub we catch is for Master Vesper's great plan.",
+"team": [
+{
+"id": 263,
+"level": 21
+},
+{
+"id": 254,
+"level": 21
+}
+],
+"reward": 735,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9013,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 16,
+"y": 3,
+"facing": 3,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"The Admin's busy! Get lost!"
+],
+"defeat": "Ugh! She's gonna blame me for this.",
+"after": "Our Master says darkness will make every MonCub calm and obedient.",
+"team": [
+{
+"id": 131,
+"level": 22
+}
+],
+"reward": 770,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9014,
+"name": "Admin Hemlock",
+"kind": "trainer",
+"x": 17,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A2D82",
+"hair": "#7CB342",
+"lines": [
+"Well, well. The little hero from Coralport.",
+"I am Hemlock, Admin of Team Eventide. Do you know what poison teaches, child?",
+"Patience. The Long Night has waited a thousand years. It can wait for me to crush you."
+],
+"defeat": "...You're stronger than you look. Fine. I'll remember your face.",
+"after": "Keep your little victory. The Ember Shard is already on its way to Master Vesper.",
+"team": [
+{
+"id": 131,
+"level": 23
+},
+{
+"id": 263,
+"level": 23
+},
+{
+"id": 134,
+"level": 25
+}
+],
+"reward": 2500,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "hideout_done",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9015,
+"name": "Caged Duskkin",
+"kind": "talker",
+"x": 9,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#3949AB",
+"hair": "#000000",
+"lines": [
+"The cages are open now. A little Duskkin peeks out and scampers away to freedom!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "hideout_done",
+"hideFlag": "freed",
+"setFlag": "freed",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9016,
+"name": "Ranger Cass",
+"kind": "gift",
+"x": 11,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#E8EEF5",
+"hair": "#8D6E63",
+"lines": [
+"You beat an Admin! Every MonCub in those cages is free now.",
+"The Rangers want you to have this. You've earned it."
+],
+"defeat": "",
+"after": "Eventide's next target is Sparkton. Something about a broadcast... Let's not let them get on the air!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_restore",
+"count": 2,
+"needFlag": "hideout_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+}
+],
+"signs": [],
+"grass": [],
+"story": true
+},
+{
+"id": "tower_1f",
+"name": "Sparkton Broadcast Tower",
+"theme": "lab",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wzzbbwzzzwbbzzw",
+"woooooooooooxow",
+"woooAAAooooooow",
+"wooooooooooooow",
+"wUoooooooooooUw",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town5",
+"tx": 6,
+"ty": 4,
+"face": 0
+},
+{
+"x": 12,
+"y": 5,
+"to": "tower_2f",
+"tx": 12,
+"ty": 3,
+"face": 3
+}
+],
+"npcs": [
+{
+"id": 9019,
+"name": "Receptionist",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#212121",
+"lines": [
+"Help! Team Eventide burst in and took over the studio upstairs!",
+"They want to broadcast some kind of message to the whole region!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9020,
+"name": "Receptionist",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#212121",
+"lines": [
+"Thank you so much! We're back on the air, playing music instead of threats."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "tower_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9021,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 7,
+"y": 3,
+"facing": 0,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Visitors aren't welcome during our broadcast!"
+],
+"defeat": "Our broadcast... interrupted!",
+"after": "Master Vesper will speak to the whole region today.",
+"team": [
+{
+"id": 254,
+"level": 26
+},
+{
+"id": 235,
+"level": 26
+}
+],
+"reward": 910,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 3,
+"story": true
+},
+{
+"id": 9022,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 11,
+"y": 4,
+"facing": 3,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"The studio is upstairs, and you're not going!"
+],
+"defeat": "Upstairs is... that way. Ugh.",
+"after": "Admin Morrow is guarding the microphone.",
+"team": [
+{
+"id": 263,
+"level": 27
+},
+{
+"id": 131,
+"level": 27
+}
+],
+"reward": 945,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 3,
+"story": true
+}
+],
+"signs": [],
+"grass": [],
+"story": true
+},
+{
+"id": "tower_2f",
+"name": "Broadcast Tower 2F",
+"theme": "lab",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wzzzzzOzzzzzzzw",
+"wooooooooooooxw",
+"woogoooooooogow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 13,
+"y": 3,
+"to": "tower_1f",
+"tx": 11,
+"ty": 5,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 9023,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 4,
+"y": 2,
+"facing": 0,
+"sight": 2,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"You again?! Hemlock warned us about you!"
+],
+"defeat": "Morrow, help!",
+"after": "We're just following orders...",
+"team": [
+{
+"id": 254,
+"level": 28
+}
+],
+"reward": 980,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "tower_done",
+"setFlag": "",
+"showBadges": 3,
+"story": true
+},
+{
+"id": 9024,
+"name": "Admin Morrow",
+"kind": "trainer",
+"x": 7,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#2E2347",
+"hair": "#B0BEC5",
+"lines": [
+"Shh. Can you hear it? The hum of a whole region listening.",
+"I am Morrow. I don't care for poison like Hemlock. I prefer ghosts. They never argue.",
+"When the Long Night comes, every MonCub will be as quiet as mine. Let me show you."
+],
+"defeat": "The signal... is lost. How very loud you are.",
+"after": "It doesn't matter. Master Vesper already said what he needed to say.",
+"team": [
+{
+"id": 235,
+"level": 29
+},
+{
+"id": 254,
+"level": 29
+},
+{
+"id": 225,
+"level": 31
+}
+],
+"reward": 3000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "tower_done",
+"showBadges": 3,
+"story": true
+},
+{
+"id": 9025,
+"name": "Master Vesper",
+"kind": "talker",
+"x": 7,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#140C26",
+"hair": "#E0E0E0",
+"lines": [
+"So you are the child who keeps interrupting my work.",
+"I am Vesper, Master of Team Eventide.",
+"Look around you. Trainers chase badges. MonCubs fight until they faint. Everyone wants more, more, more.",
+"In the Long Night, it was quiet. MonCubs slept in peace, and they listened to the one who held the night.",
+"I will wake Nocturnis and bring that peace back. Every MonCub will obey... me.",
+"Hazel never understood. Tell her I said hello, if you see her. Until then, child."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "tower_done",
+"hideFlag": "met_vesper",
+"setFlag": "met_vesper",
+"showBadges": 0,
+"story": true
+}
+],
+"signs": [],
+"grass": [],
+"story": true
+},
+{
+"id": "spire_1f",
+"name": "Umbral Spire",
+"theme": "spire",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwwwww",
+"wzzzwwwwxwwwwzzzw",
+"wooowooooooowooow",
+"wooooooooooooooow",
+"wogoowooooowoogow",
+"wooooooooooooooow",
+"wooooooooooooooow",
+"woooooooEooooooow",
+"wwwwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 8,
+"y": 1,
+"to": "town10",
+"tx": 6,
+"ty": 4,
+"face": 0
+},
+{
+"x": 8,
+"y": 7,
+"to": "spire_summit",
+"tx": 12,
+"ty": 1,
+"face": 3
+}
+],
+"npcs": [
+{
+"id": 9035,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 2,
+"y": 5,
+"facing": 0,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"The Spire belongs to Team Eventide!"
+],
+"defeat": "The shadows... they didn't protect me!",
+"after": "The Master is waiting at the summit.",
+"team": [
+{
+"id": 255,
+"level": 42
+},
+{
+"id": 132,
+"level": 42
+}
+],
+"reward": 1470,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9036,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 14,
+"y": 5,
+"facing": 0,
+"sight": 3,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"You're too late! The ritual has begun!"
+],
+"defeat": "But... the ritual...",
+"after": "Can you feel it? The air is getting colder.",
+"team": [
+{
+"id": 236,
+"level": 43
+},
+{
+"id": 264,
+"level": 43
+}
+],
+"reward": 1505,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9037,
+"name": "Eventide Grunt",
+"kind": "trainer",
+"x": 4,
+"y": 2,
+"facing": 2,
+"sight": 4,
+"cap": "#1B1530",
+"shirt": "#3D2E6B",
+"hair": "#2B2B2B",
+"lines": [
+"Turn back while the sun still shines!"
+],
+"defeat": "Maybe I'm on the wrong side...",
+"after": "I joined because I wanted my MonCubs to be safe. Is this really safe?",
+"team": [
+{
+"id": 255,
+"level": 43
+},
+{
+"id": 236,
+"level": 44
+}
+],
+"reward": 1540,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9038,
+"name": "Admin Morrow",
+"kind": "trainer",
+"x": 7,
+"y": 6,
+"facing": 2,
+"sight": 1,
+"cap": "",
+"shirt": "#2E2347",
+"hair": "#B0BEC5",
+"lines": [
+"Quiet now. The Master is about to wake an old friend.",
+"My ghosts and I will not let you disturb him."
+],
+"defeat": "...How loud. How very, very loud.",
+"after": "Go up, then. See what your noise can do against the Long Night.",
+"team": [
+{
+"id": 236,
+"level": 44
+},
+{
+"id": 255,
+"level": 44
+},
+{
+"id": 229,
+"level": 45
+},
+{
+"id": 226,
+"level": 46
+}
+],
+"reward": 4500,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "spire_1f_done",
+"showBadges": 0,
+"story": true
+}
+],
+"signs": [],
+"grass": [],
+"story": true
+},
+{
+"id": "spire_summit",
+"name": "Umbral Spire Summit",
+"theme": "spire",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwkkkwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooxw",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 13,
+"y": 1,
+"to": "spire_1f",
+"tx": 8,
+"ty": 6,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 9039,
+"name": "Master Vesper",
+"kind": "trainer",
+"x": 7,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#140C26",
+"hair": "#E0E0E0",
+"lines": [
+"So. Hazel's little champion climbs the Spire.",
+"Behind me, Nocturnis is stirring. Four shards, one heartbeat, and the sun goes out.",
+"You fight beside your MonCubs because they like you. How fragile. Mine fight because they must.",
+"Let me show you the strength of the Long Night!"
+],
+"defeat": "Impossible... a child, and MonCubs that fight because they want to...",
+"after": "",
+"team": [
+{
+"id": 264,
+"level": 46
+},
+{
+"id": 132,
+"level": 47
+},
+{
+"id": 236,
+"level": 47
+},
+{
+"id": 255,
+"level": 48
+},
+{
+"id": 229,
+"level": 49
+},
+{
+"id": 270,
+"level": 50
+}
+],
+"reward": 8000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "vesper_beaten",
+"setFlag": "vesper_beaten",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9040,
+"name": "Master Vesper",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#140C26",
+"hair": "#E0E0E0",
+"lines": [
+"No... the shards are cracking! Nocturnis isn't listening to me!",
+"It won't obey... It was never going to obey, was it?",
+"Child... please. Calm it down before the night swallows everything."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "vesper_beaten",
+"hideFlag": "spire_done",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9041,
+"name": "Nocturnis",
+"kind": "legend",
+"x": 7,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [
+"The air goes cold. A shape made of night opens its eyes.",
+"Nocturnis, the MonCub of the Long Night, is awake... and furious!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 311,
+"level": 50
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "vesper_beaten",
+"hideFlag": "spire_done",
+"setFlag": "spire_done",
+"showBadges": 0,
+"story": true
+},
+{
+"id": 9042,
+"name": "Ranger Cass",
+"kind": "talker",
+"x": 10,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#E8EEF5",
+"hair": "#8D6E63",
+"lines": [
+"You did it! Nocturnis is calm, and the sky over Drakespire is blue again.",
+"The Rangers are taking Vesper and his Admins in. Team Eventide is finished.",
+"Vesper kept saying, 'they were never going to obey.' I think he finally understood what Hazel meant.",
+"The road to Summit City is open. Go show the League what a real bond looks like!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "spire_done",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"story": true
+}
+],
+"signs": [],
+"grass": [],
+"story": true
 }
 ]
 }

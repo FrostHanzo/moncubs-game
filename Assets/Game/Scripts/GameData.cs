@@ -418,7 +418,9 @@ namespace MonsterGame
         public List<Creature> box = new List<Creature>();
         public List<int> seenIds = new List<int>();
         public List<int> caughtIds = new List<int>();
-        public List<int> defeated = new List<int>();   // beaten trainers, claimed gifts and picked-up items
+        public List<int> defeated = new List<int>();
+        public List<string> flags = new List<string>();   // story progress (see Tools/gen_story.py)
+        public bool HasFlag(string f) { return string.IsNullOrEmpty(f) || (flags != null && flags.Contains(f)); }   // beaten trainers, claimed gifts and picked-up items
         public int mapVersion;
 
         public void FixUp()
@@ -430,6 +432,7 @@ namespace MonsterGame
             if (defeated == null) defeated = new List<int>();
             if (badges == null) badges = new List<int>();
             if (bag == null) bag = new List<BagItem>();
+            if (flags == null) flags = new List<string>();
             if (string.IsNullOrEmpty(playerName)) playerName = "Trainer";
             if (trainerId == 0) trainerId = UnityEngine.Random.Range(10000, 99999);
             foreach (var c in party) { MarkCaught(c.speciesId); c.EnsureMoves(); }
