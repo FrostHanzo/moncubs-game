@@ -114,6 +114,27 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — 8-bit music, Gen 5 catching animation, shiny MonCubs
+- **Music** (`ChipMusic.cs`, `GameManager.Audio.cs`): original chiptune music composed by the game itself with 4 channels (2 pulse waves, triangle bass, noise drums). All melodies are generated, so none are copied from any game.
+  - Every town has its own theme (12 towns + Pebble Town); houses keep their town's tune.
+  - Routes share a theme by landscape (meadow, forest, beach, marsh, volcanic, mountain, snow).
+  - Gym, MonCub League, Lab, surfing, Team Eventide places (hideout, Broadcast Tower, Umbral Spire), title screen.
+  - Battles: wild, trainer, Gym Leader/Champion, Team Eventide and legendary, each with a "battle!" intro sting that then loops.
+  - Victory tune after winning or catching.
+  - Tunes are composed on a background thread the first time they're needed, then kept. Fades between places; cuts straight to battle music.
+- **Options → Music & sound volume**: 100 / 75 / 50 / 25 % / Off.
+- **Catching animation** (`GameManager.Catch.cs`), like Gen 5:
+  - The orb flies in a spinning arc and pops open over the MonCub, pulling it in as red light.
+  - It drops and bounces, then wobbles 0–3 times.
+  - On a catch it clicks shut, stars burst out and the orb dims. On a miss it bursts open in a flash and the MonCub grows back out.
+  - Gen 5 near-miss lines: "Aww! It appeared to be caught!", "Aargh! Almost had it!", "Shoot! It was so close, too!".
+  - Sound effects for throw, pop, drop, wobble, click and break.
+- **Shiny MonCubs**: every wild MonCub has a 1 in 4096 chance (`Creature.ShinyOdds`) to be shiny.
+  - Shinies use a different colour scheme per species (hue swap; outlines, eyes and shine stay the same).
+  - They sparkle with a chime when they come out in battle and show a gold ★ by their name in battle and on the Team screen.
+  - They stay shiny when they evolve and when they follow you.
+  - **F4** (testing): the next wild MonCub will be shiny.
+
 ### 2026-12-14 — Team Eventide and the story of the Long Night
 - **The full story is in `STORY.md`**: the legend of Nocturnis and Solarmane, Team Eventide (Master Vesper, Admins Hemlock and Morrow, the grunts), allies Ranger Cass and Dr. Hazel, and the story step by step.
 - Like Pokémon's villain teams, Eventide uses **signature MonCubs**: Duskkin, Venombud, Wisppip and Umbrapip families (basic for grunts, evolved for Admins, final forms for Vesper).
@@ -316,7 +337,7 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - [ ] Legendaries: special places/events to find them
 - [ ] NPCs and a rival battle
 - [ ] Shop to buy more Catch Orbs
-- [ ] Sound effects and music
+- [x] ~~Sound effects and music~~ (done)
 - [ ] Evolution
 - [ ] Real pixel art to replace the code-drawn art
 - [ ] Pick a final game name

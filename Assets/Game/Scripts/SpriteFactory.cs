@@ -280,6 +280,61 @@ namespace MonsterGame
             return cv.ToTexture();
         }
 
+        // A shiny's colours: every coloured pixel's hue is turned by an amount set by the species,
+        // grey parts pick up a soft tint, and outlines, eyes and white shine stay as they are.
+        public static Texture2D Shiny(Texture2D src, int speciesId)
+        {
+            var px = src.GetPixels32();
+            float h1 = Mathf.Repeat(Mathf.Sin(speciesId * 91.7f + 12.3f) * 4375.85f, 1f);
+            float shift = 0.18f + h1 * 0.64f;                        // never a tiny shift that looks the same
+            float tint = Mathf.Repeat(h1 * 7.31f + 0.13f, 1f);
+            for (int i = 0; i < px.Length; i++)
+            {
+                var c = px[i];
+                if (c.a == 0) continue;
+                float h, s, v;
+                RgbToHsv(c.r / 255f, c.g / 255f, c.b / 255f, out h, out s, out v);
+                if (v < 0.2f || (s < 0.08f && v > 0.93f)) continue;     // outlines, eyes, shine
+                if (s < 0.12f) { h = tint; s = 0.28f; }
+                else { h = Mathf.Repeat(h + shift, 1f); s = Mathf.Min(1f, s * 1.08f); }
+                float r, g, b;
+                HsvToRgb(h, s, v, out r, out g, out b);
+                px[i] = new Color32((byte)(r * 255f), (byte)(g * 255f), (byte)(b * 255f), c.a);
+            }
+            var t = new Texture2D(src.width, src.height, TextureFormat.RGBA32, false);
+            t.filterMode = FilterMode.Point;
+            t.wrapMode = TextureWrapMode.Clamp;
+            t.SetPixels32(px);
+            t.Apply();
+            return t;
+        }
+
+        static void RgbToHsv(float r, float g, float b, out float h, out float s, out float v)
+        {
+            float mx = Mathf.Max(r, Mathf.Max(g, b)), mn = Mathf.Min(r, Mathf.Min(g, b)), d = mx - mn;
+            v = mx; s = mx <= 0f ? 0f : d / mx;
+            if (d <= 0f) { h = 0f; return; }
+            if (mx == r) h = (g - b) / d + (g < b ? 6f : 0f);
+            else if (mx == g) h = (b - r) / d + 2f;
+            else h = (r - g) / d + 4f;
+            h /= 6f;
+        }
+
+        static void HsvToRgb(float h, float s, float v, out float r, out float g, out float b)
+        {
+            float f = h * 6f; int i = (int)Mathf.Floor(f) % 6; f -= Mathf.Floor(f);
+            float p = v * (1 - s), q = v * (1 - f * s), t = v * (1 - (1 - f) * s);
+            switch (i)
+            {
+                case 0: r = v; g = t; b = p; break;
+                case 1: r = q; g = v; b = p; break;
+                case 2: r = p; g = v; b = t; break;
+                case 3: r = p; g = q; b = v; break;
+                case 4: r = t; g = p; b = v; break;
+                default: r = v; g = p; b = q; break;
+            }
+        }
+
         public static Texture2D Orb() { return Orb(Dex.Hex("#3D8BFF"), Dex.Hex("#BFE0FF"), ""); }
 
         // =============================== MONCUBS ===============================

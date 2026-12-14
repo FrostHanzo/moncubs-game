@@ -117,13 +117,13 @@ namespace MonsterGame
         {
             var c = Follower;
             if (c == null || followSr == null) return;
-            int id = c.speciesId;
+            int id = c.speciesId * 2 + (c.shiny ? 1 : 0);   // shinies get their own sprites
             Sprite sp;
             if (followFacing == 1)   // walking away from the camera: show its back
             {
-                if (!followBack.TryGetValue(id, out sp)) { sp = SpriteFactory.ToSprite(Back(id), new Vector2(0.5f, 0.3f)); followBack[id] = sp; }
+                if (!followBack.TryGetValue(id, out sp)) { sp = SpriteFactory.ToSprite(Back(c), new Vector2(0.5f, 0.3f)); followBack[id] = sp; }
             }
-            else if (!followFront.TryGetValue(id, out sp)) { sp = SpriteFactory.ToSprite(Front(id), new Vector2(0.5f, 0.3f)); followFront[id] = sp; }
+            else if (!followFront.TryGetValue(id, out sp)) { sp = SpriteFactory.ToSprite(Front(c), new Vector2(0.5f, 0.3f)); followFront[id] = sp; }
             followSr.sprite = sp;
             followSr.flipX = followFacing == 2;
         }

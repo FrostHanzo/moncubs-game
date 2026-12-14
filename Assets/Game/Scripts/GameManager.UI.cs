@@ -276,18 +276,16 @@ namespace MonsterGame
             float es = enemyShake > 0 ? Mathf.Sin(Time.time * 70f) * 6f : 0f;
             float bobE = Mathf.Sin(Time.time * 2.4f) * 3f;
             float sizeE = 200f * SizeOf(foe);
-            if (orbShown)
-            {
-                float wob = Mathf.Sin(Time.time * 9f) * 6f;
-                GUI.DrawTexture(new Rect(ox + 680 + wob, 170, 64, 64), OrbTex(thrownOrb));
-            }
-            else if (!(enemyShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
-                DrawMon(new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE), Front(foe.speciesId), true, 256f, vw);
+            var foeRect = new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE);
             cE = new Vector2(ox + 710, 250 - sizeE / 2); sizeEDraw = sizeE;
+            if (catchPhase != CatchPhase.None) DrawCatch(foeRect, Front(foe), ox, sizeE, vw);
+            else if (!(enemyShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
+                DrawMon(foeRect, Front(foe), true, 256f, vw);
+            if (sparkE >= 0f && sparkE < 1.4f) DrawSparkles(cE, sizeE, sparkE);
 
             var eb = new Rect(ox + 60, 40, 360, 82);
             Panel(eb);
-            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", label);
+            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (foe.shiny ? " <color=#FFD54F>★</color>" : "") + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", label);
             string fst = StageTags(enAtk, enDef, enSpd, enCrit);
             if (fst != "") GUI.Label(new Rect(eb.x + 12, eb.yMax - 2, 340, 22), "<size=12>" + fst + "</size>", small);
             GUI.Label(new Rect(eb.x + 270, eb.y + 6, 80, 28), "Lv " + foe.level, label);
@@ -316,17 +314,18 @@ namespace MonsterGame
             {
                 float speed = 2f + evoT * 6f;
                 int id = Mathf.Sin(Time.time * speed) > 0 ? evoFrom : evoTo;
-                GUI.DrawTexture(pr, Back(id));
+                GUI.DrawTexture(pr, Back(id, me.shiny));
                 Fill(new Rect(0, 0, vw, 400), new Color(1f, 1f, 1f, Mathf.Clamp01(evoT / 3f) * 0.55f * (0.5f + 0.5f * Mathf.Sin(Time.time * 12f))));
             }
             else if (!(playerShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
-                DrawMon(pr, Back(me.speciesId), false, 402f, vw);
+                DrawMon(pr, Back(me), false, 402f, vw);
             cP = new Vector2(ox + 250, 400 - sizeP / 2); sizePDraw = sizeP;
+            if (sparkP >= 0f && sparkP < 1.4f) DrawSparkles(cP, sizeP, sparkP);
             DrawFx(vw);
 
             var pb = new Rect(ox + 560, 270, 360, 108);
             Panel(pb);
-            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b><size=13>" + StatusTag(me.status) + "</size>", label);
+            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>" + (me.shiny ? " <color=#FFD54F>★</color>" : "") + "<size=13>" + StatusTag(me.status) + "</size>", label);
             GUI.Label(new Rect(pb.x + 270, pb.y + 6, 80, 28), "Lv " + me.level, label);
             HpBar(new Rect(pb.x + 12, pb.y + 42, 336, 18), dispPlayerHp, me.MaxHp);
             string boosts = StageTags(stAtk, stDef, stSpd, stCrit);
@@ -779,8 +778,9 @@ namespace MonsterGame
                 var c = save.party[i];
                 var r = new Rect(x0 + (i % 2) * 450, 78 + (i / 2) * 136, 430, 125);
                 Panel(r);
-                GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), Front(c.speciesId));
-                GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level, label);
+                GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), Front(c));
+                if (c.shiny) GUI.Label(new Rect(r.x + 8, r.y + 4, 30, 30), "<color=#FFD54F><size=22>★</size></color>", label);
+                GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), label);
                 TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
                 HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
                 GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : StatusTag(c.status)), small);
@@ -935,7 +935,7 @@ namespace MonsterGame
             BadgeRow(c.x + 18, y, 36);
             y += 50;
             for (int i = 0; i < save.party.Count; i++)
-                GUI.DrawTexture(new Rect(c.x + 18 + i * 70, y, 64, 64), Front(save.party[i].speciesId));
+                GUI.DrawTexture(new Rect(c.x + 18 + i * 70, y, 64, 64), Front(save.party[i]));
             if (GUI.Button(new Rect(c.xMax - 110, c.yMax - 46, 96, 36), "Back", button)) menuView = MenuView.List;
         }
 
@@ -961,16 +961,16 @@ namespace MonsterGame
             float y = c.y + 52;
             y = OptionRow(c, y, "Battle text speed", new[] { "Slow", "Normal", "Fast" }, save.textSpeed, v => save.textSpeed = v);
             y = OptionRow(c, y, "Battle animations", new[] { "On", "Off" }, save.battleAnims, v => save.battleAnims = v);
+            y = OptionRow(c, y, "Music & sound volume", VolumeNames, save.volumeDown, v => save.volumeDown = v);
             y = OptionRow(c, y, "Text style", TextStyleNames, save.textStyle, v => save.textStyle = v);
             y = OptionRow(c, y, "Box color", BoxColorNames, save.boxColor, v => save.boxColor = v);
             y = OptionRow(c, y, "Border", BorderNames, save.boxBorder, v => save.boxBorder = v);
 
             // live preview of a text box
-            var pv = new Rect(c.x + 24, y + 4, c.width - 48, 66);
+            var pv = new Rect(c.x + 24, y + 2, c.width - 48, 40);
             Panel(pv);
-            GUI.Label(new Rect(pv.x + 14, pv.y + 6, pv.width - 28, 26), "<b><color=#FFD54F>Dr. Hazel</color></b>", label);
-            GUI.Label(new Rect(pv.x + 14, pv.y + 34, pv.width - 28, 30), "This is how your text boxes will look!", label);
-            if (GUI.Button(new Rect(c.xMax - 110, c.yMax - 46, 96, 36), "Back", button)) menuView = MenuView.List;
+            GUI.Label(new Rect(pv.x + 14, pv.y + 6, pv.width - 28, 30), "<b><color=#FFD54F>Dr. Hazel:</color></b> This is how your text boxes look!", label);
+            if (GUI.Button(new Rect(c.xMax - 110, c.y + 10, 96, 34), "Back", button)) menuView = MenuView.List;
         }
 
         float OptionRow(Rect c, float y, string title, string[] names, int current, System.Action<int> set)

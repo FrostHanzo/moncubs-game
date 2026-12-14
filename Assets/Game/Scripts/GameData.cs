@@ -262,6 +262,8 @@ namespace MonsterGame
         public int sleepTurns;
         public string held = "";                           // held item id
         public int evHp, evAtk, evDef, evSpd;              // permanent boosts from Drops and Feathers (0-100 each)
+        public bool shiny;                                 // a rare different-coloured MonCub (1 in ShinyOdds wild encounters)
+        public const int ShinyOdds = 4096;
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
         public string Name { get { return Species.Name; } }
@@ -399,6 +401,7 @@ namespace MonsterGame
         public int boxBorder;                           // Options: box border style
         public int textStyle;                           // Options: 0 normal, 1 bold, 2 large
         public int battleAnims;                         // Options: 0 on, 1 off
+        public int volumeDown;                          // Options: music & sound volume, 0 = 100% ... 4 = off
         public string mapId = "";
         public int x;
         public int y;

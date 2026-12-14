@@ -40,19 +40,31 @@ namespace MonsterGame
             dispPlayerHp = Mathf.MoveTowards(dispPlayerHp, Active.hp, Time.deltaTime * 60f);
             enemyShake = Mathf.Max(0, enemyShake - Time.deltaTime);
             playerShake = Mathf.Max(0, playerShake - Time.deltaTime);
+            bool eIn = enemyIntro < 1f, pIn = playerIntro < 1f;
             enemyIntro = Mathf.MoveTowards(enemyIntro, 1f, Time.deltaTime * 2.2f);
             playerIntro = Mathf.MoveTowards(playerIntro, 1f, Time.deltaTime * 2.2f);
+            // a shiny MonCub sparkles as it comes out
+            if (eIn && enemyIntro >= 1f && e.shiny) { sparkE = 0f; Sfx("shiny"); }
+            if (pIn && playerIntro >= 1f && Active.shiny) { sparkP = 0f; Sfx("shiny"); }
+            if (sparkE >= 0f) sparkE += Time.deltaTime;
+            if (sparkP >= 0f) sparkP += Time.deltaTime;
+            if (catchPhase != CatchPhase.None) catchT += Time.deltaTime;
             if (evolving) evoT += Time.deltaTime;
         }
 
         static float Stage(int s) { return s >= 0 ? (2f + s) / 2f : 2f / (2f - s); }
 
         // A wild MonCub at a high level shows up already evolved.
+        static bool forceShiny;   // F4 (testing): the next wild MonCub is shiny
+
         static Creature CreateWild(int id, int level)
         {
             int guard = 0;
             while (Dex.Species[id].EvolvesTo >= 0 && level >= Dex.Species[id].EvolveLevel && guard++ < 3) id = Dex.Species[id].EvolvesTo;
-            return Creature.Create(id, level);
+            var c = Creature.Create(id, level);
+            c.shiny = Random.Range(0, Creature.ShinyOdds) == 0 || forceShiny;   // forceShiny: F4 cheat for testing
+            forceShiny = false;
+            return c;
         }
 
         // ---------------- starting battles ----------------
@@ -117,6 +129,10 @@ namespace MonsterGame
             menu = Menu.Main;
             forcedSwap = false;
             orbShown = false;
+            catchPhase = CatchPhase.None;
+            sparkE = sparkP = -1f;
+            musicOverride = "";
+            Prepare("victory");
             evolving = false;
             turnCount = 0;
             ResetBoosts();
@@ -164,6 +180,8 @@ namespace MonsterGame
             enemyTeam.Clear();
             trainer = null;
             orbShown = false;
+            catchPhase = CatchPhase.None;
+            musicOverride = "";
             evolving = false;
             busy = false;
             ResetBoosts();
@@ -574,6 +592,7 @@ namespace MonsterGame
                 yield break;
             }
 
+            musicOverride = "victory";
             if (trainer != null)
             {
                 var d = trainer.D;
@@ -714,19 +733,37 @@ namespace MonsterGame
 
             var foe = Enemy;
             thrownOrb = orbId;
-            yield return Say("You threw a " + it.Name + "!");
-            orbShown = true;
+            battleText = "You threw a " + it.Name + "!";
 
             float hpFactor = 1f - 0.7f * foe.hp / (float)foe.MaxHp;
             float statusBonus = foe.status == "slp" || foe.status == "frz" ? 2f : foe.status != "" ? 1.5f : 1f;
             float chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6f * OrbMultiplier(it, foe) * statusBonus + 0.05f);
             bool caught = orbId == "prime_orb" || Random.value < chance;
             int wobbles = caught ? 3 : Random.Range(0, 3);
-            for (int i = 0; i < wobbles; i++) yield return Say("The orb wobbles...");
+
+            // like Gen 5: the orb flies in an arc, pops open, pulls the MonCub in as red light,
+            // drops and bounces, then wobbles up to three times before it clicks shut or bursts open
+            Sfx("throw");
+            yield return CatchStep(CatchPhase.Throw, 0.65f);
+            Sfx("pop");
+            yield return CatchStep(CatchPhase.Absorb, 0.7f);
+            Sfx("drop");
+            yield return CatchStep(CatchPhase.Drop, 0.8f);
+            yield return CatchStep(CatchPhase.Rest, 0.35f);
+            for (int i = 0; i < wobbles; i++)
+            {
+                Sfx("wobble");
+                yield return CatchStep(CatchPhase.Wobble, 1.0f);
+            }
 
             if (caught)
             {
+                Sfx("click");
+                yield return CatchStep(CatchPhase.Click, 1.3f);
+                catchPhase = CatchPhase.Caught;
+                musicOverride = "victory";
                 yield return Say("Gotcha! " + foe.Name + " was caught!");
+                if (foe.shiny) yield return Say("Wow! It's a shiny " + foe.Name + "!");
                 caughtThisBattle = true;
                 if (orbId == "heal_orb") foe.Heal();
                 save.caught++;
@@ -745,8 +782,10 @@ namespace MonsterGame
                 yield break;
             }
 
-            orbShown = false;
-            yield return Say("Oh no! It broke free!");
+            Sfx("break");
+            yield return CatchStep(CatchPhase.Burst, 0.55f);
+            catchPhase = CatchPhase.None;
+            yield return Say(wobbles == 0 ? "Oh no! The MonCub broke free!" : wobbles == 1 ? "Aww! It appeared to be caught!" : wobbles == 2 ? "Aargh! Almost had it!" : "Shoot! It was so close, too!");
             yield return FoeTurn();
         }
 

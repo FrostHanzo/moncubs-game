@@ -126,6 +126,26 @@ namespace MonsterGame
             return t;
         }
 
+        // Shiny MonCubs use the same art with a different colour scheme.
+        readonly Dictionary<int, Texture2D> shinyFront = new Dictionary<int, Texture2D>();
+        readonly Dictionary<int, Texture2D> shinyBack = new Dictionary<int, Texture2D>();
+        public Texture2D Front(int id, bool shiny)
+        {
+            if (!shiny) return Front(id);
+            Texture2D t;
+            if (!shinyFront.TryGetValue(id, out t)) { t = SpriteFactory.Shiny(Front(id), id); shinyFront[id] = t; }
+            return t;
+        }
+        public Texture2D Back(int id, bool shiny)
+        {
+            if (!shiny) return Back(id);
+            Texture2D t;
+            if (!shinyBack.TryGetValue(id, out t)) { t = SpriteFactory.Shiny(Back(id), id); shinyBack[id] = t; }
+            return t;
+        }
+        public Texture2D Front(Creature c) { return Front(c.speciesId, c.shiny); }
+        public Texture2D Back(Creature c) { return Back(c.speciesId, c.shiny); }
+
         int BadgeCount { get { return save == null ? 0 : save.badges.Count; } }
 
         // ======================= Setup =======================
@@ -203,6 +223,7 @@ namespace MonsterGame
             cam.orthographic = true;
             cam.orthographicSize = 5.5f;
             cam.backgroundColor = Color.black;
+            SetupAudio();
 
             // show Pebble Town behind the title screen
             BuildMapVisuals(World.StartMap);
@@ -420,6 +441,8 @@ namespace MonsterGame
             if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
             TrackDirections(kb);
             if (kb != null && kb.f3Key.wasPressedThisFrame) showMoveDebug = !showMoveDebug;
+            if (kb != null && kb.f4Key.wasPressedThisFrame && mode == Mode.World) { forceShiny = true; Toast("Testing: the next wild MonCub will be shiny!"); }
+            UpdateMusic();
             if (save != null) UpdateFollower();
             if (save != null && player != null) UpdateDrawOrder();
 
