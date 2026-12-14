@@ -733,7 +733,7 @@ namespace MonsterGame
             Fill(new Rect(c.x, c.y, c.width, 44), new Color(0.85f, 0.25f, 0.25f));
             GUI.Label(new Rect(c.x + 14, c.y + 6, c.width - 28, 32), "<size=24><b>TRAINER CARD</b></size>", label);
             GUI.Label(new Rect(c.xMax - 150, c.y + 10, 140, 26), "ID No. " + save.trainerId, small);
-            GUI.DrawTexture(new Rect(c.xMax - 110, c.y + 60, 96, 96), playerSprites[0].texture);
+            GUI.DrawTexture(new Rect(c.xMax - 100, c.y + 56, 96f * 16f / SpriteFactory.PersonH, 96), playerSprites[0].texture);
             float y = c.y + 60;
             GUI.Label(new Rect(c.x + 18, y, 300, 30), "Name:  <b>" + save.playerName + "</b>", label); y += 34;
             GUI.Label(new Rect(c.x + 18, y, 300, 30), "Coins:  " + save.coins, label); y += 34;
@@ -799,7 +799,7 @@ namespace MonsterGame
         void DrawNameEntry(float vw)
         {
             Fill(new Rect(0, 0, vw, 540), new Color(0.04f, 0.07f, 0.14f, 0.92f));
-            GUI.DrawTexture(new Rect(vw / 2 - 48, 70, 96, 96), playerSprites[0].texture);
+            GUI.DrawTexture(new Rect(vw / 2 - 35, 70, 96f * 16f / SpriteFactory.PersonH, 96), playerSprites[0].texture);
             GUI.Label(new Rect(0, 180, vw, 40), "<size=28><b>What's your name?</b></size>", labelCenter);
             GUI.SetNextControlName("NameField");
             var field = new GUIStyle(GUI.skin.textField) { fontSize = 26, alignment = TextAnchor.MiddleCenter };

@@ -159,7 +159,7 @@ namespace MonsterGame
             switch (c)
             {
                 case '.': case ',': case ';': case ':': case '"': case '=': case 'S': case 'B': case 'F':
-                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': return true;
+                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': return true;
                 default: return false;
             }
         }

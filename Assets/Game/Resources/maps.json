@@ -63,6 +63,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_pebble_0",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -913,6 +921,30 @@
 "tx": 1,
 "ty": 10,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town1_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town1_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town1_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1123,6 +1155,38 @@
 "tx": 1,
 "ty": 9,
 "face": 2
+},
+{
+"x": 18,
+"y": 13,
+"to": "house_town2_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town2_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town2_2",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town2_3",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1336,6 +1400,30 @@
 "tx": 1,
 "ty": 12,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town3_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town3_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town3_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1602,6 +1690,30 @@
 "tx": 1,
 "ty": 8,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town4_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town4_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town4_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1760,6 +1872,30 @@
 "tx": 1,
 "ty": 11,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town5_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town5_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town5_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1966,6 +2102,38 @@
 "tx": 1,
 "ty": 12,
 "face": 2
+},
+{
+"x": 18,
+"y": 13,
+"to": "house_town6_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town6_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town6_2",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town6_3",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2206,6 +2374,30 @@
 "tx": 1,
 "ty": 5,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town7_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town7_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town7_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2423,6 +2615,30 @@
 "tx": 1,
 "ty": 5,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town8_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town8_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town8_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2641,6 +2857,30 @@
 "tx": 1,
 "ty": 9,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town9_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town9_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town9_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2859,6 +3099,30 @@
 "tx": 1,
 "ty": 11,
 "face": 2
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town10_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town10_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town10_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -3069,6 +3333,30 @@
 "tx": 44,
 "ty": 3,
 "face": 3
+},
+{
+"x": 27,
+"y": 13,
+"to": "house_town11_0",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 6,
+"y": 5,
+"to": "house_town11_1",
+"tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 25,
+"y": 5,
+"to": "house_town11_2",
+"tx": 5,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -8141,6 +8429,3350 @@
 ],
 "reward": 10000,
 "badge": 8,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_pebble_0",
+"name": "Your House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "pebble",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2001,
+"name": "Mom",
+"kind": "healer",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#FFB74D",
+"hair": "#8D6E63",
+"lines": [
+"Welcome home, sweetie! You look tired. Let me take care of your MonCubs.",
+"There! Everyone's feeling much better. Don't push yourself too hard out there!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2002,
+"name": "Little Sister",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 1,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#E57373",
+"hair": "#5D4037",
+"lines": [
+"Big sibling! When I grow up, I'm going on an adventure too!",
+"Can I see your MonCub? Pleeease?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town1_0",
+"name": "Willowmere House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town1",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2003,
+"name": "Young Boy",
+"kind": "gift",
+"x": 6,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#E57373",
+"hair": "#212121",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I've lived in this house my whole life. I love this town.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "repel",
+"count": 2
+},
+{
+"id": 2004,
+"name": "Grandma",
+"kind": "talker",
+"x": 2,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#212121",
+"lines": [
+"The Willowmere Gym uses Grass-type MonCubs.",
+"If you want to win, bring MonCubs with Fire, Ice, Flying, Poison or Bug-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2005,
+"name": "Mom",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I went for a walk on Route 2 and saw a wild Brookkin!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town1_1",
+"name": "Willowmere House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town1",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2006,
+"name": "Fisherman",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#3E2723",
+"lines": [
+"The Willowmere Gym uses Grass-type MonCubs.",
+"If you want to win, bring MonCubs with Fire, Ice, Flying, Poison or Bug-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2007,
+"name": "Young Boy",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#FFD54F",
+"hair": "#212121",
+"lines": [
+"I went for a walk on Route 2 and saw a wild Featherlet!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2008,
+"name": "Student",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#B0BEC5",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town1_2",
+"name": "Willowmere House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town1",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2009,
+"name": "Little Girl",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#C62828",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!",
+"Isn't it cozy in here? I just cleaned up."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2010,
+"name": "Young Boy",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#3E2723",
+"lines": [
+"Wild MonCubs only live on routes, in the tall grass and in the water. Towns are safe!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town2_0",
+"name": "Meadowbrook House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town2",
+"tx": 18,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2011,
+"name": "Grandma",
+"kind": "gift",
+"x": 8,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#A1887F",
+"hair": "#F5D06F",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I'm reading a book about the history of MonCubs. It's fascinating!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 3
+},
+{
+"id": 2012,
+"name": "Twin",
+"kind": "talker",
+"x": 8,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#FFD54F",
+"hair": "#F5D06F",
+"lines": [
+"Different orbs are better at catching different MonCubs. A Net Orb works great on Water and Bug types.",
+"I've lived in this house my whole life. I love this town."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town2_1",
+"name": "Meadowbrook House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town2",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2013,
+"name": "Little Girl",
+"kind": "talker",
+"x": 6,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#C62828",
+"lines": [
+"Fire beats Grass, Grass beats Water, and Water beats Fire. It's the first thing every trainer learns!",
+"I'm reading a book about the history of MonCubs. It's fascinating!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2014,
+"name": "Bookworm",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#3E2723",
+"lines": [
+"I went for a walk on Route 3 and saw a wild Weevilkit!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2015,
+"name": "Grandpa",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#5D4037",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town2_2",
+"name": "Meadowbrook House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town2",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2016,
+"name": "Collector",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#4DB6AC",
+"hair": "#5D4037",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!",
+"Dinner's almost ready! Oh, you're not my son..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2017,
+"name": "Hiker",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#B0BEC5",
+"lines": [
+"I went for a walk on Route 3 and saw a wild Nettlepip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town2_3",
+"name": "Meadowbrook House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town2",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2018,
+"name": "Hiker",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"I went for a walk on Route 3 and saw a wild Surfpip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2019,
+"name": "Cook",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#C62828",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!",
+"I collect pretty stones. This one sparkles when the sun hits it."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2020,
+"name": "Bookworm",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#4DB6AC",
+"hair": "#3E2723",
+"lines": [
+"Have you met the Gym Leader yet? They're really tough!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town3_0",
+"name": "Coralport House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town3",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2021,
+"name": "Bookworm",
+"kind": "gift",
+"x": 6,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#C62828",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I went for a walk on Route 5 and saw a wild Brookkin!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 2
+},
+{
+"id": 2022,
+"name": "Old Man",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#F5D06F",
+"lines": [
+"The Coralport Gym uses Water-type MonCubs.",
+"If you want to win, bring MonCubs with Grass or Electric-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town3_1",
+"name": "Coralport House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town3",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2023,
+"name": "Hiker",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"MonCubs grow stronger and sometimes evolve as they level up. Isn't that amazing?",
+"Isn't it cozy in here? I just cleaned up."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2024,
+"name": "Cook",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#4DB6AC",
+"hair": "#B0BEC5",
+"lines": [
+"I just got back from a long trip. There's no place like home!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town3_2",
+"name": "Coralport House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town3",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2025,
+"name": "Fisherman",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#FFD54F",
+"hair": "#E0E0E0",
+"lines": [
+"I went for a walk on Route 4 and saw a wild Comettot!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2026,
+"name": "Lady",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#E0E0E0",
+"lines": [
+"Fire beats Grass, Grass beats Water, and Water beats Fire. It's the first thing every trainer learns!",
+"Dinner's almost ready! Oh, you're not my son..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town4_0",
+"name": "Emberfall House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town4",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2027,
+"name": "Old Man",
+"kind": "gift",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "Different orbs are better at catching different MonCubs. A Net Orb works great on Water and Bug types.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 3
+},
+{
+"id": 2028,
+"name": "Lady",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#81C784",
+"hair": "#3E2723",
+"lines": [
+"I went for a walk on Route 6 and saw a wild Slypip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2029,
+"name": "Mom",
+"kind": "talker",
+"x": 8,
+"y": 4,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#3E2723",
+"lines": [
+"I went for a walk on Route 5 and saw a wild Spooklet!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town4_1",
+"name": "Emberfall House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town4",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2030,
+"name": "Grandma",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#C62828",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!",
+"I'm reading a book about the history of MonCubs. It's fascinating!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2031,
+"name": "Cook",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#3E2723",
+"lines": [
+"Isn't it cozy in here? I just cleaned up."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town4_2",
+"name": "Emberfall House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town4",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2032,
+"name": "Collector",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I went for a walk on Route 6 and saw a wild Slypip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2033,
+"name": "Little Girl",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#81C784",
+"hair": "#F5D06F",
+"lines": [
+"The Emberfall Gym uses Fire-type MonCubs.",
+"If you want to win, bring MonCubs with Water, Ground or Rock-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2034,
+"name": "Grandpa",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#90A4AE",
+"hair": "#F5D06F",
+"lines": [
+"I went for a walk on Route 5 and saw a wild Blighttot!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town5_0",
+"name": "Sparkton House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town5",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2035,
+"name": "Little Girl",
+"kind": "gift",
+"x": 8,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#FFB74D",
+"hair": "#C62828",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "MonCubs grow stronger and sometimes evolve as they level up. Isn't that amazing?",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "revive",
+"count": 1
+},
+{
+"id": 2036,
+"name": "Grandma",
+"kind": "talker",
+"x": 2,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#BA68C8",
+"hair": "#212121",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!",
+"Dinner's almost ready! Oh, you're not my son..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town5_1",
+"name": "Sparkton House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town5",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2037,
+"name": "Gentleman",
+"kind": "talker",
+"x": 2,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#4DB6AC",
+"hair": "#F5D06F",
+"lines": [
+"I went for a walk on Route 6 and saw a wild Slypip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2038,
+"name": "Old Man",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#FFD54F",
+"hair": "#3E2723",
+"lines": [
+"Different orbs are better at catching different MonCubs. A Net Orb works great on Water and Bug types.",
+"My dream is to see every MonCub in the region."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2039,
+"name": "Fisherman",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#C62828",
+"lines": [
+"MonCubs grow stronger and sometimes evolve as they level up. Isn't that amazing?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town5_2",
+"name": "Sparkton House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town5",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2040,
+"name": "Collector",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#C62828",
+"lines": [
+"The Sparkton Gym uses Electric-type MonCubs.",
+"If you want to win, bring MonCubs with Ground-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2041,
+"name": "Student",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#FFB74D",
+"hair": "#C62828",
+"lines": [
+"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2042,
+"name": "Gentleman",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#E57373",
+"hair": "#E0E0E0",
+"lines": [
+"Shh! My little brother is sleeping."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town6_0",
+"name": "Harborlight House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town6",
+"tx": 18,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2043,
+"name": "Collector",
+"kind": "gift",
+"x": 8,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#FFD54F",
+"hair": "#212121",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I just got back from a long trip. There's no place like home!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "fizzy_pop",
+"count": 3
+},
+{
+"id": 2044,
+"name": "Bookworm",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#F5D06F",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2045,
+"name": "Little Girl",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#BA68C8",
+"hair": "#B0BEC5",
+"lines": [
+"I went for a walk on Route 7 and saw a wild Dreamlet!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town6_1",
+"name": "Harborlight House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town6",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2046,
+"name": "Student",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#5D4037",
+"lines": [
+"If your MonCubs get tired, rest at a Rest Center. Look for the red roof with the white cross."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2047,
+"name": "Gentleman",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#FFB74D",
+"hair": "#B0BEC5",
+"lines": [
+"I went for a walk on Route 8 and saw a wild Flinttot!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town6_2",
+"name": "Harborlight House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town6",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2048,
+"name": "Mom",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#BA68C8",
+"hair": "#5D4037",
+"lines": [
+"I went for a walk on Route 7 and saw a wild Surfpip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2049,
+"name": "Grandpa",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#B0BEC5",
+"lines": [
+"I went for a walk on Route 8 and saw a wild Cobblelet!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2050,
+"name": "Grandma",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"If your MonCubs get tired, rest at a Rest Center. Look for the red roof with the white cross.",
+"I've lived in this house my whole life. I love this town."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town6_3",
+"name": "Harborlight House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town6",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2051,
+"name": "Bookworm",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#C62828",
+"lines": [
+"I went for a walk on Route 8 and saw a wild Kelpkit!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2052,
+"name": "Collector",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#F5D06F",
+"lines": [
+"I went for a walk on Route 7 and saw a wild Splashbud!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2053,
+"name": "Cook",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#FFB74D",
+"hair": "#5D4037",
+"lines": [
+"Press Esc to open the menu. Don't forget to save your game!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town7_0",
+"name": "Stonereach House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town7",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2054,
+"name": "Old Man",
+"kind": "gift",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#90A4AE",
+"hair": "#B0BEC5",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "Press Esc to open the menu. Don't forget to save your game!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "repel",
+"count": 2
+},
+{
+"id": 2055,
+"name": "Fisherman",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#4DB6AC",
+"hair": "#B0BEC5",
+"lines": [
+"The Stonereach Gym uses Rock-type MonCubs.",
+"If you want to win, bring MonCubs with Water, Grass, Fighting, Ground or Steel-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2056,
+"name": "Lady",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#FFD54F",
+"hair": "#F5D06F",
+"lines": [
+"I just got back from a long trip. There's no place like home!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town7_1",
+"name": "Stonereach House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town7",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2057,
+"name": "Mom",
+"kind": "talker",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#E0E0E0",
+"lines": [
+"I went for a walk on Route 8 and saw a wild Comettot!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2058,
+"name": "Hiker",
+"kind": "talker",
+"x": 8,
+"y": 4,
+"facing": 3,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#E57373",
+"hair": "#212121",
+"lines": [
+"I went for a walk on Route 9 and saw a wild Chillling!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2059,
+"name": "Twin",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#212121",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town7_2",
+"name": "Stonereach House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town7",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2060,
+"name": "Lady",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#5D4037",
+"lines": [
+"Fire beats Grass, Grass beats Water, and Water beats Fire. It's the first thing every trainer learns!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2061,
+"name": "Grandpa",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#B0BEC5",
+"lines": [
+"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!",
+"When I was young, I wanted to be a Gym Leader. Now I just like watching battles."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2062,
+"name": "Fisherman",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#81C784",
+"hair": "#E0E0E0",
+"lines": [
+"I went for a walk on Route 8 and saw a wild Kelpkit!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town8_0",
+"name": "Frostpeak House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town8",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2063,
+"name": "Grandpa",
+"kind": "gift",
+"x": 2,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#5D4037",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "The Frostpeak Gym uses Ice-type MonCubs.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 3
+},
+{
+"id": 2064,
+"name": "Young Boy",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#81C784",
+"hair": "#8D6E63",
+"lines": [
+"I went for a walk on Route 9 and saw a wild Surfpip!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2065,
+"name": "Little Girl",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#E0E0E0",
+"lines": [
+"My MonCub is napping in the garden. It loves the sunshine."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town8_1",
+"name": "Frostpeak House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town8",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2066,
+"name": "Hiker",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#64B5F6",
+"hair": "#C62828",
+"lines": [
+"The Frostpeak Gym uses Ice-type MonCubs.",
+"If you want to win, bring MonCubs with Fire, Fighting, Rock or Steel-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2067,
+"name": "Old Man",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#8D6E63",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town8_2",
+"name": "Frostpeak House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town8",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2068,
+"name": "Little Girl",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#F06292",
+"hair": "#5D4037",
+"lines": [
+"Press Esc to open the menu. Don't forget to save your game!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2069,
+"name": "Gentleman",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#C62828",
+"lines": [
+"I went for a walk on Route 9 and saw a wild Ironpup!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2070,
+"name": "Mom",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast.",
+"Isn't it cozy in here? I just cleaned up."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town9_0",
+"name": "Mistvale House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town9",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2071,
+"name": "Young Boy",
+"kind": "gift",
+"x": 2,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#3E2723",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_potion",
+"count": 2
+},
+{
+"id": 2072,
+"name": "Bookworm",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#E0E0E0",
+"lines": [
+"Fire beats Grass, Grass beats Water, and Water beats Fire. It's the first thing every trainer learns!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town9_1",
+"name": "Mistvale House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town9",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2073,
+"name": "Old Man",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#A1887F",
+"hair": "#8D6E63",
+"lines": [
+"My dream is to see every MonCub in the region."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2074,
+"name": "Grandma",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#212121",
+"lines": [
+"I went for a walk on Route 10 and saw a wild Lumipup!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2075,
+"name": "Hiker",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#3E2723",
+"lines": [
+"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town9_2",
+"name": "Mistvale House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town9",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2076,
+"name": "Lady",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#F5D06F",
+"lines": [
+"Press Esc to open the menu. Don't forget to save your game!",
+"Have you met the Gym Leader yet? They're really tough!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2077,
+"name": "Old Man",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#E0E0E0",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2078,
+"name": "Fisherman",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#A1887F",
+"hair": "#F5D06F",
+"lines": [
+"I went for a walk on Route 10 and saw a wild Cracklebit!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town10_0",
+"name": "Drakespire House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town10",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2079,
+"name": "Mom",
+"kind": "gift",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#A1887F",
+"hair": "#F5D06F",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I went for a walk on Route 12 and saw a wild Flurrytot!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 3
+},
+{
+"id": 2080,
+"name": "Hiker",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The Drakespire Gym uses Dragon-type MonCubs.",
+"If you want to win, bring MonCubs with Ice, Dragon or Fairy-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2081,
+"name": "Young Boy",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"I went for a walk on Route 11 and saw a wild Grapplekin!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town10_1",
+"name": "Drakespire House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town10",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2082,
+"name": "Fisherman",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!",
+"Shh! My little brother is sleeping."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2083,
+"name": "Little Girl",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#E0E0E0",
+"lines": [
+"If your MonCubs get tired, rest at a Rest Center. Look for the red roof with the white cross."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2084,
+"name": "Grandma",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#FFD54F",
+"hair": "#8D6E63",
+"lines": [
+"The Drakespire Gym uses Dragon-type MonCubs.",
+"If you want to win, bring MonCubs with Ice, Dragon or Fairy-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town10_2",
+"name": "Drakespire House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town10",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2085,
+"name": "Grandma",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#4DB6AC",
+"hair": "#B0BEC5",
+"lines": [
+"I went for a walk on Route 11 and saw a wild Scraptot!",
+"If you want one, look in the tall grass. Or try fishing!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2086,
+"name": "Lady",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#C62828",
+"lines": [
+"The Drakespire Gym uses Dragon-type MonCubs.",
+"If you want to win, bring MonCubs with Ice, Dragon or Fairy-type moves!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2087,
+"name": "Old Man",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#F06292",
+"hair": "#8D6E63",
+"lines": [
+"I collect pretty stones. This one sparkles when the sun hits it."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town11_0",
+"name": "Summit City House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town11",
+"tx": 27,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2088,
+"name": "Old Man",
+"kind": "gift",
+"x": 8,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#81C784",
+"hair": "#B0BEC5",
+"lines": [
+"Oh, a visitor! You look like a trainer on a big journey.",
+"Here, take this. It'll help you out!"
+],
+"defeat": "",
+"after": "I went for a walk on Route 12 and saw a wild Talontot!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "repel",
+"count": 2
+},
+{
+"id": 2089,
+"name": "Grandpa",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"When I was young, I wanted to be a Gym Leader. Now I just like watching battles."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town11_1",
+"name": "Summit City House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwwOKKw",
+"wooooooooow",
+"woAAAooooow",
+"wococooooUw",
+"wUoouuuooVw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town11",
+"tx": 6,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2090,
+"name": "Old Man",
+"kind": "talker",
+"x": 3,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#8D6E63",
+"lines": [
+"Fire beats Grass, Grass beats Water, and Water beats Fire. It's the first thing every trainer learns!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2091,
+"name": "Twin",
+"kind": "talker",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#FFB74D",
+"hair": "#C62828",
+"lines": [
+"I collect pretty stones. This one sparkles when the sun hits it."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2092,
+"name": "Student",
+"kind": "talker",
+"x": 8,
+"y": 4,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#3E2723",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!",
+"Dinner's almost ready! Oh, you're not my son..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "house_town11_2",
+"name": "Summit City House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town11",
+"tx": 25,
+"ty": 4,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 2093,
+"name": "Little Girl",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#FFD54F",
+"hair": "#8D6E63",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2094,
+"name": "Fisherman",
+"kind": "talker",
+"x": 8,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#BA68C8",
+"hair": "#5D4037",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!",
+"Shh! My little brother is sleeping."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0

@@ -150,7 +150,7 @@ namespace MonsterGame
             for (int f = 0; f < 3; f++)
                 for (int fr = 0; fr < 3; fr++)
                     playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(
-                        SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 0.5f));
+                        SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 8f / SpriteFactory.PersonH));
             var pGo = new GameObject("Player");
             playerSr = pGo.AddComponent<SpriteRenderer>();
             playerSr.sortingOrder = 10;
@@ -184,13 +184,13 @@ namespace MonsterGame
             var boGo = new GameObject("Bobber");
             bobberSr = boGo.AddComponent<SpriteRenderer>();
             bobberSr.sprite = SpriteFactory.ToSprite(SpriteFactory.Bobber(), new Vector2(0.5f, 0.5f));
-            bobberSr.sortingOrder = 12;
+            bobberSr.sortingOrder = OverlayOrder;
             boGo.SetActive(false);
 
             var exGo = new GameObject("Exclaim");
             exclaimSr = exGo.AddComponent<SpriteRenderer>();
             exclaimSr.sprite = SpriteFactory.ToSprite(SpriteFactory.Exclaim(), new Vector2(0.5f, 0f));
-            exclaimSr.sortingOrder = 30;
+            exclaimSr.sortingOrder = OverlayOrder + 10;
             exGo.SetActive(false);
 
             cam = Camera.main;
@@ -314,7 +314,7 @@ namespace MonsterGame
                     for (int f = 0; f < 3; f++)
                         for (int fr = 0; fr < 3; fr++)
                             rt.Sprites[f * 3 + fr] = SpriteFactory.ToSprite(
-                                SpriteFactory.Person(f, fr, cap, Dex.Hex(d.shirt), Dex.Hex(d.hair), hasCap), new Vector2(0.5f, 0.5f));
+                                SpriteFactory.Person(f, fr, cap, Dex.Hex(d.shirt), Dex.Hex(d.hair), hasCap), new Vector2(0.5f, 8f / SpriteFactory.PersonH));
                     SetNpcSprite(rt, 0);
                 }
                 go.SetActive(player != null && player.gameObject.activeSelf);
@@ -356,7 +356,7 @@ namespace MonsterGame
                 else fl.Frames = new[] { kind == 1 ? snowSprite : emberSprite };
                 var go = new GameObject(kind == 0 ? "Butterfly" : kind == 1 ? "Snowflake" : "Ember");
                 fl.Sr = go.AddComponent<SpriteRenderer>();
-                fl.Sr.sortingOrder = 20;
+                fl.Sr.sortingOrder = OverlayOrder;
                 fl.Sr.sprite = fl.Frames[0];
                 fl.T = go.transform;
                 fl.T.position = fl.Home;
@@ -374,6 +374,7 @@ namespace MonsterGame
 
             if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
             if (save != null) UpdateFollower();
+            if (save != null && player != null) UpdateDrawOrder();
 
             switch (mode)
             {
@@ -395,17 +396,69 @@ namespace MonsterGame
             FollowCamera();
         }
 
+        // ---- movement, tuned to feel like Gen 5 (Black/White) ----
+        // Steps chain together with no pause while a direction is held; tapping a new direction
+        // turns on the spot; walking into something plays a walk-in-place bump; everything is
+        // snapped to the 16-pixel grid so the art never shimmers.
+        const float WalkSpeed = 4f, RunSpeed = 8f, SurfSpeed = 5.5f;   // tiles per second
+        const float TurnDelay = 0.1f;                                   // hold this long after turning before you walk
+        float turnLock, bumpT;
+
+        // People and MonCubs lower on the screen are drawn in front (heads overlap the tile above).
+        const int OverlayOrder = 5000;
+        static int DepthOrder(float y) { return 1000 - Mathf.RoundToInt(y * 4f); }
+
+        void UpdateDrawOrder()
+        {
+            int p = DepthOrder(player.position.y);
+            playerSr.sortingOrder = p;
+            grassOverSr.sortingOrder = p + 1;
+            boardSr.sortingOrder = p - 1;
+            foreach (var n in npcs) n.Sr.sortingOrder = DepthOrder(n.T.position.y);
+            if (followSr != null) followSr.sortingOrder = DepthOrder(followT.position.y - 0.05f);
+        }
+
+        static Vector3 SnapPx(Vector3 v)
+        {
+            float u = SpriteFactory.Tile;
+            return new Vector3(Mathf.Round(v.x * u) / u, Mathf.Round(v.y * u) / u, v.z);
+        }
+
+        static Vector2Int HeldDir(Keyboard kb)
+        {
+            if (kb.upArrowKey.isPressed || kb.wKey.isPressed) return Vector2Int.up;
+            if (kb.downArrowKey.isPressed || kb.sKey.isPressed) return Vector2Int.down;
+            if (kb.leftArrowKey.isPressed || kb.aKey.isPressed) return Vector2Int.left;
+            if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) return Vector2Int.right;
+            return Vector2Int.zero;
+        }
+
+        bool Running(Keyboard kb) { return kb.leftShiftKey.isPressed && !save.surfing; }
+
         void UpdateWorld(Keyboard kb)
         {
             if (kb == null) return;
 
             if (moving)
             {
-                float speed = kb.leftShiftKey.isPressed ? 9f : 5f;
+                float speed = save.surfing ? SurfSpeed : Running(kb) ? RunSpeed : WalkSpeed;
                 moveT += Time.deltaTime * speed;
-                player.position = Vector3.Lerp(moveFrom, moveTo, Mathf.Min(moveT, 1f));
-                SetPlayerSprite(moveT < 0.5f ? (steps % 2 == 0 ? 1 : 2) : 0);
-                if (moveT >= 1f) { moving = false; SetPlayerSprite(0); OnArrive(); }
+                if (moveT < 1f)
+                {
+                    player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT));
+                    // a stride frame for the first half of each step, alternating feet (longer stride when running)
+                    SetPlayerSprite(moveT < (Running(kb) ? 0.7f : 0.5f) ? (steps % 2 == 0 ? 1 : 2) : 0);
+                    return;
+                }
+                float carry = moveT - 1f;
+                moving = false;
+                player.position = moveTo;
+                OnArrive();
+                if (mode != Mode.World || moving) return;          // a battle, warp or talk started
+                // still holding a direction? keep walking (turning corners without stopping, like Gen 5)
+                var keep = HeldDir(kb);
+                if (keep != Vector2Int.zero && TryStep(keep, carry)) return;
+                if (keep == Vector2Int.zero) SetPlayerSprite(0);
                 return;
             }
 
@@ -416,17 +469,37 @@ namespace MonsterGame
             if (kb.fKey.wasPressedThisFrame) { TryFish(null); return; }
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) { Interact(); return; }
 
-            Vector2Int dir = Vector2Int.zero;
-            if (kb.upArrowKey.isPressed || kb.wKey.isPressed) dir = Vector2Int.up;
-            else if (kb.downArrowKey.isPressed || kb.sKey.isPressed) dir = Vector2Int.down;
-            else if (kb.leftArrowKey.isPressed || kb.aKey.isPressed) dir = Vector2Int.left;
-            else if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) dir = Vector2Int.right;
-            if (dir == Vector2Int.zero) return;
+            var dir = HeldDir(kb);
+            if (dir == Vector2Int.zero) { turnLock = 0f; if (bumpT > 0f) { bumpT = 0f; SetPlayerSprite(0); } return; }
 
+            if (DirToFacing(dir) != facing)
+            {
+                // a quick tap just turns you to face that way
+                facing = DirToFacing(dir);
+                SetPlayerSprite(0);
+                turnLock = TurnDelay;
+                bumpT = 0f;
+                return;
+            }
+            if (turnLock > 0f) { turnLock -= Time.deltaTime; return; }
+            TryStep(dir, 0f);
+        }
+
+        // Starts a step in that direction. Returns false (and plays the bump) if the way is blocked.
+        bool TryStep(Vector2Int dir, float carry)
+        {
             facing = DirToFacing(dir);
-            SetPlayerSprite(0);
             var target = pos + dir;
-            if (!CanStand(target)) return;
+            if (!CanStand(target))
+            {
+                // walk in place against walls and people
+                bumpT += Time.deltaTime;
+                int ph = Mathf.FloorToInt(bumpT * 4f) % 4;
+                SetPlayerSprite(ph == 0 ? 1 : ph == 2 ? 2 : 0);
+                player.position = TileCenter(pos);
+                return false;
+            }
+            bumpT = 0f;
             bool water = World.TileAt(target.x, target.y) == '~';
             if (water != save.surfing)
             {
@@ -438,11 +511,13 @@ namespace MonsterGame
             moveTo = TileCenter(target);
             prevPos = pos;
             pos = target;
-            moveT = 0f;
+            moveT = Mathf.Min(carry, 0.5f);
             moving = true;
             FollowerStep(prevPos);
             steps++;
             UpdateGrassOver();
+            player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT));
+            return true;
         }
 
         bool CanSurf() { return save != null && save.Count("surfboard") > 0 && !World.IsLava; }
@@ -528,12 +603,22 @@ namespace MonsterGame
             playerSr.flipX = facing == 3;
         }
 
+        readonly Dictionary<string, Sprite> grassOverByTheme = new Dictionary<string, Sprite>();
+
         void UpdateGrassOver()
         {
             char c = World.TileAt(pos.x, pos.y);
             bool tall = SpriteFactory.IsTallGrass(c);
             grassOverSr.gameObject.SetActive(tall);
-            if (tall) grassOverSr.sprite = grassOverSprites[c == ',' ? 0 : c == ';' ? 1 : c == ':' ? 2 : 3];
+            if (!tall) return;
+            string key = (World.Cur != null ? World.Cur.theme : "") + c;
+            Sprite sp;
+            if (!grassOverByTheme.TryGetValue(key, out sp))
+            {
+                sp = SpriteFactory.ToSprite(SpriteFactory.GrassOverlay(c, World.Cur != null ? World.Cur.theme : "meadow"), new Vector2(0.5f, 0f));
+                grassOverByTheme[key] = sp;
+            }
+            grassOverSr.sprite = sp;
         }
 
         void OnArrive()
@@ -625,6 +710,11 @@ namespace MonsterGame
                     Save();
                     ShowDialog("", new[] { "You found " + (d.count > 1 ? d.count + " " : "a ") + ItemName(d.item) + "!" }, null);
                     break;
+                case "healer":
+                    foreach (var p in save.party) p.Heal();
+                    Save();
+                    ShowDialog(d.name, d.lines, null);
+                    break;
                 case "scientist":
                     if (save.party.Count == 0) ShowDialog(d.name, d.lines, null);
                     else ShowDialog(d.name, new[] { d.after }, null);
@@ -713,7 +803,7 @@ namespace MonsterGame
                 var go = new GameObject("Leaf");
                 var sr = go.AddComponent<SpriteRenderer>();
                 sr.sprite = leafSprites[i % 2];
-                sr.sortingOrder = 12;
+                sr.sortingOrder = OverlayOrder;
                 go.transform.position = at + new Vector3(Random.Range(-0.3f, 0.3f), -0.2f, 0);
                 particles.Add(new Particle { Sr = sr, V = new Vector3(Random.Range(-1.2f, 1.2f), Random.Range(1.5f, 2.6f), 0), Life = 0.5f, MaxLife = 0.5f });
             }
@@ -769,7 +859,7 @@ namespace MonsterGame
             float halfH = cam.orthographicSize, halfW = halfH * cam.aspect;
             float x = World.W > halfW * 2 ? Mathf.Clamp(target.x, halfW, World.W - halfW) : World.W / 2f;
             float y = World.H > halfH * 2 ? Mathf.Clamp(target.y, halfH, World.H - halfH) : World.H / 2f;
-            cam.transform.position = new Vector3(x, y, -10f);
+            cam.transform.position = SnapPx(new Vector3(x, y, -10f));
         }
 
         void Toast(string msg, float secs = 3.5f)

@@ -114,6 +114,21 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — House interiors, Gen 5-style movement, HeartGold-style overworld
+- **Every house can be entered (36 interiors).** Made by `Tools/gen_houses.py` (run it again any time; it rebuilds them). Four room layouts (family room, bedroom, study, kitchen) with furniture: bookshelves, windows with curtains, kitchen counters, tables and chairs, TVs, beds, plants and rugs.
+  - **94 people to talk to.** They give tips, tell you which type the local Gym uses and what beats it, and mention MonCubs they've spotted on nearby routes. The first house in each town has someone who gives you a free item (once).
+  - **Your House** in Pebble Town has **Mom**, who heals your team, and your Little Sister.
+  - New map tiles: `O` wall window, `K` kitchen counter, `A` table, `c` chair, `V` TV, `U` plant, `I`/`i` bed, `u` rug (walkable). House doors (`D`) are now walkable and lead inside. The map version stays at 4, so your save position is kept.
+- **Movement now feels like Black/White (Gen 5):** steps chain together with no stop while you hold a direction (you can turn corners without stopping); tapping a direction just turns you on the spot; walking into a wall or person plays a walk-in-place bump; walk 4 tiles/sec, run (Shift) 8, surf 5.5; the camera and characters snap to the pixel grid so nothing shimmers.
+- **Overworld repainted in a HeartGold/SoulSilver (Gen 4) style** (`Scripts/SpriteFactory.Overworld.cs`):
+  - Light grass with neat little tufts; tall grass as rows of outlined leaf tips; round outlined trees whose canopies overlap the row above (dense forests look like the Johto routes); pines with layered tiers.
+  - Sandy paths with a darker rim and grassy edges; water with drifting ripples and a pale shoreline; outlined fences, signs, boulders and flowers that bob.
+  - Buildings: shingled roofs with a bright ridge and dark eaves, plaster walls with a stone footing and timber posts, glinting windows, panelled doors, a soft shadow under each wall. Houses get their own roof colours (never Rest Center red or Mart blue).
+  - Interiors: wooden floorboards, striped wallpaper with a skirting board, dark wood trim around the room.
+  - **People are now 16x22 with a big head and small body** (like the Gen 4 overworld), drawn in front of or behind each other by where they stand.
+- Tall grass over your legs now matches the new grass art.
+- Checked: all scripts compile (outside Unity, against stand-ins for Unity's classes), and all 70 maps were drawn with the game's own art code with no errors (`/tmp`-style preview tool, not part of the project). **Not yet tested in Play mode.**
+
 ### 2026-12-14 — Battle animations + a MonCub that follows you
 - **Every move has its own animation**, modelled on how Gen 1–5 games animate moves (`Scripts/GameManager.Fx.cs`). All 72 moves are listed by name in `BuildMoveFx()`; change a move's look there.
   - Contact moves lunge and leave a "hit" star (Tackle, Fluff Slam, Crash Charge…); bites close a pair of jaws; claws and wings leave three slash marks; punches and kicks land with a flash.

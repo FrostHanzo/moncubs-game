@@ -98,9 +98,7 @@ namespace MonsterGame
             }
             // a little hop while walking, a slow bounce while standing still
             float bob = followStepping ? Mathf.Abs(Mathf.Sin(moveT * Mathf.PI)) * 0.12f : Mathf.Abs(Mathf.Sin(Time.time * 2.2f)) * 0.04f;
-            followT.position = followBase + new Vector3(0f, 0.05f + bob, 0f);
-            // draw in front of you when it's below you on screen, behind you otherwise
-            followSr.sortingOrder = followBase.y < player.position.y - 0.01f ? 11 : 9;
+            followT.position = SnapPx(followBase + new Vector3(0f, 0.05f + bob, 0f));
             UpdateFollowerSprite();
         }
 
