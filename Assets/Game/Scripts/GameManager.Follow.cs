@@ -80,8 +80,19 @@ namespace MonsterGame
             if (gap != Vector2Int.zero) followFacing = DirToFacing(gap);
             followFrom = TileCenter(followPos);
             followTo = TileCenter(leftTile);
+            followPrevPos = followPos;
             followPos = leftTile;
             followStepping = true;
+        }
+
+        // You turned around mid-step: the follower backs up the way it came.
+        Vector2Int followPrevPos;
+        void FollowerReverse()
+        {
+            if (followT == null || !followStepping) return;
+            var t = followFrom; followFrom = followTo; followTo = t;
+            var p = followPos; followPos = followPrevPos; followPrevPos = p;
+            if (followPos == pos) { followPos = followPrevPos; followStepping = false; followBase = TileCenter(followPos); }
         }
 
         void UpdateFollower()

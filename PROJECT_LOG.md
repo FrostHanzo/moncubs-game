@@ -114,6 +114,11 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Newest input always wins, even mid-step
+- Pressing the opposite direction mid-step turns you around on the next frame and walks you straight back from where you are (no waiting for the tile to finish). Your follower backs up with you.
+- A direction tapped mid-step is now your next step (it used to only turn you).
+- Checked in the frame-by-frame simulation: right then left mid-step reverses immediately; rapid left/right every 0.1s reverses on every press with no lost inputs and no jumps, then stops cleanly on a tile.
+
 ### 2026-12-14 — Walking feel closer to Gen 5 (measured with a frame-by-frame simulation)
 - Ran the real movement code outside Unity with simulated key presses and logged every frame (position, sprite frame, camera). Findings: key handling was correct (stops at the next tile after release, left/right switching and quick taps work); the problems were the turn delay plus a full committed tile, and a walk cycle that showed legs-together for half of every step (the "sliding").
 - The stride pose is now held for most of each step (76% walking, 90% running), passing through the standing pose only briefly as one step rolls into the next; feet alternate every tile.

@@ -496,6 +496,11 @@ namespace MonsterGame
 
             if (moving)
             {
+                // The newest key always wins, even mid-step: pressing the opposite way turns you
+                // around on the spot and walks you straight back (no waiting for the tile to finish).
+                var newest = HeldDir(kb);
+                if (newest != Vector2Int.zero && newest == prevPos - pos) ReverseStep();
+
                 float speed = save.surfing ? SurfSpeed : Running(kb) ? RunSpeed : WalkSpeed;
                 moveT += Time.deltaTime * speed;
                 if (moveT < 1f)
@@ -519,7 +524,8 @@ namespace MonsterGame
                 if (keep != Vector2Int.zero && TryStep(keep, carry)) return;
                 if (keep == Vector2Int.zero)
                 {
-                    // a quick tap mid-step isn't lost: you stop and turn to face that way
+                    // a quick tap mid-step isn't lost: it's your next step
+                    if (tapped != Vector2Int.zero && TryStep(tapped, carry)) return;
                     if (tapped != Vector2Int.zero) facing = DirToFacing(tapped);
                     SetPlayerSprite(0);
                     turnLock = 0f;
@@ -548,6 +554,20 @@ namespace MonsterGame
             }
             if (turnLock > 0f) { turnLock -= Time.deltaTime; return; }
             TryStep(dir, 0f);
+        }
+
+        // Turn around mid-step: go back to the tile you just left, from exactly where you are now.
+        void ReverseStep()
+        {
+            var t = moveFrom; moveFrom = moveTo; moveTo = t;
+            var back = prevPos; prevPos = pos; pos = back;
+            moveT = 1f - moveT;
+            facing = DirToFacing(pos - prevPos);
+            tapDuringStep = Vector2Int.zero;
+            steps++;   // swap feet
+            if (save.surfing != (World.TileAt(pos.x, pos.y) == '~')) { save.surfing = World.TileAt(pos.x, pos.y) == '~'; UpdateBoard(); }
+            FollowerReverse();
+            UpdateGrassOver();
         }
 
         // Starts a step in that direction. Returns false (and plays the bump) if the way is blocked.
