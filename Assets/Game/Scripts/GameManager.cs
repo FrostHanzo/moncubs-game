@@ -458,7 +458,9 @@ namespace MonsterGame
         // Called every frame, in every mode, so the order is always right.
         void TrackDirections(Keyboard kb)
         {
-            if (kb == null) { heldOrder.Clear(); return; }
+            // If the window isn't focused we can't hear keys being let go (a Windows Sticky/Filter Keys
+            // pop-up, alt-tab, or clicking out of Unity's Game view), so forget anything "held".
+            if (kb == null || !Application.isFocused) { heldOrder.Clear(); tapDuringStep = Vector2Int.zero; return; }
             for (int i = 0; i < 4; i++)
             {
                 if (DirPressed(kb, i))
@@ -473,10 +475,18 @@ namespace MonsterGame
 
         Vector2Int HeldDir(Keyboard kb)
         {
+            // double-check against the keyboard right now, so a missed key-up can never keep you walking
+            for (int i = heldOrder.Count - 1; i >= 0; i--)
+                if (kb == null || !DirHeld(kb, System.Array.IndexOf(Dirs, heldOrder[i]))) heldOrder.RemoveAt(i);
             return heldOrder.Count > 0 ? heldOrder[heldOrder.Count - 1] : Vector2Int.zero;
         }
 
-        bool Running(Keyboard kb) { return kb.leftShiftKey.isPressed && !save.surfing; }
+        void OnApplicationFocus(bool focused)
+        {
+            if (!focused) { heldOrder.Clear(); tapDuringStep = Vector2Int.zero; }
+        }
+
+        bool Running(Keyboard kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !save.surfing; }
 
         void UpdateWorld(Keyboard kb)
         {

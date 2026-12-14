@@ -114,6 +114,11 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Fix: walking on after you let go of a key
+- If the game window lost focus while a direction was held (Windows' Sticky/Filter Keys pop-up from holding Shift, alt-tab, or clicking out of Unity's Game view), it never heard the key being released, so you kept walking. Now held directions are dropped whenever the window loses focus, and every held direction is re-checked against the keyboard each frame.
+- Either Shift key runs now.
+- Note: like the real games, letting go mid-step still finishes the tile you're on (at most 1/4 second walking).
+
 ### 2026-12-14 — Movement fix: newest key wins, taps aren't lost, clearer side walk
 - **Direction keys now work like the real games: the one you pressed most recently wins.** Before, the game always preferred up > down > left > right when two keys were down, so holding Left and pressing Right was ignored.
 - A direction tapped in the middle of a step is no longer lost: you stop and turn to face it. Holding it keeps you walking that way, including straight reversals (left then right).
