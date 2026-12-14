@@ -36,3 +36,7 @@ Thumbs.db
 *.aab
 *.unitypackage
 crashlytics-build.properties
+
+# Python cache
+__pycache__/
+*.pyc
