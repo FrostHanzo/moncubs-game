@@ -859,13 +859,23 @@ namespace MonsterGame
             Color32 hairC = hair, hairD = Mix(hair, Color.black, 0.3f);
             bool side = facing == 2;
 
-            // legs and shoes (step frames lift one foot)
+            // legs and shoes. Side view: on a stride the front leg reaches forward and the back leg
+            // pushes back, and the two strides swap which leg is in front (lighter = near leg).
             int lA = frame == 1 ? 1 : 0, lB = frame == 2 ? 1 : 0;
             if (side)
             {
-                int fwd = frame == 1 ? 2 : frame == 2 ? -2 : 0;
-                cv.Rect(7 + fwd, 1, 8 + fwd, 4, pants); cv.Rect(7 + fwd, 0, 9 + fwd, 1, shoe);
-                cv.Rect(7 - fwd, 1, 8 - fwd, 4, pantsD); cv.Rect(7 - fwd, 0, 9 - fwd, 1, shoe);
+                if (frame == 0)
+                {
+                    cv.Rect(6, 1, 9, 4, pants); cv.Rect(7, 1, 7, 4, pantsD); cv.Rect(6, 0, 10, 1, shoe);
+                }
+                else
+                {
+                    Color32 nearC = frame == 1 ? pants : pantsD, farC = frame == 1 ? pantsD : pants;
+                    // back leg (angled back), then front leg (angled forward, foot lifted at the heel)
+                    cv.Rect(4, 1, 5, 2, farC); cv.Rect(5, 3, 6, 4, farC); cv.Rect(3, 0, 5, 1, shoe);
+                    cv.Rect(10, 1, 11, 2, nearC); cv.Rect(9, 3, 10, 4, nearC); cv.Rect(10, 0, 12, 1, shoe);
+                    cv.Rect(7, 4, 8, 4, pantsD);
+                }
             }
             else
             {
@@ -874,6 +884,10 @@ namespace MonsterGame
                 cv.Rect(7, 3, 9, 4, pantsD);
             }
 
+            // everything above the legs is drawn on its own layer, then dropped 1px on stride frames
+            // (the little bob every step that makes Gen 4/5 walking look bouncy)
+            var leg = cv;
+            cv = new Canvas(16, PersonH);
             // body
             cv.Rect(4, 5, 11, 10, shirtC);
             cv.Rect(4, 5, 11, 5, shirtD);
@@ -928,7 +942,7 @@ namespace MonsterGame
                 if (hasCap)
                 {
                     cv.Ellipse(7.5f, 18f, 6.4f, 3.8f, capC);
-                    cv.Rect(8, 15, 15, 16, capD);                 // brim sticks out forward
+                    cv.Rect(9, 15, 14, 16, capD);                 // brim sticks out forward
                     cv.Ellipse(7, 19.5f, 2f, 1f, capL);
                     cv.Rect(2, 12, 5, 16, hairC);
                 }
@@ -943,6 +957,14 @@ namespace MonsterGame
                 cv.Set(14, 13, skin); cv.Set(14, 12, skinD);   // nose bump
             }
 
+            int bob = frame == 0 ? 0 : -1;
+            for (int y = 0; y < PersonH; y++)
+                for (int x = 0; x < 16; x++)
+                {
+                    var c = cv.Get(x, y);
+                    if (c.a > 0 && y + bob >= 0) leg.Set(x, y + bob, c);
+                }
+            cv = leg;
             cv.Outline(Ink);
             // a soft shadow under the feet
             for (int x = 3; x <= 12; x++) if (cv.Get(x, 0).a == 0) cv.Set(x, 0, new Color32(0, 0, 0, 70));

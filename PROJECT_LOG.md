@@ -114,6 +114,13 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Movement fix: newest key wins, taps aren't lost, clearer side walk
+- **Direction keys now work like the real games: the one you pressed most recently wins.** Before, the game always preferred up > down > left > right when two keys were down, so holding Left and pressing Right was ignored.
+- A direction tapped in the middle of a step is no longer lost: you stop and turn to face it. Holding it keeps you walking that way, including straight reversals (left then right).
+- Smoother scrolling: the camera and characters now snap to your screen's pixels instead of the art's 16px grid, so there's no 1px/2px judder while walking.
+- New side-walk frames: on each stride the front leg reaches forward and the back leg pushes back (the near leg alternates), and the body bobs down 1px every step, like Gen 4/5. Shorter cap brim in side view.
+- Checked: compiles; walk frames rendered and checked. **Not yet tested in Play mode.**
+
 ### 2026-12-14 — House interiors, Gen 5-style movement, HeartGold-style overworld
 - **Every house can be entered (36 interiors).** Made by `Tools/gen_houses.py` (run it again any time; it rebuilds them). Four room layouts (family room, bedroom, study, kitchen) with furniture: bookshelves, windows with curtains, kitchen counters, tables and chairs, TVs, beds, plants and rugs.
   - **94 people to talk to.** They give tips, tell you which type the local Gym uses and what beats it, and mention MonCubs they've spotted on nearby routes. The first house in each town has someone who gives you a free item (once).

@@ -373,6 +373,7 @@ namespace MonsterGame
             if (mapFrames != null && mapAnimT > 0.4f) { mapAnimT = 0; mapFrame = (mapFrame + 1) % mapFrames.Length; mapSr.sprite = mapFrames[mapFrame]; }
 
             if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
+            TrackDirections(kb);
             if (save != null) UpdateFollower();
             if (save != null && player != null) UpdateDrawOrder();
 
@@ -418,19 +419,61 @@ namespace MonsterGame
             if (followSr != null) followSr.sortingOrder = DepthOrder(followT.position.y - 0.05f);
         }
 
-        static Vector3 SnapPx(Vector3 v)
+        // Snap to whole screen pixels: movement stays smooth (no 1px-then-2px judder) and the art doesn't shimmer.
+        Vector3 SnapPx(Vector3 v)
         {
-            float u = SpriteFactory.Tile;
+            float u = cam != null && cam.orthographicSize > 0f ? Screen.height / (cam.orthographicSize * 2f) : SpriteFactory.Tile;
+            if (u <= 0f) return v;
             return new Vector3(Mathf.Round(v.x * u) / u, Mathf.Round(v.y * u) / u, v.z);
         }
 
-        static Vector2Int HeldDir(Keyboard kb)
+        // Direction keys are tracked in the order you pressed them, and the newest one wins
+        // (so holding Left and pressing Right goes right straight away, like the real games).
+        static readonly Vector2Int[] Dirs = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
+        readonly List<Vector2Int> heldOrder = new List<Vector2Int>();
+        Vector2Int tapDuringStep;   // a direction tapped (and let go) in the middle of a step
+
+        static bool DirHeld(Keyboard kb, int i)
         {
-            if (kb.upArrowKey.isPressed || kb.wKey.isPressed) return Vector2Int.up;
-            if (kb.downArrowKey.isPressed || kb.sKey.isPressed) return Vector2Int.down;
-            if (kb.leftArrowKey.isPressed || kb.aKey.isPressed) return Vector2Int.left;
-            if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) return Vector2Int.right;
-            return Vector2Int.zero;
+            switch (i)
+            {
+                case 0: return kb.upArrowKey.isPressed || kb.wKey.isPressed;
+                case 1: return kb.downArrowKey.isPressed || kb.sKey.isPressed;
+                case 2: return kb.leftArrowKey.isPressed || kb.aKey.isPressed;
+                default: return kb.rightArrowKey.isPressed || kb.dKey.isPressed;
+            }
+        }
+
+        static bool DirPressed(Keyboard kb, int i)
+        {
+            switch (i)
+            {
+                case 0: return kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame;
+                case 1: return kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame;
+                case 2: return kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame;
+                default: return kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame;
+            }
+        }
+
+        // Called every frame, in every mode, so the order is always right.
+        void TrackDirections(Keyboard kb)
+        {
+            if (kb == null) { heldOrder.Clear(); return; }
+            for (int i = 0; i < 4; i++)
+            {
+                if (DirPressed(kb, i))
+                {
+                    heldOrder.Remove(Dirs[i]);
+                    heldOrder.Add(Dirs[i]);
+                    if (moving) tapDuringStep = Dirs[i];
+                }
+                else if (!DirHeld(kb, i)) heldOrder.Remove(Dirs[i]);
+            }
+        }
+
+        Vector2Int HeldDir(Keyboard kb)
+        {
+            return heldOrder.Count > 0 ? heldOrder[heldOrder.Count - 1] : Vector2Int.zero;
         }
 
         bool Running(Keyboard kb) { return kb.leftShiftKey.isPressed && !save.surfing; }
@@ -457,8 +500,16 @@ namespace MonsterGame
                 if (mode != Mode.World || moving) return;          // a battle, warp or talk started
                 // still holding a direction? keep walking (turning corners without stopping, like Gen 5)
                 var keep = HeldDir(kb);
+                var tapped = tapDuringStep;
+                tapDuringStep = Vector2Int.zero;
                 if (keep != Vector2Int.zero && TryStep(keep, carry)) return;
-                if (keep == Vector2Int.zero) SetPlayerSprite(0);
+                if (keep == Vector2Int.zero)
+                {
+                    // a quick tap mid-step isn't lost: you stop and turn to face that way
+                    if (tapped != Vector2Int.zero) facing = DirToFacing(tapped);
+                    SetPlayerSprite(0);
+                    turnLock = 0f;
+                }
                 return;
             }
 
