@@ -915,9 +915,11 @@ namespace MonsterGame
                 cv.Rect(8 + aA, 6, 9 + aA, 9, shirtD); cv.Set(8 + aA, 5, skin);
             }
 
-            // big round head
-            cv.Ellipse(8, 15.5f, 6.4f, 5.6f, skin);
-            cv.Rect(4, 11, 11, 11, skinD);   // chin shadow
+            // big round head (a touch narrower from the side, so the face stays a smooth oval)
+            if (side) { cv.Ellipse(7.8f, 15.3f, 6.1f, 5.7f, skin); cv.Ellipse(11.6f, 13.6f, 2.6f, 2.2f, skin); }   // round cheek
+            else cv.Ellipse(8, 15.5f, 6.4f, 5.6f, skin);
+            if (!side) cv.EllipseIf(8f, 11.2f, 4.6f, 1.3f, skinD, skin);   // soft, curved chin shadow
+            else cv.EllipseIf(9.6f, 10.9f, 2.6f, 0.9f, skinD, skin);
 
             if (facing == 1)
             {
@@ -950,22 +952,25 @@ namespace MonsterGame
             }
             else
             {
+                // side view (facing right): a round face, hair curving round the back of the head, a small ear
+                cv.EllipseIf(4.6f, 16.2f, 4.4f, 5.2f, hairC, skin);          // hair over the back half of the head
+                cv.EllipseIf(3.6f, 14.2f, 2.6f, 2.6f, hairD, hairC);         // shading at the nape
+                cv.Set(7, 13, skinD); cv.Set(7, 14, skinD); cv.Set(8, 14, skin);   // ear
                 if (hasCap)
                 {
-                    cv.Ellipse(7.5f, 18f, 6.4f, 3.8f, capC);
-                    cv.Rect(9, 15, 14, 16, capD);                 // brim sticks out forward
-                    cv.Ellipse(7, 19.5f, 2f, 1f, capL);
-                    cv.Rect(2, 12, 5, 16, hairC);
+                    cv.Ellipse(7.4f, 18.6f, 6.2f, 3.4f, capC);
+                    cv.Ellipse(6.6f, 20f, 2f, 0.8f, capL);
+                    cv.Ellipse(12.6f, 16.3f, 2.4f, 0.95f, capD);             // short, rounded bill
+                    cv.Rect(3, 16, 9, 16, capD);                             // band where the cap meets the hair
                 }
                 else
                 {
-                    cv.Ellipse(7f, 18f, 6.2f, 3.8f, hairC);
-                    cv.Rect(2, 11, 6, 17, hairC);
-                    cv.Rect(10, 16, 13, 17, hairC);
+                    cv.Ellipse(7.4f, 18f, 6.2f, 3.8f, hairC);
+                    cv.Ellipse(11.3f, 16.2f, 2f, 1.2f, hairC);                // a little fringe over the forehead
+                    cv.Ellipse(6.4f, 19.5f, 2f, 0.9f, Mix(hair, Color.white, 0.35f));
                 }
-                cv.Rect(11, 12, 11, 14, Ink); cv.Set(11, 14, H("#FFFFFF"));
-                cv.Set(12, 12, H("#F2A0A0"));
-                cv.Set(14, 13, skin); cv.Set(14, 12, skinD);   // nose bump
+                cv.Rect(11, 13, 11, 14, Ink); cv.Set(11, 15, Ink); cv.Set(11, 14, H("#FFFFFF"));   // eye
+                cv.Set(12, 12, H("#F2A0A0")); cv.Set(13, 12, H("#F2A0A0"));                    // rosy cheek
             }
 
             int bob = frame == 0 ? 0 : -1;

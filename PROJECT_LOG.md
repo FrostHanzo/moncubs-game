@@ -114,6 +114,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Rounder faces from the side
+- Side view of every person redrawn: the face is a smooth oval with a puffed-out cheek and a curved jaw (no more flat front, pointy nose pixel or square chin); hair curves round the back of the head with a small ear; caps sit a little higher with a short rounded bill; the eye and rosy cheek moved to fit.
+- Front view: the flat chin-shadow line is now a soft curve.
+
 ### 2026-12-14 — 379 items, 201 moves, 95 LMs, status conditions, held items, items on the ground
 For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 12 Mail and many story-only key items), 559 moves and 95 TMs.
 - **Moves: 72 -> 201.** 129 new original moves, 7-9 per type, and effects on many old ones: burn/poison/paralysis/sleep/freeze, flinch, raise your stats, lower the foe's, heal, drain, recoil, priority (always first), high crit, hits twice. Every family learns ~14 moves by level now (was 5). Made by `Tools/gen_content.py`.
