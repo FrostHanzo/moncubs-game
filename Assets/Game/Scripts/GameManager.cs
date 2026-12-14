@@ -374,6 +374,7 @@ namespace MonsterGame
 
             if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
             TrackDirections(kb);
+            if (kb != null && kb.f3Key.wasPressedThisFrame) showMoveDebug = !showMoveDebug;
             if (save != null) UpdateFollower();
             if (save != null && player != null) UpdateDrawOrder();
 
@@ -402,8 +403,9 @@ namespace MonsterGame
         // turns on the spot; walking into something plays a walk-in-place bump; everything is
         // snapped to the 16-pixel grid so the art never shimmers.
         const float WalkSpeed = 4f, RunSpeed = 8f, SurfSpeed = 5.5f;   // tiles per second
-        const float TurnDelay = 0.1f;                                   // hold this long after turning before you walk
+        const float TurnDelay = 0.066f;                                 // about 4 frames, like Gen 5: hold this long after turning before you walk
         float turnLock, bumpT;
+        bool showMoveDebug;   // F3: shows what the game thinks you're pressing
 
         // People and MonCubs lower on the screen are drawn in front (heads overlap the tile above).
         const int OverlayOrder = 5000;
@@ -499,8 +501,10 @@ namespace MonsterGame
                 if (moveT < 1f)
                 {
                     player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT));
-                    // a stride frame for the first half of each step, alternating feet (longer stride when running)
-                    SetPlayerSprite(moveT < (Running(kb) ? 0.7f : 0.5f) ? (steps % 2 == 0 ? 1 : 2) : 0);
+                    // Gen 5 style: the stride pose is held for most of each step (feet alternate every step),
+                    // passing through the standing pose only briefly as one step rolls into the next
+                    float a = Running(kb) ? 0.05f : 0.12f;
+                    SetPlayerSprite(moveT >= a && moveT < 1f - a ? (steps % 2 == 0 ? 1 : 2) : 0);
                     return;
                 }
                 float carry = moveT - 1f;

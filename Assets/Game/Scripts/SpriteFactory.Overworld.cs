@@ -879,8 +879,19 @@ namespace MonsterGame
             }
             else
             {
-                cv.Rect(5, 1 + lA, 7, 4, pants); cv.Rect(5, lA, 7, lA + 1, shoe);
-                cv.Rect(9, 1 + lB, 11, 4, pants); cv.Rect(9, lB, 11, lB + 1, shoe);
+                // front/back stride: the stepping leg is lifted and tucked in (2px), the other leg plants wide
+                if (frame == 0)
+                {
+                    cv.Rect(5, 1, 7, 4, pants); cv.Rect(5, 0, 7, 1, shoe);
+                    cv.Rect(9, 1, 11, 4, pants); cv.Rect(9, 0, 11, 1, shoe);
+                }
+                else
+                {
+                    bool leftLifted = frame == 1;
+                    int lx = leftLifted ? 5 : 9, px = leftLifted ? 9 : 5;
+                    cv.Rect(px, 1, px + 2, 4, pants); cv.Rect(px + (leftLifted ? 0 : -1), 0, px + (leftLifted ? 3 : 2), 1, shoe);   // planted foot, splayed out
+                    cv.Rect(lx + (leftLifted ? 1 : 0), 3, lx + (leftLifted ? 2 : 1), 4, pantsD); cv.Rect(lx + (leftLifted ? 1 : 0), 2, lx + (leftLifted ? 2 : 1), 2, shoe);  // lifted foot, tucked under
+                }
                 cv.Rect(7, 3, 9, 4, pantsD);
             }
 
@@ -894,7 +905,7 @@ namespace MonsterGame
             cv.Rect(5, 9, 10, 10, shirtL);
             if (!side)
             {
-                int aA = frame == 1 ? 1 : frame == 2 ? -1 : 0;   // arms swing opposite the legs
+                int aA = frame == 1 ? 2 : frame == 2 ? -2 : 0;   // arms swing opposite the legs
                 cv.Rect(3, 6 + aA, 3, 9 + aA, shirtD); cv.Set(3, 5 + aA, skin);
                 cv.Rect(12, 6 - aA, 12, 9 - aA, shirtD); cv.Set(12, 5 - aA, skin);
             }

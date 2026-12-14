@@ -51,7 +51,7 @@ namespace MonsterGame
                 case Mode.Name: DrawNameEntry(vw); break;
                 case Mode.Menu: DrawWorldHud(vw); DrawMenu(vw); break;
                 case Mode.Starter: DrawStarter(vw); break;
-                case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); break;
+                case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;
                 case Mode.Dialog: DrawWorldHud(vw); DrawDialog(vw); break;
                 case Mode.Battle: DrawBattle(vw); break;
                 case Mode.Party: DrawParty(vw); break;
@@ -629,6 +629,20 @@ namespace MonsterGame
             }
             GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs     \"Follow\" picks who walks with you     P or Esc to close", labelCenter);
             if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", button)) CloseSub();
+        }
+
+        void DrawMoveDebug()
+        {
+            if (!showMoveDebug) return;
+            var r = new Rect(8, 440, 420, 92);
+            Fill(r, new Color(0f, 0f, 0f, 0.7f));
+            string held = "";
+            foreach (var d in heldOrder) held += (d == Vector2Int.up ? "Up " : d == Vector2Int.down ? "Down " : d == Vector2Int.left ? "Left " : "Right ");
+            GUI.Label(new Rect(r.x + 8, r.y + 4, r.width - 16, r.height - 8),
+                "<size=13>Held (oldest to newest): " + (held == "" ? "none" : held) +
+                "\nMoving: " + moving + "   step " + (moving ? moveT.ToString("0.00") : "-") + "   facing " + facing +
+                "\nWindow focused: " + Application.isFocused + "   FPS " + Mathf.RoundToInt(1f / Mathf.Max(0.0001f, Time.smoothDeltaTime)) +
+                "\nF3 to hide</size>", small);
         }
 
         // ---------------- Menu (Esc) ----------------

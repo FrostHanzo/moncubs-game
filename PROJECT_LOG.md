@@ -114,6 +114,14 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Walking feel closer to Gen 5 (measured with a frame-by-frame simulation)
+- Ran the real movement code outside Unity with simulated key presses and logged every frame (position, sprite frame, camera). Findings: key handling was correct (stops at the next tile after release, left/right switching and quick taps work); the problems were the turn delay plus a full committed tile, and a walk cycle that showed legs-together for half of every step (the "sliding").
+- The stride pose is now held for most of each step (76% walking, 90% running), passing through the standing pose only briefly as one step rolls into the next; feet alternate every tile.
+- Bigger front/back strides: the stepping foot lifts and tucks in 2px while the other plants wide; arms swing 2px.
+- Turn delay cut from 0.1s to ~4 frames (0.066s), like Gen 5, so a short press turns and steps sooner.
+- **F3** shows a small movement overlay: which direction keys the game thinks are held (oldest to newest), whether you're mid-step, window focus and FPS. If the character ever keeps walking after you let go, this shows why.
+- Note: as in the real games, letting go mid-step finishes the current tile (at most 1/4 second).
+
 ### 2026-12-14 — Fix: walking on after you let go of a key
 - If the game window lost focus while a direction was held (Windows' Sticky/Filter Keys pop-up from holding Shift, alt-tab, or clicking out of Unity's Game view), it never heard the key being released, so you kept walking. Now held directions are dropped whenever the window loses focus, and every held direction is re-checked against the keyboard each frame.
 - Either Shift key runs now.
