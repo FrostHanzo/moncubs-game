@@ -210,6 +210,7 @@ namespace MonsterGame
         public int level;
         public int xp;
         public int hp;
+        public bool following;   // walks behind you in the overworld
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
         public string Name { get { return Species.Name; } }
@@ -277,6 +278,7 @@ namespace MonsterGame
         public int boxColor;                            // Options: text box background
         public int boxBorder;                           // Options: box border style
         public int textStyle;                           // Options: 0 normal, 1 bold, 2 large
+        public int battleAnims;                         // Options: 0 on, 1 off
         public string mapId = "";
         public int x;
         public int y;

@@ -9,7 +9,7 @@ Newest entries go at the top of the **Change log**.
 ## How to play right now
 1. Open the project in Unity and make sure **SampleScene** is open.
 2. Press **Play**. The game builds itself — no setup in the editor needed.
-3. Controls: **WASD / Arrows** move · **Shift** run · **Space** talk / read signs / pick up items · **F** fish (face water) · **Esc** menu & save · **B** Satchel · **P** team · **M** MonDex · **Space / Enter / click** skip text.
+3. Controls: **WASD / Arrows** move · **Shift** run · **Space** talk / read signs / pick up items · **F** fish (face water) · **Esc** menu & save · **P → Follow** walking partner · **B** Satchel · **P** team · **M** MonDex · **Space / Enter / click** skip text.
 4. Walk through the doors of a **Rest Center** (red roof, white cross) to heal. Walk into a **Mart** (blue roof) to shop. Walk into a **Gym** (purple roof) to challenge it.
 
 ## Where things live
@@ -113,6 +113,19 @@ Commit after each working session so every version can be restored.
 ---
 
 ## Change log
+
+### 2026-12-14 — Battle animations + a MonCub that follows you
+- **Every move has its own animation**, modelled on how Gen 1–5 games animate moves (`Scripts/GameManager.Fx.cs`). All 72 moves are listed by name in `BuildMoveFx()`; change a move's look there.
+  - Contact moves lunge and leave a "hit" star (Tackle, Fluff Slam, Crash Charge…); bites close a pair of jaws; claws and wings leave three slash marks; punches and kicks land with a flash.
+  - Ember, Bubble Jet, Ice Shard and similar fly across; Heat Puff, Splash Shot and Mud Slap spray a stream; Bloom Beam, Alloy Cannon and Charm Beam charge up, then fire a beam.
+  - Thunder Crash drops a lightning bolt with a flash; Hail Storm and Comet Fury rain down; Boulder Drop and Landslide drop rocks; Earth Rumble shakes the screen; Torrent Wave sweeps a wave across.
+  - Gusts swirl, Miasma leaves a poison cloud, Psychic moves send rings (Mind Blast tints the screen), Ghost moves darken the screen, Fairy moves sparkle.
+  - Dig Strike sinks under the ground and pops up; Sky Dive flies off the top of the screen and drops down; Dusk Ambush vanishes and strikes from the dark.
+- **The MonCubs themselves**: a gentle breathing idle, the target recoils when hit, and a fainted MonCub sinks out of sight (like the classic games).
+- **Options → Battle animations On/Off** (Off plays battles the old, faster way).
+- **Following MonCub** (`Scripts/GameManager.Follow.cs`): on the team screen (P, or Esc → MonCubs) press **Follow** on any MonCub. It walks one step behind you, hops along, faces where it walks, follows you through doors and between maps, and goes back in its orb while you surf or if it faints. Face it and press **Space** to see how it's doing (it reacts to snow, heat, the beach, tall grass, low HP…). Press **Following** again to put it away. It's saved with your team.
+- New save fields: `battleAnims` (save), `following` (each MonCub). Old saves load fine.
+- Checked: all scripts compile (checked outside Unity against stand-ins for Unity's classes). **Not yet tested in Play mode.**
 
 ### 2026-12-13 — Menu (Esc), saving, Trainer Card, text box styles
 - **Esc (or Tab)** in the world opens a menu on the right: MonDex, MonCubs, Satchel, Trainer Card, Save, Options, Close. Use the arrows + Space, or click. Closing MonDex/team/Satchel returns to the menu.

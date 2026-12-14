@@ -279,7 +279,8 @@ namespace MonsterGame
                 GUI.DrawTexture(new Rect(ox + 680 + wob, 170, 64, 64), OrbTex(thrownOrb));
             }
             else if (!(enemyShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
-                GUI.DrawTexture(new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE), Front(foe.speciesId));
+                DrawMon(new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE), Front(foe.speciesId), true, 256f, vw);
+            cE = new Vector2(ox + 710, 250 - sizeE / 2); sizeEDraw = sizeE;
 
             var eb = new Rect(ox + 60, 40, 360, 82);
             Panel(eb);
@@ -314,7 +315,9 @@ namespace MonsterGame
                 Fill(new Rect(0, 0, vw, 400), new Color(1f, 1f, 1f, Mathf.Clamp01(evoT / 3f) * 0.55f * (0.5f + 0.5f * Mathf.Sin(Time.time * 12f))));
             }
             else if (!(playerShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
-                GUI.DrawTexture(pr, Back(me.speciesId));
+                DrawMon(pr, Back(me.speciesId), false, 402f, vw);
+            cP = new Vector2(ox + 250, 400 - sizeP / 2); sizePDraw = sizeP;
+            DrawFx(vw);
 
             var pb = new Rect(ox + 560, 270, 360, 108);
             Panel(pb);
@@ -605,13 +608,16 @@ namespace MonsterGame
                 var r = new Rect(x0 + (i % 2) * 450, 78 + (i / 2) * 136, 430, 125);
                 Panel(r);
                 GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), Front(c.speciesId));
-                GUI.Label(new Rect(r.x + 125, r.y + 6, 220, 28), "<b>" + c.Name + "</b>  Lv " + c.level, label);
+                GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level, label);
                 TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
                 HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
                 GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : ""), small);
                 GUI.Label(new Rect(r.x + 125, r.y + 94, 200, 30), "<size=12>" + string.Join(" · ", c.KnownMoves().ToArray()) + "</size>", small);
                 if (c.Species.EvolvesTo >= 0)
                     GUI.Label(new Rect(r.x + 300, r.y + 72, 125, 22), "<size=12>Evolves at Lv " + c.Species.EvolveLevel + "</size>", small);
+                var fb = new Rect(r.x + 330, r.y + 6, 94, 26);
+                if (c.following) Fill(new Rect(fb.x - 2, fb.y - 2, fb.width + 4, fb.height + 4), new Color(0.95f, 0.8f, 0.3f));
+                if (GUI.Button(fb, c.following ? "<size=13><b>Following</b></size>" : "<size=13>Follow</size>", button)) { SetFollower(c); Save(); }
                 if (i == 0) GUI.Label(new Rect(r.x + 340, r.y + 96, 85, 26), "<b>Leader</b>", small);
                 else if (GUI.Button(new Rect(r.x + 322, r.y + 92, 100, 28), "<size=14>Make leader</size>", button))
                 {
@@ -621,7 +627,7 @@ namespace MonsterGame
                     Save();
                 }
             }
-            GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs     Press P or Esc to close", labelCenter);
+            GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs     \"Follow\" picks who walks with you     P or Esc to close", labelCenter);
             if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", button)) CloseSub();
         }
 
@@ -757,11 +763,12 @@ namespace MonsterGame
 
         void DrawOptions(Rect c)
         {
-            c.height = 500; c.width = 560; c.y = 24;
+            c.height = 516; c.width = 560; c.y = 12;
             Panel(c);
             GUI.Label(new Rect(c.x + 18, c.y + 10, c.width - 36, 34), "<size=24><b>Options</b></size>", label);
             float y = c.y + 52;
             y = OptionRow(c, y, "Battle text speed", new[] { "Slow", "Normal", "Fast" }, save.textSpeed, v => save.textSpeed = v);
+            y = OptionRow(c, y, "Battle animations", new[] { "On", "Off" }, save.battleAnims, v => save.battleAnims = v);
             y = OptionRow(c, y, "Text style", TextStyleNames, save.textStyle, v => save.textStyle = v);
             y = OptionRow(c, y, "Box color", BoxColorNames, save.boxColor, v => save.boxColor = v);
             y = OptionRow(c, y, "Border", BorderNames, save.boxBorder, v => save.boxBorder = v);
@@ -777,15 +784,15 @@ namespace MonsterGame
         float OptionRow(Rect c, float y, string title, string[] names, int current, System.Action<int> set)
         {
             GUI.Label(new Rect(c.x + 18, y, c.width - 36, 26), "<size=16>" + title + "</size>", label);
-            y += 28;
+            y += 24;
             float w = (c.width - 36 - (names.Length - 1) * 6) / names.Length;
             for (int i = 0; i < names.Length; i++)
             {
-                var b = new Rect(c.x + 18 + i * (w + 6), y, w, 34);
+                var b = new Rect(c.x + 18 + i * (w + 6), y, w, 32);
                 if (current == i) Fill(new Rect(b.x - 3, b.y - 3, b.width + 6, b.height + 6), new Color(0.95f, 0.8f, 0.3f));
                 if (GUI.Button(b, "<size=14>" + names[i] + "</size>", button)) set(i);
             }
-            return y + 48;
+            return y + 42;
         }
 
         // ---------------- name entry (new game) ----------------

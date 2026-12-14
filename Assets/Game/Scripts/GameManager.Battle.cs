@@ -103,7 +103,7 @@ namespace MonsterGame
             save.MarkSeen(Enemy.speciesId);
             dispEnemyHp = Enemy.hp;
             dispPlayerHp = Active.hp;
-            enemyIntro = 0; playerIntro = 0;
+            enemyIntro = 0; playerIntro = 0; faintE = 0; faintP = 0; fx = null;
             menu = Menu.Main;
             forcedSwap = false;
             orbShown = false;
@@ -203,8 +203,11 @@ namespace MonsterGame
         IEnumerator Attack(Creature atk, Creature def, string moveName, bool playerSide)
         {
             var mv = Dex.Moves[moveName];
-            yield return Say((playerSide ? atk.Name : FoeName(atk)) + " used " + mv.Name + "!");
+            battleText = (playerSide ? atk.Name : FoeName(atk)) + " used " + mv.Name + "!";
+            yield return new WaitForSeconds(BattleAnimsOn ? 0.45f : 0f);
+            if (!BattleAnimsOn) yield return Say(battleText);
             if (Random.Range(0, 100) >= mv.Accuracy) { yield return Say("But it missed!"); yield break; }
+            yield return PlayFx(mv, playerSide);
 
             float mult = Dex.Effectiveness(mv.Type, def.Species);
             if (mult == 0f) { yield return Say("It doesn't affect " + def.Name + "..."); yield break; }
@@ -219,6 +222,7 @@ namespace MonsterGame
             def.hp = Mathf.Max(0, def.hp - dmg);
             if (playerSide) enemyShake = 0.4f; else playerShake = 0.4f;
             yield return new WaitForSeconds(0.5f);
+            if (def.Fainted && BattleAnimsOn) yield return Faint(playerSide);
 
             if (crit) yield return Say("A critical hit!");
             if (mult > 1f) yield return Say("It's super effective!");
@@ -243,7 +247,7 @@ namespace MonsterGame
                 enemyIdx++;
                 save.MarkSeen(Enemy.speciesId);
                 dispEnemyHp = Enemy.hp;
-                enemyIntro = 0;
+                enemyIntro = 0; faintE = 0;
                 yield return Say(trainer.D.name + " sent out " + Enemy.Name + "!");
                 EndTurn();
                 yield break;
@@ -473,7 +477,7 @@ namespace MonsterGame
             activeIdx = idx;
             ResetBoosts();
             dispPlayerHp = Active.hp;
-            playerIntro = 0;
+            playerIntro = 0; faintP = 0;
             yield return Say("Go, " + Active.Name + "!");
             if (!wasForced) { yield return FoeTurn(); yield break; }
             EndTurn();

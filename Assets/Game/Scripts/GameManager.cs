@@ -253,6 +253,7 @@ namespace MonsterGame
             UpdateBoard();
             UpdateGrassOver();
             FollowCamera();
+            PlaceFollower();
             banner = World.Cur.name;
             bannerUntil = Time.time + 2.2f;
         }
@@ -372,6 +373,7 @@ namespace MonsterGame
             if (mapFrames != null && mapAnimT > 0.4f) { mapAnimT = 0; mapFrame = (mapFrame + 1) % mapFrames.Length; mapSr.sprite = mapFrames[mapFrame]; }
 
             if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
+            if (save != null) UpdateFollower();
 
             switch (mode)
             {
@@ -438,6 +440,7 @@ namespace MonsterGame
             pos = target;
             moveT = 0f;
             moving = true;
+            FollowerStep(prevPos);
             steps++;
             UpdateGrassOver();
         }
@@ -551,6 +554,7 @@ namespace MonsterGame
                 player.position = TileCenter(pos);
                 facing = DirToFacing(-FacingToDir(facing));   // turn back around
                 SetPlayerSprite(0);
+                PlaceFollower();
                 ShowDialog("Grandma Rose", new[] { "Wait, dear! It's dangerous to go out without a MonCub!",
                     "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town." }, null);
                 return;
@@ -582,6 +586,7 @@ namespace MonsterGame
                 TalkTo(n);
                 return;
             }
+            if (TryTalkToFollower(front)) return;
             if (World.TileAt(front.x, front.y) == 'q') { OpenStarterChoice(); return; }
             var sign = World.SignAt(front.x, front.y);
             if (sign != null) ShowDialog("", new[] { sign.text }, null);
