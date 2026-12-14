@@ -1,0 +1,8153 @@
+{
+"start": "pebble",
+"startX": 6,
+"startY": 4,
+"mapVersion": 4,
+"badges": [
+"Leaf Badge",
+"Tide Badge",
+"Ember Badge",
+"Volt Badge",
+"Boulder Badge",
+"Frost Badge",
+"Mind Badge",
+"Wyrm Badge"
+],
+"maps": [
+{
+"id": "pebble",
+"name": "Pebble Town",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTT",
+"T.....................T",
+"T.fffffffffffffffffff.T",
+"T.f......F=.....F...f.T",
+"T.f.LLLLL.=.MMMMM...f.T",
+"T.f.LLLLL.=.MMMMM...f.T",
+"T.f.llJll.=.NNmNN...f.T",
+"T.fs..=...=...=.....f.T",
+"T.f====================",
+"T.f..F....=.sCCXCC..f.T",
+"T.f.RRRRR.=..CCCCC..f.T",
+"T.f.RRRRR.=..QQHQQ..f.T",
+"T.f.WWDWW.======....f.T",
+"T.fs..=...=....=....f.T",
+"T.f.......=.........f.T",
+"T.ffffffff=ffffffffff.T",
+"T.....TT..=...........T",
+"TTTTTTTTTT=TTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 22,
+"y": 9,
+"to": "route1",
+"tx": 24,
+"ty": 35,
+"face": 2
+},
+{
+"x": 10,
+"y": 0,
+"to": "route1",
+"tx": 10,
+"ty": 25,
+"face": 0
+},
+{
+"x": 6,
+"y": 11,
+"to": "lab",
+"tx": 6,
+"ty": 2,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 0,
+"name": "Grandma Rose",
+"kind": "talker",
+"x": 11,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#8E5BA8",
+"hair": "#DDDDDD",
+"lines": [
+"Welcome to Pebble Town, dear!",
+"Wild MonCubs only live out on the routes, in tall grass and in water. Never in town!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 1,
+"name": "Mart Helper Finn",
+"kind": "talker",
+"x": 4,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#2E7D32",
+"shirt": "#81C784",
+"hair": "#5A3A1A",
+"lines": [
+"The Mart next door sells Catch Orbs and Potions.",
+"Earn Coins by beating trainers, then shop!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 2,
+"name": "Kid Theo",
+"kind": "talker",
+"x": 3,
+"y": 11,
+"facing": 2,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#FFB300",
+"hair": "#3E2723",
+"lines": [
+"Did you know? Water beats Fire, Fire beats Grass, and Grass beats Water!",
+"Ghost moves can't touch Normal MonCubs at all. Spooky!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3,
+"name": "Mira",
+"kind": "talker",
+"x": 8,
+"y": 8,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#E91E63",
+"hair": "#212121",
+"lines": [
+"Trainers on the routes will challenge you if you walk into their view.",
+"Beat them to earn Catch Orbs. Press M to open your MonDex!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 100,
+"name": "Old Fisher Ray",
+"kind": "gift",
+"x": 19,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#5D4037",
+"shirt": "#8D6E63",
+"hair": "#BDBDBD",
+"lines": [
+"Wild MonCubs live on the routes: in tall grass, and in the water!",
+"Here's my old Fishing Rod. Face some water and press F to fish."
+],
+"defeat": "",
+"after": "Some MonCubs only bite on a better rod.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "fishing_rod",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 12,
+"y": 8,
+"text": "PEBBLE TOWN - A quiet place where every journey begins."
+},
+{
+"x": 3,
+"y": 10,
+"text": "DR. HAZEL'S MONCUB LAB - Where every trainer's journey begins."
+},
+{
+"x": 3,
+"y": 4,
+"text": "YOUR HOUSE"
+}
+],
+"grass": []
+},
+{
+"id": "lab",
+"name": "MonCub Lab",
+"theme": "lab",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbzzbzbbbbw",
+"wooooooooooow",
+"wooooooooooow",
+"wooooqqqoooow",
+"wooooooooooow",
+"wooooooooooow",
+"wbooooooooozw",
+"wbooooooooozw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "pebble",
+"tx": 6,
+"ty": 10,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 101,
+"name": "Dr. Hazel",
+"kind": "scientist",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#8D6E63",
+"lines": [
+"Ah, you made it! I'm Dr. Hazel, and this is my MonCub Lab.",
+"MonCubs are wonderful creatures. Some trainers spend their whole lives studying them!",
+"I've raised three young MonCubs. Walk up to the table and take a look at the orbs. Pick the one you like best!"
+],
+"defeat": "",
+"after": "Train your MonCub well, and try to fill up your MonDex! Wild MonCubs live out on the routes.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 102,
+"name": "Lab Assistant",
+"kind": "talker",
+"x": 10,
+"y": 4,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#E0F2F1",
+"hair": "#37474F",
+"lines": [
+"Dr. Hazel has been studying MonCub evolution for years.",
+"Did you know some MonCubs evolve twice? Keep training yours!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "route1",
+"name": "Route 1",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT............................\"\"\"\"\".......T",
+"TTTTTTTTTTTTTTTTTTTTTTT......F....F.....F......\"\"\"\"\"\"\"\"\"\"\"\"\"...T",
+"TTTTTTTTTTTTTTTTTTTTTTT.,,,,,,,........FF.....\"\"\"\"~~~~~~~\"\"\"\"..T",
+"TTTTTTTTTTTTTTTTTTTTTTT.,,,,,,,....F........\"\"\"~~~~~~~~~~~~~\"\"\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT.,,,,,,,.............\"\"~~~~~~~~~~~~~~~\"\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT.,,,,,,,.........F..\"\"~~~~~~~~~~~~~~~~~\"T",
+"TTTTTTTTTTTTTTTTTTTTTTTs....T..............\"\"~~~~~~~~~~~~~~~~~\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT======================BBBBBBBBBBBBBBBBBBT",
+"TTTTTTTTTTTTTTTTTTTTTTT.....T...T.....=....\"=~~~~~~~~~~~~~~~~~\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT..T.......,,,,,=,,s.\"=~~~~~~~~~~~~~~~~~\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=\"~~~~~~~~~~~~~~~\"\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=\"\"~~~~~~~~~~~~~\"\"\"T",
+"TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=.\"\"\"\"~~~~~~~\"\"\"\"..T",
+"TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=..\"\"\"\"\"\"\"\"\"\"\"\"\"...T",
+"TTTTTTTTTTTTTTTTTTTTTTT..........,,,,,=,,..S=SSSSSrSrSSSSSSSSSST",
+"TTTTTTTTTTTTTTTTTTTTTTT...............=.T..SSSSSSSSSSSSSSrSSSSST",
+"T.........=...........................=....SSSSSrSSSSSSSSSSSSSST",
+"T.........=========================================............T",
+"T.TTT..T..=......................T................=............T",
+"TPPPPPPPPP=sPPPPPPPPPPPPPPPPPPP...................=s...........T",
+"TPPPPPPPPP=PPPPPPPPP;PPPPPPPPPP...####.#.#######..=############T",
+"TPPPPPPP;P=PPPP.;;;;;;;;;PPPPPP......r............=.....#######T",
+"TPPP.;;;;;=;PPP;;;;;;;;;;;PPPPP..........:........=..r..#######T",
+"TPPP;;;;;;=;;P;;;;;;;;;;;;;PPPP.T.r...::::=========.....#######T",
+"TPP;;;;;;;===========;;;;;PPPPP.TT...:::::=:::.....r....#######T",
+"TPPP;;;;;;;;;.PP;;;;=;;;;PPPPPPTTT..::::::=::::.....r...#######T",
+"TPPPP;;;;;;;PPPPPPPP=PPPPPPPPPPTT....:::::=:::..rr......#######T",
+"TPPPPPPP;PPPPPPPPPPP=PPPPPPPPPP....rr.::::=::.......:........r.T",
+"TPPPPPPPPPPP;PPPPPPP=PPPPPPPPPP..T.......:=.....:::::::::......T",
+"TPP.PPPP;;;;;;;;;PPP=PPPPPPPPPP.TT....r...=....:::::::::::.....T",
+"TPPPPP;;;;;;=========PPPPPPPPPPT..........=...:::::::::::::....T",
+"TPPPPP;;;;;;=;;;;;;PPPP.;PPPPPP......r....=....:::::::::::.....T",
+"TPPPP;;;;;;;=;;;;;;;P;;;;;=;PPP...........==============:.:....T",
+"TPPPPP;;;;;;=;;;;;;P;;;;;;=;;PP...........:::::::...:rr=:::::..T",
+"TP.PPP;;;;;;=;;;;;;P;;;;;;=;;PPTT........:::::::::.....=::::::.T",
+"TPPPPP.P;;;;=;;;;P.;;;;;;;=;;;P..T......:::::::::::....=::::::.T",
+"TPPPPP;PPPPP=PPPPPPP;;;;;;=;;PP......r...:::::::::....:=:::::::T",
+"TPP;;;;;;;PP=PPPPPPP;;;;;;=;;PP.T.#######.:::::::......=::::::.T",
+"TP;;;;;;;;;P===============;PPP.T.#######....:..r......=::::::.T",
+"TPP;;;;;;;P.PPPPPPPPPPPP;PPPPPPT..#######...............:::::..T",
+"TPPPPP;PPPPPPPPPPPPPPPPPPPPPPPPT..#######....r............:....T",
+"TPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP.T.#######......................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 23,
+"y": 35,
+"to": "pebble",
+"tx": 21,
+"ty": 9,
+"face": 3
+},
+{
+"x": 10,
+"y": 26,
+"to": "pebble",
+"tx": 10,
+"ty": 1,
+"face": 1
+},
+{
+"x": 62,
+"y": 35,
+"to": "route2",
+"tx": 1,
+"ty": 12,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 4,
+"name": "Camper Leo",
+"kind": "trainer",
+"x": 27,
+"y": 34,
+"facing": 0,
+"sight": 4,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Hey! You're new around here, right? Let's battle!"
+],
+"defeat": "Aw, you're good!",
+"after": "Keep training in the tall grass!",
+"team": [
+{
+"id": 29,
+"level": 4
+},
+{
+"id": 31,
+"level": 5
+}
+],
+"reward": 3,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 5,
+"name": "Picnicker Mia",
+"kind": "trainer",
+"x": 36,
+"y": 36,
+"facing": 3,
+"sight": 4,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"My MonCub and I were just having lunch. Battle time!"
+],
+"defeat": "My sandwich got cold...",
+"after": "The lake is just east of here.",
+"team": [
+{
+"id": 89,
+"level": 6
+}
+],
+"reward": 3,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 6,
+"name": "Fisher Sam",
+"kind": "trainer",
+"x": 47,
+"y": 28,
+"facing": 1,
+"sight": 5,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Shh, you'll scare the fish! ...Fine, let's battle!"
+],
+"defeat": "I'll catch you next time!",
+"after": "Reeds by the water hide Water MonCubs.",
+"team": [
+{
+"id": 7,
+"level": 7
+},
+{
+"id": 54,
+"level": 8
+}
+],
+"reward": 4,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 7,
+"name": "Beachgoer Ava",
+"kind": "trainer",
+"x": 55,
+"y": 27,
+"facing": 1,
+"sight": 3,
+"cap": "#FFEB3B",
+"shirt": "#4FC3F7",
+"hair": "#FF8F00",
+"lines": [
+"Sun, sand and MonCub battles!"
+],
+"defeat": "Wiped out!",
+"after": "Sand gets everywhere...",
+"team": [
+{
+"id": 150,
+"level": 8
+},
+{
+"id": 144,
+"level": 9
+}
+],
+"reward": 4,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8,
+"name": "Ranger Owen",
+"kind": "trainer",
+"x": 19,
+"y": 17,
+"facing": 2,
+"sight": 4,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"The forest is full of Bug and Grass MonCubs. Show me what you've got!"
+],
+"defeat": "You're a natural!",
+"after": "Stay on the path at night.",
+"team": [
+{
+"id": 72,
+"level": 9
+},
+{
+"id": 201,
+"level": 10
+}
+],
+"reward": 5,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 9,
+"name": "Mystic Ivy",
+"kind": "trainer",
+"x": 16,
+"y": 4,
+"facing": 2,
+"sight": 5,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"The spirits told me you would come..."
+],
+"defeat": "The spirits were wrong!",
+"after": "Ghost MonCubs love the deep woods.",
+"team": [
+{
+"id": 237,
+"level": 10
+},
+{
+"id": 187,
+"level": 11
+}
+],
+"reward": 5,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 10,
+"name": "Hiker Gus",
+"kind": "trainer",
+"x": 46,
+"y": 19,
+"facing": 3,
+"sight": 4,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"These rocks build strong MonCubs! Let's go!"
+],
+"defeat": "Rock solid battle!",
+"after": "Steel MonCubs hide up here too.",
+"team": [
+{
+"id": 220,
+"level": 12
+},
+{
+"id": 222,
+"level": 12
+}
+],
+"reward": 6,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 11,
+"name": "Ace Trainer Nova",
+"kind": "trainer",
+"x": 55,
+"y": 7,
+"facing": 1,
+"sight": 3,
+"cap": "#B71C1C",
+"shirt": "#212121",
+"hair": "#FFD54F",
+"lines": [
+"I'm the strongest trainer in these hills. Think you can beat me?"
+],
+"defeat": "Incredible... you're the real deal!",
+"after": "Someday I'll battle you again. Keep getting stronger!",
+"team": [
+{
+"id": 275,
+"level": 13
+},
+{
+"id": 97,
+"level": 14
+},
+{
+"id": 240,
+"level": 15
+}
+],
+"reward": 10,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 103,
+"name": "item",
+"kind": "pickup",
+"x": 60,
+"y": 27,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 2
+},
+{
+"id": 104,
+"name": "item",
+"kind": "pickup",
+"x": 6,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 2
+},
+{
+"id": 105,
+"name": "item",
+"kind": "pickup",
+"x": 60,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 23,
+"y": 36,
+"text": "ROUTE 1 - SUNNY MEADOW. East: Breezy Lake."
+},
+{
+"x": 41,
+"y": 33,
+"text": "BREEZY LAKE. Cross the bridge, or head south to the beach."
+},
+{
+"x": 11,
+"y": 23,
+"text": "WHISPERWOOD FOREST. Stay on the path!"
+},
+{
+"x": 51,
+"y": 23,
+"text": "CRAGTOP HIGHLANDS. Strong MonCubs ahead."
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Normal",
+"Grass",
+"Bug",
+"Flying",
+"Electric",
+"Fairy"
+],
+"species": [
+3,
+5,
+6,
+206,
+29,
+193,
+201
+],
+"min": 2,
+"max": 6
+},
+{
+"tile": "\"",
+"method": "grass",
+"types": [
+"Water",
+"Ice",
+"Poison",
+"Ground"
+],
+"species": [
+7,
+78,
+135,
+133,
+153,
+155,
+157,
+7,
+49
+],
+"min": 6,
+"max": 9
+},
+{
+"tile": ";",
+"method": "grass",
+"types": [
+"Bug",
+"Grass",
+"Poison",
+"Ghost",
+"Dark",
+"Psychic",
+"Fairy"
+],
+"species": [
+6,
+72,
+185,
+265,
+67,
+64,
+302
+],
+"min": 7,
+"max": 11
+},
+{
+"tile": ":",
+"method": "grass",
+"types": [
+"Rock",
+"Ground",
+"Steel",
+"Fighting",
+"Fire",
+"Dragon",
+"Ice"
+],
+"species": [
+4,
+286,
+96,
+42,
+214,
+283,
+99,
+245
+],
+"min": 10,
+"max": 15
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+7,
+49
+],
+"min": 3,
+"max": 6
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57
+],
+"min": 6,
+"max": 10
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141
+],
+"min": 10,
+"max": 15
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49
+],
+"min": 7,
+"max": 12
+}
+]
+},
+{
+"id": "town1",
+"name": "Willowmere",
+"theme": "forest",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T............................F.T",
+"T.......................F......T",
+"T...............YYYYYYY.......FT",
+"T...............YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T.F............................T",
+"T........................F...F.T",
+"T.F.RRRRR.....~~~...F..RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T...........~~~~~~~............T",
+"T............T~~~...F..........T",
+"T......TT......................T",
+"T...TT..F...........T..........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym1",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route2",
+"tx": 44,
+"ty": 9,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route3",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 216,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Leaf Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 1,
+"item": "",
+"count": 0
+},
+{
+"id": 225,
+"name": "Sailor",
+"kind": "talker",
+"x": 25,
+"y": 16,
+"facing": 3,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Escape Rope takes you back to the last Rest Center you visited."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 226,
+"name": "Lass",
+"kind": "talker",
+"x": 24,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Ghost moves can't hit Normal MonCubs, and Normal moves can't hit Ghosts."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 227,
+"name": "Old Man",
+"kind": "talker",
+"x": 2,
+"y": 18,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Every town has a Rest Center. Walk through its doors to heal!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "WILLOWMERE - Home of brave trainers."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+51,
+54
+],
+"min": 2,
+"max": 4
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61
+],
+"min": 4,
+"max": 8
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7,
+94,
+201
+],
+"min": 8,
+"max": 13
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54,
+201,
+198
+],
+"min": 5,
+"max": 10
+}
+]
+},
+{
+"id": "town2",
+"name": "Meadowbrook",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.................F............T",
+"T.............................FT",
+"T......F..........F...........FT",
+"T..F...........................T",
+"T..CCXCC.MMMMM..RRRRR....RRRRR.T",
+"T..CCCCC.MMMMM..RRRRR....RRRRR.T",
+"T..QQHQQ.NNmNN..WWDWW....WWDWW.T",
+"T....=.....=......=........=...T",
+"T.s..=.....=......=........=...T",
+"================================",
+"T.F.................F..........T",
+"T..............................T",
+"T...RRRRR.....~~~F.....RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T......T..T.~~~~~~~....F..T....T",
+"T......T......~~~T...........FFT",
+"T...............T..............T",
+"T.....F........................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 10,
+"to": "route3",
+"tx": 44,
+"ty": 9,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route4",
+"tx": 1,
+"ty": 9,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 228,
+"name": "Artist",
+"kind": "talker",
+"x": 12,
+"y": 19,
+"facing": 0,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Level Treats raise a MonCub's level by one. They're rare!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 229,
+"name": "Sailor",
+"kind": "talker",
+"x": 22,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"The Mart sells Catch Orbs and Potions. Stronger items appear as you earn badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 230,
+"name": "Townsperson",
+"kind": "talker",
+"x": 13,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"Timer Orbs get better the longer a battle goes on."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 231,
+"name": "Kind Grandpa",
+"kind": "gift",
+"x": 22,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#8D6E63",
+"hair": "#EEEEEE",
+"lines": [
+"You look like a hard-working trainer. Take this!"
+],
+"defeat": "",
+"after": "Use those Level Treats wisely!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 3
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "MEADOWBROOK - Where the wind smells of adventure."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+57,
+59
+],
+"min": 5,
+"max": 8
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241
+],
+"min": 8,
+"max": 12
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51
+],
+"min": 12,
+"max": 17
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59
+],
+"min": 9,
+"max": 14
+}
+]
+},
+{
+"id": "town3",
+"name": "Coralport",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T................F.....F.......T",
+"T.....F........................T",
+"T........F...F..YYYYYYY......F.T",
+"T...............YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T..............................T",
+"T....F.........................T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T...RRRRR...~~~~~~~...FRRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T.....F...T.~~~~~~~............T",
+"TF....FT......~~~...TFT........T",
+"T......T..F....F...............T",
+"T.............................FT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym3",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route4",
+"tx": 44,
+"ty": 7,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route5",
+"tx": 1,
+"ty": 12,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 217,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Tide Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 2,
+"item": "",
+"count": 0
+},
+{
+"id": 232,
+"name": "Gardener",
+"kind": "talker",
+"x": 21,
+"y": 8,
+"facing": 2,
+"sight": 0,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"Repel Spray keeps weak wild MonCubs away for a while."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 233,
+"name": "Old Man",
+"kind": "talker",
+"x": 13,
+"y": 8,
+"facing": 3,
+"sight": 0,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"Water beats Fire, Fire beats Grass, Grass beats Water. Simple!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 234,
+"name": "Youngster",
+"kind": "talker",
+"x": 21,
+"y": 19,
+"facing": 0,
+"sight": 0,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 235,
+"name": "Fisher Dale",
+"kind": "gift",
+"x": 26,
+"y": 18,
+"facing": 0,
+"sight": 0,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"That old rod won't hook the big ones. Try this Better Rod!",
+"Press F while facing water to fish."
+],
+"defeat": "",
+"after": "Bigger rods find tougher MonCubs.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "better_rod",
+"count": 1
+},
+{
+"id": 236,
+"name": "Surf Coach Kai",
+"kind": "gift",
+"x": 9,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#00ACC1",
+"shirt": "#4DD0E1",
+"hair": "#FFB300",
+"lines": [
+"You've got the Tide Badge! You're ready to ride the waves.",
+"Take this Surfboard. Walk into water to surf, and MonCubs live out there too!"
+],
+"defeat": "",
+"after": "Look for islands with treasure out on the water!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 2,
+"item": "surfboard",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "CORALPORT - Home of brave trainers."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+61,
+141
+],
+"min": 8,
+"max": 11
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49
+],
+"min": 11,
+"max": 15
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57,
+31,
+193
+],
+"min": 15,
+"max": 20
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141,
+172,
+160
+],
+"min": 12,
+"max": 17
+}
+]
+},
+{
+"id": "town4",
+"name": "Emberfall",
+"theme": "volcanic",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T............F.................T",
+"T..FF......F...................T",
+"T...............YYYYYYY........T",
+"T..........F....YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T..............................T",
+"T..............................T",
+"T...RRRRR.....~~~.F....RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T....F......~~~~~~~....T.......T",
+"T...TF........~~~..........T...T",
+"T.......F....T............F....T",
+"T..T.T.......F.....F...F.......T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym4",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route5",
+"tx": 44,
+"ty": 8,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route6",
+"tx": 1,
+"ty": 8,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 218,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Ember Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 3,
+"item": "",
+"count": 0
+},
+{
+"id": 237,
+"name": "Lass",
+"kind": "talker",
+"x": 12,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"Timer Orbs get better the longer a battle goes on."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 238,
+"name": "Gardener",
+"kind": "talker",
+"x": 20,
+"y": 7,
+"facing": 3,
+"sight": 0,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Every town has a Rest Center. Walk through its doors to heal!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 239,
+"name": "Lass",
+"kind": "talker",
+"x": 22,
+"y": 19,
+"facing": 3,
+"sight": 0,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "EMBERFALL - Where the wind smells of adventure."
+}
+],
+"grass": []
+},
+{
+"id": "town5",
+"name": "Sparkton",
+"theme": "city",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T................F.............T",
+"T..............................T",
+"T.............F.YYYYYYY........T",
+"T.F.............YYYYYYY..F...F.T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T........F.....................T",
+"T............................F.T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T.F.RRRRR...~~~~~~~....RRRRR.F.T",
+"T...WWDWWF.~~~~~~~~~...WWDWW...T",
+"T.....F.....~~~~~~~.........F..T",
+"T.....T.......~~~.............TT",
+"T.........T.......T............T",
+"T.....T...................T....T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym5",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route6",
+"tx": 44,
+"ty": 15,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route7",
+"tx": 1,
+"ty": 11,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 219,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Volt Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 4,
+"item": "",
+"count": 0
+},
+{
+"id": 240,
+"name": "Gardener",
+"kind": "talker",
+"x": 2,
+"y": 19,
+"facing": 2,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"Escape Rope takes you back to the last Rest Center you visited."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 241,
+"name": "Artist",
+"kind": "talker",
+"x": 21,
+"y": 7,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Gym Leaders give out badges. Collect all 8 to enter the MonCub League!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 242,
+"name": "Old Man",
+"kind": "talker",
+"x": 20,
+"y": 18,
+"facing": 2,
+"sight": 0,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"Ghost moves can't hit Normal MonCubs, and Normal moves can't hit Ghosts."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "SPARKTON - Where the wind smells of adventure."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+241,
+7
+],
+"min": 15,
+"max": 18
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54
+],
+"min": 18,
+"max": 22
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61
+],
+"min": 22,
+"max": 27
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7
+],
+"min": 19,
+"max": 24
+}
+]
+},
+{
+"id": "town6",
+"name": "Harborlight",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..............................T",
+"T.................F....F.......T",
+"T...........F.........F...F....T",
+"T................F.............T",
+"T..CCXCC.MMMMM..RRRRR....RRRRR.T",
+"T..CCCCC.MMMMM..RRRRR....RRRRR.T",
+"T..QQHQQ.NNmNN..WWDWW....WWDWW.T",
+"T....=.....=......=........=...T",
+"T.s..=.....=......=........=...T",
+"================================",
+"T.....F..........F.........F...T",
+"T..............................T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW.F~~~~~~~~~...WWDWW...T",
+"T...........~~~~~~~............T",
+"T.............~~~T.............T",
+"T....TT.....................F..T",
+"T..T..........T.F....F.........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 10,
+"to": "route7",
+"tx": 44,
+"ty": 14,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route8",
+"tx": 1,
+"ty": 12,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 243,
+"name": "Old Man",
+"kind": "talker",
+"x": 22,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Escape Rope takes you back to the last Rest Center you visited."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 244,
+"name": "Youngster",
+"kind": "talker",
+"x": 4,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"Dusk Orbs work best in dark forests and caves."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 245,
+"name": "Gardener",
+"kind": "talker",
+"x": 9,
+"y": 17,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"Net Orbs work great on Water and Bug MonCubs."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 246,
+"name": "Dock Worker",
+"kind": "gift",
+"x": 21,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "#FFB300",
+"shirt": "#1E88E5",
+"hair": "#3E2723",
+"lines": [
+"The sea gives, and I give too! Here."
+],
+"defeat": "",
+"after": "Catch something great with those!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 5
+},
+{
+"id": 247,
+"name": "Old Captain",
+"kind": "gift",
+"x": 29,
+"y": 17,
+"facing": 0,
+"sight": 0,
+"cap": "#263238",
+"shirt": "#37474F",
+"hair": "#ECEFF1",
+"lines": [
+"Only the deepest water hides the rarest MonCubs. Here's my Expert Rod."
+],
+"defeat": "",
+"after": "Fish everywhere. You never know what's down there!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "expert_rod",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "HARBORLIGHT - Home of brave trainers."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+49,
+51
+],
+"min": 18,
+"max": 21
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59
+],
+"min": 21,
+"max": 25
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241,
+172,
+163
+],
+"min": 25,
+"max": 30
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51,
+81,
+172
+],
+"min": 22,
+"max": 27
+}
+]
+},
+{
+"id": "town7",
+"name": "Stonereach",
+"theme": "mountain",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..............................T",
+"T..............F.F...FF........T",
+"T...............YYYYYYY........T",
+"T.F.............YYYYYYY......F.T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T..........................F...T",
+"T...F..........................T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T.F.RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW..FT",
+"TT..........~~~~~~~.....T......T",
+"T........F....~~~............F.T",
+"T......T............T.........FT",
+"T..............................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym7",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route8",
+"tx": 44,
+"ty": 5,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route9",
+"tx": 1,
+"ty": 5,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 220,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Boulder Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 5,
+"item": "",
+"count": 0
+},
+{
+"id": 248,
+"name": "Sailor",
+"kind": "talker",
+"x": 8,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"Every town has a Rest Center. Walk through its doors to heal!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 249,
+"name": "Artist",
+"kind": "talker",
+"x": 22,
+"y": 19,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"Escape Rope takes you back to the last Rest Center you visited."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 250,
+"name": "Artist",
+"kind": "talker",
+"x": 13,
+"y": 17,
+"facing": 3,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "STONEREACH - A friendly place to rest."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+54,
+57
+],
+"min": 21,
+"max": 24
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141
+],
+"min": 24,
+"max": 29
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49,
+243
+],
+"min": 29,
+"max": 34
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57,
+243,
+248
+],
+"min": 25,
+"max": 31
+}
+]
+},
+{
+"id": "town8",
+"name": "Frostpeak",
+"theme": "snow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...............F..............T",
+"T...................F..........T",
+"T...............YYYYYYY...F....T",
+"T......FF.......YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T........F.....................T",
+"TF.............................T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T...RRRRRF..~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~..FWWDWW...T",
+"T..T........~~~~~~~............T",
+"T...T..T......~~~...........F.FT",
+"TF.....................T....T..T",
+"T...F.............F....T.......T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym8",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route9",
+"tx": 44,
+"ty": 11,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route10",
+"tx": 1,
+"ty": 5,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 221,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Frost Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 6,
+"item": "",
+"count": 0
+},
+{
+"id": 251,
+"name": "Lass",
+"kind": "talker",
+"x": 22,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 252,
+"name": "Gardener",
+"kind": "talker",
+"x": 23,
+"y": 19,
+"facing": 2,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 253,
+"name": "Artist",
+"kind": "talker",
+"x": 6,
+"y": 16,
+"facing": 2,
+"sight": 0,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Level Treats raise a MonCub's level by one. They're rare!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "FROSTPEAK - Welcome, traveler!"
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+59,
+61
+],
+"min": 25,
+"max": 28
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7
+],
+"min": 28,
+"max": 33
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54,
+104,
+239
+],
+"min": 33,
+"max": 38
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61,
+102,
+106
+],
+"min": 29,
+"max": 35
+}
+]
+},
+{
+"id": "town9",
+"name": "Mistvale",
+"theme": "marsh",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....F...........F........F...T",
+"T.........F.....F..............T",
+"T...............YYYYYYY........T",
+"T....F..........YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T..............................T",
+"T..............................T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T.F.........~~~~~~~........T...T",
+"TT..........FF~~~..............T",
+"T.....F........F.....T...F.....T",
+"TT..T....T.............F.....F.T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym9",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route10",
+"tx": 44,
+"ty": 9,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route11",
+"tx": 1,
+"ty": 9,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 222,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Mind Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 7,
+"item": "",
+"count": 0
+},
+{
+"id": 254,
+"name": "Old Man",
+"kind": "talker",
+"x": 10,
+"y": 17,
+"facing": 2,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"The Mart sells Catch Orbs and Potions. Stronger items appear as you earn badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 255,
+"name": "Townsperson",
+"kind": "talker",
+"x": 28,
+"y": 18,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 256,
+"name": "Youngster",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Dusk Orbs work best in dark forests and caves."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "MISTVALE - Home of brave trainers."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+141,
+241
+],
+"min": 29,
+"max": 32
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51
+],
+"min": 32,
+"max": 37
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59,
+141,
+138
+],
+"min": 37,
+"max": 42
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241,
+127,
+78
+],
+"min": 33,
+"max": 39
+}
+]
+},
+{
+"id": "town10",
+"name": "Drakespire",
+"theme": "mountain",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..............................T",
+"T.F....................F.F....FT",
+"T...............YYYYYYY........T",
+"T..F............YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T....F.........................T",
+"T...........F.....F....F.......T",
+"T...RRRRR.....~~~......RRRRR...T",
+"T...RRRRR...~~~~~~~...FRRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T...........~~~~~~~............T",
+"T..F..........~~~......F.......T",
+"TT....T.......F.F...T......TTT.T",
+"T....................F.........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "gym10",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route11",
+"tx": 44,
+"ty": 11,
+"face": 3
+},
+{
+"x": 31,
+"y": 10,
+"to": "route12",
+"tx": 1,
+"ty": 11,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 223,
+"name": "Guard",
+"kind": "gate",
+"x": 30,
+"y": 10,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Come back after you've beaten this town's Gym and earned the Wyrm Badge."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 8,
+"item": "",
+"count": 0
+},
+{
+"id": 257,
+"name": "Sailor",
+"kind": "talker",
+"x": 26,
+"y": 19,
+"facing": 3,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Dusk Orbs work best in dark forests and caves."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 258,
+"name": "Sailor",
+"kind": "talker",
+"x": 12,
+"y": 16,
+"facing": 3,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Ghost moves can't hit Normal MonCubs, and Normal moves can't hit Ghosts."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 259,
+"name": "Youngster",
+"kind": "talker",
+"x": 18,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"A MonCub with low HP is much easier to catch."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "DRAKESPIRE - Home of brave trainers."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+7,
+49
+],
+"min": 33,
+"max": 36
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57
+],
+"min": 36,
+"max": 41
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141,
+241,
+239
+],
+"min": 41,
+"max": 46
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49,
+239,
+245
+],
+"min": 37,
+"max": 43
+}
+]
+},
+{
+"id": "town11",
+"name": "Summit City",
+"theme": "city",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T......F....F...........F......T",
+"T..................F...........T",
+"T...............YYYYYYY........T",
+"T.........F.....YYYYYYY........T",
+"T..CCXCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..CCCCC.MMMMM..YYYYYYY..RRRRR.T",
+"T..QQHQQ.NNmNN..yyyGyyy..WWDWW.T",
+"T....=.....=.......=.......=...T",
+"T.s..=.....=.......=.......=...T",
+"================================",
+"T................F.......F.....T",
+"T.....................F........T",
+"T...RRRRR....F~~~......RRRRR...T",
+"T...RRRRR...~~~~~~~....RRRRR...T",
+"T...WWDWW..~~~~~~~~~...WWDWW...T",
+"T...........~~~~~~~.......T....T",
+"T....T.F......~~~.F............T",
+"T....T..............T..F.......T",
+"TT............F................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 19,
+"y": 13,
+"to": "league",
+"tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 0,
+"y": 10,
+"to": "route12",
+"tx": 44,
+"ty": 3,
+"face": 3
+}
+],
+"npcs": [
+{
+"id": 224,
+"name": "League Guard",
+"kind": "gate",
+"x": 19,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Only trainers with all 8 Gym badges may enter the MonCub League."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 8,
+"item": "",
+"count": 0
+},
+{
+"id": 260,
+"name": "Townsperson",
+"kind": "talker",
+"x": 23,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Net Orbs work great on Water and Bug MonCubs."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 261,
+"name": "Townsperson",
+"kind": "talker",
+"x": 7,
+"y": 17,
+"facing": 0,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"Swift Orbs are amazing if you throw them on the very first turn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 262,
+"name": "Townsperson",
+"kind": "talker",
+"x": 3,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Water beats Fire, Fire beats Grass, Grass beats Water. Simple!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 2,
+"y": 11,
+"text": "SUMMIT CITY - Where the wind smells of adventure."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+51,
+54
+],
+"min": 39,
+"max": 42
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61
+],
+"min": 42,
+"max": 48
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7
+],
+"min": 48,
+"max": 53
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54
+],
+"min": 43,
+"max": 50
+}
+]
+},
+{
+"id": "route2",
+"name": "Route 2",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.........,,,,,,,TT.....T.....T.......T....T.T",
+"T.......~~~~~~~,,,.....................T..T..T",
+"TT....~~~~~~~~~~~,,...............T..........T",
+"T.T..F~~~~~~===~~,,,,T................TT...F.T",
+"Ts....~~~~~~=~=~~,,,,,.......F...............T",
+"========~~~~=~=,,,,,,,.........,,,,,.........T",
+"T......=....=.=,,,,,,,..T,,,..,,,,,,,........T",
+"T.F....=..T.=.=,,,,,,,,,,,,,,,,,,,,,,,.......T",
+"T......=,,,.=.================================",
+"T......,,,,,=.,,,,,,,,,,,,,,,,,,,,,,........TT",
+"T.TT..,,,,,,,.,,,,,,,,,,,,,,.................T",
+"T.T....,,,,,,,,,,,,,,,,,.....................T",
+"T.T.....,,,,,,,,..,,,..........,,,,,,,....T..T",
+"T.........,,,,,,,.....T.....T.,,,,,,,,,......T",
+"T..........,,,,,.........T...,,,,,,,,,,,.....T",
+"T...........,,,...............,,,,,,,,,......T",
+"T.F.T..T.......................,,,,,,,.......T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 12,
+"to": "route1",
+"tx": 61,
+"ty": 35,
+"face": 3
+},
+{
+"x": 45,
+"y": 9,
+"to": "town1",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 132,
+"name": "Fisher Quinn",
+"kind": "trainer",
+"x": 27,
+"y": 11,
+"facing": 0,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Aww, I lost!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 20,
+"level": 6
+}
+],
+"reward": 180,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 133,
+"name": "Hiker Pia",
+"kind": "trainer",
+"x": 36,
+"y": 7,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Aww, I lost!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 34,
+"level": 7
+}
+],
+"reward": 210,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 134,
+"name": "Bug Fan Sage",
+"kind": "trainer",
+"x": 5,
+"y": 14,
+"facing": 0,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "I need more training...",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 67,
+"level": 8
+}
+],
+"reward": 240,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 135,
+"name": "Black Belt Ruby",
+"kind": "trainer",
+"x": 10,
+"y": 8,
+"facing": 2,
+"sight": 3,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "Wow, you're tough!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 172,
+"level": 6
+}
+],
+"reward": 180,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 136,
+"name": "item",
+"kind": "pickup",
+"x": 25,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 2
+},
+{
+"id": 137,
+"name": "item",
+"kind": "pickup",
+"x": 29,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "catch_orb",
+"count": 2
+},
+{
+"id": 138,
+"name": "item",
+"kind": "pickup",
+"x": 40,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "repel",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 13,
+"text": "ROUTE 2.  West: Route 1   East: Willowmere"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Normal",
+"Bug",
+"Flying",
+"Grass"
+],
+"species": [
+172,
+26,
+166,
+174,
+163,
+75,
+64
+],
+"min": 4,
+"max": 8
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+57,
+59
+],
+"min": 2,
+"max": 4
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241
+],
+"min": 4,
+"max": 8
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51
+],
+"min": 8,
+"max": 13
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59
+],
+"min": 5,
+"max": 10
+}
+]
+},
+{
+"id": "route3",
+"name": "Route 3",
+"theme": "forest",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T......................T...T...TTT...........T",
+"T.....F.,,,TF......~~~~~~~~~.........T.......T",
+"T......,,,,,.T...~~~~~~~~~~~~~.......TT......T",
+"T.....,,,,,,,...~~~~~~SSS~~~~~~,.............T",
+"T......,,,,,.....~~~~~~~~~~~~~,,,............T",
+"T.....,,,,,,,......~~~~~~~~~,,,,.......T.....T",
+"Ts...,,,,,,,,,..T....T...,,,,,...............T",
+"========,,,,,....TT...,,,....T.......,,,,,,,.T",
+"T...T...,,,,.......,,,,,,=====================",
+"T.......T=........,,,,,,,=,,,....T.,,,,,,,,,,T",
+"T........=.,,,...=========,,.......,,,,,,,,,,T",
+"T........=========....,,,.........T..,,,,,,,.T",
+"T........,,,,,,,,.........................T..T",
+"T........,,,,,,,,,...........................T",
+"T..........,,,,,,................F...........T",
+"T............,,,.............................T",
+"T.F.............T........................T...T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 10,
+"to": "town1",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 9,
+"to": "town2",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 139,
+"name": "Bug Fan Cleo",
+"kind": "trainer",
+"x": 12,
+"y": 4,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 289,
+"level": 10
+},
+{
+"id": 198,
+"level": 11
+}
+],
+"reward": 330,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 140,
+"name": "Ace Trainer Yara",
+"kind": "trainer",
+"x": 23,
+"y": 8,
+"facing": 2,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Aww, I lost!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 64,
+"level": 8
+}
+],
+"reward": 240,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 141,
+"name": "Bug Fan Uma",
+"kind": "trainer",
+"x": 28,
+"y": 11,
+"facing": 0,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 206,
+"level": 9
+}
+],
+"reward": 270,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 142,
+"name": "Scientist Iris",
+"kind": "trainer",
+"x": 40,
+"y": 11,
+"facing": 0,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"Hey, you! Let's battle!"
+],
+"defeat": "Good battle!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 198,
+"level": 8
+}
+],
+"reward": 240,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 143,
+"name": "item",
+"kind": "pickup",
+"x": 26,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 2
+},
+{
+"id": 144,
+"name": "item",
+"kind": "pickup",
+"x": 16,
+"y": 9,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 1
+},
+{
+"id": 145,
+"name": "item",
+"kind": "pickup",
+"x": 43,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "potion",
+"count": 2
+},
+{
+"id": 146,
+"name": "item",
+"kind": "pickup",
+"x": 23,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_restore",
+"count": 1,
+"surfOnly": true
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 11,
+"text": "ROUTE 3.  West: Willowmere   East: Meadowbrook"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Bug",
+"Grass",
+"Poison",
+"Fairy"
+],
+"species": [
+127,
+198,
+87,
+138,
+204,
+69,
+299
+],
+"min": 8,
+"max": 12
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+61,
+141
+],
+"min": 5,
+"max": 8
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49
+],
+"min": 8,
+"max": 12
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57,
+196,
+201
+],
+"min": 12,
+"max": 17
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141,
+193,
+87
+],
+"min": 9,
+"max": 14
+}
+]
+},
+{
+"id": "route4",
+"name": "Route 4",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..........T...T...TT........................T",
+"T....,,,.......T.........................T...T",
+"T..,,,,,,,,,,,,....T.....T.....======...T....T",
+"T.,,,,,,,,,,,,,,...............,,,,.=........T",
+"T.,,,,,,,,,,,,,,..............,,,,,,=....T..TT",
+"T.,,,,,,,,,,,,,,.............,,,,,,,=T..T..T.T",
+"T..,,,,,,,,,,,,.T...,,,......,,,,,,,=,.......T",
+"Ts...,,,..........,,,,,,,.,,,.,,,,,,=T.......T",
+"=========================,,,,,,=,,,,=........T",
+"T.........T...T...,,,,,,,,,,,,,=,,,.=.T......T",
+"T..............T....,,,..,,,,,,=,,,,==========",
+"T............T............,,,===,,,,,,,,,....T",
+"T~.~~.~....~~~~..~..~..~~~~~,~~,,~,~~~~~,.~~.T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 9,
+"to": "town2",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 7,
+"to": "town3",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 147,
+"name": "Skier Max",
+"kind": "trainer",
+"x": 34,
+"y": 9,
+"facing": 2,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "I need more training...",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 150,
+"level": 12
+},
+{
+"id": 163,
+"level": 13
+}
+],
+"reward": 390,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 148,
+"name": "Camper Hal",
+"kind": "trainer",
+"x": 12,
+"y": 7,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Good battle!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 147,
+"level": 10
+},
+{
+"id": 26,
+"level": 11
+}
+],
+"reward": 330,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 149,
+"name": "Ace Trainer Dot",
+"kind": "trainer",
+"x": 37,
+"y": 15,
+"facing": 3,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "I need more training...",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 61,
+"level": 11
+},
+{
+"id": 31,
+"level": 12
+}
+],
+"reward": 360,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 150,
+"name": "Scientist Ezra",
+"kind": "trainer",
+"x": 7,
+"y": 11,
+"facing": 0,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Aww, I lost!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 59,
+"level": 10
+},
+{
+"id": 61,
+"level": 11
+}
+],
+"reward": 330,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 151,
+"name": "item",
+"kind": "pickup",
+"x": 19,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_potion",
+"count": 1
+},
+{
+"id": 152,
+"name": "item",
+"kind": "pickup",
+"x": 22,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "net_orb",
+"count": 1
+},
+{
+"id": 153,
+"name": "item",
+"kind": "pickup",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1
+},
+{
+"id": 154,
+"name": "item",
+"kind": "pickup",
+"x": 30,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_restore",
+"count": 1,
+"surfOnly": true
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 10,
+"text": "ROUTE 4.  West: Meadowbrook   East: Coralport"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Water",
+"Flying",
+"Normal",
+"Ground"
+],
+"species": [
+150,
+23,
+34,
+241,
+81,
+294,
+144
+],
+"min": 11,
+"max": 15
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+241,
+7
+],
+"min": 8,
+"max": 11
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54
+],
+"min": 11,
+"max": 15
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61,
+262,
+160
+],
+"min": 15,
+"max": 20
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7,
+294,
+160
+],
+"min": 12,
+"max": 17
+}
+]
+},
+{
+"id": "route5",
+"name": "Route 5",
+"theme": "marsh",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....F......T...........T....T..............T",
+"T.T,,,,,......................T...T....T.....T",
+"T,,,,,,,,,...............===========.........T",
+"T,,,,,,,,,,..............=.........=.,,,.....T",
+"Ts,,,,,,,,,..............=.......T.=,,,,,....T",
+"==========================..T....,,,,,,,,,...T",
+"T,,,,,,,,,...............TT.....,,,=,,,,,....T",
+"T..,,,,,............T...........,,,=,,,,.....T",
+"T....F....T.....,,,,,...........,,,=,,,TT....T",
+"T............T.,,,,,,,...........,,===========",
+"T............T.,,,,,,,..,,,........==........T",
+"TF.........T.,,,,,,,~~~~~~~~~,.....==...F....T",
+"T...........,,,,,,,~~~~~~~~~~~,,,,,==........T",
+"T........T.,,,,,,,~~~~~SSS~~~~~,,,,,.........T",
+"T........T..,,,,,,,~~~~~~~~~~~,,,,,,,........T",
+"T............,,,,,,,~~~~~~~~~,,,,,,,.........T",
+"T...............T......,,,,,,,,,,,,,....T....T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 12,
+"to": "town3",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 8,
+"to": "town4",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 155,
+"name": "Painter Gemma",
+"kind": "trainer",
+"x": 32,
+"y": 13,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 199,
+"level": 16
+},
+{
+"id": 197,
+"level": 17
+}
+],
+"reward": 510,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 156,
+"name": "Black Belt Owen",
+"kind": "trainer",
+"x": 37,
+"y": 5,
+"facing": 3,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 196,
+"level": 13
+},
+{
+"id": 234,
+"level": 14
+}
+],
+"reward": 420,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 157,
+"name": "Swimmer Lily",
+"kind": "trainer",
+"x": 20,
+"y": 14,
+"facing": 0,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 50,
+"level": 16
+},
+{
+"id": 55,
+"level": 17
+}
+],
+"reward": 510,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 158,
+"name": "Biker Jack",
+"kind": "trainer",
+"x": 7,
+"y": 14,
+"facing": 0,
+"sight": 3,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 138,
+"level": 14
+},
+{
+"id": 61,
+"level": 15
+}
+],
+"reward": 450,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 159,
+"name": "item",
+"kind": "pickup",
+"x": 30,
+"y": 9,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_potion",
+"count": 1
+},
+{
+"id": 160,
+"name": "item",
+"kind": "pickup",
+"x": 27,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "dusk_orb",
+"count": 1
+},
+{
+"id": 161,
+"name": "item",
+"kind": "pickup",
+"x": 41,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "power_tonic",
+"count": 1
+},
+{
+"id": 162,
+"name": "item",
+"kind": "pickup",
+"x": 24,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 13,
+"text": "ROUTE 5.  West: Coralport   East: Emberfall"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Poison",
+"Water",
+"Ghost",
+"Bug"
+],
+"species": [
+237,
+141,
+196,
+232,
+230,
+94,
+78
+],
+"min": 14,
+"max": 18
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+49,
+51
+],
+"min": 11,
+"max": 14
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59
+],
+"min": 14,
+"max": 18
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241,
+138,
+78
+],
+"min": 18,
+"max": 23
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51,
+127,
+133
+],
+"min": 15,
+"max": 20
+}
+]
+},
+{
+"id": "route6",
+"name": "Route 6",
+"theme": "volcanic",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....T....r.......,,,...T#.~....T...F.rF....T",
+"T.......T........,,,,,,,#~~~~~~~.....T.......T",
+"TT.T...T..,,,=================================",
+"T...F....,,,,,..,,,,,,,,,~~~~~~~.........T..rT",
+"T.......,,,,,,,..,,,,,,,,,#.~.........T......T",
+"T......==,,,,,,,,,,,,,,,,,,..r.....r.....T...T",
+"T.r..T,,,.,,,,,,,,.,,,,,,,.....T........T..T.T",
+"T....,,,,,.,,,,,,,....,,,T...r.F.............T",
+"Ts.T,,,,,,,,,,,,,,...............r...........T",
+"=====,,,,,..,,,,,............T...............T",
+"T.....,,,..............................T.....T",
+"TT......T,,,,,..,,,,,,,..........r..Tr.......T",
+"TT,,,,,.,,,,,,,,,,,,,,,,.............r....T..T",
+"T,,,,,,,,,,,,,,,,,,,,,,,....TFT..........T...T",
+"T,,,,,,,,,,,,,,,,,,,,,,,.....................T",
+"T,,,,,,,,,,,,,,,,,,,,,,..............F.....F.T",
+"T.,,,,,r,,,,,,,..........r..........F........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 8,
+"to": "town4",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 15,
+"to": "town5",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 163,
+"name": "Biker Zed",
+"kind": "trainer",
+"x": 5,
+"y": 12,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Good battle!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 209,
+"level": 19
+},
+{
+"id": 212,
+"level": 20
+}
+],
+"reward": 600,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 164,
+"name": "Birdkeeper Jude",
+"kind": "trainer",
+"x": 18,
+"y": 13,
+"facing": 1,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "I need more training...",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 43,
+"level": 17
+},
+{
+"id": 45,
+"level": 18
+}
+],
+"reward": 540,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 165,
+"name": "Biker Milo",
+"kind": "trainer",
+"x": 34,
+"y": 17,
+"facing": 0,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"Hey, you! Let's battle!"
+],
+"defeat": "Aww, I lost!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 218,
+"level": 17
+},
+{
+"id": 148,
+"level": 18
+}
+],
+"reward": 540,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 166,
+"name": "Camper Otto",
+"kind": "trainer",
+"x": 40,
+"y": 13,
+"facing": 1,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Aww, I lost!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 148,
+"level": 18
+},
+{
+"id": 209,
+"level": 19
+}
+],
+"reward": 570,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 167,
+"name": "item",
+"kind": "pickup",
+"x": 27,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "revive",
+"count": 1
+},
+{
+"id": 168,
+"name": "item",
+"kind": "pickup",
+"x": 37,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 1
+},
+{
+"id": 169,
+"name": "item",
+"kind": "pickup",
+"x": 43,
+"y": 9,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "guard_tonic",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 9,
+"text": "ROUTE 6.  West: Emberfall   East: Sparkton"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Fire",
+"Rock",
+"Ground",
+"Dark"
+],
+"species": [
+253,
+47,
+262,
+44,
+36,
+169,
+256,
+40
+],
+"min": 18,
+"max": 22
+}
+]
+},
+{
+"id": "route7",
+"name": "Route 7",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....T..T..,,,,,,,........F.T..,,,,,,,......T",
+"T..........,,,,,,,,,..........,,,,,,,,,,,T...T",
+"T..........,,,,,,,,,..........,,,,,,,,,,,....T",
+"T....T...T.,,,,,,,,,...,,,....,,,,,===========",
+"T.T........,,,,,,,,...,,,,,.....,,,=,,,......T",
+"Ts.......,,,,,,,.....,,,,,,,.......=.........T",
+"======================,,,,,.....T..=...T.....T",
+"T...T...,,,,,,,,,......,,,.........=.TT......T",
+"T.......T,,,,,,,........=.......T..=.........T",
+"T......,,,,,,,,,........=..........=,,,......T",
+"T.....,,,,,,,,,.........=T....,,,===,,,,,....T",
+"T......,,,,,,,......T.~~=~~~~,,,,,,,,,,,,....T",
+"T.F...,,,,,,,,,.....~~~~====~~~,,,,,,,,,,....T",
+"T......,,,,,,,...T..~~~~~~~~~~~,,,,,,,,,,...TT",
+"T.......,,,,,T......~~~~~~~~~~~,,.,,,,,,,....T",
+"T................F....~~~~~~~.T...F.,,,......T",
+"T............T.....................T...T.....T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 11,
+"to": "town5",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 14,
+"to": "town6",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 170,
+"name": "Picnicker Nova",
+"kind": "trainer",
+"x": 21,
+"y": 9,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Wow, you're tough!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 14,
+"level": 22
+},
+{
+"id": 82,
+"level": 23
+}
+],
+"reward": 690,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 171,
+"name": "Ranger Finn",
+"kind": "trainer",
+"x": 37,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Wow, you're tough!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 85,
+"level": 24
+},
+{
+"id": 30,
+"level": 25
+}
+],
+"reward": 750,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 172,
+"name": "Birdkeeper Ivy",
+"kind": "trainer",
+"x": 34,
+"y": 14,
+"facing": 2,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 278,
+"level": 23
+},
+{
+"id": 35,
+"level": 24
+}
+],
+"reward": 720,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 173,
+"name": "Mystic Leo",
+"kind": "trainer",
+"x": 13,
+"y": 9,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Aww, I lost!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 164,
+"level": 20
+},
+{
+"id": 170,
+"level": 21
+}
+],
+"reward": 630,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 174,
+"name": "item",
+"kind": "pickup",
+"x": 19,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"id": 175,
+"name": "item",
+"kind": "pickup",
+"x": 2,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "swift_orb",
+"count": 1
+},
+{
+"id": 176,
+"name": "item",
+"kind": "pickup",
+"x": 6,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 12,
+"text": "ROUTE 7.  West: Sparkton   East: Harborlight"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Electric",
+"Normal",
+"Flying",
+"Steel"
+],
+"species": [
+160,
+31,
+89,
+20,
+84,
+91,
+177
+],
+"min": 21,
+"max": 25
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+54,
+57
+],
+"min": 18,
+"max": 21
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141
+],
+"min": 21,
+"max": 25
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49
+],
+"min": 25,
+"max": 30
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57
+],
+"min": 22,
+"max": 27
+}
+]
+},
+{
+"id": "route8",
+"name": "Route 8",
+"theme": "mountain",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.........r...#.....T,,,,,r........rr..T.....T",
+"TT.......###########,,,,,,,..~~~~~~~.........T",
+"T......,,,,,########,,,,,,,~~~~~~~~~~~.......T",
+"T.T.,,,,,,,,,,,#####,,,,,,~~~~~~~~~~~~~.T....T",
+"TsT.,,,,,,,,,,,...F..,,,,,.~~~~~~~~~~~......rT",
+"=========,,,,,,.r.......,,,,,~~~~~~~,........T",
+"T......,=,,,...===============,,,,,,,,.......T",
+"T.......=......=......,,,,,,,,,,,,=,,,,.Tr..TT",
+"T.......=..,,,.=rF....,,,,,,,,,,,,=,,,.T...T.T",
+"Tr.rT...=,,,,,,=,.......,,,,,,,.,,=,,........T",
+"T...T,,,=,,,,,,=,,................=..........T",
+"T...,,,,,,,,,,,=,....T............=....T.....T",
+"T..,,,,,,,======.................T============",
+"TT..,,,,,,,,,,,,....r........................T",
+"T....,,,.,,,,,,,....F........................T",
+"T......F.,,,,,,,.............r..T..r.........T",
+"T...........,..........T..T................r.T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 12,
+"to": "town6",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 5,
+"to": "town7",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 177,
+"name": "Camper Zoe",
+"kind": "trainer",
+"x": 14,
+"y": 3,
+"facing": 1,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "Good battle!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 148,
+"level": 24
+},
+{
+"id": 145,
+"level": 25
+}
+],
+"reward": 750,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 178,
+"name": "Biker Nell",
+"kind": "trainer",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 126,
+"level": 27
+},
+{
+"id": 284,
+"level": 28
+}
+],
+"reward": 840,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 179,
+"name": "Swimmer Kai",
+"kind": "trainer",
+"x": 10,
+"y": 11,
+"facing": 3,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Wow, you're tough!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 151,
+"level": 26
+},
+{
+"id": 212,
+"level": 27
+}
+],
+"reward": 810,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 180,
+"name": "Black Belt Rosa",
+"kind": "trainer",
+"x": 34,
+"y": 3,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Wow, you're tough!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 151,
+"level": 26
+},
+{
+"id": 215,
+"level": 27
+}
+],
+"reward": 810,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 181,
+"name": "item",
+"kind": "pickup",
+"x": 23,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"id": 182,
+"name": "item",
+"kind": "pickup",
+"x": 24,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1
+},
+{
+"id": 183,
+"name": "item",
+"kind": "pickup",
+"x": 39,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_repel",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 13,
+"text": "ROUTE 8.  West: Harborlight   East: Stonereach"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Rock",
+"Ground",
+"Fighting",
+"Steel"
+],
+"species": [
+147,
+280,
+271,
+220,
+208,
+211,
+217,
+222
+],
+"min": 24,
+"max": 29
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+59,
+61
+],
+"min": 21,
+"max": 24
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7
+],
+"min": 24,
+"max": 29
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54,
+250,
+241
+],
+"min": 29,
+"max": 34
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61,
+241,
+245
+],
+"min": 25,
+"max": 31
+}
+]
+},
+{
+"id": "route9",
+"name": "Route 9",
+"theme": "snow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T........................T..T......T.........T",
+"T.........T.T..........,,,.,,,,,...T...T.....T",
+"T......T............,,,,,,,,,,,,,............T",
+"T.....T...........====================.......T",
+"T....T,,,,,,,.....=,,,,,,,,,,,,,,....=.......T",
+"T...F,,,,,,,,,....=,,,,,,,,,,,,,..F,,=,,,,...T",
+"T.T..,,,,,,,,,....=.,,,,,,,,,....,,,,=========",
+"T.T..,,,,,,,,,...,=,,,.,,,,,,,...,,,,,,,,,,,.T",
+"T.....,,,,,,,..,,,,,,,,,,,,,,,...,,,,,,,,,,,.T",
+"T..TF.........,,,,,,,,,,,,,,,,T...T,,,,,,,...T",
+"T.............,,,,,,,,,,,,,,,......,,,,,,,...T",
+"Ts...T.....~~~~~~~~~,,,,,,,,...T....,,,,,....T",
+"========..~~~~~~~~~~~,,,..T.........T,,,.....T",
+"TF.....=.~~~~~SSS~=~~~..........T............T",
+"T..T...============~~.............F...T......T",
+"T..........~~~~~~~~~..........T.............TT",
+"TT..........T...............T...............FT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 5,
+"to": "town7",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 11,
+"to": "town8",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 184,
+"name": "Camper Wren",
+"kind": "trainer",
+"x": 31,
+"y": 12,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 30,
+"level": 30
+},
+{
+"id": 105,
+"level": 31
+}
+],
+"reward": 930,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 185,
+"name": "Camper Remy",
+"kind": "trainer",
+"x": 40,
+"y": 13,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 100,
+"level": 31
+},
+{
+"id": 35,
+"level": 32
+}
+],
+"reward": 960,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 186,
+"name": "Scientist Cal",
+"kind": "trainer",
+"x": 5,
+"y": 3,
+"facing": 2,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "I need more training...",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 35,
+"level": 28
+},
+{
+"id": 17,
+"level": 29
+}
+],
+"reward": 870,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 187,
+"name": "Ace Trainer Eli",
+"kind": "trainer",
+"x": 23,
+"y": 16,
+"facing": 0,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "I need more training...",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 103,
+"level": 29
+},
+{
+"id": 281,
+"level": 30
+}
+],
+"reward": 900,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 188,
+"name": "item",
+"kind": "pickup",
+"x": 28,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "revive",
+"count": 1
+},
+{
+"id": 189,
+"name": "item",
+"kind": "pickup",
+"x": 4,
+"y": 15,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1
+},
+{
+"id": 190,
+"name": "item",
+"kind": "pickup",
+"x": 43,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "speed_tonic",
+"count": 1
+},
+{
+"id": 191,
+"name": "item",
+"kind": "pickup",
+"x": 15,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_revive",
+"count": 1,
+"surfOnly": true
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 6,
+"text": "ROUTE 9.  West: Stonereach   East: Frostpeak"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Ice",
+"Water",
+"Normal",
+"Steel"
+],
+"species": [
+239,
+112,
+109,
+104,
+277,
+183,
+106
+],
+"min": 28,
+"max": 33
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+141,
+241
+],
+"min": 25,
+"max": 28
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+7,
+49,
+51
+],
+"min": 28,
+"max": 33
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+54,
+57,
+59,
+96,
+109
+],
+"min": 33,
+"max": 38
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+61,
+141,
+241,
+239,
+106
+],
+"min": 29,
+"max": 35
+}
+]
+},
+{
+"id": "route10",
+"name": "Route 10",
+"theme": "forest",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT........................T..,,,,,,,......TT.T",
+"T..TT..,,,,,.................~~~~~~~~~.......T",
+"T.....,,,,,,,......T.......~~~~~~~~~~~~~.....T",
+"T....,,,,,,,,,T.....T.....~~~~~~SSS~~~~~~...TT",
+"T.T.T.,,,,,,,.F............~~~~~~~~~~~~~...F.T",
+"T......===================,,,~~~~~~~~~.....T.T",
+"T......=T................=,,,,,,,............T",
+"T.....,,,................=,,,,,,,,.......TT..T",
+"T....,,,,,...............=,,,,,,,,,===========",
+"T...,,,,,,,.F.....T...,,,=,,,,,,,,,,.........T",
+"T...T,,,,,...T......,,,,,=,,,,,,,,,..........T",
+"Ts....,,,.T.........,,,,,=,,,,=,,,,,T.......TT",
+"========...........,,,,,,=,,,,=,,,,,,........T",
+"T...................,,,,,======,,,,,....T..F.T",
+"T...................,,,,,,,....,,,...........T",
+"T...................T.,,,....................T",
+"T............................................T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 5,
+"to": "town8",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 9,
+"to": "town9",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 192,
+"name": "Ranger Nina",
+"kind": "trainer",
+"x": 20,
+"y": 10,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "I need more training...",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 301,
+"level": 33
+},
+{
+"id": 229,
+"level": 34
+},
+{
+"id": 182,
+"level": 35
+}
+],
+"reward": 1050,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 193,
+"name": "Hiker Bea",
+"kind": "trainer",
+"x": 9,
+"y": 5,
+"facing": 3,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "I need more training...",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 229,
+"level": 35
+},
+{
+"id": 267,
+"level": 36
+},
+{
+"id": 233,
+"level": 37
+}
+],
+"reward": 1110,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 194,
+"name": "Fisher Fay",
+"kind": "trainer",
+"x": 40,
+"y": 11,
+"facing": 0,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 189,
+"level": 33
+},
+{
+"id": 301,
+"level": 34
+},
+{
+"id": 293,
+"level": 35
+}
+],
+"reward": 1050,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 195,
+"name": "Mystic Dex",
+"kind": "trainer",
+"x": 28,
+"y": 6,
+"facing": 2,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Aww, I lost!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 258,
+"level": 32
+},
+{
+"id": 231,
+"level": 33
+}
+],
+"reward": 990,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 196,
+"name": "item",
+"kind": "pickup",
+"x": 14,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_potion",
+"count": 1
+},
+{
+"id": 197,
+"name": "item",
+"kind": "pickup",
+"x": 25,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "timer_orb",
+"count": 1
+},
+{
+"id": 198,
+"name": "item",
+"kind": "pickup",
+"x": 16,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1
+},
+{
+"id": 199,
+"name": "item",
+"kind": "pickup",
+"x": 33,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 6,
+"text": "ROUTE 10.  West: Frostpeak   East: Mistvale"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Psychic",
+"Ghost",
+"Dark",
+"Fairy"
+],
+"species": [
+268,
+190,
+234,
+297,
+291,
+224,
+289
+],
+"min": 32,
+"max": 37
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+7,
+49
+],
+"min": 29,
+"max": 32
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57
+],
+"min": 32,
+"max": 37
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141,
+201,
+196
+],
+"min": 37,
+"max": 42
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+241,
+7,
+49,
+87,
+204
+],
+"min": 33,
+"max": 39
+}
+]
+},
+{
+"id": "route11",
+"name": "Route 11",
+"theme": "volcanic",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..........#T...............T................T",
+"T.r...####,,,,,,,.T........T.....F.....r.....T",
+"T....###,,,,,,,,,,,.....T............T.r.....T",
+"T...,,,,,,,,,,,,,,,......F...............T...T",
+"Tr.,,,,,,,,,,,,,,,,......T........r..........T",
+"T..,,,,,,,,,,,,,,..T.......r..,,,,,..........T",
+"T..,,,,,,,=,,,,,.............,,===============",
+"Ts..,,,,,,,,,,,,,............,,=,,,,.T,,,,,..T",
+"===========,,,,,...r.F.r.....,,=,,,,..,,,,,..T",
+"T....T,,,,,,,,,==============,,,,,,..,,,,,,,.T",
+"T......,,,,,,,,,............,,,,,..T..,,,,,..T",
+"T.......,,,,,,,,...........,,,,,,,.r..,,,,,..T",
+"T......T..~.,,,,,.......T...,,,,,.......,....T",
+"T.....~~~~~,,,,,,,...T..T...F,,,.............T",
+"T....~~~~~~,,,,,,,..r...................F....T",
+"T.....~~~~~,,,,,,,T.T...r.rT..r.T.......r....T",
+"T.........~.,,,,,.......................r....T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 9,
+"to": "town9",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 11,
+"to": "town10",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 200,
+"name": "Biker Gus",
+"kind": "trainer",
+"x": 21,
+"y": 10,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Aww, I lost!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 124,
+"level": 38
+},
+{
+"id": 46,
+"level": 39
+},
+{
+"id": 242,
+"level": 40
+}
+],
+"reward": 1200,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 201,
+"name": "Mystic Ava",
+"kind": "trainer",
+"x": 8,
+"y": 7,
+"facing": 1,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"Hey, you! Let's battle!"
+],
+"defeat": "I need more training...",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 46,
+"level": 36
+},
+{
+"id": 43,
+"level": 37
+},
+{
+"id": 252,
+"level": 38
+}
+],
+"reward": 1140,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 202,
+"name": "Scientist Luna",
+"kind": "trainer",
+"x": 32,
+"y": 13,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"I've been training here all day. Battle me!"
+],
+"defeat": "Aww, I lost!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 247,
+"level": 35
+},
+{
+"id": 43,
+"level": 36
+},
+{
+"id": 255,
+"level": 37
+}
+],
+"reward": 1110,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 203,
+"name": "Mystic Kira",
+"kind": "trainer",
+"x": 16,
+"y": 6,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Wow, you're tough!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 249,
+"level": 34
+},
+{
+"id": 270,
+"level": 35
+},
+{
+"id": 252,
+"level": 36
+}
+],
+"reward": 1080,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 204,
+"name": "item",
+"kind": "pickup",
+"x": 23,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_restore",
+"count": 1
+},
+{
+"id": 205,
+"name": "item",
+"kind": "pickup",
+"x": 29,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1
+},
+{
+"id": 206,
+"name": "item",
+"kind": "pickup",
+"x": 33,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_repel",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 10,
+"text": "ROUTE 11.  West: Mistvale   East: Drakespire"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Dragon",
+"Fire",
+"Fighting",
+"Dark"
+],
+"species": [
+119,
+259,
+248,
+125,
+38,
+117,
+130,
+115
+],
+"min": 36,
+"max": 41
+}
+]
+},
+{
+"id": "route12",
+"name": "Route 12",
+"theme": "mountain",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.......T.............r..T.,,,,,,,.Tr........T",
+"T...T.....~~~~~~~..F......,,,,,,,,,.......T..T",
+"T.......~~~~~~~~~~~.......,,,,,,,,,T.........T",
+"T.......~~~~~~~~~~~......=,,,,,,,,,.....T..TrT",
+"T.......~~~~~~~~~~~......,,,,,,,,,...........T",
+"Ts......T,~~~~~~~,,......=,,,,,,.............T",
+"=====================,...==,,,.....r...T....TT",
+"T.....r,,,,,,,,,.r.,=,,,.==..................T",
+"T..r....,,,,,,,...,,=,,,,=,,,................T",
+"T........,,,,,F.T.,,=,,,,,,,,,..F.....r......T",
+"TT................,,=,,,,,,,,,,............r.T",
+"T..................,=,,,,,,,,,.rT......r...F.T",
+"T.............T...,,=,,,,=,,,TT#T....T......TT",
+"T..................,=======,#########.....r..T",
+"T...........T....F...,,,,,====================",
+"T.T.......................###########.....T..T",
+"T...T.r........................#....T....T...T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"y": 11,
+"to": "town10",
+"tx": 30,
+"ty": 10,
+"face": 3
+},
+{
+"x": 45,
+"y": 3,
+"to": "town11",
+"tx": 1,
+"ty": 10,
+"face": 2
+}
+],
+"npcs": [
+{
+"id": 207,
+"name": "Biker Abe",
+"kind": "trainer",
+"x": 23,
+"y": 2,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Good battle!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 242,
+"level": 41
+},
+{
+"id": 270,
+"level": 42
+},
+{
+"id": 261,
+"level": 43
+}
+],
+"reward": 1290,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 208,
+"name": "Biker Theo",
+"kind": "trainer",
+"x": 16,
+"y": 9,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Good battle!",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 252,
+"level": 45
+},
+{
+"id": 242,
+"level": 46
+},
+{
+"id": 189,
+"level": 47
+}
+],
+"reward": 1410,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 209,
+"name": "Swimmer Ben",
+"kind": "trainer",
+"x": 5,
+"y": 9,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! That means a battle!"
+],
+"defeat": "Wow, you're tough!",
+"after": "I'll train harder for our next battle!",
+"team": [
+{
+"id": 184,
+"level": 40
+},
+{
+"id": 118,
+"level": 41
+},
+{
+"id": 126,
+"level": 42
+}
+],
+"reward": 1260,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 210,
+"name": "Fisher Vic",
+"kind": "trainer",
+"x": 27,
+"y": 11,
+"facing": 3,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "Aww, I lost!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 118,
+"level": 46
+},
+{
+"id": 252,
+"level": 47
+},
+{
+"id": 276,
+"level": 48
+}
+],
+"reward": 1440,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 211,
+"name": "Swimmer Mia",
+"kind": "trainer",
+"x": 39,
+"y": 1,
+"facing": 1,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"My MonCubs are itching for a fight!"
+],
+"defeat": "Aww, I lost!",
+"after": "Keep going, you'll be a champion someday.",
+"team": [
+{
+"id": 103,
+"level": 43
+},
+{
+"id": 240,
+"level": 44
+},
+{
+"id": 247,
+"level": 45
+}
+],
+"reward": 1350,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 212,
+"name": "Explorer Tess",
+"kind": "trainer",
+"x": 20,
+"y": 13,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"You look strong. Prove it!"
+],
+"defeat": "I need more training...",
+"after": "There are rare MonCubs in this grass.",
+"team": [
+{
+"id": 244,
+"level": 43
+},
+{
+"id": 267,
+"level": 44
+},
+{
+"id": 240,
+"level": 45
+}
+],
+"reward": 1350,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 213,
+"name": "item",
+"kind": "pickup",
+"x": 37,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_revive",
+"count": 1
+},
+{
+"id": 214,
+"name": "item",
+"kind": "pickup",
+"x": 35,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1
+},
+{
+"id": 215,
+"name": "item",
+"kind": "pickup",
+"x": 23,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_restore",
+"count": 1
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 12,
+"text": "ROUTE 12.  West: Drakespire   East: Summit City"
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Dragon",
+"Steel",
+"Psychic",
+"Fighting",
+"Ice",
+"Dark"
+],
+"species": [
+227,
+187,
+250,
+122,
+180,
+274,
+102,
+243
+],
+"min": 42,
+"max": 48
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+51,
+54
+],
+"min": 39,
+"max": 42
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+57,
+59,
+61
+],
+"min": 42,
+"max": 48
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+141,
+241,
+7,
+245,
+239
+],
+"min": 48,
+"max": 53
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water"
+],
+"species": [
+49,
+51,
+54,
+245,
+239
+],
+"min": 43,
+"max": 50
+}
+]
+},
+{
+"id": "gym1",
+"name": "Willowmere Gym",
+"theme": "gym_grass",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town1",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 106,
+"name": "Gym Trainer Abe",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"You'll have to get past me to reach Willa!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 72,
+"level": 9
+},
+{
+"id": 78,
+"level": 9
+}
+],
+"reward": 360,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 107,
+"name": "Gym Trainer Pia",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Willa!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 6,
+"level": 10
+},
+{
+"id": 64,
+"level": 10
+}
+],
+"reward": 400,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 108,
+"name": "Leader Willa",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#43A047",
+"hair": "#5D4037",
+"lines": [
+"Welcome to the Willowmere Gym! I'm Willa.",
+"My Grass MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Leaf Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 69,
+"level": 12
+},
+{
+"id": 75,
+"level": 14
+}
+],
+"reward": 1680,
+"badge": 0,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym3",
+"name": "Coralport Gym",
+"theme": "gym_water",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town3",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 109,
+"name": "Gym Trainer Abe",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You'll have to get past me to reach Marin!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 59,
+"level": 13
+},
+{
+"id": 49,
+"level": 13
+}
+],
+"reward": 520,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 110,
+"name": "Gym Trainer Theo",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You'll have to get past me to reach Marin!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 57,
+"level": 14
+},
+{
+"id": 54,
+"level": 14
+}
+],
+"reward": 560,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 111,
+"name": "Leader Marin",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#1E88E5",
+"hair": "#0D47A1",
+"lines": [
+"Welcome to the Coralport Gym! I'm Marin.",
+"My Water MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Tide Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 62,
+"level": 16
+},
+{
+"id": 50,
+"level": 17
+},
+{
+"id": 19,
+"level": 18
+}
+],
+"reward": 2160,
+"badge": 1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym4",
+"name": "Emberfall Gym",
+"theme": "gym_fire",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town4",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 112,
+"name": "Gym Trainer Mia",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"You'll have to get past me to reach Pyra!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 43,
+"level": 17
+},
+{
+"id": 39,
+"level": 17
+}
+],
+"reward": 680,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 113,
+"name": "Gym Trainer Gus",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Pyra!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 8,
+"level": 18
+},
+{
+"id": 41,
+"level": 18
+}
+],
+"reward": 720,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 114,
+"name": "Leader Pyra",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E53935",
+"hair": "#FF6F00",
+"lines": [
+"Welcome to the Emberfall Gym! I'm Pyra.",
+"My Fire MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Ember Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 43,
+"level": 20
+},
+{
+"id": 45,
+"level": 21
+},
+{
+"id": 48,
+"level": 22
+}
+],
+"reward": 2640,
+"badge": 2,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym5",
+"name": "Sparkton Gym",
+"theme": "gym_electric",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town5",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 115,
+"name": "Gym Trainer Pia",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Volta!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 88,
+"level": 21
+},
+{
+"id": 82,
+"level": 21
+}
+],
+"reward": 840,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 116,
+"name": "Gym Trainer Lily",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Volta!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 90,
+"level": 22
+},
+{
+"id": 82,
+"level": 22
+}
+],
+"reward": 880,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 117,
+"name": "Leader Volta",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "#FDD835",
+"shirt": "#FBC02D",
+"hair": "#212121",
+"lines": [
+"Welcome to the Sparkton Gym! I'm Volta.",
+"My Electric MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Volt Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 88,
+"level": 24
+},
+{
+"id": 92,
+"level": 25
+},
+{
+"id": 95,
+"level": 27
+}
+],
+"reward": 3240,
+"badge": 3,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym7",
+"name": "Stonereach Gym",
+"theme": "gym_rock",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town7",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 118,
+"name": "Gym Trainer Tess",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"You'll have to get past me to reach Petra!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 148,
+"level": 26
+},
+{
+"id": 156,
+"level": 26
+}
+],
+"reward": 1040,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 119,
+"name": "Gym Trainer Max",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Petra!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 154,
+"level": 27
+},
+{
+"id": 156,
+"level": 27
+}
+],
+"reward": 1080,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 120,
+"name": "Leader Petra",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "#6D4C41",
+"shirt": "#8D6E63",
+"hair": "#3E2723",
+"lines": [
+"Welcome to the Stonereach Gym! I'm Petra.",
+"My Rock and Ground MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Boulder Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 215,
+"level": 29
+},
+{
+"id": 209,
+"level": 30
+},
+{
+"id": 213,
+"level": 32
+}
+],
+"reward": 3840,
+"badge": 4,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym8",
+"name": "Frostpeak Gym",
+"theme": "gym_ice",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town8",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 121,
+"name": "Gym Trainer Milo",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"You'll have to get past me to reach Nix!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 103,
+"level": 31
+},
+{
+"id": 105,
+"level": 31
+}
+],
+"reward": 1240,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 122,
+"name": "Gym Trainer Dot",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#4A148C",
+"shirt": "#7E57C2",
+"hair": "#000000",
+"lines": [
+"You'll have to get past me to reach Nix!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 98,
+"level": 32
+},
+{
+"id": 111,
+"level": 32
+}
+],
+"reward": 1280,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 123,
+"name": "Leader Nix",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#81D4FA",
+"hair": "#ECEFF1",
+"lines": [
+"Welcome to the Frostpeak Gym! I'm Nix.",
+"My Ice MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Frost Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 103,
+"level": 34
+},
+{
+"id": 98,
+"level": 35
+},
+{
+"id": 101,
+"level": 37
+}
+],
+"reward": 4440,
+"badge": 5,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym9",
+"name": "Mistvale Gym",
+"theme": "gym_psychic",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town9",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 124,
+"name": "Gym Trainer Finn",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"You'll have to get past me to reach Sable!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 189,
+"level": 36
+},
+{
+"id": 233,
+"level": 36
+}
+],
+"reward": 1440,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 125,
+"name": "Gym Trainer Abe",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"You'll have to get past me to reach Sable!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 229,
+"level": 37
+},
+{
+"id": 184,
+"level": 37
+}
+],
+"reward": 1480,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 126,
+"name": "Leader Sable",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#AB47BC",
+"hair": "#4A148C",
+"lines": [
+"Welcome to the Mistvale Gym! I'm Sable.",
+"My Psychic and Ghost MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Mind Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 186,
+"level": 39
+},
+{
+"id": 238,
+"level": 40
+},
+{
+"id": 231,
+"level": 42
+}
+],
+"reward": 5040,
+"badge": 6,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "gym10",
+"name": "Drakespire Gym",
+"theme": "gym_dragon",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wookoooooookoow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town10",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 127,
+"name": "Gym Trainer Ava",
+"kind": "trainer",
+"x": 5,
+"y": 5,
+"facing": 2,
+"sight": 3,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"You'll have to get past me to reach Rhydian!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 249,
+"level": 41
+},
+{
+"id": 240,
+"level": 41
+}
+],
+"reward": 1640,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 128,
+"name": "Gym Trainer Hugo",
+"kind": "trainer",
+"x": 9,
+"y": 9,
+"facing": 3,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"You'll have to get past me to reach Rhydian!"
+],
+"defeat": "Go on, the Leader is waiting.",
+"after": "Good luck up there!",
+"team": [
+{
+"id": 252,
+"level": 42
+},
+{
+"id": 242,
+"level": 42
+}
+],
+"reward": 1680,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 129,
+"name": "Leader Rhydian",
+"kind": "leader",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5E35B1",
+"hair": "#B71C1C",
+"lines": [
+"Welcome to the Drakespire Gym! I'm Rhydian.",
+"My Dragon MonCubs are ready. Show me your strength!"
+],
+"defeat": "You've earned the Wyrm Badge!",
+"after": "Keep training. The next Gym will be even tougher!",
+"team": [
+{
+"id": 244,
+"level": 44
+},
+{
+"id": 240,
+"level": 45
+},
+{
+"id": 247,
+"level": 46
+},
+{
+"id": 249,
+"level": 48
+}
+],
+"reward": 5760,
+"badge": 7,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "league",
+"name": "MonCub League Hall",
+"theme": "gym_dragon",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooEoooooow",
+"wwwwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 7,
+"y": 1,
+"to": "town11",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 130,
+"name": "League Ace Corvin",
+"kind": "trainer",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 4,
+"cap": "#212121",
+"shirt": "#424242",
+"hair": "#9E9E9E",
+"lines": [
+"Only the strongest trainers reach the Champion. Prove you belong!"
+],
+"defeat": "You're the real deal.",
+"after": "The Champion awaits.",
+"team": [
+{
+"id": 229,
+"level": 50
+},
+{
+"id": 126,
+"level": 51
+},
+{
+"id": 279,
+"level": 52
+}
+],
+"reward": 3000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 131,
+"name": "Champion Aurora",
+"kind": "champion",
+"x": 7,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFD54F",
+"lines": [
+"So you collected all eight badges and climbed all the way here.",
+"I'm Aurora, the MonCub Champion. Let's make this a battle to remember!"
+],
+"defeat": "Incredible! You are the new MonCub Champion!",
+"after": "Champion, the world of MonCubs is yours to explore. Can you complete the MonDex?",
+"team": [
+{
+"id": 247,
+"level": 53
+},
+{
+"id": 60,
+"level": 53
+},
+{
+"id": 37,
+"level": 54
+},
+{
+"id": 68,
+"level": 54
+},
+{
+"id": 83,
+"level": 55
+},
+{
+"id": 179,
+"level": 56
+}
+],
+"reward": 10000,
+"badge": 8,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+}
+]
+}

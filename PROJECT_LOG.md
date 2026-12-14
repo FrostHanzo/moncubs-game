@@ -1,0 +1,231 @@
+# MonCubs — Project Log
+
+Unity project: `C:\Users\Matth\Pokemon remake` · Unity 6.7 LTS (6000.7.0f1) · Windows
+This file records every change, decision and setup step so nothing falls through the gaps.
+Newest entries go at the top of the **Change log**.
+
+---
+
+## How to play right now
+1. Open the project in Unity and make sure **SampleScene** is open.
+2. Press **Play**. The game builds itself — no setup in the editor needed.
+3. Controls: **WASD / Arrows** move · **Shift** run · **Space** talk / read signs / pick up items · **F** fish (face water) · **Esc** menu & save · **B** Satchel · **P** team · **M** MonDex · **Space / Enter / click** skip text.
+4. Walk through the doors of a **Rest Center** (red roof, white cross) to heal. Walk into a **Mart** (blue roof) to shop. Walk into a **Gym** (purple roof) to challenge it.
+
+## Where things live
+| What | File |
+|---|---|
+| Start-up, world, people, dialogue, saving | `Assets/Game/Scripts/GameManager.cs` |
+| Battles, catching, trainers, evolution | `Assets/Game/Scripts/GameManager.Battle.cs` |
+| All menus and on-screen boxes (title, battle, team, MonDex) | `Assets/Game/Scripts/GameManager.UI.cs` |
+| Types, 18-type chart, MonCub loading, save format | `Assets/Game/Scripts/GameData.cs` |
+| World loading: every map, exits, people, grass zones | `Assets/Game/Scripts/WorldData.cs` |
+| Satchel items, prices, what each Mart sells | `Assets/Game/Scripts/Items.cs` |
+| **All 32 maps** (towns, routes, Gyms, League) with people, exits, signs | `Assets/Game/Resources/maps.json` |
+| All pixel art drawn in code (animated tiles, people, every MonCub) | `Assets/Game/Scripts/SpriteFactory.cs` |
+| **All 312 MonCubs + all moves** (data) | `Assets/Game/Resources/moncubs.json` |
+| Pebble Town region source (used by the generator, not loaded by the game) | `Assets/Game/Resources/world_map.txt`, `npcs.json` |
+| Generators (Python) | `Tools/gen_moncubs.py` (MonCubs), `Tools/gen_world.py` (Pebble region), `Tools/gen_region.py` (all 32 maps → maps.json) |
+| This log | `PROJECT_LOG.md` (project root) |
+
+**Game save file:** `%USERPROFILE%\AppData\LocalLow\DefaultCompany\Pokemon remake\critter_save.json`
+(Delete it to start completely fresh, or use **New Game** on the title screen.)
+
+## Quick edits
+- **Change the world:** edit `world_map.txt`. Legend: `.` grass · `,` meadow grass · `;` forest grass · `:` highland grass · `"` lake reeds ·
+  `T` tree · `P` pine · `~` water · `=` path · `S` sand · `B` bridge · `F` flowers · `H` rest tent · `r` boulder · `#` cliff · `f` fence ·
+  `R` roof · `W` wall · `D` door · `s` sign. Every row must be the same length (64). Bump `MapVersion` in GameManager.cs after big changes.
+- **People/trainers:** edit `npcs.json` (positions count y **up from the bottom** row; facing 0 down, 1 up, 2 right, 3 left).
+- **Which MonCubs live in which grass, and their levels:** `World.Load()` in `WorldData.cs`.
+- **Encounter rate:** `EncounterChance` in `GameManager.cs` (0.12 = 12% per step in tall grass).
+- **Tweak a MonCub:** edit its entry in `moncubs.json` (name, stats, colours, body, parts, moves, evolution level).
+- Re-running the Python generators would overwrite hand edits — edit the JSON directly instead, or change the generator and re-run.
+
+## MonCubs (all original)
+**312 MonCubs**: the original 8 (ids 0–7, keep these ids — saves use them) + their evolutions (12) + 108 new evolution lines
+(6 per type, 2–3 stages each) + 8 legendaries (not in the wild yet).
+- **18 types** with the full matchup chart, including immunities (e.g. Ghost can't hit Normal, Ground can't hit Flying). Many MonCubs have two types.
+- Starters: Cindercub → Cinderfang (Lv 16) → Cindermaw (Lv 34); Driplet → Dripfin → Driptitan; Thornling → Thornback → Thorncrest.
+- Each type has 4 moves (40 / ~55 / ~75 / 95 power). MonCubs learn new moves at levels 1, 7, 12, 20, 28, 40.
+- Art: the original 8 keep their hand-made look; all others are built from a body shape + parts (ears, horns, wings, tails, flames, crystals…)
+  + pattern + eye style, coloured by type. Evolutions get more parts and deeper colours.
+- Names were checked against a hand-made list of real Pokémon names. (Downloading the full official list was blocked by auto mode,
+  so a full check against every name is still a to-do.)
+
+## The region: 12 towns, 11 routes, 8 Gyms, the League
+Travel is a chain going east: Pebble Town → Route 2 → Willowmere → Route 3 → … → Summit City.
+Every town has a **Rest Center** and a **Mart**. A Guard blocks each Gym town's east exit until you beat that Gym.
+
+| # | Town | Look | Gym (Leader – type – badge – levels) |
+|---|---|---|---|
+| 1 | Pebble Town (Route 1 around it: Sunny Meadow, Breezy Lake, Whisperwood, Cragtop) | meadow | — (start; Dr. Hazel's Lab = starter choice; Fishing Rod gift) |
+| 2 | Willowmere | forest | Willa – Grass – Leaf Badge – 12, 14 |
+| 3 | Meadowbrook | meadow | — (Kind Grandpa gives 3 Level Treats) |
+| 4 | Coralport | beach | Marin – Water – Tide Badge – 16–18 (Better Rod; Surfboard after 2 badges) |
+| 5 | Emberfall | volcanic | Pyra – Fire – Ember Badge – 20–22 |
+| 6 | Sparkton | city | Volta – Electric – Volt Badge – 24–27 |
+| 7 | Harborlight | beach | — (Dock Worker: 5 Ultra Orbs; Old Captain: Expert Rod) |
+| 8 | Stonereach | mountain | Petra – Rock/Ground – Boulder Badge – 29–32 |
+| 9 | Frostpeak | snow | Nix – Ice – Frost Badge – 34–37 |
+| 10 | Mistvale | marsh | Sable – Psychic/Ghost – Mind Badge – 39–42 |
+| 11 | Drakespire | mountain | Rhydian – Dragon – Wyrm Badge – 44–48 |
+| 12 | Summit City | city | **MonCub League**: League Ace Corvin (50–52) → **Champion Aurora** (6 MonCubs, 53–56). Needs all 8 badges. |
+
+Routes 2–12: wild levels climb from 4–8 (Route 2) to 42–48 (Route 12), each with its own types and look
+(meadow, forest, beach, marsh, volcanic, snow, mountain). 4 trainers per route (6 on Route 12) + 3 items to pick up.
+Totals: 32 maps, 164 people, 80 trainers. Wild MonCubs at high levels appear already evolved.
+
+## Satchel items (modelled on the classic set up to Gen 5, original names)
+- **Orbs:** Catch (×1), Super (×1.5), Ultra (×2), Prime (never fails – Champion prize), Swift (×4 on turn 1), Dusk (×3 in forest/marsh/volcanic),
+  Net (×3 vs Water/Bug), Nest (better on low levels), Timer (better each turn), Repeat (×3 if already caught), Heal (heals what it catches).
+- **Medicine:** Potion 20, Super Potion 50, Hyper Potion 200, Max Potion full, Full Restore full, Spring Water 50, Fizzy Pop 60, Sunny Lemonade 80, Meadow Milk 100, Revive (half), Max Revive (full).
+- **Battle tonics:** Power (Attack), Guard (Defense), Speed (Speed), Focus (critical hits) – last until you switch or the battle ends.
+- **Other:** Repel / Super Repel / Max Repel Spray (100/200/250 steps), Escape Rope (back to last Rest Center), Level Treat (+1 level, can trigger evolution).
+- **Coins:** start with 3000; trainers pay level × 30, Gym Leaders level × 120; losing all MonCubs drops 10% and sends you to your last Rest Center.
+- **Marts** stock more as you earn badges (Super Orb at 1, Revive at 2, Hyper Potion at 3, Ultra Orb at 4, Max Potion at 5, Full Restore at 7)
+  plus town specials (e.g. Net/Nest Orbs in Coralport, Dusk Orb in Mistvale, every special orb in Summit City). Buy 10 Catch Orbs → free Super Orb.
+
+## Decisions
+- Original creatures, names and art only — no Pokémon characters, names or art (copyright).
+- Everything (world, art, UI) is built in code for now so it can be changed quickly; real art can replace it piece by piece later.
+- Uses Unity's new Input System (the project is set to "Input System Package (New)").
+- The game only starts itself in **SampleScene**, so other scenes you make won't be affected.
+- Building through the project folder + screen control, because the MCP for Unity connection didn't reach Claude's cloud chats (see setup notes).
+
+## Setup notes (2026-12-13)
+- **MCP for Unity** v10.3.0 installed via Package Manager (git URL `https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main`).
+- **Git for Windows** installed (Unity needs it for git-URL packages).
+- **uv** installed with `winget install --id=astral-sh.uv -e`. Path:
+  `C:\Users\Matth\AppData\Local\Microsoft\WinGet\Packages\astral-sh.uv_Microsoft.Winget.Source_8wekyb3d8bbwe\uvx.exe`
+  — set in MCP for Unity → Advanced → UVX Path (Unity couldn't find it on PATH).
+- MCP for Unity transport set to **Stdio**; Claude Desktop shows **Configured**.
+- Claude is the Microsoft Store version, so its real settings file is
+  `%LOCALAPPDATA%\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\claude_desktop_config.json`
+  (the plugin wrote to `%APPDATA%\Claude\` instead). The `unityMCP` entry was added there by hand and the file was fixed so it's valid.
+- Even so, the Claude app reported no local tools, so the direct connection isn't usable from cloud chats yet.
+- A Claude Code helper skill was installed at `C:\Users\Matth\.claude\skills\unity-mcp-skill` by a mis-click. Harmless; only Claude Code uses it.
+
+## Backups
+A Unity `.gitignore` is in the project root. To back up with **GitHub Desktop**:
+File → Add local repository → choose `C:\Users\Matth\Pokemon remake` → "create a repository" if asked → Commit → Publish.
+Commit after each working session so every version can be restored.
+
+---
+
+## Change log
+
+### 2026-12-13 — Menu (Esc), saving, Trainer Card, text box styles
+- **Esc (or Tab)** in the world opens a menu on the right: MonDex, MonCubs, Satchel, Trainer Card, Save, Options, Close. Use the arrows + Space, or click. Closing MonDex/team/Satchel returns to the menu.
+- **Save** shows a summary (player, location, badges, MonDex, play time), then saves on "Yes" (Y). It won't save before you have a MonCub.
+- **Trainer Card**: name, ID No., Coins, MonDex, play time, badges, team.
+- **New Game** now asks for your name (up to 12 letters). Older saves show as "Trainer".
+- **Title screen**: Continue now shows name · place · badges · MonDex · play time.
+- **Options**: battle text speed (Slow/Normal/Fast), text style (Normal/Bold/Large), box color (Midnight/Charcoal/Forest/Plum/Ocean), border (White/Gold/Silver Double/Wood/Thin), with a live preview. These apply to every box in the game and are kept when you Save.
+- New save fields: playerName, trainerId, playSeconds, textSpeed, boxColor, boxBorder, textStyle (old saves fill in defaults).
+- Tested: compiles with 0 errors; Continue info, menu, Options (all choices), Trainer Card and Save all worked. Your save was put back to the default look.
+
+### 2026-12-13 — Dr. Hazel's MonCub Lab (pick your starter there)
+- Pebble Town's top-left house is now **Dr. Hazel's MonCub Lab** (green roof, beaker sign). Walk in through the glass door.
+- Inside (new map `lab`): Dr. Hazel (scientist), a Lab Assistant, bookshelves, blinking lab machines, and a **table with three orbs**
+  (orange/blue/green). Face the table and press Space to choose Cindercub, Driplet or Thornling ("Not yet" closes it).
+- **New games now start outside Your House** in Pebble Town with no MonCub; Dr. Hazel gives you 10 Catch Orbs after you choose
+  (you still start with 5 Potions and 3000 Coins).
+- You can't leave Pebble Town until you have a MonCub — Grandma Rose stops you and sends you to the Lab.
+- Signs added: "DR. HAZEL'S MONCUB LAB" and "YOUR HOUSE". 34 maps total.
+- **Tested in Unity:** 0 errors; New Game → outside Your House → walked into the Lab → table opened the starter choice → "Not yet" →
+  tried to leave town → blocked by Grandma Rose. (I didn't pick a starter, so no save was overwritten.)
+- Fixed afterwards: starter screen heading overlapped the "Not yet" button on narrow screens (button moved to the bottom).
+
+### 2026-12-13 — Routes-only wild MonCubs, fishing, surfing, spread-out NPCs
+- **Pebble Town is now its own town map** (no wild MonCubs). The meadow, lake, Whisperwood Forest and Cragtop Highlands around it are **Route 1**.
+  Town exits: east gate → Route 1 road, south gate → Route 1 forest road. 33 maps total.
+- **Wild MonCubs live only on routes** — in tall grass and in water. Towns never have encounters.
+- **Every catchable MonCub (113) has a home**: each route's grass has its own list of MonCubs (15 grass areas), and every non-lava water has
+  4 lists: surfing + Fishing Rod / Better Rod / Expert Rod (better rods = different, stronger MonCubs). 0 MonCubs left out.
+  The original wild 5 stay on Route 1 (Sparkbeetle, Puffbun, Mossnail in the meadow; Pebblit in the highlands; Ripplefin in the lake).
+- **MonDex** shows where each MonCub is found (e.g. "Found: Route 4 (Better Rod)").
+- **Fishing**: press **F** facing water (uses your best rod). A bobber goes out; 70–80% chance of a bite → battle.
+  Rods: **Fishing Rod** (Old Fisher Ray, Pebble Town), **Better Rod** (Fisher Dale, Coralport), **Expert Rod** (Old Captain, Harborlight).
+- **Surfing**: **Surfboard** from Surf Coach Kai in Coralport (needs 2 badges). With it, just walk into water to ride on a board;
+  8% encounter chance per step on water. You can't surf or fish in lava (volcanic maps).
+- More water on routes: beach routes have an open sea with a **treasure island** (surf to reach it); snow/marsh/forest routes have lakes with islets.
+- **NPCs spread out**: townspeople are placed in different corners of each town, never on roads or next to doors/exits, at least
+  5–6 tiles apart; route trainers at least 8 tiles apart; items at least 5 tiles from people. The generator now checks for crowding.
+- New **Key** pocket in the Satchel (rods, Surfboard); using a rod there starts fishing.
+- Old saves move to Pebble Town once (team, items, badges kept) because the world layout changed (map version 4).
+- **Tested in Unity:** 0 errors; Continue → new Pebble Town; got the Fishing Rod from Old Fisher Ray; walked to Route 1 (banner showed);
+  fished from the lake bridge → bobber → "Something's biting!" → hooked a wild Surfpip; MonDex "Found:" lines show.
+- **Not tested in play:** surfing (needs 2 badges for the Surfboard), Better/Expert Rods, treasure islands.
+
+### 2026-12-13 — New orb look (no more Pokéball look-alikes)
+- Orbs are now glassy spheres with a silver ring (like a tiny planet), coloured by catching power:
+  **Catch = blue, Super = green, Ultra = purple, Prime = gold with sparkles**. Special orbs have their own colour + detail
+  (Swift cyan streaks, Dusk navy stars, Net teal net, Nest leaf, Timer orange clock ticks, Repeat pink ring, Heal pink cross).
+- The thrown orb in battle shows the orb you actually used; orbs show as icons in the Satchel and Mart.
+- Items lying on the ground are now little cloth pouches with a glint (were red/white balls).
+- The Mart roof sign is now a blue gem (was a red/white ball).
+- Tested: compiled with 0 errors; saw the pouch on Route 2, the new orb in a trainer's team counter and in the Satchel.
+
+### 2026-12-13 — Big build: 12 towns, 8 Gyms, League, Satchel, Marts, Coins
+- **Multi-map world**: 32 maps in `maps.json`, exits with a fade, map name banners, per-map looks (meadow, forest, beach, marsh,
+  volcanic with lava, snow with falling snow, mountain, city with paved roads, coloured Gym interiors). Embers drift on volcanic maps.
+- **Rest Center + Mart in every town**; Pebble Town's middle house became its Mart. Rest Center is now a big 5×3 building (was a small tent).
+- **8 Gyms** with Gym trainers + Leaders → badges (shown on the HUD and team screen); Guards block exits until you have the badge.
+- **MonCub League** in Summit City: League Ace + Champion Aurora; beating her makes you Champion (+ Prime Orb).
+- **Satchel** (B, and replaces "Catch" in battle): 11 orbs, medicine, revives, tonics, repels, Escape Rope, Level Treats.
+- **Marts** with badge-based stock, **Coins**, item balls on routes, gift NPCs.
+- Fisher Sam moved off the Breezy Lake bridge (the bridge is now the way to Route 2).
+- Old saves upgrade automatically: Catch Orbs moved into the Satchel, 3000 Coins + 3 Potions added, start in Pebble Town.
+- **Tested in Unity:** compiled with 0 errors; Continue (old save upgraded) → Satchel → Pebble Mart (bought 5 Potions) → ran over the bridge to Route 2
+  (exit worked) → Camper Sage spotted me → used a Potion from the Satchel in battle → switched → won 180 Coins. 0 errors in Console.
+- **Not tested in play yet:** walking into a Gym / beating a Leader / badge gates, other towns' looks, Escape Rope, Repel, Level Treat, evolution, the League.
+
+### 2026-12-13 — MonCubs update: 312 MonCubs, 18 types, bigger animated world, trainers
+- Creatures are now called **MonCubs**; title screen now says MONCUBS.
+- **18 types** with full chart + immunities + dual types; move buttons show "strong!/weak/no effect" hints.
+- **312 MonCubs** loaded from `moncubs.json`; **evolution** by level with a flashing animation.
+- **MonDex** (M): 10 pages, seen/caught tracking, details, evolution info, base stats.
+- **New 64×44 world**: Pebble Town (3 houses, rest tent, fences, signs), Route 1, Breezy Lake with bridge and beach,
+  Whisperwood Forest, Cragtop Highlands. Each kind of grass has its own MonCubs and level range.
+- **Animation**: water waves + shoreline foam, swaying tall grass/reeds/flowers, walk cycle, grass covers your feet and rustles
+  leaves, butterflies, townspeople turn around, battle slide-ins and idle bobbing.
+- **NPCs**: 4 townspeople + 8 trainers. Trainers spot you (!), walk over and battle; can't catch/run in trainer battles;
+  multi-MonCub teams; Catch Orb rewards; beaten trainers are remembered.
+- Save file upgraded automatically (old saves keep their team; position moves to Pebble Town once).
+- **Tested:** compiled with 0 errors; Continue from old save → town; MonDex; walked to Route 1; Camper Leo spotted me, walked over,
+  dialogue → trainer battle → forced switch when a MonCub fainted → lost → returned to the tent healed. 0 errors in Console.
+- Not tested yet in play: evolution animation (needs Lv 16), Orb Keeper refill, signs, far areas.
+
+### 2026-12-13 — First test playthrough (passed)
+- Compiled with 0 errors (only Unity 6.7 "AutoStaticsCleanup" advisory warnings — safe to ignore).
+- Tested: title → New Game → picked Cindercub → walked into tall grass → wild Sparkbeetle (Lv 5) → Ember ×2 → caught it with a Catch Orb → Team 2/6, Orbs 9 → team screen. 0 errors in Console.
+- Fix: widened the type badge in the battle info box so "ELECTRIC" isn't cut off.
+- Note: a test save exists from this run. Choose **New Game** on the title screen to start your own.
+
+### 2026-12-13 — First playable version
+- Added `GameData.cs`, `SpriteFactory.cs`, `GameManager.cs` under `Assets/Game/Scripts/`.
+- Title screen (Continue / New Game with confirm), starter pick (Cindercub, Driplet, Thornling).
+- 30×20 overworld: trees, pond, paths, flowers, 4 tall-grass areas, rest tent that heals.
+- Grid movement with running, camera follow.
+- Wild encounters in tall grass (12% per step).
+- Turn-based battles: Fight (type effectiveness, same-type bonus, critical hits, misses), Catch (10 Catch Orbs to start; easier at low HP), Team (switch), Run.
+- XP and level-ups; new moves learned at set levels.
+- Team of up to 6; extras go to the Storage Box. Team screen (P) with "Make leader".
+- If the whole team faints you return to the rest tent healed.
+- Auto-save after battles, healing, every 20 steps, and on quit.
+- Added `PROJECT_LOG.md` and `.gitignore`.
+
+## Ideas / next up
+- [x] ~~12 towns and 8 Gyms~~ (done — see above)
+- [ ] **Status conditions** (poison, burn, paralysis, sleep, freeze) + their cure items (Antidote, Burn Heal, Awakening, etc.)
+- [ ] Selling items at Marts; held items; PP for moves
+- [ ] A Storage Box screen to swap MonCubs between the team and the box
+- [ ] Play-test the whole journey and tune levels/difficulty
+- [ ] Full name check of all MonCubs against the official Pokémon name list
+- [ ] Legendaries: special places/events to find them
+- [ ] NPCs and a rival battle
+- [ ] Shop to buy more Catch Orbs
+- [ ] Sound effects and music
+- [ ] Evolution
+- [ ] Real pixel art to replace the code-drawn art
+- [ ] Pick a final game name

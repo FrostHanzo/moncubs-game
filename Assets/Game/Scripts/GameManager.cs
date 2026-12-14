@@ -1,0 +1,915 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using Random = UnityEngine.Random;
+
+namespace MonsterGame
+{
+    // ---------------------------------------------------------------
+    // MonCubs game loop. Split into files:
+    //   GameManager.cs         - start-up, maps, travel, people, dialogue, saving
+    //   GameManager.Battle.cs  - wild/trainer/Gym battles, catching, items in battle, evolving
+    //   GameManager.UI.cs      - every on-screen menu (title, HUD, battle, team, MonDex, Satchel, Mart)
+    // It builds itself when you press Play in SampleScene.
+    // ---------------------------------------------------------------
+    public partial class GameManager : MonoBehaviour
+    {
+        // ======================= Boot =======================
+        static bool booted;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics() { booted = false; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        static void Boot()
+        {
+            if (booted) return;
+            if (SceneManager.GetActiveScene().name != "SampleScene") return;
+            booted = true;
+            new GameObject("MonCubsGame").AddComponent<GameManager>();
+        }
+
+        const float EncounterChance = 0.12f;   // per step in tall grass
+
+        enum Mode { Title, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu }
+
+        Mode mode = Mode.Title;
+        SaveData save;
+        string savePath;
+        bool hasSave, confirmNew;
+        string continueInfo = "";      // shown under Continue on the title screen
+        string nameInput = "";
+
+        Camera cam;
+        SpriteRenderer mapSr;
+        Sprite[] mapFrames;
+        Texture2D[] mapTextures;
+        float mapAnimT;
+        int mapFrame;
+        float fade;                   // 0 clear .. 1 black (map changes)
+
+        // player
+        Transform player;
+        SpriteRenderer playerSr, grassOverSr;
+        Sprite[] playerSprites;       // [facing(0 down,1 up,2 side) * 3 + frame]
+        Sprite[] grassOverSprites;
+        Vector2Int pos, prevPos;
+        bool moving;
+        Vector3 moveFrom, moveTo;
+        float moveT;
+        int facing, steps;
+
+        // people on the current map
+        class NpcRt
+        {
+            public NpcData D;
+            public Transform T;
+            public SpriteRenderer Sr;
+            public Sprite[] Sprites;
+            public Vector2Int Pos;
+            public int Facing;
+            public float IdleT;
+        }
+        readonly List<NpcRt> npcs = new List<NpcRt>();
+        SpriteRenderer exclaimSr, boardSr, bobberSr;
+        Sprite itemBallSprite;
+
+        // ambient effects
+        class Particle { public SpriteRenderer Sr; public Vector3 V; public float Life, MaxLife; }
+        readonly List<Particle> particles = new List<Particle>();
+        Sprite[] leafSprites;
+        Sprite snowSprite, emberSprite;
+        class Fly { public Transform T; public SpriteRenderer Sr; public Sprite[] Frames; public float Seed; public Vector3 Home; public int Kind; }
+        readonly List<Fly> flies = new List<Fly>();
+
+        // dialogue
+        readonly Queue<string> dialog = new Queue<string>();
+        string dialogSpeaker = "", dialogLine = "";
+        Action dialogDone;
+
+        string toast;
+        float toastUntil;
+        string banner;
+        float bannerUntil;
+
+        Texture2D white, orbTex;
+        readonly Dictionary<int, Texture2D> frontTex = new Dictionary<int, Texture2D>();
+        readonly Dictionary<int, Texture2D> backTex = new Dictionary<int, Texture2D>();
+
+        readonly Dictionary<string, Texture2D> orbTexById = new Dictionary<string, Texture2D>();
+
+        public Texture2D OrbTex(string itemId)
+        {
+            Texture2D t;
+            if (orbTexById.TryGetValue(itemId ?? "", out t)) return t;
+            var it = Items.Get(itemId);
+            t = it != null && it.Kind == ItemKind.Orb ? SpriteFactory.Orb(Dex.Hex(it.Main), Dex.Hex(it.Light), it.Style) : orbTex;
+            orbTexById[itemId ?? ""] = t;
+            return t;
+        }
+
+        public Texture2D Front(int id)
+        {
+            Texture2D t;
+            if (!frontTex.TryGetValue(id, out t)) { t = SpriteFactory.Creature(Dex.Species[id], false); frontTex[id] = t; }
+            return t;
+        }
+
+        public Texture2D Back(int id)
+        {
+            Texture2D t;
+            if (!backTex.TryGetValue(id, out t)) { t = SpriteFactory.Creature(Dex.Species[id], true); backTex[id] = t; }
+            return t;
+        }
+
+        int BadgeCount { get { return save == null ? 0 : save.badges.Count; } }
+
+        // ======================= Setup =======================
+        void Start()
+        {
+            savePath = Path.Combine(Application.persistentDataPath, "critter_save.json");
+            hasSave = File.Exists(savePath);
+            World.Load();
+            ReadContinueInfo();
+
+            white = SpriteFactory.Solid(Color.white);
+            orbTex = SpriteFactory.Orb();
+            itemBallSprite = SpriteFactory.ToSprite(SpriteFactory.ItemBall(), new Vector2(0.5f, 0.5f));
+            snowSprite = SpriteFactory.ToSprite(SpriteFactory.Dot(Color.white, 2), new Vector2(0.5f, 0.5f));
+            emberSprite = SpriteFactory.ToSprite(SpriteFactory.Dot(new Color(1f, 0.55f, 0.15f), 2), new Vector2(0.5f, 0.5f));
+
+            var mapGo = new GameObject("Map");
+            mapSr = mapGo.AddComponent<SpriteRenderer>();
+            mapSr.sortingOrder = -10;
+
+            playerSprites = new Sprite[9];
+            for (int f = 0; f < 3; f++)
+                for (int fr = 0; fr < 3; fr++)
+                    playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(
+                        SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 0.5f));
+            var pGo = new GameObject("Player");
+            playerSr = pGo.AddComponent<SpriteRenderer>();
+            playerSr.sortingOrder = 10;
+            player = pGo.transform;
+            pGo.SetActive(false);
+
+            grassOverSprites = new Sprite[4];
+            string[] blades = { "#2C6B20", "#1E4420", "#5D6E26", "#2F6B3A" };
+            for (int i = 0; i < 4; i++) grassOverSprites[i] = SpriteFactory.ToSprite(GrassOver(Dex.Hex(blades[i])), new Vector2(0.5f, 0f));
+            var gGo = new GameObject("GrassOver");
+            grassOverSr = gGo.AddComponent<SpriteRenderer>();
+            grassOverSr.sortingOrder = 11;
+            gGo.transform.SetParent(player, false);
+            gGo.transform.localPosition = new Vector3(0, -0.5f, 0);
+            gGo.SetActive(false);
+
+            leafSprites = new[]
+            {
+                SpriteFactory.ToSprite(SpriteFactory.Leaf(Dex.Hex("#7CCF55")), new Vector2(0.5f, 0.5f)),
+                SpriteFactory.ToSprite(SpriteFactory.Leaf(Dex.Hex("#3F8A2E")), new Vector2(0.5f, 0.5f)),
+            };
+
+            var bGo = new GameObject("Surfboard");
+            boardSr = bGo.AddComponent<SpriteRenderer>();
+            boardSr.sprite = SpriteFactory.ToSprite(SpriteFactory.Surfboard(), new Vector2(0.5f, 0.5f));
+            boardSr.sortingOrder = 9;
+            bGo.transform.SetParent(player, false);
+            bGo.transform.localPosition = new Vector3(0, -0.2f, 0);
+            bGo.SetActive(false);
+
+            var boGo = new GameObject("Bobber");
+            bobberSr = boGo.AddComponent<SpriteRenderer>();
+            bobberSr.sprite = SpriteFactory.ToSprite(SpriteFactory.Bobber(), new Vector2(0.5f, 0.5f));
+            bobberSr.sortingOrder = 12;
+            boGo.SetActive(false);
+
+            var exGo = new GameObject("Exclaim");
+            exclaimSr = exGo.AddComponent<SpriteRenderer>();
+            exclaimSr.sprite = SpriteFactory.ToSprite(SpriteFactory.Exclaim(), new Vector2(0.5f, 0f));
+            exclaimSr.sortingOrder = 30;
+            exGo.SetActive(false);
+
+            cam = Camera.main;
+            if (cam == null)
+            {
+                var cGo = new GameObject("Main Camera");
+                cam = cGo.AddComponent<Camera>();
+                cGo.tag = "MainCamera";
+            }
+            cam.orthographic = true;
+            cam.orthographicSize = 5.5f;
+            cam.backgroundColor = Color.black;
+
+            // show Pebble Town behind the title screen
+            BuildMapVisuals(World.StartMap);
+            cam.transform.position = new Vector3(World.StartX, World.StartY, -10f);
+        }
+
+        static Texture2D GrassOver(Color c)
+        {
+            var t = new Texture2D(16, 7, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+            var px = new Color32[16 * 7];
+            for (int x = 0; x < 16; x += 2)
+                for (int y = 0; y < 5 + (x / 2) % 3; y++)
+                    if (y < 7) px[y * 16 + x] = c;
+            t.SetPixels32(px);
+            t.Apply();
+            return t;
+        }
+
+        // ======================= Maps =======================
+        void BuildMapVisuals(string mapId)
+        {
+            World.Cur = World.Maps[mapId];
+            if (mapTextures != null) foreach (var t in mapTextures) Destroy(t);
+            mapTextures = new Texture2D[SpriteFactory.MapFrames];
+            mapFrames = new Sprite[SpriteFactory.MapFrames];
+            for (int f = 0; f < mapFrames.Length; f++)
+            {
+                mapTextures[f] = SpriteFactory.BuildMap(World.Rows, f, World.Cur.theme);
+                mapFrames[f] = SpriteFactory.ToSprite(mapTextures[f], Vector2.zero);
+            }
+            mapFrame = 0;
+            mapSr.sprite = mapFrames[0];
+            SpawnNpcs();
+            SpawnAmbient();
+        }
+
+        void LoadMap(string mapId, Vector2Int at, int face)
+        {
+            BuildMapVisuals(mapId);
+            save.mapId = mapId;
+            pos = at;
+            if (!CanStand(pos)) pos = FindNearbyFree(pos);
+            facing = face;
+            moving = false;
+            player.position = TileCenter(pos);
+            SetPlayerSprite(0);
+            save.surfing = World.TileAt(pos.x, pos.y) == '~' && CanSurf();
+            UpdateBoard();
+            UpdateGrassOver();
+            FollowCamera();
+            banner = World.Cur.name;
+            bannerUntil = Time.time + 2.2f;
+        }
+
+        Vector2Int FindNearbyFree(Vector2Int p)
+        {
+            for (int r = 1; r < 6; r++)
+                for (int dx = -r; dx <= r; dx++)
+                    for (int dy = -r; dy <= r; dy++)
+                    {
+                        var q = new Vector2Int(p.x + dx, p.y + dy);
+                        if (CanStand(q)) return q;
+                    }
+            return new Vector2Int(World.StartX, World.StartY);
+        }
+
+        IEnumerator Travel(string mapId, Vector2Int at, int face)
+        {
+            mode = Mode.Cutscene;
+            while (fade < 1f) { fade = Mathf.MoveTowards(fade, 1f, Time.deltaTime * 5f); yield return null; }
+            LoadMap(mapId, at, face);
+            Save();
+            while (fade > 0f) { fade = Mathf.MoveTowards(fade, 0f, Time.deltaTime * 5f); yield return null; }
+            mode = Mode.World;
+        }
+
+        bool NpcActive(NpcData d)
+        {
+            if (save == null) return true;
+            if (d.kind == "pickup" && save.defeated.Contains(d.id)) return false;
+            if (d.kind == "gate" && BadgeCount >= d.needBadges) return false;
+            return true;
+        }
+
+        void SpawnNpcs()
+        {
+            foreach (var n in npcs) Destroy(n.T.gameObject);
+            npcs.Clear();
+            foreach (var d in World.Npcs)
+            {
+                if (!NpcActive(d)) continue;
+                var rt = new NpcRt { D = d, Pos = new Vector2Int(d.x, d.y), Facing = d.facing, IdleT = Random.Range(2f, 6f) };
+                var go = new GameObject("NPC " + d.name);
+                rt.Sr = go.AddComponent<SpriteRenderer>();
+                rt.Sr.sortingOrder = 9;
+                rt.T = go.transform;
+                rt.T.position = TileCenter(rt.Pos);
+                if (d.kind == "pickup")
+                {
+                    rt.Sr.sprite = itemBallSprite;
+                    rt.Sprites = null;
+                }
+                else
+                {
+                    bool hasCap = !string.IsNullOrEmpty(d.cap);
+                    Color cap = hasCap ? Dex.Hex(d.cap) : Color.white;
+                    rt.Sprites = new Sprite[9];
+                    for (int f = 0; f < 3; f++)
+                        for (int fr = 0; fr < 3; fr++)
+                            rt.Sprites[f * 3 + fr] = SpriteFactory.ToSprite(
+                                SpriteFactory.Person(f, fr, cap, Dex.Hex(d.shirt), Dex.Hex(d.hair), hasCap), new Vector2(0.5f, 0.5f));
+                    SetNpcSprite(rt, 0);
+                }
+                go.SetActive(player != null && player.gameObject.activeSelf);
+                npcs.Add(rt);
+            }
+        }
+
+        void SetNpcSprite(NpcRt n, int frame)
+        {
+            if (n.Sprites == null) return;
+            int f = n.Facing == 3 ? 2 : n.Facing;
+            n.Sr.sprite = n.Sprites[f * 3 + frame];
+            n.Sr.flipX = n.Facing == 3;
+        }
+
+        void SpawnAmbient()
+        {
+            foreach (var f in flies) Destroy(f.T.gameObject);
+            flies.Clear();
+            var th = World.Cur.theme;
+            if (World.Cur.kind != "outdoor") return;
+            int kind = th == "snow" ? 1 : th == "volcanic" ? 2 : (th == "beach" || th == "city") ? -1 : 0;
+            if (kind < 0) return;
+            string[] cols = { "#FFFFFF", "#FFEB3B", "#F48FB1", "#81D4FA", "#FFB74D" };
+            int count = kind == 0 ? 10 : 40;
+            for (int i = 0; i < count; i++)
+            {
+                var home = new Vector2Int(Random.Range(1, World.W - 1), Random.Range(1, World.H - 1));
+                var fl = new Fly { Seed = Random.Range(0f, 100f), Home = TileCenter(home), Kind = kind };
+                if (kind == 0)
+                {
+                    var c = Dex.Hex(cols[i % cols.Length]);
+                    fl.Frames = new[]
+                    {
+                        SpriteFactory.ToSprite(SpriteFactory.Butterfly(c, 0), new Vector2(0.5f, 0.5f)),
+                        SpriteFactory.ToSprite(SpriteFactory.Butterfly(c, 1), new Vector2(0.5f, 0.5f)),
+                    };
+                }
+                else fl.Frames = new[] { kind == 1 ? snowSprite : emberSprite };
+                var go = new GameObject(kind == 0 ? "Butterfly" : kind == 1 ? "Snowflake" : "Ember");
+                fl.Sr = go.AddComponent<SpriteRenderer>();
+                fl.Sr.sortingOrder = 20;
+                fl.Sr.sprite = fl.Frames[0];
+                fl.T = go.transform;
+                fl.T.position = fl.Home;
+                flies.Add(fl);
+            }
+        }
+
+        // ======================= Update =======================
+        void Update()
+        {
+            var kb = Keyboard.current;
+
+            mapAnimT += Time.deltaTime;
+            if (mapFrames != null && mapAnimT > 0.4f) { mapAnimT = 0; mapFrame = (mapFrame + 1) % mapFrames.Length; mapSr.sprite = mapFrames[mapFrame]; }
+
+            if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
+
+            switch (mode)
+            {
+                case Mode.World: UpdateWorld(kb); break;
+                case Mode.Dialog: if (AdvancePressed()) NextDialog(); break;
+                case Mode.Party:
+                    if (kb != null && (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseSub();
+                    break;
+                case Mode.Dex: UpdateDex(kb); break;
+                case Mode.Bag: if (kb != null && (kb.bKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseBag(); break;
+                case Mode.Menu: UpdateMenu(kb); break;
+                case Mode.Shop: if (kb != null && kb.escapeKey.wasPressedThisFrame) mode = Mode.World; break;
+                case Mode.Battle: UpdateBattle(); break;
+            }
+
+            if (mode != Mode.Battle) UpdateNpcIdle();
+            UpdateParticles();
+            UpdateAmbient();
+            FollowCamera();
+        }
+
+        void UpdateWorld(Keyboard kb)
+        {
+            if (kb == null) return;
+
+            if (moving)
+            {
+                float speed = kb.leftShiftKey.isPressed ? 9f : 5f;
+                moveT += Time.deltaTime * speed;
+                player.position = Vector3.Lerp(moveFrom, moveTo, Mathf.Min(moveT, 1f));
+                SetPlayerSprite(moveT < 0.5f ? (steps % 2 == 0 ? 1 : 2) : 0);
+                if (moveT >= 1f) { moving = false; SetPlayerSprite(0); OnArrive(); }
+                return;
+            }
+
+            if (kb.escapeKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame) { OpenMenu(); return; }
+            if (kb.pKey.wasPressedThisFrame) { fromMenu = false; mode = Mode.Party; return; }
+            if (kb.mKey.wasPressedThisFrame) { fromMenu = false; OpenDex(); return; }
+            if (kb.bKey.wasPressedThisFrame) { fromMenu = false; OpenBag(false); return; }
+            if (kb.fKey.wasPressedThisFrame) { TryFish(null); return; }
+            if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) { Interact(); return; }
+
+            Vector2Int dir = Vector2Int.zero;
+            if (kb.upArrowKey.isPressed || kb.wKey.isPressed) dir = Vector2Int.up;
+            else if (kb.downArrowKey.isPressed || kb.sKey.isPressed) dir = Vector2Int.down;
+            else if (kb.leftArrowKey.isPressed || kb.aKey.isPressed) dir = Vector2Int.left;
+            else if (kb.rightArrowKey.isPressed || kb.dKey.isPressed) dir = Vector2Int.right;
+            if (dir == Vector2Int.zero) return;
+
+            facing = DirToFacing(dir);
+            SetPlayerSprite(0);
+            var target = pos + dir;
+            if (!CanStand(target)) return;
+            bool water = World.TileAt(target.x, target.y) == '~';
+            if (water != save.surfing)
+            {
+                save.surfing = water;
+                if (water) Toast("You hopped on your Surfboard!", 2f);
+                UpdateBoard();
+            }
+            moveFrom = TileCenter(pos);
+            moveTo = TileCenter(target);
+            prevPos = pos;
+            pos = target;
+            moveT = 0f;
+            moving = true;
+            steps++;
+            UpdateGrassOver();
+        }
+
+        bool CanSurf() { return save != null && save.Count("surfboard") > 0 && !World.IsLava; }
+
+        void UpdateBoard()
+        {
+            bool on = save != null && save.surfing;
+            boardSr.gameObject.SetActive(on);
+            if (on) grassOverSr.gameObject.SetActive(false);
+        }
+
+        // ======================= Fishing =======================
+        static string RodMethod(string rod)
+        {
+            return rod == "expert_rod" ? "rod3" : rod == "better_rod" ? "rod2" : "rod1";
+        }
+
+        void TryFish(string rod)
+        {
+            if (rod == null)
+            {
+                if (save.Count("expert_rod") > 0) rod = "expert_rod";
+                else if (save.Count("better_rod") > 0) rod = "better_rod";
+                else if (save.Count("fishing_rod") > 0) rod = "fishing_rod";
+            }
+            if (rod == null) { Toast("You don't have a fishing rod yet. Old Fisher Ray in Pebble Town might help!"); return; }
+            var front = pos + FacingToDir(facing);
+            if (World.TileAt(front.x, front.y) != '~') { Toast("Face some water, then press F to fish."); return; }
+            if (World.IsLava) { Toast("That's lava! Nothing could live in there."); return; }
+            StartCoroutine(Fish(RodMethod(rod), front));
+        }
+
+        IEnumerator Fish(string method, Vector2Int at)
+        {
+            mode = Mode.Cutscene;
+            bobberSr.gameObject.SetActive(true);
+            var basePos = TileCenter(at);
+            float wait = Random.Range(1.2f, 2.6f), t = 0f;
+            while (t < wait)
+            {
+                t += Time.deltaTime;
+                bobberSr.transform.position = basePos + new Vector3(0, Mathf.Sin(t * 3f) * 0.05f, 0);
+                yield return null;
+            }
+            Zone z;
+            bool bite = World.Cur.WaterZones.TryGetValue(method, out z) && Random.value < (method == "rod3" ? 0.8f : 0.7f);
+            if (bite)
+            {
+                for (float j = 0; j < 0.5f; j += Time.deltaTime)
+                {
+                    bobberSr.transform.position = basePos + new Vector3(0, -0.15f + Mathf.Sin(j * 40f) * 0.08f, 0);
+                    yield return null;
+                }
+            }
+            bobberSr.gameObject.SetActive(false);
+            mode = Mode.World;
+            if (bite) ShowDialog("", new[] { "Oh! Something's biting!" }, () => { if (!TryWaterBattle(method)) Toast("It got away..."); });
+            else ShowDialog("", new[] { "Not even a nibble..." }, null);
+        }
+
+        static int DirToFacing(Vector2Int d)
+        {
+            return d == Vector2Int.down ? 0 : d == Vector2Int.up ? 1 : d == Vector2Int.right ? 2 : 3;
+        }
+
+        static Vector2Int FacingToDir(int f)
+        {
+            return f == 0 ? Vector2Int.down : f == 1 ? Vector2Int.up : f == 2 ? Vector2Int.right : Vector2Int.left;
+        }
+
+        bool CanStand(Vector2Int p)
+        {
+            char c = World.TileAt(p.x, p.y);
+            if (!World.Walkable(c) && !(c == '~' && CanSurf())) return false;
+            foreach (var n in npcs) if (n.Pos == p) return false;
+            return true;
+        }
+
+        void SetPlayerSprite(int frame)
+        {
+            int f = facing == 3 ? 2 : facing;
+            playerSr.sprite = playerSprites[f * 3 + frame];
+            playerSr.flipX = facing == 3;
+        }
+
+        void UpdateGrassOver()
+        {
+            char c = World.TileAt(pos.x, pos.y);
+            bool tall = SpriteFactory.IsTallGrass(c);
+            grassOverSr.gameObject.SetActive(tall);
+            if (tall) grassOverSr.sprite = grassOverSprites[c == ',' ? 0 : c == ';' ? 1 : c == ':' ? 2 : 3];
+        }
+
+        void OnArrive()
+        {
+            char c = World.TileAt(pos.x, pos.y);
+            if (SpriteFactory.IsTallGrass(c)) Rustle(TileCenter(pos));
+
+            if (save.repelSteps > 0)
+            {
+                save.repelSteps--;
+                if (save.repelSteps == 0) Toast("The Repel Spray wore off.");
+            }
+
+            var warp = World.WarpAt(pos.x, pos.y);
+            if (warp != null && save.party.Count == 0 && warp.to.StartsWith("route"))
+            {
+                pos = prevPos;
+                player.position = TileCenter(pos);
+                facing = DirToFacing(-FacingToDir(facing));   // turn back around
+                SetPlayerSprite(0);
+                ShowDialog("Grandma Rose", new[] { "Wait, dear! It's dangerous to go out without a MonCub!",
+                    "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town." }, null);
+                return;
+            }
+            if (warp != null) { StartCoroutine(Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); return; }
+
+            if (c == 'H')
+            {
+                foreach (var p in save.party) p.Heal();
+                save.healMap = World.Cur.id; save.healX = pos.x; save.healY = pos.y;
+                Toast("Welcome to the Rest Center! Your team is fully healed.");
+                Save();
+                return;
+            }
+            if (c == 'm') { OpenShop(); return; }
+            if (CheckTrainerSight()) return;
+            if (SpriteFactory.IsTallGrass(c) && Random.value < EncounterChance && TryWildBattle(c)) return;
+            if (save.surfing && c == '~' && Random.value < 0.08f && TryWaterBattle("surf")) return;
+            if (steps % 20 == 0) Save();
+        }
+
+        void Interact()
+        {
+            var front = pos + FacingToDir(facing);
+            foreach (var n in npcs)
+            {
+                if (n.Pos != front) continue;
+                if (n.Sprites != null) { n.Facing = DirToFacing(pos - n.Pos); SetNpcSprite(n, 0); }
+                TalkTo(n);
+                return;
+            }
+            if (World.TileAt(front.x, front.y) == 'q') { OpenStarterChoice(); return; }
+            var sign = World.SignAt(front.x, front.y);
+            if (sign != null) ShowDialog("", new[] { sign.text }, null);
+        }
+
+        void TalkTo(NpcRt n)
+        {
+            var d = n.D;
+            switch (d.kind)
+            {
+                case "trainer":
+                case "leader":
+                case "champion":
+                    if (save.defeated.Contains(d.id)) ShowDialog(d.name, new[] { d.after }, null);
+                    else ShowDialog(d.name, d.lines, () => StartTrainerBattle(n));
+                    break;
+                case "gift":
+                    if (save.defeated.Contains(d.id)) ShowDialog(d.name, new[] { d.after }, null);
+                    else if (BadgeCount < d.needBadges)
+                        ShowDialog(d.name, new[] { "I've got something special for you, but you're not ready yet.",
+                            "Come back once you've earned " + d.needBadges + " Gym badges!" }, null);
+                    else
+                    {
+                        save.defeated.Add(d.id);
+                        save.AddItem(d.item, d.count);
+                        var lines = new List<string>(d.lines) { "You received " + d.count + " " + ItemName(d.item) + "!" };
+                        Save();
+                        ShowDialog(d.name, lines.ToArray(), null);
+                    }
+                    break;
+                case "pickup":
+                    save.defeated.Add(d.id);
+                    save.AddItem(d.item, d.count);
+                    npcs.Remove(n);
+                    Destroy(n.T.gameObject);
+                    Save();
+                    ShowDialog("", new[] { "You found " + (d.count > 1 ? d.count + " " : "a ") + ItemName(d.item) + "!" }, null);
+                    break;
+                case "scientist":
+                    if (save.party.Count == 0) ShowDialog(d.name, d.lines, null);
+                    else ShowDialog(d.name, new[] { d.after }, null);
+                    break;
+                default:
+                    ShowDialog(d.name, d.lines, null);
+                    break;
+            }
+        }
+
+        static string ItemName(string id)
+        {
+            var it = Items.Get(id);
+            return it != null ? it.Name : id;
+        }
+
+        bool CheckTrainerSight()
+        {
+            foreach (var n in npcs)
+            {
+                if (n.D.kind != "trainer" || save.defeated.Contains(n.D.id) || n.D.sight <= 0) continue;
+                var dir = FacingToDir(n.Facing);
+                for (int i = 1; i <= n.D.sight; i++)
+                {
+                    var t = n.Pos + dir * i;
+                    if (t == pos) { StartCoroutine(TrainerSpotted(n, i)); return true; }
+                    if (!World.Walkable(World.TileAt(t.x, t.y))) break;
+                    bool blocked = false;
+                    foreach (var o in npcs) if (o != n && o.Pos == t) blocked = true;
+                    if (blocked) break;
+                }
+            }
+            return false;
+        }
+
+        IEnumerator TrainerSpotted(NpcRt n, int dist)
+        {
+            mode = Mode.Cutscene;
+            exclaimSr.gameObject.SetActive(true);
+            exclaimSr.transform.position = n.T.position + new Vector3(0, 0.55f, 0);
+            yield return new WaitForSeconds(0.8f);
+            exclaimSr.gameObject.SetActive(false);
+
+            var dir = FacingToDir(n.Facing);
+            for (int i = 1; i < dist; i++)
+            {
+                var from = TileCenter(n.Pos);
+                n.Pos += dir;
+                var to = TileCenter(n.Pos);
+                float t = 0;
+                while (t < 1f)
+                {
+                    t += Time.deltaTime * 5f;
+                    n.T.position = Vector3.Lerp(from, to, Mathf.Min(t, 1f));
+                    SetNpcSprite(n, t < 0.5f ? (i % 2 == 0 ? 1 : 2) : 0);
+                    yield return null;
+                }
+            }
+            facing = DirToFacing(-dir);
+            SetPlayerSprite(0);
+            ShowDialog(n.D.name, n.D.lines, () => StartTrainerBattle(n));
+        }
+
+        void UpdateNpcIdle()
+        {
+            if (save == null) return;
+            foreach (var n in npcs)
+            {
+                if (n.Sprites == null || !n.T.gameObject.activeSelf) continue;
+                if (n.D.kind != "talker" && n.D.kind != "gift" && !save.defeated.Contains(n.D.id)) continue;
+                n.IdleT -= Time.deltaTime;
+                if (n.IdleT <= 0)
+                {
+                    n.IdleT = Random.Range(2.5f, 6f);
+                    n.Facing = Random.Range(0, 4);
+                    SetNpcSprite(n, 0);
+                }
+            }
+        }
+
+        // ======================= Effects =======================
+        void Rustle(Vector3 at)
+        {
+            for (int i = 0; i < 5; i++)
+            {
+                var go = new GameObject("Leaf");
+                var sr = go.AddComponent<SpriteRenderer>();
+                sr.sprite = leafSprites[i % 2];
+                sr.sortingOrder = 12;
+                go.transform.position = at + new Vector3(Random.Range(-0.3f, 0.3f), -0.2f, 0);
+                particles.Add(new Particle { Sr = sr, V = new Vector3(Random.Range(-1.2f, 1.2f), Random.Range(1.5f, 2.6f), 0), Life = 0.5f, MaxLife = 0.5f });
+            }
+        }
+
+        void UpdateParticles()
+        {
+            for (int i = particles.Count - 1; i >= 0; i--)
+            {
+                var p = particles[i];
+                p.Life -= Time.deltaTime;
+                if (p.Life <= 0) { Destroy(p.Sr.gameObject); particles.RemoveAt(i); continue; }
+                p.V.y -= 7f * Time.deltaTime;
+                p.Sr.transform.position += p.V * Time.deltaTime;
+                var c = p.Sr.color;
+                c.a = p.Life / p.MaxLife;
+                p.Sr.color = c;
+            }
+        }
+
+        void UpdateAmbient()
+        {
+            float t = Time.time;
+            bool show = mode != Mode.Title && mode != Mode.Starter;
+            foreach (var f in flies)
+            {
+                f.Sr.enabled = show;
+                if (f.Kind == 0)
+                {
+                    float x = (Mathf.PerlinNoise(f.Seed, t * 0.25f) - 0.5f) * 6f;
+                    float y = (Mathf.PerlinNoise(f.Seed + 50f, t * 0.25f) - 0.5f) * 4f + Mathf.Sin(t * 6f + f.Seed) * 0.08f;
+                    f.T.position = f.Home + new Vector3(x, y, 0);
+                    f.Sr.sprite = f.Frames[(int)((t + f.Seed) * 8f) % 2];
+                }
+                else
+                {
+                    // snow drifts down, embers float up; both loop over the map
+                    float travel = Mathf.Repeat(f.Seed * 7f + t * (f.Kind == 1 ? 1.2f : 0.8f), World.H);
+                    float y = f.Kind == 1 ? World.H - travel : travel;
+                    float x = f.Home.x + Mathf.Sin(t * 1.3f + f.Seed) * 0.6f;
+                    f.T.position = new Vector3(x, y, 0);
+                }
+            }
+        }
+
+        // ======================= Camera / helpers =======================
+        static Vector3 TileCenter(Vector2Int p) { return new Vector3(p.x + 0.5f, p.y + 0.5f, 0f); }
+
+        void FollowCamera()
+        {
+            if (cam == null || World.Cur == null) return;
+            Vector3 target = player != null && player.gameObject.activeSelf ? player.position : new Vector3(World.StartX, World.StartY, 0);
+            float halfH = cam.orthographicSize, halfW = halfH * cam.aspect;
+            float x = World.W > halfW * 2 ? Mathf.Clamp(target.x, halfW, World.W - halfW) : World.W / 2f;
+            float y = World.H > halfH * 2 ? Mathf.Clamp(target.y, halfH, World.H - halfH) : World.H / 2f;
+            cam.transform.position = new Vector3(x, y, -10f);
+        }
+
+        void Toast(string msg, float secs = 3.5f)
+        {
+            toast = msg;
+            toastUntil = Time.time + secs;
+        }
+
+        static bool AdvancePressed()
+        {
+            var kb = Keyboard.current;
+            var m = Mouse.current;
+            return (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame))
+                   || (m != null && m.leftButton.wasPressedThisFrame);
+        }
+
+        // ======================= Dialogue =======================
+        void ShowDialog(string speaker, string[] lines, Action done)
+        {
+            dialog.Clear();
+            if (lines != null) foreach (var l in lines) if (!string.IsNullOrEmpty(l)) dialog.Enqueue(l);
+            dialogSpeaker = speaker;
+            dialogDone = done;
+            mode = Mode.Dialog;
+            dialogLine = dialog.Count > 0 ? dialog.Dequeue() : "";
+        }
+
+        void NextDialog()
+        {
+            if (dialog.Count > 0) { dialogLine = dialog.Dequeue(); return; }
+            mode = Mode.World;
+            var done = dialogDone;
+            dialogDone = null;
+            if (done != null) done();
+        }
+
+        // ======================= Game start / save =======================
+        void NewGame()
+        {
+            save = new SaveData
+            {
+                version = 3, mapId = World.StartMap, x = World.StartX, y = World.StartY, coins = 3000,
+                healMap = World.StartMap, healX = World.StartX, healY = World.StartY
+            };
+            save.AddItem("potion", 5);
+            save.trainerId = Random.Range(10000, 99999);
+            nameInput = "";
+            mode = Mode.Name;
+        }
+
+        void ConfirmName()
+        {
+            string n = (nameInput ?? "").Trim();
+            if (n.Length == 0) n = "Alex";
+            if (n.Length > 12) n = n.Substring(0, 12);
+            save.playerName = n;
+            EnterWorld();
+            ShowDialog("", new[]
+            {
+                "Welcome to the world of MonCubs, " + n + "!",
+                "Dr. Hazel is waiting for you at her MonCub Lab. It's the building with the green roof, just up the path.",
+                "She'll let you choose your very first MonCub!"
+            }, null);
+        }
+
+        // Starter choice opens from the orbs on Dr. Hazel's table.
+        void OpenStarterChoice()
+        {
+            if (save.party.Count > 0) { ShowDialog("", new[] { "The table is empty now. Your MonCub's orb came from here!" }, null); return; }
+            mode = Mode.Starter;
+        }
+
+        void ChooseStarter(int id)
+        {
+            save.party.Add(Creature.Create(id, 5));
+            save.MarkCaught(id);
+            save.AddItem("catch_orb", 10);
+            mode = Mode.World;
+            ShowDialog("Dr. Hazel", new[]
+            {
+                "So you chose " + Dex.Species[id].Name + "! A wonderful choice. I can tell you two will be great partners.",
+                "Take these 10 Catch Orbs, too. Use them to catch wild MonCubs out on the routes.",
+                "Wild MonCubs live in tall grass and in water. Press M for your MonDex, P for your team and B for your Satchel.",
+                "Beat the 8 Gym Leaders across the land and you can challenge the MonCub League. Good luck!"
+            }, null);
+            Save();
+        }
+
+        void Continue()
+        {
+            if (!Load()) { Toast("Couldn't read the save file, starting fresh."); NewGame(); return; }
+            EnterWorld();
+            Toast("Welcome back!");
+        }
+
+        void EnterWorld()
+        {
+            player.gameObject.SetActive(true);
+            LoadMap(save.mapId, new Vector2Int(save.x, save.y), Mathf.Clamp(save.facing, 0, 3));
+            foreach (var n in npcs) n.T.gameObject.SetActive(true);
+            mode = Mode.World;
+        }
+
+        void Save()
+        {
+            if (save == null || save.party.Count == 0) return;
+            save.x = pos.x; save.y = pos.y; save.facing = facing;
+            if (World.Cur != null) save.mapId = World.Cur.id;
+            try
+            {
+                File.WriteAllText(savePath, JsonUtility.ToJson(save, true));
+                hasSave = true;
+            }
+            catch (Exception e) { Debug.LogWarning("Save failed: " + e.Message); }
+        }
+
+        void ReadContinueInfo()
+        {
+            continueInfo = "";
+            if (!hasSave) return;
+            try
+            {
+                var peek = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+                if (peek == null) return;
+                MapData m;
+                string where = !string.IsNullOrEmpty(peek.mapId) && World.Maps.TryGetValue(peek.mapId, out m) ? m.name : "Pebble Town";
+                string who = string.IsNullOrEmpty(peek.playerName) ? "" : peek.playerName + "  ·  ";
+                continueInfo = who + where + "  ·  Badges " + (peek.badges != null ? peek.badges.Count : 0) +
+                               "  ·  MonDex " + (peek.caughtIds != null ? peek.caughtIds.Count : 0) + "  ·  " + peek.PlayTimeText();
+            }
+            catch { continueInfo = ""; }
+        }
+
+        bool Load()
+        {
+            try
+            {
+                save = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+                if (save == null) return false;
+                save.FixUp();
+                return save.party.Count > 0;
+            }
+            catch (Exception e) { Debug.LogWarning("Load failed: " + e.Message); return false; }
+        }
+
+        void OnApplicationQuit() { if (mode == Mode.World) Save(); }
+    }
+}

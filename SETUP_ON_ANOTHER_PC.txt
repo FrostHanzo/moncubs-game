@@ -1,0 +1,17 @@
+MonCubs - setting up on a second PC
+===================================
+1. Unity Hub > New project > Unity 6.7 LTS (6000.7.0f1) > "Universal 2D" template.
+   Name it "Pokemon remake" (any name works).
+2. Close Unity. Copy the "Assets", "Tools" folders, PROJECT_LOG.md and .gitignore
+   from this zip into the new project folder (merge with the existing Assets folder).
+3. Open the project. If Unity asks to enable the new Input System and restart, click Yes.
+   (Or: Edit > Project Settings > Player > Active Input Handling = Input System Package.)
+4. Open Assets/Scenes/SampleScene and press Play. The game builds itself.
+
+Your save file lives on each PC separately, at:
+  %USERPROFILE%\AppData\LocalLow\DefaultCompany\<project name>\critter_save.json
+Copy that file across to bring your progress with you.
+
+To keep both PCs in sync from now on, publish the project to GitHub with
+GitHub Desktop on one PC, then "Clone repository" on the other, and
+Commit + Push / Pull when you switch computers.
