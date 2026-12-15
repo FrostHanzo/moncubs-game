@@ -237,6 +237,7 @@ export class GameManager {
     if (this.save && this.mode !== Mode.Title && this.mode !== Mode.Name) this.save.playSeconds += Time.deltaTime;
     this.TrackDirections(kb);
     if (kb.f3Key.wasPressedThisFrame) this.showMoveDebug = !this.showMoveDebug;
+    if (kb.f4Key && kb.f4Key.wasPressedThisFrame && this.mode === Mode.World && this.ForceShiny) { this.ForceShiny(); this.Toast("Testing: the next wild MonCub will be shiny!"); }
     if (this.UpdateMusic) this.UpdateMusic();
     if (this.save && this.UpdateFollower) this.UpdateFollower();
     if (this.save && this.player) this.UpdateDrawOrder();
@@ -633,15 +634,9 @@ export class GameManager {
   }
   SaveExists() { return PlayerPrefs.HasKey(WebSaveKey); }
 
-  // ---------------- not ported yet (next session): battles, Satchel, Mart, MonDex, Town Map ----------------
+  // ---------------- not ported yet: Mart, MonDex, Town Map ----------------
   Soon(what) { this.Toast(what + " is coming soon to the web version!"); this.mode = Mode.World; }
-  TryWildBattle() { return false; }
-  TryWaterBattle() { return false; }
-  StartTrainerBattle() { this.Soon("Battling trainers"); }
-  StartLegendBattle() { this.Soon("Battling"); }
   OpenDex() { this.Soon("The MonDex"); }
-  OpenBag() { this.Soon("The Satchel"); }
-  CloseBag() { this.CloseSub(); }
   OpenShop() { this.Soon("The Mart"); }
   OpenMap() { this.Soon("The Town Map"); }
 }

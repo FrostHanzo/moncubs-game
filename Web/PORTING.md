@@ -30,8 +30,9 @@ The Unity project stays as it is. Both versions share the data in `Assets/Game/R
 - [x] ChipMusic.cs + GameManager.Audio.cs (same tunes as Unity, sample for sample; each takes well under a second to compose)
 - [x] GameManager.cs (start-up, maps, movement, NPCs, dialogue, saving). Battles, Satchel, Mart, MonDex and Town Map show "coming soon" stubs at the bottom of GameManager.js
 - [x] GameManager.UI.cs: title, name, starter, HUD, dialog, team, Esc menu, trainer card, save, options
-- [ ] GameManager.UI.cs: battle screen, Satchel, Mart, MonDex
-- [ ] GameManager.Battle.cs, .Fx.cs, .Catch.cs
+- [x] GameManager.UI.cs: battle screen, Satchel (in battle and on the map)
+- [ ] GameManager.UI.cs: Mart, MonDex
+- [x] GameManager.Battle.cs, .Fx.cs, .Catch.cs (wild/trainer/Gym battles, every move animation, the Gen 5 catch, evolving, shiny sparkles)
 - [x] GameManager.Center.cs (Yes/No box, Nurse Maple) — in GameManager.UI.js
 - [ ] GameManager.Follow.cs, .Map.cs
 - [x] index.html (loader)

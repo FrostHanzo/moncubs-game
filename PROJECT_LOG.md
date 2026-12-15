@@ -440,3 +440,12 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - Renamed from Pokemon-remake and made public. The separate site-only repo was removed.
 - New `.github/workflows/pages.yml` publishes the `Web` folder to https://frosthanzo.github.io/moncubs-game/
   automatically whenever `Web/` changes (needs Settings → Pages → Source: GitHub Actions, once).
+
+## 2026-12-15 — Web version: battles and catching
+
+- Ported battles to the web version: wild MonCubs in tall grass and water, trainers spotting you, Gym Leaders,
+  every move's animation, status effects, held items and berries, XP, level-ups and evolving, switching, running,
+  fainting back to the Rest Center, and the Gen 5-style catch with wobbles. Shiny MonCubs sparkle (F4 still forces one).
+- The Satchel now works too (in battle and from the map with B): orbs, medicine, giving held items, teaching LMs.
+- Fixed clicks on buttons inside scrolling lists in the web engine.
+- Tested in Chrome: wild battle, catch, a full trainer battle won (with an evolution), no errors.

@@ -44,6 +44,8 @@ Object.assign(GameManager.prototype, {
       case Mode.World: case Mode.Cutscene: this.DrawWorldHud(vw); this.DrawMoveDebug(); break;
       case Mode.Dialog: this.DrawWorldHud(vw); this.DrawDialog(vw); break;
       case Mode.Party: this.DrawParty(vw); break;
+      case Mode.Battle: this.DrawBattle(vw); break;
+      case Mode.Bag: this.DrawBag(vw, new Rect(vw / 2 - 450, 20, 900, 500)); break;
       default: if (this.DrawOther) this.DrawOther(vw); break;
     }
     if (this.fade > 0) this.Fill(new Rect(0, 0, vw, 540), new Color(0, 0, 0, this.fade));
@@ -146,7 +148,7 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + this.save.party.length + "/6    Coins " + this.save.coins, this.small);
     GUI.Label(new Rect(r.x + 10, r.y + 26, r.width - 20, 24), "MonDex: " + this.save.caughtIds.length + " caught / " + this.save.seenIds.length + " seen", this.small);
     this.BadgeRow(r.x + 10, r.y + 54, 16);
-    if (this.mode === Mode.World) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   P team</size>", this.small);
+    if (this.mode === Mode.World) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team</size>", this.small);
     if (this.banner && Time.time < this.bannerUntil) { const b = new Rect(vw / 2 - 170, 14, 340, 40); this.Panel(b); GUI.Label(b, "<b>" + this.banner + "</b>", this.labelCenter); }
     if (this.mode === Mode.World && this.toast && Time.time < this.toastUntil) {
       const t = new Rect(vw / 2 - 330, 420, 660, 70);

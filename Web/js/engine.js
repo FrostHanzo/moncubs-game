@@ -501,6 +501,13 @@ const gui = {
 };
 export const Event = { current: { type: EventType.Repaint, mousePosition: new Vector2(), keyCode: null, character: "\0", Use() {} } };
 
+// where the current click started, in the same space as the control being drawn (matrix, groups, scroll views)
+function downLocal() {
+  if (!gui.downScreen) return null;
+  let p = gui.matrix.inverse.MultiplyPoint(gui.downScreen);
+  for (const o of gui.offsetStack) p = new Vector2(p.x - o.x, p.y - o.y);
+  return p;
+}
 function guiMouse() {
   // the mouse in GUI coordinates (undoes GUI.matrix and any groups/scroll views)
   let p = gui.matrix.inverse.MultiplyPoint(mouse.position);
@@ -548,11 +555,12 @@ export const GUI = {
     style = style || GUI.skin.button;
     const m = guiMouse(), over = gui.enabled && r.Contains(m) && insideClip(mouse.position);
     let state = "normal";
-    if (over) state = mouse.leftButton.isPressed && gui.mouseDownAt && r.Contains(gui.mouseDownAt) ? "active" : "hover";
+    const dl = downLocal();
+    if (over) state = mouse.leftButton.isPressed && dl && r.Contains(dl) ? "active" : "hover";
     if (style.kind === "button") drawButtonBack(r, state);
     else if (style[state].background) GUI.DrawTexture(r, style[state].background);
     drawText(r, String(text ?? ""), style, state);
-    if (over && gui.released && !gui.clickUsed && gui.mouseDownAt && r.Contains(gui.mouseDownAt)) { gui.clickUsed = true; return true; }
+    if (over && gui.released && !gui.clickUsed && dl && r.Contains(dl)) { gui.clickUsed = true; return true; }
     return false;
   },
 
@@ -592,7 +600,8 @@ export const GUI = {
     // scrollbar dragging
     if (maxY > 0) {
       const bar = new Rect(r.xMax - 14, r.y, 14, r.height);
-      if (mouse.leftButton.isPressed && gui.mouseDownAt && bar.Contains(gui.mouseDownAt)) scroll = new Vector2(scroll.x, Mathf.Clamp((m.y - r.y) / r.height * view.height - r.height / 2, 0, maxY));
+      const dl = downLocal();
+      if (mouse.leftButton.isPressed && dl && bar.Contains(dl)) scroll = new Vector2(scroll.x, Mathf.Clamp((m.y - r.y) / r.height * view.height - r.height / 2, 0, maxY));
       ctx.fillStyle = "rgba(0,0,0,0.35)"; ctx.fillRect(bar.x, bar.y, bar.width, bar.height);
       const th = Math.max(24, r.height * r.height / view.height), ty = r.y + (r.height - th) * (scroll.y / maxY);
       ctx.fillStyle = "rgba(220,220,230,0.75)"; ctx.fillRect(bar.x + 3, ty, bar.width - 6, th);
@@ -778,13 +787,13 @@ export const engine = {
     ctx.globalAlpha = 1;
     // GUI
     gui.color = Color.white; gui.matrix = Matrix4x4.identity; gui.enabled = true; gui.clipStack = []; gui.offsetStack = [];
-    if (mouse.leftButton.wasPressedThisFrame) gui.mouseDownAt = gui.matrix.inverse.MultiplyPoint(mouse.position);
+    if (mouse.leftButton.wasPressedThisFrame) gui.downScreen = new Vector2(mouse.position.x, mouse.position.y);
     gui.released = mouse.leftButton.wasReleasedThisFrame; gui.clickUsed = false;
     gui.wheel = mouse.scroll; mouse.scroll = 0;
     Event.current.type = EventType.Repaint;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     for (const b of this.behaviours) if (b.OnGUI) b.OnGUI();
-    if (gui.released) gui.mouseDownAt = null;
+    if (gui.released) gui.downScreen = null;
   },
 };
 
@@ -796,6 +805,5 @@ Object.defineProperty(GUI, "matrix", {
   set(m) {
     _setMatrix(m);
     Event.current.mousePosition = guiMouse();
-    if (mouse.leftButton.wasPressedThisFrame && gui.offsetStack.length === 0) gui.mouseDownAt = guiMouse();
   },
 });
