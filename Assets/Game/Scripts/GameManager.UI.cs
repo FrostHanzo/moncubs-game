@@ -59,6 +59,7 @@ namespace MonsterGame
                 case Mode.Battle: DrawBattle(vw); break;
                 case Mode.Party: DrawParty(vw); break;
                 case Mode.Dex: DrawDex(vw); break;
+                case Mode.Map: DrawMap(vw); break;
                 case Mode.Bag: DrawBag(vw, new Rect(vw / 2 - 450, 20, 900, 500)); break;
                 case Mode.Shop: DrawShop(vw); break;
             }
@@ -831,7 +832,7 @@ namespace MonsterGame
         bool fromMenu;
         string menuMsg = "";
         float menuMsgUntil;
-        static readonly string[] MenuItems = { "MonDex", "MonCubs", "Satchel", "Trainer Card", "Save", "Options", "Close" };
+        static readonly string[] MenuItems = { "MonDex", "MonCubs", "Satchel", "Map", "Trainer Card", "Save", "Options", "Close" };
 
         void OpenMenu()
         {
@@ -874,6 +875,7 @@ namespace MonsterGame
                     if (save.party.Count == 0) { MenuMessage("You don't have any MonCubs yet. Visit Dr. Hazel's Lab!"); break; }
                     fromMenu = true; mode = Mode.Party; break;
                 case "Satchel": fromMenu = true; OpenBag(false); break;
+                case "Map": OpenMap(true); break;
                 case "Trainer Card": menuView = MenuView.Card; break;
                 case "Save":
                     if (save.party.Count == 0) { MenuMessage("Get your first MonCub from Dr. Hazel before saving."); break; }

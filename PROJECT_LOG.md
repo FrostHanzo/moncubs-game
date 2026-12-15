@@ -114,6 +114,16 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Town Map
+- **Town Map**: press **N** or choose **Map** in the menu (`GameManager.Map.cs`, `SpriteFactory.RegionMap.cs`).
+  - A pixel-art picture of the whole region, drawn by code. The land follows the road from Pebble Town to Summit City and the League, and each area is coloured by its landscape (meadow, forest, beach, marsh, volcanic, mountain, snow, city).
+  - Towns show as little red-roofed blocks and the League as a gold tower. Team Eventide's hideout, Broadcast Tower and Umbral Spire are violet marks.
+  - A blinking red marker shows where you are, including inside buildings.
+  - Move the cursor with ←/→ (or A/D, W/S) or point with the mouse to see a place's name and details:
+    - Towns: Rest Center, Mart, Gym type and badge (✓ once you have it), special places.
+    - Routes: wild MonCub levels, trainers beaten / total, whether you can fish and surf.
+  - Places you haven't been to yet are greyed out and show "???". The game remembers places you visit (`save.visited`); older saves count everything up to where you are and your last Gym town.
+
 ### 2026-12-14 — Level curve like the Pokémon games, and Rest Centers with a nurse inside
 - **Level curve** (`Tools/gen_levels.py`, runs last): wild and route-trainer levels now ramp up between Gyms the way the Pokémon games do.
   - Route 1 was up to Lv 15 in its back areas. It's now Lv 2–7 (meadow 2–4, lake reeds 3–5, forest 3–6, highlands 5–7), with trainers Lv 3–8.

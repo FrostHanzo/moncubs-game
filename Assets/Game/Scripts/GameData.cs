@@ -410,6 +410,7 @@ namespace MonsterGame
         public int caught;
         public int coins;
         public List<int> badges = new List<int>();
+        public List<string> visited = new List<string>();   // towns and routes you've been to (for the Town Map)
         public bool champion;
         public List<BagItem> bag = new List<BagItem>();
         public string healMap = "";
@@ -434,6 +435,7 @@ namespace MonsterGame
             if (caughtIds == null) caughtIds = new List<int>();
             if (defeated == null) defeated = new List<int>();
             if (badges == null) badges = new List<int>();
+            if (visited == null) visited = new List<string>();
             if (bag == null) bag = new List<BagItem>();
             if (flags == null) flags = new List<string>();
             if (string.IsNullOrEmpty(playerName)) playerName = "Trainer";

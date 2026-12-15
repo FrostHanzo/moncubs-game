@@ -35,7 +35,7 @@ namespace MonsterGame
 
         const float EncounterChance = 0.12f;   // per step in tall grass
 
-        enum Mode { Title, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu }
+        enum Mode { Title, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
 
         Mode mode = Mode.Title;
         SaveData save;
@@ -273,6 +273,7 @@ namespace MonsterGame
             save.surfing = World.TileAt(pos.x, pos.y) == '~' && CanSurf();
             UpdateBoard();
             UpdateGrassOver();
+            MarkVisited();
             FollowCamera();
             PlaceFollower();
             banner = World.Cur.name;
@@ -454,6 +455,7 @@ namespace MonsterGame
                     if (kb != null && (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseSub();
                     break;
                 case Mode.Dex: UpdateDex(kb); break;
+                case Mode.Map: UpdateMap(kb); break;
                 case Mode.Bag: if (kb != null && (kb.bKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseBag(); break;
                 case Mode.Menu: UpdateMenu(kb); break;
                 case Mode.Shop: if (kb != null && kb.escapeKey.wasPressedThisFrame) mode = Mode.World; break;
@@ -604,6 +606,7 @@ namespace MonsterGame
             if (kb.escapeKey.wasPressedThisFrame || kb.tabKey.wasPressedThisFrame) { OpenMenu(); return; }
             if (kb.pKey.wasPressedThisFrame) { fromMenu = false; mode = Mode.Party; return; }
             if (kb.mKey.wasPressedThisFrame) { fromMenu = false; OpenDex(); return; }
+            if (kb.nKey.wasPressedThisFrame) { OpenMap(false); return; }
             if (kb.bKey.wasPressedThisFrame) { fromMenu = false; OpenBag(false); return; }
             if (kb.fKey.wasPressedThisFrame) { TryFish(null); return; }
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) { Interact(); return; }
