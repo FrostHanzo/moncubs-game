@@ -24,16 +24,34 @@ The Unity project stays as it is. Both versions share the data in `Assets/Game/R
 
 ## Checklist
 - [x] engine.js (mini-Unity)
-- [ ] GameData.cs, Items.cs, WorldData.cs -> data modules
-- [ ] SpriteFactory.cs, SpriteFactory.Overworld.cs, SpriteFactory.RegionMap.cs
+- [x] GameData.cs, Items.cs, WorldData.cs -> data modules (+ NetRandom.js, a copy of .NET's System.Random so maps draw identically)
+- [x] SpriteFactory.cs, SpriteFactory.Overworld.cs (checked against Unity's output: same pixels, apart from 1/255 colour rounding)
+- [ ] SpriteFactory.RegionMap.cs
 - [ ] ChipMusic.cs + GameManager.Audio.cs (compose without threads, using setTimeout chunks)
-- [ ] GameManager.cs (start-up, maps, movement, NPCs, dialogue, saving)
-- [ ] GameManager.UI.cs (all menus)
+- [x] GameManager.cs (start-up, maps, movement, NPCs, dialogue, saving). Battles, Satchel, Mart, MonDex and Town Map show "coming soon" stubs at the bottom of GameManager.js
+- [x] GameManager.UI.cs: title, name, starter, HUD, dialog, team, Esc menu, trainer card, save, options
+- [ ] GameManager.UI.cs: battle screen, Satchel, Mart, MonDex
 - [ ] GameManager.Battle.cs, .Fx.cs, .Catch.cs
-- [ ] GameManager.Follow.cs, .Center.cs, .Map.cs
-- [ ] index.html (game page: loader, Install button) + manifest + sw.js (copy from Assets/WebGLTemplates/MonCubs and point it at the JS game)
+- [x] GameManager.Center.cs (Yes/No box, Nurse Maple) — in GameManager.UI.js
+- [ ] GameManager.Follow.cs, .Map.cs
+- [x] index.html (loader)
+- [ ] Install button + manifest + sw.js (copy from Assets/WebGLTemplates/MonCubs and point it at the JS game)
 - [ ] Play-test with Playwright + real Chrome (`/usr/bin/google-chrome`): title, starter, walk, grass battle, catch, Rest Center, Town Map, save/reload
 - [ ] Deploy: copy `Web/` + `Assets/Game/Resources/*.json` (into `data/`) to the public **FrostHanzo/moncubs-game** repo, then turn on GitHub Pages (main branch, root)
 
 ## Waiting on
 - The **moncubs-game** repo has to be created by the owner (github.com/new -> `moncubs-game` -> Public). Claude's GitHub access can't create repos.
+
+## Running it on your computer
+
+The game loads its data with `fetch`, so open it through a little web server, not by double-clicking:
+
+    cd Web
+    python -m http.server 8765
+
+then go to http://localhost:8765. (Close the window running the server to stop it.)
+
+## Keeping the data in step with Unity
+
+`Web/data/*.json` are copies of `Assets/Game/Resources/*.json`. After running any of the `Tools/gen_*.py`
+scripts, run `python Tools/sync_web_data.py` so the web version gets the same maps, MonCubs and items.

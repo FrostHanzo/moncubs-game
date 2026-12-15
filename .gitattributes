@@ -174,3 +174,4 @@ LightingData.asset     binary
 Marketing/*.png -filter -diff -merge binary
 Assets/Game/Art/*.png -filter -diff -merge binary
 Assets/WebGLTemplates/**/*.png -filter -diff -merge binary
+Web/**/*.png -filter -diff -merge binary

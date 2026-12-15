@@ -410,3 +410,14 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - [ ] Evolution
 - [ ] Real pixel art to replace the code-drawn art
 - [ ] Pick a final game name
+
+## 2026-12-15 — Web version: first playable build
+
+- The JavaScript version in `Web/` now runs in a browser: title screen, New Game / Continue, name entry,
+  every town, route and building drawn exactly like the Unity game, Gen 5-style walking and running,
+  talking to people, signs, doors, choosing a starter at Dr. Hazel's Lab, the team screen, the Esc menu
+  (trainer card, save, options), Nurse Maple's heal, fishing bites, and saving in the browser.
+- Not ported yet (shows "coming soon"): battles and catching, Satchel, Mart, MonDex, Town Map, music, follower.
+- New: `Web/js/SpriteFactory.Overworld.js`, `GameManager.js`, `GameManager.UI.js`, `Web/index.html`,
+  `Web/data/` (copies of the game data) and `Tools/sync_web_data.py` to refresh those copies.
+- Unity project unchanged — both versions read the same data.

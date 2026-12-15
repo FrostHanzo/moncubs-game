@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MonCubs</title>
+  <link rel="icon" href="favicon.png">
+  <style>
+    html, body { margin: 0; height: 100%; background: #0a1224; overflow: hidden; }
+    #game { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; outline: none; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 20px Arial, sans-serif; gap: 18px; }
+    #loading img { width: 320px; max-width: 70vw; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="loading"><img src="logo.png" alt=""><div id="loadText">Loading MonCubs...</div></div>
+  <script type="module">
+    import { engine, Resources } from "./js/engine.js";
+    import { Dex } from "./js/GameData.js";
+    import { Items } from "./js/Items.js";
+    import { GameManager } from "./js/GameManager.UI.js";
+    try {
+      await Resources.preload(["moncubs", "maps", "items"]);
+      Dex.init();
+      Items.init();
+      const canvas = document.getElementById("game");
+      const game = new GameManager();
+      window.moncubs = game;   // handy for testing from the browser console
+      engine.start(canvas, game);
+      document.getElementById("loading").remove();
+      canvas.focus();
+    } catch (e) {
+      console.error(e);
+      document.getElementById("loadText").textContent = "Sorry, MonCubs couldn't load: " + e.message;
+    }
+  </script>
+</body>
+</html>

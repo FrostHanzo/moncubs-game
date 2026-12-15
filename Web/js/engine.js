@@ -405,6 +405,7 @@ export const Resources = {
   async preload(names, base = "data/") {
     await Promise.all(names.map(async (n) => { const r = await fetch(base + n + ".json", { cache: "no-cache" }); resourceText[n] = await r.text(); }));
   },
+  set(name, text) { resourceText[name] = text; },
   Load(name) { const t = resourceText[name]; return t === undefined ? null : { text: t }; },
 };
 

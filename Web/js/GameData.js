@@ -1,0 +1,272 @@
+// Port of GameData.cs: types, moves, MonCubs (species) and save data.
+import { Color, Mathf, Random, Resources, Debug } from "./engine.js";
+import { World } from "./WorldData.js";
+
+export const ElementTypeNames = ["Normal", "Fire", "Water", "Grass", "Electric", "Ice", "Fighting", "Poison", "Ground",
+  "Flying", "Psychic", "Bug", "Rock", "Ghost", "Dragon", "Dark", "Steel", "Fairy"];
+export const ElementType = {};
+ElementTypeNames.forEach((n, i) => (ElementType[n] = i));
+export function TypeName(t) { return ElementTypeNames[t]; }
+
+export class MoveData {
+  constructor(name, type, power, accuracy, effect = "", chance = 0, amount = 0) {
+    this.Name = name; this.Type = type; this.Power = power; this.Accuracy = accuracy; this.Effect = effect || ""; this.Chance = chance; this.Amount = amount;
+  }
+  get IsStatus() { return this.Power <= 0; }
+  get TargetsSelf() { return ["atk+", "def+", "spd+", "crit+", "bulk", "dance", "heal"].includes(this.Effect); }
+  get Priority() { return this.Effect === "priority" ? 1 : 0; }
+  get EffectText() {
+    const c = this.Chance;
+    switch (this.Effect) {
+      case "brn": return c >= 100 ? "Burns the target." : "May burn (" + c + "%).";
+      case "psn": return c >= 100 ? "Poisons the target." : "May poison (" + c + "%).";
+      case "par": return c >= 100 ? "Paralyzes the target." : "May paralyze (" + c + "%).";
+      case "slp": return "Puts the target to sleep.";
+      case "frz": return "May freeze (" + c + "%).";
+      case "flinch": return "May make the target flinch (" + c + "%).";
+      case "atk+": return c >= 100 ? "Raises your Attack." : "May raise your Attack.";
+      case "def+": return "Raises your Defense.";
+      case "spd+": return "Raises your Speed.";
+      case "crit+": return "Makes critical hits likelier.";
+      case "bulk": return "Raises your Attack and Defense.";
+      case "dance": return "Raises your Attack and Speed.";
+      case "foeatk-": return c >= 100 ? "Lowers the target's Attack." : "May lower the target's Attack.";
+      case "foedef-": return c >= 100 ? "Lowers the target's Defense." : "May lower the target's Defense.";
+      case "foespd-": return c >= 100 ? "Lowers the target's Speed." : "May lower the target's Speed.";
+      case "heal": return "Restores half your HP.";
+      case "drain": return "Heals you by half the damage dealt.";
+      case "recoil": return "You take some damage too.";
+      case "priority": return "Always goes first.";
+      case "highcrit": return "High critical-hit ratio.";
+      case "twice": return "Hits twice.";
+      default: return "";
+    }
+  }
+}
+
+export class SpeciesData {
+  constructor() { this.EvolvesTo = -1; this.Size = 1; this.Parts = []; this.LMs = []; }
+  get TypeText() { return this.HasType2 ? TypeName(this.Type) + " / " + TypeName(this.Type2) : TypeName(this.Type); }
+}
+
+const Chart = [];
+
+export const Dex = {
+  Moves: new Map(),
+  Species: [],
+  WildPool: [],
+  _ready: false,
+
+  init() {
+    if (this._ready) return;
+    this._ready = true;
+    buildChart();
+    const ta = Resources.Load("moncubs");
+    if (!ta) { Debug.LogError("moncubs.json is missing"); return; }
+    const file = JSON.parse(ta.text);
+    for (const m of file.moves) this.Moves.set(m.name, new MoveData(m.name, parseType(m.type), m.power | 0, m.accuracy | 0, m.effect, m.chance | 0, m.amount | 0));
+    for (const j of file.species) {
+      const s = new SpeciesData();
+      Object.assign(s, {
+        Id: j.id, Name: j.name, Type: parseType(j.type), HasType2: !!j.type2,
+        Stage: j.stage, EvolvesTo: j.evolvesTo, EvolveLevel: j.evolveLevel,
+        BaseHp: j.hp, BaseAtk: j.atk, BaseDef: j.def, BaseSpd: j.spd,
+        Main: Dex.Hex(j.main), Accent: Dex.Hex(j.accent), Feature: j.feature || "",
+        Body: j.body || "", Parts: j.parts || [], Pattern: j.pattern || "none",
+        Eyes: j.eyes || "normal", Size: !j.size || j.size <= 0 ? 1 : j.size,
+        Moves: j.moves || [], LearnAt: j.learnAt || [], LMs: j.lms || [], CatchRate: j.catchRate,
+        Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb,
+      });
+      if (s.HasType2) s.Type2 = parseType(j.type2);
+      this.Species.push(s);
+      if (s.Stage === 1 && !s.Legendary) for (let r = 0; r < s.Rarity; r++) this.WildPool.push(s.Id);
+    }
+  },
+
+  get Count() { return this.Species.length; },
+
+  Hex(h) {
+    if (!h) return Color.magenta;
+    let x = h.replace("#", "");
+    if (x.length === 3) x = x.split("").map((c) => c + c).join("");
+    if (!/^[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$/.test(x)) return Color.magenta;
+    return new Color(parseInt(x.slice(0, 2), 16) / 255, parseInt(x.slice(2, 4), 16) / 255, parseInt(x.slice(4, 6), 16) / 255, x.length === 8 ? parseInt(x.slice(6, 8), 16) / 255 : 1);
+  },
+
+  TypeMultiplier(atk, def) { return Chart[atk][def]; },
+  Effectiveness(atk, def) { let m = this.TypeMultiplier(atk, def.Type); if (def.HasType2) m *= this.TypeMultiplier(atk, def.Type2); return m; },
+
+  TypeColor(t) {
+    const c = { Fire: "#EE8130", Water: "#6390F0", Grass: "#7AC74C", Electric: "#E0B81C", Ice: "#5FBDB8", Fighting: "#C22E28", Poison: "#A33EA1", Ground: "#C9A23F", Flying: "#8E74E0",
+      Psychic: "#F95587", Bug: "#8FA316", Rock: "#B6A136", Ghost: "#735797", Dragon: "#6F35FC", Dark: "#705746", Steel: "#8E8EAA", Fairy: "#D685AD" }[TypeName(t)];
+    return Dex.Hex(c || "#A8A77A");
+  },
+};
+
+function parseType(t) { const i = ElementTypeNames.indexOf(t); return i < 0 ? 0 : i; }
+
+function buildChart() {
+  for (let a = 0; a < 18; a++) { Chart[a] = []; for (let d = 0; d < 18; d++) Chart[a][d] = 1; }
+  const set = (atk, mult, ...defs) => { for (const d of defs) Chart[atk][d] = mult; };
+  const T = ElementType;
+  const N = T.Normal, Fi = T.Fire, W = T.Water, G = T.Grass, E = T.Electric, I = T.Ice, Fg = T.Fighting, P = T.Poison, Gr = T.Ground,
+    Fl = T.Flying, Ps = T.Psychic, B = T.Bug, R = T.Rock, Gh = T.Ghost, Dr = T.Dragon, Dk = T.Dark, S = T.Steel, Fa = T.Fairy;
+  set(N, 0.5, R, S); set(N, 0, Gh);
+  set(Fi, 2, G, I, B, S); set(Fi, 0.5, Fi, W, R, Dr);
+  set(W, 2, Fi, Gr, R); set(W, 0.5, W, G, Dr);
+  set(E, 2, W, Fl); set(E, 0.5, E, G, Dr); set(E, 0, Gr);
+  set(G, 2, W, Gr, R); set(G, 0.5, Fi, G, P, Fl, B, Dr, S);
+  set(I, 2, G, Gr, Fl, Dr); set(I, 0.5, Fi, W, I, S);
+  set(Fg, 2, N, I, R, Dk, S); set(Fg, 0.5, P, Fl, Ps, B, Fa); set(Fg, 0, Gh);
+  set(P, 2, G, Fa); set(P, 0.5, P, Gr, R, Gh); set(P, 0, S);
+  set(Gr, 2, Fi, E, P, R, S); set(Gr, 0.5, G, B); set(Gr, 0, Fl);
+  set(Fl, 2, G, Fg, B); set(Fl, 0.5, E, R, S);
+  set(Ps, 2, Fg, P); set(Ps, 0.5, Ps, S); set(Ps, 0, Dk);
+  set(B, 2, G, Ps, Dk); set(B, 0.5, Fi, Fg, P, Fl, Gh, S, Fa);
+  set(R, 2, Fi, I, Fl, B); set(R, 0.5, Fg, Gr, S);
+  set(Gh, 2, Ps, Gh); set(Gh, 0.5, Dk); set(Gh, 0, N);
+  set(Dr, 2, Dr); set(Dr, 0.5, S); set(Dr, 0, Fa);
+  set(Dk, 2, Ps, Gh); set(Dk, 0.5, Fg, Dk, Fa);
+  set(S, 2, I, R, Fa); set(S, 0.5, Fi, W, E, S);
+  set(Fa, 2, Fg, Dr, Dk); set(Fa, 0.5, Fi, P, S);
+}
+
+const idiv = (a, b) => Math.trunc(a / b);
+
+export class Creature {
+  constructor() {
+    this.speciesId = 0; this.level = 1; this.xp = 0; this.hp = 0; this.following = false;
+    this.moves = []; this.status = ""; this.sleepTurns = 0; this.held = "";
+    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false;
+  }
+  static get ShinyOdds() { return 4096; }
+  static from(o) { return Object.assign(new Creature(), o); }
+
+  get Species() { return Dex.Species[this.speciesId]; }
+  get Name() { return this.Species.Name; }
+  Bonus(ev) { return idiv(ev * this.level, 400); }
+  get MaxHp() { return idiv(this.Species.BaseHp * 2 * this.level, 50) + this.level + 10 + this.Bonus(this.evHp); }
+  get Atk() { return idiv(this.Species.BaseAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk); }
+  get Def() { return idiv(this.Species.BaseDef * 2 * this.level, 50) + 5 + this.Bonus(this.evDef); }
+  get Spd() { return idiv(this.Species.BaseSpd * 2 * this.level, 50) + 5 + this.Bonus(this.evSpd); }
+  get Fainted() { return this.hp <= 0; }
+  get XpToNext() { return this.level * 20; }
+  get CanEvolveAtAll() { return this.Species.EvolvesTo >= 0; }
+  get CanEvolve() { return this.Species.EvolvesTo >= 0 && this.level >= this.Species.EvolveLevel && !this.Fainted && this.held !== "still_stone"; }
+
+  static Create(id, lvl) {
+    const c = new Creature(); c.speciesId = id; c.level = lvl; c.xp = 0;
+    c.hp = c.MaxHp; c.moves = c.LevelMoves();
+    return c;
+  }
+  Heal() { this.hp = this.MaxHp; this.status = ""; this.sleepTurns = 0; }
+  Evolve() { const oldMax = this.MaxHp; this.speciesId = this.Species.EvolvesTo; this.hp = Math.max(1, this.hp + this.MaxHp - oldMax); }
+
+  LevelMoves() {
+    const list = [], sp = this.Species;
+    for (let i = 0; i < sp.Moves.length; i++)
+      if (sp.LearnAt[i] <= this.level && Dex.Moves.has(sp.Moves[i]) && !list.includes(sp.Moves[i])) list.push(sp.Moves[i]);
+    if (!list.length) list.push("Tackle");
+    while (list.length > 4) list.shift();
+    return list;
+  }
+  EnsureMoves() {
+    if (!this.moves) this.moves = [];
+    this.moves = this.moves.filter((m) => Dex.Moves.has(m));
+    if (!this.moves.length) this.moves = this.LevelMoves();
+    if (this.status == null) this.status = "";
+    if (this.held == null) this.held = "";
+  }
+  KnownMoves() { this.EnsureMoves(); return this.moves; }
+  CanLearnLM(n) { return !!this.Species.LMs && this.Species.LMs.includes(n); }
+  LearnAuto(move) {
+    this.EnsureMoves();
+    if (this.moves.includes(move)) return "";
+    if (this.moves.length < 4) { this.moves.push(move); return this.Name + " learned " + move + "!"; }
+    let worst = 0;
+    for (let i = 1; i < this.moves.length; i++) if (Creature.Strength(this.moves[i]) < Creature.Strength(this.moves[worst])) worst = i;
+    const old = this.moves[worst];
+    this.moves[worst] = move;
+    return this.Name + " forgot " + old + " and learned " + move + "!";
+  }
+  static Strength(m) { const d = Dex.Moves.get(m); if (!d) return -1; return d.IsStatus ? 50 : d.Power; }
+  GainXp(amount) {
+    const msgs = [];
+    this.xp += amount;
+    while (this.xp >= this.XpToNext && this.level < 100) {
+      this.xp -= this.XpToNext;
+      const oldMax = this.MaxHp;
+      this.level++;
+      this.hp += this.MaxHp - oldMax;
+      msgs.push(this.Name + " grew to level " + this.level + "!");
+      msgs.push(...this.LearnLevelMoves());
+    }
+    return msgs;
+  }
+  LearnLevelMoves() {
+    const msgs = [], sp = this.Species;
+    for (let i = 0; i < sp.Moves.length; i++)
+      if (sp.LearnAt[i] === this.level && Dex.Moves.has(sp.Moves[i])) { const m = this.LearnAuto(sp.Moves[i]); if (m !== "") msgs.push(m); }
+    return msgs;
+  }
+  static StatusName(s) { return { brn: "burned", psn: "poisoned", par: "paralyzed", slp: "asleep", frz: "frozen" }[s] || ""; }
+}
+
+export class BagItem { constructor(id = "", count = 0) { this.id = id; this.count = count; } }
+
+export class SaveData {
+  constructor() {
+    this.version = 0; this.playerName = ""; this.trainerId = 0; this.playSeconds = 0;
+    this.textSpeed = 1; this.boxColor = 0; this.boxBorder = 0; this.textStyle = 0; this.battleAnims = 0; this.volumeDown = 0;
+    this.mapId = ""; this.x = 0; this.y = 0; this.facing = 0; this.orbs = 0; this.caught = 0; this.coins = 0;
+    this.badges = []; this.visited = []; this.champion = false; this.bag = [];
+    this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.whistle = 0;
+    this.party = []; this.box = []; this.seenIds = []; this.caughtIds = []; this.defeated = []; this.flags = []; this.mapVersion = 0;
+  }
+  static fromJson(json) {
+    const s = Object.assign(new SaveData(), JSON.parse(json));
+    s.party = (s.party || []).map((c) => Creature.from(c));
+    s.box = (s.box || []).map((c) => Creature.from(c));
+    s.bag = (s.bag || []).map((b) => Object.assign(new BagItem(), b));
+    return s;
+  }
+  HasFlag(f) { return !f || (!!this.flags && this.flags.includes(f)); }
+
+  FixUp() {
+    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags"]) if (!this[k]) this[k] = [];
+    if (!this.playerName) this.playerName = "Trainer";
+    if (this.trainerId === 0) this.trainerId = Random.Range(10000, 99999);
+    for (const c of this.party) { this.MarkCaught(c.speciesId); c.EnsureMoves(); }
+    for (const c of this.box) { this.MarkCaught(c.speciesId); c.EnsureMoves(); }
+    if (this.version < 3) {
+      if (this.orbs > 0) this.AddItem("catch_orb", this.orbs);
+      this.orbs = 0;
+      if (this.coins < 3000) this.coins = 3000;
+      this.AddItem("potion", 3);
+      this.mapId = World.StartMap; this.x = World.StartX; this.y = World.StartY;
+      this.healMap = World.StartMap; this.healX = World.StartX; this.healY = World.StartY;
+      this.version = 3;
+    }
+    if (this.mapVersion < World.MapVersion) {
+      this.mapId = World.StartMap; this.x = World.StartX; this.y = World.StartY;
+      this.healMap = World.StartMap; this.healX = World.StartX; this.healY = World.StartY;
+      this.surfing = false;
+      this.mapVersion = World.MapVersion;
+    }
+    if (!this.mapId || !World.Maps.has(this.mapId)) { this.mapId = World.StartMap; this.x = World.StartX; this.y = World.StartY; }
+    if (!this.healMap || !World.Maps.has(this.healMap)) { this.healMap = World.StartMap; this.healX = World.StartX; this.healY = World.StartY; }
+  }
+
+  PlayTimeText() { const t = Math.floor(this.playSeconds); return Math.trunc(t / 3600) + ":" + String(Math.trunc(t / 60) % 60).padStart(2, "0"); }
+  MarkSeen(id) { if (!this.seenIds.includes(id)) this.seenIds.push(id); }
+  MarkCaught(id) { this.MarkSeen(id); if (!this.caughtIds.includes(id)) this.caughtIds.push(id); }
+  Seen(id) { return this.seenIds.includes(id); }
+  Caught(id) { return this.caughtIds.includes(id); }
+  Count(id) { for (const b of this.bag) if (b.id === id) return b.count; return 0; }
+  AddItem(id, n) { for (const b of this.bag) if (b.id === id) { b.count += n; return; } this.bag.push(new BagItem(id, n)); }
+  TakeItem(id) {
+    for (let i = 0; i < this.bag.length; i++)
+      if (this.bag[i].id === id && this.bag[i].count > 0) { this.bag[i].count--; if (this.bag[i].count === 0) this.bag.splice(i, 1); return true; }
+    return false;
+  }
+}
