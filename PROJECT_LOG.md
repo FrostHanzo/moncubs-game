@@ -114,6 +114,14 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — One-click Publish button (replaces cloud builds)
+- Unity's free Personal license can only be activated by signing in to Unity Hub, so GitHub's build machines can't use it. Cloud builds (`.github/workflows/publish.yml`) now only run by hand and are optional.
+- New **MonCubs → Publish to itch.io...** window (`Assets/Editor/MonCubsPublisher.cs`):
+  - Fields: itch.io username, page name, and which versions to make (web and Windows).
+  - **Build and publish** builds both versions into `Builds/` (ignored by git) and uploads them with butler to the `html5` and `windows` channels, versioned by date.
+  - The first time, it downloads butler from itch.io and opens a window to sign in to itch.io once.
+- PUBLISHING.md rewritten for the new flow.
+
 ### 2026-12-14 — Online with automatic updates (itch.io) + browser support
 - **Automatic builds** (`.github/workflows/publish.yml`): every push to GitHub builds the game with Unity (GameCI) and uploads it to itch.io with butler.
   - Web version: channel `html5`, played in the browser. Windows version: channel `windows`, kept updated by the itch app.

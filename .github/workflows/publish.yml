@@ -1,14 +1,13 @@
-# Builds MonCubs every time the game changes on GitHub and puts the new version on itch.io.
+# OPTIONAL cloud build. The normal way to publish is the Publish button in Unity
+# (menu MonCubs > Publish to itch.io), see PUBLISHING.md. This only runs when started by hand,
+# and needs a Unity license that can be activated on GitHub (free Personal licenses usually can't).
 #   - Web version   -> itch.io channel "html5"   (play in the browser)
 #   - Windows build -> itch.io channel "windows" (download; the itch app keeps it updated)
 # Setup steps are in PUBLISHING.md.
 name: Build and publish MonCubs
 
 on:
-  push:
-    branches: [main]
-    paths: ["Assets/**", "Packages/**", "ProjectSettings/**", ".github/workflows/publish.yml"]
-  workflow_dispatch: {}          # also a "Run workflow" button on the Actions tab
+  workflow_dispatch: {}          # only a "Run workflow" button on the Actions tab
 
 # a newer push cancels a build that's still running, so only the latest version is built
 concurrency:

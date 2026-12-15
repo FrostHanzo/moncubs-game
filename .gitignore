@@ -40,3 +40,6 @@ crashlytics-build.properties
 # Python cache
 __pycache__/
 *.pyc
+
+# game builds made by the Publish button
+/[Bb]uilds/
