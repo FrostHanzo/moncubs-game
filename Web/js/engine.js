@@ -391,11 +391,16 @@ function tickCoroutines(dt) {
 }
 
 // ---------------- saving and data ----------------
+// Browser storage can be missing or blocked (private windows, some embedded viewers): fall back to memory.
+const memPrefs = new Map();
+function lsGet(k) { try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {} return memPrefs.has(k) ? memPrefs.get(k) : null; }
+function lsSet(k, v) { memPrefs.set(k, v); try { localStorage.setItem(k, v); } catch (e) { console.warn("save kept for this visit only", e); } }
+function lsDel(k) { memPrefs.delete(k); try { localStorage.removeItem(k); } catch (e) {} }
 export const PlayerPrefs = {
-  HasKey: (k) => localStorage.getItem("moncubs." + k) !== null,
-  GetString: (k, d = "") => { const v = localStorage.getItem("moncubs." + k); return v === null ? d : v; },
-  SetString: (k, v) => { try { localStorage.setItem("moncubs." + k, v); } catch (e) { console.warn("save failed", e); } },
-  DeleteKey: (k) => localStorage.removeItem("moncubs." + k),
+  HasKey: (k) => lsGet("moncubs." + k) !== null,
+  GetString: (k, d = "") => { const v = lsGet("moncubs." + k); return v === null ? d : v; },
+  SetString: (k, v) => lsSet("moncubs." + k, v),
+  DeleteKey: (k) => lsDel("moncubs." + k),
   Save: () => {},
 };
 
