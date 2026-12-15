@@ -15,6 +15,9 @@ and routes, battle trainers and Gym Leaders, and catch wild MonCubs (if you're l
 
 No download needed: it runs in any modern web browser on a computer, and it saves your progress in that browser.
 
+**Want it as an app?** In Chrome or Edge, click **⬇ Install app** on the title screen (or the install icon in the address bar).
+MonCubs then gets its own window and icon, works offline, and still updates itself whenever there's a new version.
+
 ## How to play
 
 | Key | What it does |

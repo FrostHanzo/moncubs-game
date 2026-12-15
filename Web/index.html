@@ -6,15 +6,25 @@
   <title>MonCubs</title>
   <meta name="claude:search" content="MonCubs is a pixel-art monster-catching adventure game played in the browser. You name your trainer, choose a starter MonCub, explore towns and routes, talk to people and heal at the Rest Center. It resembles classic handheld monster-collecting RPGs.">
   <link rel="icon" href="favicon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#101624">
   <style>
     html, body { margin: 0; height: 100%; background: #0a1224; overflow: hidden; }
     #game { position: absolute; display: block; image-rendering: pixelated; outline: none; }
     #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 20px Arial, sans-serif; gap: 18px; }
     #loading img { width: 320px; max-width: 70vw; image-rendering: pixelated; }
+    .btn { position: fixed; top: 10px; background: rgba(20,24,40,.85); color: #fff; border: 2px solid #ffd65a; border-radius: 8px; padding: 6px 12px; font: 14px Arial, sans-serif; cursor: pointer; z-index: 5; display: none; }
+    .btn:hover { background: #2a3150; }
+    #install { right: 10px; }
+    #full { right: 10px; }
+    #install.show ~ #full { right: 140px; }
   </style>
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
+  <button class="btn" id="install" title="Put MonCubs on your computer like an app">⬇ Install app</button>
+  <button class="btn" id="full" title="Full screen">⛶ Full screen</button>
   <div id="loading"><img src="logo.png" alt=""><div id="loadText">Loading MonCubs...</div></div>
   <script type="module">
     import { engine, Resources } from "./js/engine.js";
@@ -44,6 +54,32 @@
       console.error(e);
       document.getElementById("loadText").textContent = "Sorry, MonCubs couldn't load: " + e.message;
     }
+  </script>
+  <script>
+    // ---- installable app + offline play (only on the real website, not when shown inside another page) ----
+    var inFrame = window.self !== window.top;
+    var standalone = window.matchMedia("(display-mode: standalone)").matches;
+    if (!inFrame && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+    var installPrompt = null, installBtn = document.getElementById("install"), fullBtn = document.getElementById("full");
+    window.addEventListener("beforeinstallprompt", function (e) { if (inFrame) return; e.preventDefault(); installPrompt = e; });
+    installBtn.onclick = function () {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      installPrompt.userChoice.finally(function () { installPrompt = null; });
+    };
+    window.addEventListener("appinstalled", function () { installPrompt = null; });
+    fullBtn.onclick = function () {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {});
+      document.getElementById("game").focus();
+    };
+    // the buttons only show on the title screen, so they never cover the game
+    setInterval(function () {
+      var g = window.moncubs, onTitle = !!g && g.mode === "Title";
+      var canInstall = onTitle && !!installPrompt && !standalone;
+      installBtn.classList.toggle("show", canInstall);
+      installBtn.style.display = canInstall ? "inline" : "none";
+      fullBtn.style.display = onTitle && !inFrame && document.fullscreenEnabled ? "inline" : "none";
+    }, 300);
   </script>
 </body>
 </html>

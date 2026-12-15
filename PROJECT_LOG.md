@@ -456,3 +456,9 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
   Pages now uses GitHub Actions (`pages.yml`), which publishes the `Web` folder; removed the duplicate
   `static.yml`; added a top-level `index.html` that forwards to `Web/` as a fallback. Live and checked:
   https://frosthanzo.github.io/moncubs-game/
+
+## 2026-12-15 — Web version is installable (like Pip's Treehouse)
+
+- Added `Web/manifest.webmanifest`, `Web/sw.js` and app icons: Chrome/Edge offer **Install app**, which gives MonCubs
+  its own window and icon. The whole game is saved for offline play on the first visit, and it always checks the
+  website first so updates still arrive. Title screen shows "⬇ Install app" and "⛶ Full screen" buttons (title only).
