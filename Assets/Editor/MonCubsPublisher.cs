@@ -21,6 +21,7 @@ public class MonCubsPublisher : EditorWindow
 
     string itchUser, itchGame;
     bool doWeb, doWin;
+    bool skipBuild;      // upload the builds already in the Builds folder (quick retry)
     string status = "";
 
     const string IconPath = "Assets/Game/Art/MonCubs_icon.png";
@@ -77,6 +78,7 @@ public class MonCubsPublisher : EditorWindow
         GUILayout.Space(6);
         doWeb = EditorGUILayout.ToggleLeft("Web version (play in the browser)", doWeb);
         doWin = EditorGUILayout.ToggleLeft("Windows download", doWin);
+        skipBuild = EditorGUILayout.ToggleLeft("Skip building: upload the last build again (quick retry)", skipBuild);
         GUILayout.Space(10);
 
         GUI.enabled = !string.IsNullOrEmpty(itchUser) && !string.IsNullOrEmpty(itchGame) && (doWeb || doWin);
@@ -110,13 +112,15 @@ public class MonCubsPublisher : EditorWindow
             if (doWeb)
             {
                 string dir = Path.Combine(builds, "WebGL");
-                if (!Build(scenes, BuildTarget.WebGL, dir)) return;
+                bool have = File.Exists(Path.Combine(dir, "index.html"));
+                if (!(skipBuild && have) && !Build(scenes, BuildTarget.WebGL, dir)) return;
                 if (!Push(dir, "html5", version)) return;
             }
             if (doWin)
             {
                 string dir = Path.Combine(builds, "Windows");
-                if (!Build(scenes, BuildTarget.StandaloneWindows64, Path.Combine(dir, "MonCubs.exe"))) return;
+                bool have = File.Exists(Path.Combine(dir, "MonCubs.exe"));
+                if (!(skipBuild && have) && !Build(scenes, BuildTarget.StandaloneWindows64, Path.Combine(dir, "MonCubs.exe"))) return;
                 foreach (var d in Directory.GetDirectories(dir).Where(d => d.EndsWith("DoNotShip"))) Directory.Delete(d, true);   // debug files, not for players
                 if (!Push(dir, "windows", version)) return;
             }
