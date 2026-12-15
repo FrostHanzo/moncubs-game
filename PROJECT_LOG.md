@@ -114,6 +114,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-15 — Started the web version (like Pip's Treehouse)
+- Decision: rebuild MonCubs as a plain JavaScript web game (installable app, offline, auto-updates on every push) and keep the Unity version alongside. Both share the same JSON data and generators.
+- Done: `Web/js/engine.js`, a mini-Unity in JavaScript (sprites, camera, input, coroutines, IMGUI menus, saves, Web Audio). Tested in real Chrome.
+- Progress, translation rules and the to-do checklist: **Web/PORTING.md**.
+- Waiting on: the owner creating the public **moncubs-game** repo.
+
 ### 2026-12-15 — Installable web app on GitHub Pages (like Pip's Treehouse)
 - Public repo **FrostHanzo/moncubs-game** holds only the built web game, served at **frosthanzo.github.io/moncubs-game**. The source stays private in Pokemon-remake.
 - **MonCubs web page** (`Assets/WebGLTemplates/MonCubs`), used for every web build:
