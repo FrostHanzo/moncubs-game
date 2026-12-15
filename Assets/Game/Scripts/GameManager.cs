@@ -152,7 +152,8 @@ namespace MonsterGame
         void Start()
         {
             savePath = Path.Combine(Application.persistentDataPath, "critter_save.json");
-            hasSave = File.Exists(savePath);
+            MoveOldSave();
+            hasSave = SaveExists();
             World.Load();
             ReadContinueInfo();
 
@@ -1152,7 +1153,7 @@ namespace MonsterGame
             if (World.Cur != null) save.mapId = World.Cur.id;
             try
             {
-                File.WriteAllText(savePath, JsonUtility.ToJson(save, true));
+                WriteSave(JsonUtility.ToJson(save, true));
                 hasSave = true;
             }
             catch (Exception e) { Debug.LogWarning("Save failed: " + e.Message); }
@@ -1164,7 +1165,7 @@ namespace MonsterGame
             if (!hasSave) return;
             try
             {
-                var peek = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+                var peek = JsonUtility.FromJson<SaveData>(ReadSave());
                 if (peek == null) return;
                 MapData m;
                 string where = !string.IsNullOrEmpty(peek.mapId) && World.Maps.TryGetValue(peek.mapId, out m) ? m.name : "Pebble Town";
@@ -1179,7 +1180,7 @@ namespace MonsterGame
         {
             try
             {
-                save = JsonUtility.FromJson<SaveData>(File.ReadAllText(savePath));
+                save = JsonUtility.FromJson<SaveData>(ReadSave());
                 if (save == null) return false;
                 save.FixUp();
                 return save.party.Count > 0;
@@ -1188,5 +1189,51 @@ namespace MonsterGame
         }
 
         void OnApplicationQuit() { if (mode == Mode.World) Save(); }
+
+        // ---- where the save lives: a file on PC, the browser's storage when played on the web ----
+        const string WebSaveKey = "moncubs_save";
+        bool SaveExists()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return PlayerPrefs.HasKey(WebSaveKey);
+#else
+            return File.Exists(savePath);
+#endif
+        }
+        string ReadSave()
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            return PlayerPrefs.GetString(WebSaveKey, "");
+#else
+            return File.ReadAllText(savePath);
+#endif
+        }
+        void WriteSave(string json)
+        {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PlayerPrefs.SetString(WebSaveKey, json);
+            PlayerPrefs.Save();   // writes it to the browser's storage right away
+#else
+            File.WriteAllText(savePath, json);
+#endif
+        }
+
+        // The game used to be called "Pokemon remake" by "DefaultCompany", and Unity keeps saves in a
+        // folder named after those. Bring an old save across so nobody loses their progress.
+        void MoveOldSave()
+        {
+#if !UNITY_WEBGL || UNITY_EDITOR
+            try
+            {
+                if (File.Exists(savePath)) return;
+                var root = Path.GetDirectoryName(Path.GetDirectoryName(Application.persistentDataPath));
+                var old = Path.Combine(Path.Combine(Path.Combine(root, "DefaultCompany"), "Pokemon remake"), "critter_save.json");
+                if (!File.Exists(old)) return;
+                Directory.CreateDirectory(Path.GetDirectoryName(savePath));
+                File.Copy(old, savePath);
+            }
+            catch (Exception e) { Debug.LogWarning("Couldn't move the old save: " + e.Message); }
+#endif
+        }
     }
 }

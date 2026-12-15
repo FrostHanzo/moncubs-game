@@ -1,0 +1,81 @@
+# Builds MonCubs every time the game changes on GitHub and puts the new version on itch.io.
+#   - Web version   -> itch.io channel "html5"   (play in the browser)
+#   - Windows build -> itch.io channel "windows" (download; the itch app keeps it updated)
+# Setup steps are in PUBLISHING.md.
+name: Build and publish MonCubs
+
+on:
+  push:
+    branches: [main]
+    paths: ["Assets/**", "Packages/**", "ProjectSettings/**", ".github/workflows/publish.yml"]
+  workflow_dispatch: {}          # also a "Run workflow" button on the Actions tab
+
+# a newer push cancels a build that's still running, so only the latest version is built
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: WebGL
+            channel: html5
+          - platform: StandaloneWindows64
+            channel: windows
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_USER: ${{ vars.ITCH_USER }}
+      ITCH_GAME: ${{ vars.ITCH_GAME || 'moncubs' }}
+    steps:
+      - name: Make room on the build machine
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          android: true
+          dotnet: true
+          haskell: true
+          large-packages: false
+          docker-images: false
+
+      - name: Get the project
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Reuse Unity's Library folder from last time (much faster)
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ matrix.platform }}-${{ hashFiles('Packages/packages-lock.json', 'ProjectSettings/ProjectVersion.txt') }}
+          restore-keys: Library-${{ matrix.platform }}-
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+        with:
+          targetPlatform: ${{ matrix.platform }}
+          buildName: MonCubs
+
+      - name: Keep a copy on GitHub (Actions tab > this run > Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: MonCubs-${{ matrix.platform }}
+          path: build/${{ matrix.platform }}
+          retention-days: 7
+
+      - name: Upload to itch.io
+        if: env.BUTLER_API_KEY != '' && env.ITCH_USER != ''
+        run: |
+          curl -sSL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          DIR="build/${{ matrix.platform }}"
+          if [ "${{ matrix.platform }}" = "WebGL" ]; then DIR="$DIR/MonCubs"; fi
+          ./butler/butler push "$DIR" "$ITCH_USER/$ITCH_GAME:${{ matrix.channel }}" --userversion "$(date -u +%Y.%m.%d)-${GITHUB_SHA::7}"

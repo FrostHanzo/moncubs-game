@@ -36,7 +36,10 @@ namespace MonsterGame
             foreach (var s in new[] { musIntro, musLoop, sfxSrc }) { s.playOnAwake = false; s.spatialBlend = 0f; }
             musLoop.loop = true;
             // get the tunes you'll hear first ready early
-            Prepare("title"); Prepare("battle:wild"); Prepare("battle:trainer");
+            Prepare("title");
+#if !UNITY_WEBGL || UNITY_EDITOR
+            Prepare("battle:wild"); Prepare("battle:trainer");
+#endif
         }
 
         // Starts composing a tune on a background thread (if it isn't already).
@@ -48,12 +51,19 @@ namespace MonsterGame
                 if (musReady.ContainsKey(id) || musWorking.Contains(id)) return;
                 musWorking.Add(id);
             }
+#if UNITY_WEBGL && !UNITY_EDITOR
+            // web browsers can't run Unity's background threads: compose it right here instead
+            ChipMusic.Track tw = null;
+            try { tw = ChipMusic.Make(id); } catch (System.Exception) { }
+            lock (musLock) { musWorking.Remove(id); if (tw != null) musReady[id] = tw; }
+#else
             ThreadPool.QueueUserWorkItem(_ =>
             {
                 ChipMusic.Track t = null;
                 try { t = ChipMusic.Make(id); } catch (System.Exception) { }
                 lock (musLock) { musWorking.Remove(id); if (t != null) musReady[id] = t; }
             });
+#endif
         }
 
         AudioClip[] ClipsFor(string id)
@@ -129,21 +139,35 @@ namespace MonsterGame
             musIntro.volume = v; musLoop.volume = v;
             sfxSrc.volume = MusicVolume * 1.1f;
 
-            // prepare where you're likely to go next
+            // the web version starts the loop itself when the intro ends
+            if (webLoopPending && !musIntro.isPlaying) { webLoopPending = false; musLoop.Play(); }
+
+            // prepare where you're likely to go next (on PC, where it's done in the background)
+#if !UNITY_WEBGL || UNITY_EDITOR
             if (mode == Mode.World && Time.frameCount % 120 == 0 && World.Cur != null && World.Cur.warps != null)
                 foreach (var w in World.Cur.warps)
                 {
                     MapData nm;
                     if (World.Maps.TryGetValue(w.to, out nm) && nm.kind == "outdoor") Prepare(nm.id.StartsWith("route") ? "route:" + nm.theme : "town:" + nm.id + ":" + nm.theme);
                 }
+#endif
         }
+
+        bool webLoopPending;
 
         void StartTrack(string id, AudioClip[] clips)
         {
             musIntro.Stop(); musLoop.Stop();
+            webLoopPending = false;
             curTrack = id;
             pendingTrack = id;
             musFade = 1f;
+            musLoop.clip = clips[1];
+#if UNITY_WEBGL && !UNITY_EDITOR
+            webLoopPending = false;
+            if (clips[0] != null) { musIntro.clip = clips[0]; musIntro.Play(); webLoopPending = true; }
+            else musLoop.Play();
+#else
             double at = AudioSettings.dspTime + 0.05;
             if (clips[0] != null)
             {
@@ -151,8 +175,8 @@ namespace MonsterGame
                 musIntro.PlayScheduled(at);
                 at += clips[0].samples / (double)ChipMusic.Rate;
             }
-            musLoop.clip = clips[1];
             musLoop.PlayScheduled(at);
+#endif
         }
 
         void Sfx(string kind)

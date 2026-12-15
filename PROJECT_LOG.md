@@ -114,6 +114,18 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Online with automatic updates (itch.io) + browser support
+- **Automatic builds** (`.github/workflows/publish.yml`): every push to GitHub builds the game with Unity (GameCI) and uploads it to itch.io with butler.
+  - Web version: channel `html5`, played in the browser. Windows version: channel `windows`, kept updated by the itch app.
+  - Builds are also kept for 7 days as GitHub Actions artifacts.
+  - One-time setup steps are in **PUBLISHING.md**: itch.io page, API key, Unity license secrets.
+- **Works in a web browser**:
+  - Music is composed without background threads on the web.
+  - Battle intros hand over to the loop without PlayScheduled.
+  - Saves go to the browser's storage (PlayerPrefs) on the web.
+- **Renamed to MonCubs** (Product Name), Company "FrostHanzo". An existing save from the old "Pokemon remake" folder is moved across automatically on first launch.
+- Web build: Gzip compression with decompression fallback (what itch.io needs); default size 960×540.
+
 ### 2026-12-14 — Town Map
 - **Town Map**: press **N** or choose **Map** in the menu (`GameManager.Map.cs`, `SpriteFactory.RegionMap.cs`).
   - A pixel-art picture of the whole region, drawn by code. The land follows the road from Pebble Town to Summit City and the League, and each area is coloured by its landscape (meadow, forest, beach, marsh, volcanic, mountain, snow, city).
