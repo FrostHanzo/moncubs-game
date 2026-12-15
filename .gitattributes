@@ -169,3 +169,7 @@ Packages/packages-lock.json linguist-generated
 
 # Exceptions for .asset files such as lightning pre-baking
 LightingData.asset     binary
+
+# small images made by Tools/make_art.py are stored as normal files (not LFS)
+Marketing/*.png -filter -diff -merge binary
+Assets/Game/Art/*.png -filter -diff -merge binary

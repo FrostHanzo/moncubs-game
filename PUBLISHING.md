@@ -24,7 +24,11 @@ It builds both versions (a few minutes) and uploads them with **butler**, itch.i
 4. **Finish the page (once).** On itch.io → your project → **Edit game**:
    - Under **Uploads**, on the `html5` file, tick **This file will be played in the browser**.
    - **Embed options**: size **960 × 540**, tick **Fullscreen button**.
+   - **Cover image**: upload `Marketing/MonCubs_cover.png` (630 × 500, itch.io's size).
+   - **Screenshots**: take a few in the game (Win+Shift+S) and add them; pages with screenshots get more players.
    - **Visibility**: **Public**, then **Save**.
+
+The `Marketing` folder also has `MonCubs_logo.png` (the title lettering, transparent background) for the page header or banner, and `MonCubs_icon.png`. The game uses that icon automatically for its window, the Windows .exe and the itch.io app.
 
 Share `https://YOURNAME.itch.io/moncubs` with anyone.
 

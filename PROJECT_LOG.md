@@ -114,6 +114,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Cover image, logo and game icon
+- `Marketing/MonCubs_cover.png`: itch.io cover (630×500). Route 1's lake as the background, the "MonCubs" title, and Thornling, Cindercub and Driplet in front.
+- `Marketing/MonCubs_logo.png`: the title lettering with a Catch Orb, transparent background.
+- `Assets/Game/Art/MonCubs_icon.png`: the game icon (Cindercub on a blue badge with an orb). It's set automatically as the default icon (window, taskbar, Windows .exe, itch app), and again before each publish. Menu: MonCubs → Use the MonCubs icon.
+- All made from the game's own pixel art by `Tools/make_art.py`.
+
 ### 2026-12-14 — One-click Publish button (replaces cloud builds)
 - Unity's free Personal license can only be activated by signing in to Unity Hub, so GitHub's build machines can't use it. Cloud builds (`.github/workflows/publish.yml`) now only run by hand and are optional.
 - New **MonCubs → Publish to itch.io...** window (`Assets/Editor/MonCubsPublisher.cs`):

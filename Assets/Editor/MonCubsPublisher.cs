@@ -5,6 +5,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using UnityEditor;
+using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
@@ -21,6 +22,28 @@ public class MonCubsPublisher : EditorWindow
     string itchUser, itchGame;
     bool doWeb, doWin;
     string status = "";
+
+    const string IconPath = "Assets/Game/Art/MonCubs_icon.png";
+
+    // The game's icon (window, taskbar, the .exe, the itch.io app). Set automatically if none is set yet.
+    [InitializeOnLoadMethod]
+    static void AutoIcon()
+    {
+        EditorApplication.delayCall += () =>
+        {
+            var cur = PlayerSettings.GetIcons(NamedBuildTarget.Unknown, IconKind.Any);
+            if (cur == null || cur.Length == 0 || cur[0] == null) ApplyIcon();
+        };
+    }
+
+    [MenuItem("MonCubs/Use the MonCubs icon", false, 20)]
+    static void ApplyIcon()
+    {
+        var tex = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
+        if (tex == null) return;
+        PlayerSettings.SetIcons(NamedBuildTarget.Unknown, new[] { tex }, IconKind.Any);
+        AssetDatabase.SaveAssets();
+    }
 
     [MenuItem("MonCubs/Publish to itch.io...", false, 1)]
     static void Open()
@@ -75,6 +98,7 @@ public class MonCubsPublisher : EditorWindow
     {
         try
         {
+            ApplyIcon();
             if (!EnsureButler()) return;
             if (!RunButler("login", true)) { Fail("Couldn't sign in to itch.io. Try again."); return; }
 
