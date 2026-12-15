@@ -69,8 +69,9 @@ public class MonCubsPublisher : EditorWindow
         GUILayout.Space(8);
         EditorGUILayout.LabelField("Build MonCubs and put the new version on itch.io.", EditorStyles.wordWrappedLabel);
         GUILayout.Space(8);
-        itchUser = EditorGUILayout.TextField("itch.io username", itchUser).Trim();
-        itchGame = EditorGUILayout.TextField("Game page name", itchGame).Trim();
+        // itch.io addresses are lower case with dashes, so "MTD Games" becomes "mtd-games"
+        itchUser = EditorGUILayout.TextField("itch.io username", itchUser).Trim().ToLowerInvariant().Replace(' ', '-');
+        itchGame = EditorGUILayout.TextField("Game page name", itchGame).Trim().ToLowerInvariant().Replace(' ', '-');
         if (!string.IsNullOrEmpty(itchUser))
             EditorGUILayout.LabelField("Page:", "https://" + itchUser + ".itch.io/" + itchGame);
         GUILayout.Space(6);
