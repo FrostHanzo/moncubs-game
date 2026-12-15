@@ -14,6 +14,8 @@ namespace MonsterGame
         string musicOverride = "";       // e.g. "victory" after winning, until the battle ends
         float musFade = 1f;              // fades the old tune out before the new one starts
         float musFadeSpeed = 3f;
+        float musDuck = 1f;              // dips to 0 while the Rest Center healing jingle plays
+        float musDuckNow = 1f;
         readonly Dictionary<string, AudioClip[]> musClips = new Dictionary<string, AudioClip[]>();
         readonly Dictionary<string, ChipMusic.Track> musReady = new Dictionary<string, ChipMusic.Track>();   // finished on the worker thread
         readonly HashSet<string> musWorking = new HashSet<string>();
@@ -91,6 +93,7 @@ namespace MonsterGame
             if (m.id == "league") return "league";
             if (th.StartsWith("gym_")) return "gym";
             if (m.id == "lab") return "lab";
+            if (m.id.StartsWith("center_")) return "center";
             if (m.id.StartsWith("route")) return "route:" + th;
             if (m.id.StartsWith("house_"))
             {
@@ -121,7 +124,8 @@ namespace MonsterGame
                 }
             }
             else musFade = Mathf.MoveTowards(musFade, 1f, Time.unscaledDeltaTime * 4f);
-            float v = MusicVolume * musFade;
+            musDuckNow = Mathf.MoveTowards(musDuckNow, musDuck, Time.unscaledDeltaTime * 4f);
+            float v = MusicVolume * musFade * musDuckNow;
             musIntro.volume = v; musLoop.volume = v;
             sfxSrc.volume = MusicVolume * 1.1f;
 

@@ -71,6 +71,14 @@
 "tx": 5,
 "ty": 2,
 "face": 1
+},
+{
+"x": 15,
+"y": 6,
+"to": "center_pebble",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -466,11 +474,11 @@
 "team": [
 {
 "id": 29,
-"level": 4
+"level": 3
 },
 {
 "id": 31,
-"level": 5
+"level": 3
 }
 ],
 "reward": 3,
@@ -498,7 +506,7 @@
 "team": [
 {
 "id": 89,
-"level": 6
+"level": 4
 }
 ],
 "reward": 3,
@@ -526,11 +534,11 @@
 "team": [
 {
 "id": 7,
-"level": 7
+"level": 4
 },
 {
 "id": 54,
-"level": 8
+"level": 5
 }
 ],
 "reward": 4,
@@ -558,11 +566,11 @@
 "team": [
 {
 "id": 150,
-"level": 8
+"level": 5
 },
 {
 "id": 144,
-"level": 9
+"level": 5
 }
 ],
 "reward": 4,
@@ -590,11 +598,11 @@
 "team": [
 {
 "id": 72,
-"level": 9
+"level": 5
 },
 {
 "id": 201,
-"level": 10
+"level": 6
 }
 ],
 "reward": 5,
@@ -622,11 +630,11 @@
 "team": [
 {
 "id": 237,
-"level": 10
+"level": 6
 },
 {
 "id": 187,
-"level": 11
+"level": 6
 }
 ],
 "reward": 5,
@@ -654,11 +662,11 @@
 "team": [
 {
 "id": 220,
-"level": 12
+"level": 7
 },
 {
 "id": 222,
-"level": 12
+"level": 7
 }
 ],
 "reward": 6,
@@ -685,16 +693,16 @@
 "after": "Someday I'll battle you again. Keep getting stronger!",
 "team": [
 {
-"id": 275,
-"level": 13
+"id": 274,
+"level": 7
 },
 {
-"id": 97,
-"level": 14
+"id": 96,
+"level": 8
 },
 {
-"id": 240,
-"level": 15
+"id": 239,
+"level": 8
 }
 ],
 "reward": 10,
@@ -943,7 +951,7 @@
 201
 ],
 "min": 2,
-"max": 6
+"max": 4
 },
 {
 "tile": "\"",
@@ -965,8 +973,8 @@
 7,
 49
 ],
-"min": 6,
-"max": 9
+"min": 3,
+"max": 5
 },
 {
 "tile": ";",
@@ -989,8 +997,8 @@
 64,
 302
 ],
-"min": 7,
-"max": 11
+"min": 3,
+"max": 6
 },
 {
 "tile": ":",
@@ -1014,8 +1022,8 @@
 99,
 245
 ],
-"min": 10,
-"max": 15
+"min": 5,
+"max": 7
 },
 {
 "tile": "~",
@@ -1027,8 +1035,8 @@
 7,
 49
 ],
-"min": 3,
-"max": 6
+"min": 2,
+"max": 3
 },
 {
 "tile": "~",
@@ -1041,8 +1049,8 @@
 54,
 57
 ],
-"min": 6,
-"max": 10
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -1055,8 +1063,8 @@
 61,
 141
 ],
-"min": 10,
-"max": 15
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -1069,8 +1077,8 @@
 7,
 49
 ],
-"min": 7,
-"max": 12
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -1148,6 +1156,14 @@
 "y": 5,
 "to": "house_town1_2",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town1",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -1235,7 +1251,7 @@
 "shirt": "#F48FB1",
 "hair": "#6D4C41",
 "lines": [
-"Every town has a Rest Center. Walk through its doors to heal!"
+"Every town has a Rest Center. Talk to the nurse inside to heal your MonCubs!"
 ],
 "defeat": "",
 "after": "",
@@ -1295,7 +1311,7 @@
 54
 ],
 "min": 2,
-"max": 4
+"max": 5
 },
 {
 "tile": "~",
@@ -1308,8 +1324,8 @@
 59,
 61
 ],
-"min": 4,
-"max": 8
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -1324,8 +1340,8 @@
 94,
 201
 ],
-"min": 8,
-"max": 13
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -1340,8 +1356,8 @@
 201,
 198
 ],
-"min": 5,
-"max": 10
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -1419,6 +1435,14 @@
 "y": 5,
 "to": "house_town2_3",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town2",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -1593,8 +1617,8 @@
 141,
 241
 ],
-"min": 8,
-"max": 12
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -1607,8 +1631,8 @@
 49,
 51
 ],
-"min": 12,
-"max": 17
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -1621,8 +1645,8 @@
 57,
 59
 ],
-"min": 9,
-"max": 14
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -1700,6 +1724,14 @@
 "y": 5,
 "to": "house_town3_2",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town3",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -2015,8 +2047,8 @@
 7,
 49
 ],
-"min": 11,
-"max": 15
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -2031,8 +2063,8 @@
 31,
 193
 ],
-"min": 15,
-"max": 20
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -2047,8 +2079,8 @@
 172,
 160
 ],
-"min": 12,
-"max": 17
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -2120,6 +2152,14 @@
 "tx": 10,
 "ty": 2,
 "face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town4",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2182,7 +2222,7 @@
 "shirt": "#90A4AE",
 "hair": "#212121",
 "lines": [
-"Every town has a Rest Center. Walk through its doors to heal!"
+"Every town has a Rest Center. Talk to the nurse inside to heal your MonCubs!"
 ],
 "defeat": "",
 "after": "",
@@ -2359,6 +2399,14 @@
 "y": 5,
 "to": "tower_1f",
 "tx": 7,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town5",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -2556,8 +2604,8 @@
 51,
 54
 ],
-"min": 18,
-"max": 22
+"min": 17,
+"max": 21
 },
 {
 "tile": "~",
@@ -2570,8 +2618,8 @@
 59,
 61
 ],
-"min": 22,
-"max": 27
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -2584,8 +2632,8 @@
 241,
 7
 ],
-"min": 19,
-"max": 24
+"min": 18,
+"max": 23
 }
 ]
 },
@@ -2663,6 +2711,14 @@
 "y": 5,
 "to": "house_town6_3",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town6",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -2846,8 +2902,8 @@
 49,
 51
 ],
-"min": 18,
-"max": 21
+"min": 19,
+"max": 22
 },
 {
 "tile": "~",
@@ -2973,6 +3029,14 @@
 "tx": 5,
 "ty": 2,
 "face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town7",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -3012,7 +3076,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
-"Every town has a Rest Center. Walk through its doors to heal!"
+"Every town has a Rest Center. Talk to the nurse inside to heal your MonCubs!"
 ],
 "defeat": "",
 "after": "",
@@ -3117,8 +3181,8 @@
 54,
 57
 ],
-"min": 21,
-"max": 24
+"min": 22,
+"max": 25
 },
 {
 "tile": "~",
@@ -3132,7 +3196,7 @@
 141
 ],
 "min": 24,
-"max": 29
+"max": 28
 },
 {
 "tile": "~",
@@ -3146,8 +3210,8 @@
 49,
 243
 ],
-"min": 29,
-"max": 34
+"min": 28,
+"max": 33
 },
 {
 "tile": "~",
@@ -3163,7 +3227,7 @@
 248
 ],
 "min": 25,
-"max": 31
+"max": 30
 }
 ]
 },
@@ -3241,6 +3305,14 @@
 "y": 5,
 "to": "house_town8_2",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town8",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -3390,8 +3462,8 @@
 59,
 61
 ],
-"min": 25,
-"max": 28
+"min": 26,
+"max": 29
 },
 {
 "tile": "~",
@@ -3405,7 +3477,7 @@
 7
 ],
 "min": 28,
-"max": 33
+"max": 32
 },
 {
 "tile": "~",
@@ -3420,8 +3492,8 @@
 104,
 239
 ],
-"min": 33,
-"max": 38
+"min": 32,
+"max": 37
 },
 {
 "tile": "~",
@@ -3437,7 +3509,7 @@
 106
 ],
 "min": 29,
-"max": 35
+"max": 34
 }
 ]
 },
@@ -3515,6 +3587,14 @@
 "y": 5,
 "to": "house_town9_2",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town9",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -3737,8 +3817,8 @@
 141,
 241
 ],
-"min": 29,
-"max": 32
+"min": 30,
+"max": 33
 },
 {
 "tile": "~",
@@ -3752,7 +3832,7 @@
 51
 ],
 "min": 32,
-"max": 37
+"max": 36
 },
 {
 "tile": "~",
@@ -3767,8 +3847,8 @@
 141,
 138
 ],
-"min": 37,
-"max": 42
+"min": 36,
+"max": 41
 },
 {
 "tile": "~",
@@ -3784,7 +3864,7 @@
 78
 ],
 "min": 33,
-"max": 39
+"max": 38
 }
 ]
 },
@@ -3854,6 +3934,14 @@
 "y": 5,
 "to": "spire_1f",
 "tx": 8,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town10",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -4038,8 +4126,8 @@
 7,
 49
 ],
-"min": 33,
-"max": 36
+"min": 34,
+"max": 37
 },
 {
 "tile": "~",
@@ -4053,7 +4141,7 @@
 57
 ],
 "min": 36,
-"max": 41
+"max": 40
 },
 {
 "tile": "~",
@@ -4068,8 +4156,8 @@
 241,
 239
 ],
-"min": 41,
-"max": 46
+"min": 40,
+"max": 45
 },
 {
 "tile": "~",
@@ -4085,7 +4173,7 @@
 245
 ],
 "min": 37,
-"max": 43
+"max": 42
 }
 ]
 },
@@ -4155,6 +4243,14 @@
 "y": 5,
 "to": "house_town11_2",
 "tx": 5,
+"ty": 2,
+"face": 1
+},
+{
+"x": 5,
+"y": 13,
+"to": "center_town11",
+"tx": 6,
 "ty": 2,
 "face": 1
 }
@@ -4300,8 +4396,8 @@
 51,
 54
 ],
-"min": 39,
-"max": 42
+"min": 40,
+"max": 43
 },
 {
 "tile": "~",
@@ -4411,7 +4507,7 @@
 "team": [
 {
 "id": 20,
-"level": 6
+"level": 5
 }
 ],
 "reward": 180,
@@ -4439,7 +4535,7 @@
 "team": [
 {
 "id": 34,
-"level": 7
+"level": 6
 }
 ],
 "reward": 210,
@@ -4495,7 +4591,7 @@
 "team": [
 {
 "id": 172,
-"level": 6
+"level": 5
 }
 ],
 "reward": 180,
@@ -4720,11 +4816,11 @@
 "team": [
 {
 "id": 253,
-"level": 7
+"level": 6
 },
 {
 "id": 130,
-"level": 7
+"level": 6
 }
 ],
 "reward": 245,
@@ -4854,7 +4950,7 @@
 64
 ],
 "min": 4,
-"max": 8
+"max": 7
 },
 {
 "tile": "~",
@@ -4867,7 +4963,7 @@
 59
 ],
 "min": 2,
-"max": 4
+"max": 5
 },
 {
 "tile": "~",
@@ -4880,8 +4976,8 @@
 141,
 241
 ],
-"min": 4,
-"max": 8
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -4894,8 +4990,8 @@
 49,
 51
 ],
-"min": 8,
-"max": 13
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -4908,8 +5004,8 @@
 57,
 59
 ],
-"min": 5,
-"max": 10
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -4977,11 +5073,11 @@
 "team": [
 {
 "id": 289,
-"level": 10
+"level": 11
 },
 {
 "id": 198,
-"level": 11
+"level": 12
 }
 ],
 "reward": 330,
@@ -5318,8 +5414,8 @@
 69,
 299
 ],
-"min": 8,
-"max": 12
+"min": 7,
+"max": 11
 },
 {
 "tile": "~",
@@ -5345,8 +5441,8 @@
 7,
 49
 ],
-"min": 8,
-"max": 12
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -5361,8 +5457,8 @@
 196,
 201
 ],
-"min": 12,
-"max": 17
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -5377,8 +5473,8 @@
 193,
 87
 ],
-"min": 9,
-"max": 14
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -5446,11 +5542,11 @@
 "team": [
 {
 "id": 150,
-"level": 12
+"level": 14
 },
 {
 "id": 163,
-"level": 13
+"level": 15
 }
 ],
 "reward": 390,
@@ -5478,11 +5574,11 @@
 "team": [
 {
 "id": 147,
-"level": 10
+"level": 11
 },
 {
 "id": 26,
-"level": 11
+"level": 12
 }
 ],
 "reward": 330,
@@ -5510,11 +5606,11 @@
 "team": [
 {
 "id": 61,
-"level": 11
+"level": 12
 },
 {
 "id": 31,
-"level": 12
+"level": 14
 }
 ],
 "reward": 360,
@@ -5542,11 +5638,11 @@
 "team": [
 {
 "id": 59,
-"level": 10
+"level": 11
 },
 {
 "id": 61,
-"level": 11
+"level": 12
 }
 ],
 "reward": 330,
@@ -5799,8 +5895,8 @@
 294,
 144
 ],
-"min": 11,
-"max": 15
+"min": 10,
+"max": 14
 },
 {
 "tile": "~",
@@ -5826,8 +5922,8 @@
 51,
 54
 ],
-"min": 11,
-"max": 15
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -5842,8 +5938,8 @@
 262,
 160
 ],
-"min": 15,
-"max": 20
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -5858,8 +5954,8 @@
 294,
 160
 ],
-"min": 12,
-"max": 17
+"min": 15,
+"max": 20
 }
 ]
 },
@@ -5927,11 +6023,11 @@
 "team": [
 {
 "id": 199,
-"level": 16
+"level": 17
 },
 {
-"id": 197,
-"level": 17
+"id": 196,
+"level": 18
 }
 ],
 "reward": 510,
@@ -5959,11 +6055,11 @@
 "team": [
 {
 "id": 196,
-"level": 13
+"level": 14
 },
 {
 "id": 234,
-"level": 14
+"level": 15
 }
 ],
 "reward": 420,
@@ -5990,12 +6086,12 @@
 "after": "There are rare MonCubs in this grass.",
 "team": [
 {
-"id": 50,
-"level": 16
+"id": 49,
+"level": 17
 },
 {
 "id": 55,
-"level": 17
+"level": 18
 }
 ],
 "reward": 510,
@@ -6023,11 +6119,11 @@
 "team": [
 {
 "id": 138,
-"level": 14
+"level": 15
 },
 {
 "id": 61,
-"level": 15
+"level": 16
 }
 ],
 "reward": 450,
@@ -6280,8 +6376,8 @@
 94,
 78
 ],
-"min": 14,
-"max": 18
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -6307,8 +6403,8 @@
 57,
 59
 ],
-"min": 14,
-"max": 18
+"min": 13,
+"max": 17
 },
 {
 "tile": "~",
@@ -6323,8 +6419,8 @@
 138,
 78
 ],
-"min": 18,
-"max": 23
+"min": 25,
+"max": 30
 },
 {
 "tile": "~",
@@ -6408,11 +6504,11 @@
 "team": [
 {
 "id": 209,
-"level": 19
+"level": 21
 },
 {
 "id": 212,
-"level": 20
+"level": 22
 }
 ],
 "reward": 600,
@@ -6439,12 +6535,12 @@
 "after": "I'll train harder for our next battle!",
 "team": [
 {
-"id": 43,
-"level": 17
+"id": 42,
+"level": 18
 },
 {
 "id": 45,
-"level": 18
+"level": 19
 }
 ],
 "reward": 540,
@@ -6472,11 +6568,11 @@
 "team": [
 {
 "id": 218,
-"level": 17
+"level": 18
 },
 {
 "id": 148,
-"level": 18
+"level": 19
 }
 ],
 "reward": 540,
@@ -6504,11 +6600,11 @@
 "team": [
 {
 "id": 148,
-"level": 18
+"level": 19
 },
 {
 "id": 209,
-"level": 19
+"level": 21
 }
 ],
 "reward": 570,
@@ -6740,8 +6836,8 @@
 256,
 40
 ],
-"min": 18,
-"max": 22
+"min": 17,
+"max": 21
 }
 ]
 },
@@ -6809,11 +6905,11 @@
 "team": [
 {
 "id": 14,
-"level": 22
+"level": 24
 },
 {
 "id": 82,
-"level": 23
+"level": 24
 }
 ],
 "reward": 690,
@@ -6841,11 +6937,11 @@
 "team": [
 {
 "id": 85,
-"level": 24
+"level": 25
 },
 {
 "id": 30,
-"level": 25
+"level": 26
 }
 ],
 "reward": 750,
@@ -6873,11 +6969,11 @@
 "team": [
 {
 "id": 278,
-"level": 23
+"level": 24
 },
 {
-"id": 35,
-"level": 24
+"id": 34,
+"level": 25
 }
 ],
 "reward": 720,
@@ -6905,11 +7001,11 @@
 "team": [
 {
 "id": 164,
-"level": 20
+"level": 22
 },
 {
 "id": 170,
-"level": 21
+"level": 23
 }
 ],
 "reward": 630,
@@ -7153,8 +7249,8 @@
 54,
 57
 ],
-"min": 18,
-"max": 21
+"min": 19,
+"max": 22
 },
 {
 "tile": "~",
@@ -7264,11 +7360,11 @@
 "team": [
 {
 "id": 148,
-"level": 24
+"level": 25
 },
 {
 "id": 145,
-"level": 25
+"level": 26
 }
 ],
 "reward": 750,
@@ -7296,11 +7392,11 @@
 "team": [
 {
 "id": 126,
-"level": 27
+"level": 28
 },
 {
 "id": 284,
-"level": 28
+"level": 29
 }
 ],
 "reward": 840,
@@ -7328,11 +7424,11 @@
 "team": [
 {
 "id": 151,
-"level": 26
+"level": 27
 },
 {
 "id": 212,
-"level": 27
+"level": 28
 }
 ],
 "reward": 810,
@@ -7360,11 +7456,11 @@
 "team": [
 {
 "id": 151,
-"level": 26
+"level": 27
 },
 {
 "id": 215,
-"level": 27
+"level": 28
 }
 ],
 "reward": 810,
@@ -7597,7 +7693,7 @@
 222
 ],
 "min": 24,
-"max": 29
+"max": 28
 },
 {
 "tile": "~",
@@ -7609,8 +7705,8 @@
 59,
 61
 ],
-"min": 21,
-"max": 24
+"min": 22,
+"max": 25
 },
 {
 "tile": "~",
@@ -7624,7 +7720,7 @@
 7
 ],
 "min": 24,
-"max": 29
+"max": 28
 },
 {
 "tile": "~",
@@ -7639,8 +7735,8 @@
 250,
 241
 ],
-"min": 29,
-"max": 34
+"min": 28,
+"max": 33
 },
 {
 "tile": "~",
@@ -7656,7 +7752,7 @@
 245
 ],
 "min": 25,
-"max": 31
+"max": 30
 }
 ]
 },
@@ -7788,11 +7884,11 @@
 "team": [
 {
 "id": 35,
-"level": 28
+"level": 29
 },
 {
 "id": 17,
-"level": 29
+"level": 30
 }
 ],
 "reward": 870,
@@ -7820,7 +7916,7 @@
 "team": [
 {
 "id": 103,
-"level": 29
+"level": 30
 },
 {
 "id": 281,
@@ -8106,11 +8202,11 @@
 "team": [
 {
 "id": 236,
-"level": 34
+"level": 33
 },
 {
 "id": 263,
-"level": 33
+"level": 32
 }
 ],
 "reward": 1190,
@@ -8152,7 +8248,7 @@
 106
 ],
 "min": 28,
-"max": 33
+"max": 32
 },
 {
 "tile": "~",
@@ -8164,8 +8260,8 @@
 141,
 241
 ],
-"min": 25,
-"max": 28
+"min": 26,
+"max": 29
 },
 {
 "tile": "~",
@@ -8179,7 +8275,7 @@
 51
 ],
 "min": 28,
-"max": 33
+"max": 32
 },
 {
 "tile": "~",
@@ -8194,8 +8290,8 @@
 96,
 109
 ],
-"min": 33,
-"max": 38
+"min": 32,
+"max": 37
 },
 {
 "tile": "~",
@@ -8211,7 +8307,7 @@
 106
 ],
 "min": 29,
-"max": 35
+"max": 34
 }
 ]
 },
@@ -8279,11 +8375,11 @@
 "team": [
 {
 "id": 301,
-"level": 33
+"level": 34
 },
 {
 "id": 229,
-"level": 34
+"level": 35
 },
 {
 "id": 182,
@@ -8351,11 +8447,11 @@
 "team": [
 {
 "id": 189,
-"level": 33
+"level": 34
 },
 {
 "id": 301,
-"level": 34
+"level": 35
 },
 {
 "id": 293,
@@ -8386,12 +8482,12 @@
 "after": "I'll train harder for our next battle!",
 "team": [
 {
-"id": 258,
-"level": 32
+"id": 257,
+"level": 33
 },
 {
 "id": 231,
-"level": 33
+"level": 34
 }
 ],
 "reward": 990,
@@ -8645,7 +8741,7 @@
 289
 ],
 "min": 32,
-"max": 37
+"max": 36
 },
 {
 "tile": "~",
@@ -8657,8 +8753,8 @@
 7,
 49
 ],
-"min": 29,
-"max": 32
+"min": 30,
+"max": 33
 },
 {
 "tile": "~",
@@ -8672,7 +8768,7 @@
 57
 ],
 "min": 32,
-"max": 37
+"max": 36
 },
 {
 "tile": "~",
@@ -8687,8 +8783,8 @@
 201,
 196
 ],
-"min": 37,
-"max": 42
+"min": 36,
+"max": 41
 },
 {
 "tile": "~",
@@ -8704,7 +8800,7 @@
 204
 ],
 "min": 33,
-"max": 39
+"max": 38
 }
 ]
 },
@@ -8772,15 +8868,15 @@
 "team": [
 {
 "id": 124,
-"level": 38
+"level": 40
 },
 {
 "id": 46,
-"level": 39
+"level": 40
 },
 {
 "id": 242,
-"level": 40
+"level": 41
 }
 ],
 "reward": 1200,
@@ -8808,15 +8904,15 @@
 "team": [
 {
 "id": 46,
-"level": 36
+"level": 38
 },
 {
 "id": 43,
-"level": 37
+"level": 39
 },
 {
 "id": 252,
-"level": 38
+"level": 40
 }
 ],
 "reward": 1140,
@@ -8844,15 +8940,15 @@
 "team": [
 {
 "id": 247,
-"level": 35
+"level": 38
 },
 {
 "id": 43,
-"level": 36
+"level": 38
 },
 {
 "id": 255,
-"level": 37
+"level": 39
 }
 ],
 "reward": 1110,
@@ -8880,15 +8976,15 @@
 "team": [
 {
 "id": 249,
-"level": 34
+"level": 37
 },
 {
 "id": 270,
-"level": 35
+"level": 38
 },
 {
 "id": 252,
-"level": 36
+"level": 38
 }
 ],
 "reward": 1080,
@@ -9121,7 +9217,7 @@
 115
 ],
 "min": 36,
-"max": 41
+"max": 40
 }
 ]
 },
@@ -9189,15 +9285,15 @@
 "team": [
 {
 "id": 242,
-"level": 41
+"level": 44
 },
 {
 "id": 270,
-"level": 42
+"level": 44
 },
 {
 "id": 261,
-"level": 43
+"level": 45
 }
 ],
 "reward": 1290,
@@ -9225,15 +9321,15 @@
 "team": [
 {
 "id": 252,
-"level": 45
+"level": 47
 },
 {
 "id": 242,
-"level": 46
+"level": 48
 },
 {
 "id": 189,
-"level": 47
+"level": 48
 }
 ],
 "reward": 1410,
@@ -9261,15 +9357,15 @@
 "team": [
 {
 "id": 184,
-"level": 40
+"level": 43
 },
 {
 "id": 118,
-"level": 41
+"level": 44
 },
 {
 "id": 126,
-"level": 42
+"level": 44
 }
 ],
 "reward": 1260,
@@ -9297,15 +9393,15 @@
 "team": [
 {
 "id": 118,
-"level": 46
+"level": 48
 },
 {
 "id": 252,
-"level": 47
+"level": 48
 },
 {
 "id": 276,
-"level": 48
+"level": 49
 }
 ],
 "reward": 1440,
@@ -9333,15 +9429,15 @@
 "team": [
 {
 "id": 103,
-"level": 43
+"level": 45
 },
 {
 "id": 240,
-"level": 44
+"level": 46
 },
 {
 "id": 247,
-"level": 45
+"level": 47
 }
 ],
 "reward": 1350,
@@ -9369,15 +9465,15 @@
 "team": [
 {
 "id": 244,
-"level": 43
+"level": 45
 },
 {
 "id": 267,
-"level": 44
+"level": 46
 },
 {
 "id": 240,
-"level": 45
+"level": 47
 }
 ],
 "reward": 1350,
@@ -9624,8 +9720,8 @@
 51,
 54
 ],
-"min": 39,
-"max": 42
+"min": 40,
+"max": 43
 },
 {
 "tile": "~",
@@ -14633,6 +14729,1383 @@
 "signs": [],
 "grass": [],
 "story": true
+},
+{
+"id": "center_pebble",
+"name": "Pebble Town Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "pebble",
+"tx": 15,
+"ty": 5,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3001,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3002,
+"name": "Old Man",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3003,
+"name": "Hiker",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3004,
+"name": "Hiker",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#C62828",
+"lines": [
+"That PC over there is for the MonCub Storage System. Extra MonCubs you catch get sent there."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town1",
+"name": "Willowmere Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town1",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3005,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3006,
+"name": "Old Man",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#5D4037",
+"lines": [
+"If your whole team faints, you'll wake up at the last Rest Center you used."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3007,
+"name": "Lady",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#5D4037",
+"lines": [
+"MonCubs grow stronger and sometimes evolve as they level up. Isn't that amazing?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town2",
+"name": "Meadowbrook Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town2",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3008,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3009,
+"name": "Hiker",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#90A4AE",
+"hair": "#C62828",
+"lines": [
+"I always rest up before I take on a Gym Leader."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3010,
+"name": "Lady",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town3",
+"name": "Coralport Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town3",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3011,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3012,
+"name": "Hiker",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#B0BEC5",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3013,
+"name": "Lass",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#F5D06F",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town4",
+"name": "Emberfall Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town4",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3014,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3015,
+"name": "Trainer",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#B0BEC5",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3016,
+"name": "Lass",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#B0BEC5",
+"lines": [
+"If your MonCubs get tired, rest at a Rest Center. Look for the red roof with the white cross."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town5",
+"name": "Sparkton Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town5",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3017,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3018,
+"name": "Youngster",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#F06292",
+"hair": "#B0BEC5",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3019,
+"name": "Lady",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#B0BEC5",
+"lines": [
+"Wild MonCubs only live on routes, in the tall grass and in the water. Towns are safe!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3020,
+"name": "Camper",
+"kind": "talker",
+"x": 11,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#A1887F",
+"hair": "#5D4037",
+"lines": [
+"If your whole team faints, you'll wake up at the last Rest Center you used."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town6",
+"name": "Harborlight Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town6",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3021,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3022,
+"name": "Old Man",
+"kind": "talker",
+"x": 11,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#64B5F6",
+"hair": "#212121",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3023,
+"name": "Ace Trainer",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#E0E0E0",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town7",
+"name": "Stonereach Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town7",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3024,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3025,
+"name": "Lady",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#3E2723",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3026,
+"name": "Lass",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#F5D06F",
+"lines": [
+"That PC over there is for the MonCub Storage System. Extra MonCubs you catch get sent there."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town8",
+"name": "Frostpeak Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town8",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3027,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3028,
+"name": "Lady",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#E0E0E0",
+"lines": [
+"That PC over there is for the MonCub Storage System. Extra MonCubs you catch get sent there."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3029,
+"name": "Hiker",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#4DB6AC",
+"hair": "#3E2723",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town9",
+"name": "Mistvale Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town9",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3030,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3031,
+"name": "Lass",
+"kind": "talker",
+"x": 11,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#A1887F",
+"hair": "#5D4037",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3032,
+"name": "Camper",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#3E2723",
+"lines": [
+"Nurse Maple and her sisters run every Rest Center in the region. They all look the same to me!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town10",
+"name": "Drakespire Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town10",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3033,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3034,
+"name": "Youngster",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"If your whole team faints, you'll wake up at the last Rest Center you used."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3035,
+"name": "Ace Trainer",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#F5D06F",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3036,
+"name": "Old Man",
+"kind": "talker",
+"x": 2,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#E0E0E0",
+"lines": [
+"I always rest up before I take on a Gym Leader."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
+},
+{
+"id": "center_town11",
+"name": "Summit City Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town11",
+"tx": 5,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3037,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3038,
+"name": "Trainer",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#F5D06F",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3039,
+"name": "Lass",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#F5D06F",
+"lines": [
+"Press Esc to open the menu. Don't forget to save your game!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": []
 }
 ]
 }

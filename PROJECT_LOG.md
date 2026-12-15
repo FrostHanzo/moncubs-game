@@ -114,6 +114,22 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-14 — Level curve like the Pokémon games, and Rest Centers with a nurse inside
+- **Level curve** (`Tools/gen_levels.py`, runs last): wild and route-trainer levels now ramp up between Gyms the way the Pokémon games do.
+  - Route 1 was up to Lv 15 in its back areas. It's now Lv 2–7 (meadow 2–4, lake reeds 3–5, forest 3–6, highlands 5–7), with trainers Lv 3–8.
+  - Wild levels by route: Route 2 4–7 → Gym 1 (Leader 12–14) → Route 3 7–11 → Route 4 10–14 → Gym 2 (16–18) → Route 5 13–17 → Gym 3 (20–22) → Route 6 17–21 → Gym 4 (24–27) → Route 7 21–25 → Route 8 24–28 → Gym 5 (29–32) → Route 9 28–32 → Gym 6 (34–37) → Route 10 32–36 → Gym 7 (39–42) → Route 11 36–40 → Gym 8 (44–48) → Route 12 42–48 → League 50–56.
+  - Route trainers sit about 1 level above the wild MonCubs.
+  - Trainers whose level went down use their MonCub's earlier form if it's too low a level to have evolved.
+  - Water: the Fishing Rod follows the route. The Better Rod (Lv 13–17+), Surfboard (Lv 15–20+) and Expert Rod (Lv 25–30+) catch stronger MonCubs, like the Good Rod, Surf and Super Rod.
+  - Gym, League and Team Eventide levels are unchanged; they already matched the curve.
+- **Rest Centers have an inside** (`Tools/gen_centers.py`, all 12 towns), with their own calm music:
+  - **Nurse Maple** stands behind the front desk. Talk to her across the counter: "Would you like to rest your MonCubs?" Yes / No.
+  - On Yes she turns to the healing machine, places an orb for each MonCub, a healing jingle plays while the music dips, and your team is fully healed (status cured too).
+  - If your team faints, you wake up at the last Rest Center you healed at.
+  - The lobby has a PC (Storage System sign), benches, plants and trainers to chat with.
+- New: a **Yes / No** box for questions (arrow keys or W/S, Space/Enter to pick, Esc/X for No, or click). You can also talk to people across counters.
+- Generator run order is now: gen_region → gen_houses → gen_centers → gen_content → gen_story → gen_levels.
+
 ### 2026-12-14 — 8-bit music, Gen 5 catching animation, shiny MonCubs
 - **Music** (`ChipMusic.cs`, `GameManager.Audio.cs`): original chiptune music composed by the game itself with 4 channels (2 pulse waves, triangle bass, noise drums). All melodies are generated, so none are copied from any game.
   - Every town has its own theme (12 towns + Pebble Town); houses keep their town's tune.
@@ -143,7 +159,7 @@ Commit after each working session so every version can be restored.
 - **Story roadblocks**: Eventide grunts close the roads out of Emberfall, Sparkton and Drakespire until you deal with them (after you've earned that town's badge).
 - **46 story characters**, plus lore characters (Old Sailor, Historian, Fortune Teller, Elder...) and an epilogue.
 - **New story system**: flags in the save; characters can need a flag, hide after a flag, set a flag when beaten or talked to, or need a number of badges; a talker can leave right after speaking; kind `legend` battles a legendary MonCub. New tiles: `x` stairs, `g` crate, `n` cage. New themes: `hideout` (dark metal) and `spire` (night violet) with crescent banners.
-- Made by `Tools/gen_story.py` (run order: gen_region → gen_houses → gen_content → gen_story).
+- Made by `Tools/gen_story.py` (run order: gen_region → gen_houses → gen_centers → gen_content → gen_story → gen_levels).
 - Checked: compiles; the whole story played through in the simulation (every flag set in order, blockers and characters appearing and disappearing correctly, Nocturnis battle, epilogue); the new maps rendered. **Not yet played in Unity.**
 
 ### 2026-12-14 — Rounder faces from the side

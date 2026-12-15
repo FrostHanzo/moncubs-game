@@ -47,6 +47,7 @@ namespace MonsterGame
                 case "city": t.Ground = H("#84C66A"); t.Paved = true; t.PathC = H("#C8C8C4"); t.PathDot = H("#A8A8A4"); break;
             }
             if (name == "lab") { t.Floor = H("#E8F1F5"); t.FloorLine = H("#CFDDE5"); t.WallC = H("#5F6B78"); }
+            if (name == "center") { t.Floor = H("#F4EFE8"); t.FloorLine = H("#E4D6D0"); t.WallC = H("#F2D4D2"); }   // Rest Center: cream tiles, soft pink walls
             if (name == "house") { t.Wood = true; t.Floor = H("#DDAA6C"); t.FloorLine = H("#B27E48"); t.WallC = H("#F3E3C0"); }
             if (name == "hideout") { t.Floor = H("#4E4A5E"); t.FloorLine = H("#3C384A"); t.WallC = H("#2A2338"); }      // Team Eventide's dark metal base
             if (name == "spire") { t.Floor = H("#2C2142"); t.FloorLine = H("#4A3570"); t.WallC = H("#150D26"); }        // the Umbral Spire
@@ -132,6 +133,10 @@ namespace MonsterGame
                 case 'b': InWall(cv, rows, col, r, ox, oy); Bookshelf(cv, ox, oy, col); break;
                 case 'K': InWall(cv, rows, col, r, ox, oy); Counter(cv, ox, oy, col, lf != 'K', rt != 'K'); break;
                 case 'z': InWall(cv, rows, col, r, ox, oy); Machine(cv, ox, oy, f, col); break;
+                case 'h': InWall(cv, rows, col, r, ox, oy); HealMachine(cv, ox, oy, f); break;
+                case 'v': Floor(cv, ox, oy, col, r); FrontDesk(cv, ox, oy, At(rows, col - 1, r) != 'v', At(rows, col + 1, r) != 'v'); break;
+                case 'p': Floor(cv, ox, oy, col, r); PCTerminal(cv, ox, oy, f); break;
+                case 'e': Floor(cv, ox, oy, col, r); Bench(cv, ox, oy, At(rows, col - 1, r) != 'e', At(rows, col + 1, r) != 'e'); break;
                 case 'q': Floor(cv, ox, oy, col, r); StarterTable(cv, ox, oy, lf != 'q' ? 0 : rt != 'q' ? 2 : 1); break;
                 case 'o': Floor(cv, ox, oy, col, r); break;
                 case 'u': Floor(cv, ox, oy, col, r); Rug(cv, ox, oy, up != 'u' && up != 'E', dn != 'u' && dn != 'E', lf != 'u' && lf != 'E', rt != 'u' && rt != 'E'); break;
@@ -663,7 +668,7 @@ namespace MonsterGame
         static void InWall(Canvas cv, string[] rows, int col, int r, int ox, int oy)
         {
             // a wall you look straight at (floor below it) vs the dark trim along the room's edges
-            bool face = r + 1 < rows.Length && !In(At(rows, col, r + 1), "wObKz");
+            bool face = r + 1 < rows.Length && !In(At(rows, col, r + 1), "wObKzh");
             if (th.Wood)
             {
                 if (!face)
@@ -685,6 +690,12 @@ namespace MonsterGame
             cv.Rect(ox, oy, ox + 15, oy + 15, th.WallC);
             cv.Rect(ox, oy + 14, ox + 15, oy + 15, Mix((Color)th.WallC, Color.white, 0.25f));
             if (face) cv.Rect(ox, oy, ox + 15, oy + 1, Dk(th.WallC, 0.25f));
+            if (face && th.WallC.Equals(H("#F2D4D2")))
+            {
+                // Rest Center: cream lower wall with a red stripe under the pink
+                cv.Rect(ox, oy + 2, ox + 15, oy + 8, H("#FBF4EE"));
+                cv.Rect(ox, oy + 8, ox + 15, oy + 9, H("#E2504A"));
+            }
             if (face && (th.WallC.Equals(H("#150D26")) || th.WallC.Equals(H("#2A2338"))))
             {
                 // Team Eventide's crescent banners on their walls
@@ -799,6 +810,60 @@ namespace MonsterGame
             cv.Rect(ox + 3, oy + 6, ox + 12, oy + 13, H("#505058"));
             cv.Rect(ox + 4, oy + 7, ox + 11, oy + 12, f % 2 == 0 ? H("#78C0F0") : H("#90D0F8"));
             cv.Line(ox + 5, oy + 10, ox + 6, oy + 11, H("#FFFFFF"));
+        }
+
+        // ---- Rest Center furniture ----
+        // The healing machine on the back wall: a tray with six orb slots and a little screen.
+        static void HealMachine(Canvas cv, int ox, int oy, int f)
+        {
+            cv.Rect(ox + 1, oy + 1, ox + 14, oy + 14, Ink);
+            cv.Rect(ox + 2, oy + 2, ox + 13, oy + 13, H("#ECEFF1"));
+            cv.Rect(ox + 2, oy + 2, ox + 13, oy + 3, H("#B0BEC5"));
+            cv.Rect(ox + 4, oy + 10, ox + 11, oy + 12, H("#263238"));          // screen
+            cv.Rect(ox + 5, oy + 11, ox + 10, oy + 11, f % 2 == 0 ? H("#69F0AE") : H("#B9F6CA"));
+            cv.Rect(ox + 3, oy + 4, ox + 12, oy + 8, H("#90A4AE"));            // the orb tray
+            for (int i = 0; i < 6; i++)
+            {
+                cv.Ellipse(ox + 4.5f + (i % 3) * 3.5f, oy + 5.2f + (i / 3) * 2.2f, 1.2f, 0.9f, H("#546E7A"));
+            }
+            cv.Set(ox + 12, oy + 12, H("#E53935"));
+        }
+
+        // The front desk: a white worktop over a red panel with a white stripe.
+        static void FrontDesk(Canvas cv, int ox, int oy, bool leftEnd, bool rightEnd)
+        {
+            cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink);
+            cv.Rect(ox, oy + 2, ox + 15, oy + 9, H("#E2504A"));               // front panel
+            cv.Rect(ox, oy + 5, ox + 15, oy + 6, H("#FFFFFF"));
+            cv.Rect(ox, oy + 2, ox + 15, oy + 2, H("#B23A35"));
+            cv.Rect(ox, oy + 10, ox + 15, oy + 14, H("#FBF7F2"));             // worktop
+            cv.Rect(ox, oy + 10, ox + 15, oy + 10, H("#D9CFC6"));
+            cv.Ellipse(ox + 8, oy + 12, 3f, 1f, new Color32(0, 0, 0, 20));
+            if (leftEnd) cv.Rect(ox, oy + 1, ox, oy + 15, Ink);
+            if (rightEnd) cv.Rect(ox + 15, oy + 1, ox + 15, oy + 15, Ink);
+        }
+
+        static void PCTerminal(Canvas cv, int ox, int oy, int f)
+        {
+            cv.Ellipse(ox + 8, oy + 1.5f, 5.5f, 1.3f, new Color32(30, 20, 10, 60));
+            cv.Rect(ox + 2, oy + 1, ox + 13, oy + 14, Ink);
+            cv.Rect(ox + 3, oy + 2, ox + 12, oy + 13, H("#CFD8DC"));
+            cv.Rect(ox + 4, oy + 7, ox + 11, oy + 12, H("#1A237E"));             // screen
+            cv.Rect(ox + 5, oy + 8, ox + 10, oy + 11, f % 2 == 0 ? H("#42A5F5") : H("#64B5F6"));
+            cv.Rect(ox + 5, oy + 10, ox + 8, oy + 10, H("#E3F2FD"));
+            cv.Rect(ox + 4, oy + 3, ox + 11, oy + 5, H("#90A4AE"));              // keyboard
+            for (int x = 5; x < 11; x += 2) cv.Set(ox + x, oy + 4, H("#ECEFF1"));
+        }
+
+        static void Bench(Canvas cv, int ox, int oy, bool leftEnd, bool rightEnd)
+        {
+            cv.Ellipse(ox + 8, oy + 2, 8f, 1.4f, new Color32(30, 20, 10, 50));
+            cv.Rect(ox, oy + 3, ox + 15, oy + 11, Ink);
+            cv.Rect(ox, oy + 7, ox + 15, oy + 10, H("#E57373"));                // cushion
+            cv.Rect(ox, oy + 10, ox + 15, oy + 10, H("#EF9A9A"));
+            cv.Rect(ox, oy + 4, ox + 15, oy + 6, H("#A1663E"));                 // wooden frame
+            if (leftEnd) { cv.Rect(ox, oy + 3, ox + 1, oy + 12, Ink); cv.Rect(ox + 2, oy + 1, ox + 3, oy + 3, Ink); }
+            if (rightEnd) { cv.Rect(ox + 14, oy + 3, ox + 15, oy + 12, Ink); cv.Rect(ox + 12, oy + 1, ox + 13, oy + 3, Ink); }
         }
 
         static void Plant(Canvas cv, int ox, int oy)

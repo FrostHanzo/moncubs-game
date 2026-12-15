@@ -162,6 +162,22 @@ namespace MonsterGame
                     song.Add(Ch.Drum, 0, 4, 3, 0.4f);
                     for (int i = 0; i < 6; i++) song.Add(Ch.Melody, i, 1, 84 - i * 5, 0.25f, 0.25f, false);
                     break;
+                case "place":   // an orb set down on the healing machine
+                    song.Add(Ch.Melody, 0, 1.5, 79, 0.16f, 0.25f, false); song.Add(Ch.Drum, 0, 1, 2, 0.25f);
+                    break;
+                case "heal":    // the Rest Center healing jingle
+                {
+                    int[] mel = { 72, 76, 79, 84, 83, 79, 81, 84 };
+                    double[] at = { 0, 5, 10, 15, 25, 30, 35, 45 };
+                    double[] ln = { 4.5, 4.5, 4.5, 9, 4.5, 4.5, 9, 30 };
+                    for (int i = 0; i < mel.Length; i++)
+                    {
+                        song.Add(Ch.Melody, at[i], ln[i], mel[i], 0.24f, 0.5f, ln[i] > 9);
+                        song.Add(Ch.Harmony, at[i], ln[i], mel[i] - (i % 2 == 0 ? 5 : 3), 0.11f, 0.25f, false);
+                    }
+                    song.Add(Ch.Bass, 0, 14, 48, 0.4f); song.Add(Ch.Bass, 15, 14, 53, 0.4f); song.Add(Ch.Bass, 30, 14, 55, 0.4f); song.Add(Ch.Bass, 45, 30, 48, 0.4f);
+                    break;
+                }
                 case "shiny":   // sparkle
                     int[] sp = { 88, 95, 100, 93, 98, 103 };
                     for (int i = 0; i < sp.Length; i++) song.Add(Ch.Melody, i * 2.5, 3, sp[i], 0.18f, 0.125f, false);
@@ -560,6 +576,7 @@ namespace MonsterGame
                 case "cave": s.Style = Style.Cave; s.Bpm = 84; s.Scale = Minor; break;
                 case "surf": s.Style = Style.Surf; s.Bpm = 112; s.Swing = true; break;
                 case "lab": s.Style = Style.Lab; s.Bpm = 112; break;
+                case "center": s.Style = Style.Lab; s.Bpm = 100; s.Scale = Major; s.MelodyDuty = 0.25f; break;
                 case "title": s.Style = Style.Title; s.Bpm = 128; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "victory": s.Style = Style.Victory; s.Bpm = 120; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "battle":

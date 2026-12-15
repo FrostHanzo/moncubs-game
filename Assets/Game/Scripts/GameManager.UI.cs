@@ -257,7 +257,8 @@ namespace MonsterGame
                 y += 28;
             }
             GUI.Label(new Rect(t.x + 16, y, t.width - 32, t.yMax - y - 8), dialogLine, label);
-            if (Mathf.Repeat(Time.time, 1f) < 0.6f) GUI.Label(new Rect(t.xMax - 34, t.yMax - 30, 24, 24), ">>", small);
+            if (YesNoShowing) DrawYesNo(t);
+            else if (!cutscene && Mathf.Repeat(Time.time, 1f) < 0.6f) GUI.Label(new Rect(t.xMax - 34, t.yMax - 30, 24, 24), ">>", small);
         }
 
         // ---------------- battle ----------------

@@ -449,7 +449,7 @@ namespace MonsterGame
             switch (mode)
             {
                 case Mode.World: UpdateWorld(kb); break;
-                case Mode.Dialog: if (AdvancePressed()) NextDialog(); break;
+                case Mode.Dialog: UpdateDialog(kb); break;
                 case Mode.Party:
                     if (kb != null && (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseSub();
                     break;
@@ -825,6 +825,19 @@ namespace MonsterGame
                 TalkTo(n);
                 return;
             }
+            // talk across a counter (Rest Center front desk, Mart counter)
+            char fc = World.TileAt(front.x, front.y);
+            if (fc == 'v' || fc == 'K')
+            {
+                var beyond = front + FacingToDir(facing);
+                foreach (var n in npcs)
+                {
+                    if (n.Pos != beyond) continue;
+                    if (n.Sprites != null) { n.Facing = DirToFacing(pos - n.Pos); SetNpcSprite(n, 0); }
+                    TalkTo(n);
+                    return;
+                }
+            }
             if (TryTalkToFollower(front)) return;
             if (World.TileAt(front.x, front.y) == 'q') { OpenStarterChoice(); return; }
             var sign = World.SignAt(front.x, front.y);
@@ -863,6 +876,9 @@ namespace MonsterGame
                     Destroy(n.T.gameObject);
                     Save();
                     ShowDialog("", new[] { "You found " + (d.count > 1 ? d.count + " " : "a ") + ItemName(d.item) + "!" }, null);
+                    break;
+                case "nurse":
+                    TalkToNurse(n);
                     break;
                 case "healer":
                     foreach (var p in save.party) p.Heal();

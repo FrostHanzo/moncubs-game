@@ -119,7 +119,7 @@ def tname():
     n = name_pool.pop() if name_pool else random.choice(FIRST)
     return random.choice(TITLES) + " " + n
 
-TALK = ["Every town has a Rest Center. Walk through its doors to heal!",
+TALK = ["Every town has a Rest Center. Talk to the nurse inside to heal your MonCubs!",
         "The Mart sells Catch Orbs and Potions. Stronger items appear as you earn badges.",
         "Super Orbs catch better than Catch Orbs. Ultra Orbs are even better!",
         "A MonCub with low HP is much easier to catch.",
