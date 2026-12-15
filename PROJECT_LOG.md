@@ -114,6 +114,17 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-15 — Installable web app on GitHub Pages (like Pip's Treehouse)
+- Public repo **FrostHanzo/moncubs-game** holds only the built web game, served at **frosthanzo.github.io/moncubs-game**. The source stays private in Pokemon-remake.
+- **MonCubs web page** (`Assets/WebGLTemplates/MonCubs`), used for every web build:
+  - Loading screen with the MonCubs logo and a progress bar. The game fills the window at 16:9.
+  - **Install app** button (Chrome/Edge) and a **Full screen** button.
+  - `manifest.webmanifest` + icons, so it installs like an app with the MonCubs icon.
+  - `sw.js`: online it always checks for the newest version, so updates reach everyone; offline it plays the last copy.
+  - Inside itch.io's frame the install/offline parts switch themselves off.
+- **Publish window**: new "Publish to" choices (itch.io and/or GitHub Pages) and the moncubs-game folder.
+  - For GitHub Pages it copies the web build into your local moncubs-game clone (keeping .git and the README). Then you Commit and Push in GitHub Desktop.
+
 ### 2026-12-14 — Cover image, logo and game icon
 - `Marketing/MonCubs_cover.png`: itch.io cover (630×500). Route 1's lake as the background, the "MonCubs" title, and Thornling, Cindercub and Driplet in front.
 - `Marketing/MonCubs_logo.png`: the title lettering with a Catch Orb, transparent background.

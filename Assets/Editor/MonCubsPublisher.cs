@@ -17,10 +17,13 @@ using Debug = UnityEngine.Debug;
 public class MonCubsPublisher : EditorWindow
 {
     const string PrefUser = "MonCubs.ItchUser", PrefGame = "MonCubs.ItchGame", PrefWeb = "MonCubs.PublishWeb", PrefWin = "MonCubs.PublishWin";
+    const string PrefItch = "MonCubs.PublishItch", PrefPages = "MonCubs.PublishPages", PrefPagesDir = "MonCubs.PagesFolder";
     const string ButlerUrl = "https://broth.itch.zone/butler/windows-amd64/LATEST/archive/default";   // itch.io's official download
 
     string itchUser, itchGame;
     bool doWeb, doWin;
+    bool toItch, toPages;  // where the new version goes
+    string pagesDir;       // your copy of the moncubs-game repo (GitHub Pages)
     bool skipBuild;      // upload the builds already in the Builds folder (quick retry)
     string status = "";
 
@@ -60,6 +63,9 @@ public class MonCubsPublisher : EditorWindow
         itchGame = EditorPrefs.GetString(PrefGame, "moncubs");
         doWeb = EditorPrefs.GetBool(PrefWeb, true);
         doWin = EditorPrefs.GetBool(PrefWin, true);
+        toItch = EditorPrefs.GetBool(PrefItch, true);
+        toPages = EditorPrefs.GetBool(PrefPages, true);
+        pagesDir = EditorPrefs.GetString(PrefPagesDir, Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "moncubs-game"));
     }
 
     static string ProjectRoot { get { return Path.GetDirectoryName(Application.dataPath); } }
@@ -79,13 +85,19 @@ public class MonCubsPublisher : EditorWindow
         doWeb = EditorGUILayout.ToggleLeft("Web version (play in the browser)", doWeb);
         doWin = EditorGUILayout.ToggleLeft("Windows download", doWin);
         skipBuild = EditorGUILayout.ToggleLeft("Skip building: upload the last build again (quick retry)", skipBuild);
+        GUILayout.Space(6);
+        EditorGUILayout.LabelField("Publish to", EditorStyles.boldLabel);
+        toItch = EditorGUILayout.ToggleLeft("itch.io page (above)", toItch);
+        toPages = EditorGUILayout.ToggleLeft("GitHub Pages: frosthanzo.github.io/moncubs-game (installable web app)", toPages);
+        if (toPages) pagesDir = EditorGUILayout.TextField("moncubs-game folder", pagesDir).Trim();
         GUILayout.Space(10);
 
-        GUI.enabled = !string.IsNullOrEmpty(itchUser) && !string.IsNullOrEmpty(itchGame) && (doWeb || doWin);
+        GUI.enabled = (toPages || (!string.IsNullOrEmpty(itchUser) && !string.IsNullOrEmpty(itchGame))) && (toItch || toPages) && (doWeb || doWin);
         if (GUILayout.Button("Build and publish", GUILayout.Height(36)))
         {
             EditorPrefs.SetString(PrefUser, itchUser); EditorPrefs.SetString(PrefGame, itchGame);
             EditorPrefs.SetBool(PrefWeb, doWeb); EditorPrefs.SetBool(PrefWin, doWin);
+            EditorPrefs.SetBool(PrefItch, toItch); EditorPrefs.SetBool(PrefPages, toPages); EditorPrefs.SetString(PrefPagesDir, pagesDir);
             EditorApplication.delayCall += Publish;
         }
         GUI.enabled = !string.IsNullOrEmpty(itchUser);
@@ -102,8 +114,13 @@ public class MonCubsPublisher : EditorWindow
         try
         {
             ApplyIcon();
-            if (!EnsureButler()) return;
-            if (!RunButler("login", true)) { Fail("Couldn't sign in to itch.io. Try again."); return; }
+            UseWebTemplate();
+            if (toItch)
+            {
+                if (!EnsureButler()) return;
+                if (!RunButler("login", true)) { Fail("Couldn't sign in to itch.io. Try again."); return; }
+            }
+            string pagesNote = "";
 
             string version = DateTime.Now.ToString("yyyy.MM.dd-HHmm");
             string builds = Path.Combine(ProjectRoot, "Builds");
@@ -114,7 +131,8 @@ public class MonCubsPublisher : EditorWindow
                 string dir = Path.Combine(builds, "WebGL");
                 bool have = File.Exists(Path.Combine(dir, "index.html"));
                 if (!(skipBuild && have) && !Build(scenes, BuildTarget.WebGL, dir)) return;
-                if (!Push(dir, "html5", version)) return;
+                if (toPages && !CopyToPages(dir, version, out pagesNote)) return;
+                if (toItch && !Push(dir, "html5", version)) return;
             }
             if (doWin)
             {
@@ -122,15 +140,56 @@ public class MonCubsPublisher : EditorWindow
                 bool have = File.Exists(Path.Combine(dir, "MonCubs.exe"));
                 if (!(skipBuild && have) && !Build(scenes, BuildTarget.StandaloneWindows64, Path.Combine(dir, "MonCubs.exe"))) return;
                 foreach (var d in Directory.GetDirectories(dir).Where(d => d.EndsWith("DoNotShip"))) Directory.Delete(d, true);   // debug files, not for players
-                if (!Push(dir, "windows", version)) return;
+                if (toItch && !Push(dir, "windows", version)) return;
             }
-            status = "Published version " + version + "! It can take a minute or two to show up on itch.io.";
+            status = "Published version " + version + "!" + (toItch ? " It can take a minute or two to show up on itch.io." : "") + pagesNote;
             Repaint();
-            if (EditorUtility.DisplayDialog("MonCubs published", "Version " + version + " is uploading to itch.io.\n\nOpen your game page?", "Open page", "Close"))
+            if (toItch && EditorUtility.DisplayDialog("MonCubs published", "Version " + version + " is uploading to itch.io." + pagesNote + "\n\nOpen your itch.io page?", "Open page", "Close"))
                 Application.OpenURL("https://" + itchUser + ".itch.io/" + itchGame);
+            else if (!toItch) EditorUtility.DisplayDialog("MonCubs published", "Version " + version + " is ready." + pagesNote, "OK");
         }
         catch (Exception e) { Fail("Something went wrong: " + e.Message); Debug.LogException(e); }
         finally { EditorUtility.ClearProgressBar(); }
+    }
+
+    // Every web build uses the MonCubs page (Assets/WebGLTemplates/MonCubs): loading screen,
+    // Install app button, offline play and automatic updates.
+    static void UseWebTemplate()
+    {
+        if (Directory.Exists(Path.Combine(Application.dataPath, "WebGLTemplates", "MonCubs")))
+            PlayerSettings.WebGL.template = "PROJECT:MonCubs";
+    }
+
+    // Copies the web build into your moncubs-game folder (the GitHub Pages repo). You then press
+    // Commit and Push in GitHub Desktop, and everyone gets the new version.
+    bool CopyToPages(string webDir, string version, out string note)
+    {
+        note = "";
+        if (!Directory.Exists(Path.Combine(pagesDir, ".git")))
+        {
+            Fail("Couldn't find your moncubs-game folder at:\n" + pagesDir + "\n\nClone FrostHanzo/moncubs-game with GitHub Desktop (File > Clone repository) and put its folder in the box.");
+            return false;
+        }
+        // clear the old game files, but keep git's own files and the README
+        foreach (var d in Directory.GetDirectories(pagesDir))
+            if (!Path.GetFileName(d).StartsWith(".")) Directory.Delete(d, true);
+        foreach (var f in Directory.GetFiles(pagesDir))
+        {
+            var n = Path.GetFileName(f);
+            if (!n.StartsWith(".") && n != "README.md") File.Delete(f);
+        }
+        CopyDir(webDir, pagesDir);
+        File.WriteAllText(Path.Combine(pagesDir, ".nojekyll"), "");
+        File.WriteAllText(Path.Combine(pagesDir, "version.txt"), version);
+        note = "\n\nGitHub Pages: open GitHub Desktop, choose the moncubs-game repository, then click Commit to main and Push origin. Players get the update the next time they open the game.";
+        return true;
+    }
+
+    static void CopyDir(string from, string to)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var f in Directory.GetFiles(from)) File.Copy(f, Path.Combine(to, Path.GetFileName(f)), true);
+        foreach (var d in Directory.GetDirectories(from)) CopyDir(d, Path.Combine(to, Path.GetFileName(d)));
     }
 
     bool Build(string[] scenes, BuildTarget target, string location)

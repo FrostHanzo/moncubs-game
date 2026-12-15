@@ -173,3 +173,4 @@ LightingData.asset     binary
 # small images made by Tools/make_art.py are stored as normal files (not LFS)
 Marketing/*.png -filter -diff -merge binary
 Assets/Game/Art/*.png -filter -diff -merge binary
+Assets/WebGLTemplates/**/*.png -filter -diff -merge binary
