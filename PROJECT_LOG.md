@@ -434,3 +434,9 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 
 - New public repo **FrostHanzo/moncubs-game** holds a copy of `Web/` (the built web game) and will be served at
   https://frosthanzo.github.io/moncubs-game/ once GitHub Pages is turned on (Settings → Pages → main, / root).
+
+## 2026-12-15 — The whole project is now the public repo **moncubs-game**
+
+- Renamed from Pokemon-remake and made public. The separate site-only repo was removed.
+- New `.github/workflows/pages.yml` publishes the `Web` folder to https://frosthanzo.github.io/moncubs-game/
+  automatically whenever `Web/` changes (needs Settings → Pages → Source: GitHub Actions, once).
