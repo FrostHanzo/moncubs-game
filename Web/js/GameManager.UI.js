@@ -1,7 +1,7 @@
 // Port of GameManager.UI.cs (title, name, starter, HUD, dialog, team, menu) and GameManager.Center.cs (Yes/No, Nurse Maple).
 import {
   Mathf, Time, Screen, Vector2, Vector3, Vector2Int, Color, Rect, Matrix4x4, Quaternion, GUI, GUIStyle, TextAnchor, FontStyle,
-  GameObject, SpriteRenderer, Destroy, Keyboard, StartCoroutine, WaitForSeconds,
+  GameObject, SpriteRenderer, Destroy, Keyboard, StartCoroutine, WaitForSeconds, AudioState,
 } from "./engine.js";
 import { Dex, ElementTypeNames } from "./GameData.js";
 import { World } from "./WorldData.js";
@@ -105,7 +105,7 @@ Object.assign(GameManager.prototype, {
       y += 74;
     }
     if (GUI.Button(new Rect(bx, y, 260, 50), "New Game", this.button)) { if (this.hasSave) this.confirmNew = true; else this.NewGame(); }
-    GUI.Label(new Rect(0, 516, vw, 22), "<size=12>Web version (early preview)</size>", this.labelCenter);
+    GUI.Label(new Rect(0, 516, vw, 22), "<size=12>" + (AudioState.unlocked ? "Web version (early preview)" : "Click anywhere or press a key to turn on the music") + "</size>", this.labelCenter);
   },
 
   DrawNameEntry(vw) {

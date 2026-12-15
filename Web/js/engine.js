@@ -449,6 +449,13 @@ export class AudioSource extends Component {
   PlayOneShot(clip) { const c = audioCtx(); if (!c || !clip || !clip.buffer) return; const n = c.createBufferSource(); n.buffer = clip.buffer; n.connect(this._out()); n.start(); }
   get isPlaying() { const c = audioCtx(); return !!this._node && !!c && c.currentTime < this._endsAt; }
 }
+// Whether sound can play yet: browsers keep it silent until the player clicks or presses a key.
+let audioUnlocked = false;
+export const AudioState = {
+  get available() { return !!audioCtx(); },
+  get unlocked() { const c = audioCtx(); if (c && c.state === "running") audioUnlocked = true; return audioUnlocked; },
+  get time() { const c = audioCtx(); return c ? c.currentTime : 0; },
+};
 export const AudioSettings = { get dspTime() { const c = audioCtx(); return c ? c.currentTime : 0; } };
 
 // =====================================================================

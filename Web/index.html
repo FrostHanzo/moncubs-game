@@ -8,7 +8,7 @@
   <link rel="icon" href="favicon.png">
   <style>
     html, body { margin: 0; height: 100%; background: #0a1224; overflow: hidden; }
-    #game { display: block; width: 100vw; height: 100vh; image-rendering: pixelated; outline: none; }
+    #game { position: absolute; display: block; image-rendering: pixelated; outline: none; }
     #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; font: 20px Arial, sans-serif; gap: 18px; }
     #loading img { width: 320px; max-width: 70vw; image-rendering: pixelated; }
   </style>
@@ -21,11 +21,18 @@
     import { Dex } from "./js/GameData.js";
     import { Items } from "./js/Items.js";
     import { GameManager } from "./js/GameManager.UI.js";
+    import "./js/GameManager.Audio.js";
     try {
       await Resources.preload(["moncubs", "maps", "items"]);
       Dex.init();
       Items.init();
       const canvas = document.getElementById("game");
+      // keep the game 16:9 and as big as fits, centred, with black bars on the spare sides
+      const fit = () => {
+        const W = window.innerWidth, H = window.innerHeight, w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
+        Object.assign(canvas.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (H - h) / 2 + "px" });
+      };
+      fit(); window.addEventListener("resize", fit);
       const game = new GameManager();
       window.moncubs = game;   // handy for testing from the browser console
       engine.start(canvas, game);

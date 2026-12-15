@@ -421,3 +421,11 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - New: `Web/js/SpriteFactory.Overworld.js`, `GameManager.js`, `GameManager.UI.js`, `Web/index.html`,
   `Web/data/` (copies of the game data) and `Tools/sync_web_data.py` to refresh those copies.
 - Unity project unchanged — both versions read the same data.
+
+## 2026-12-15 — Web version: music, and fits any window
+
+- All the 8-bit music and sound effects now play in the web version (`Web/js/ChipMusic.js`,
+  `GameManager.Audio.js`). Checked against Unity: identical audio. Music starts after the first click or key
+  press (browsers require that); the title screen says so.
+- The game now stays 16:9 and as large as fits, centred with black bars, in any window or side panel.
+- Republished the MonCubs page on claude.ai.
