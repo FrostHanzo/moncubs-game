@@ -449,3 +449,10 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - The Satchel now works too (in battle and from the map with B): orbs, medicine, giving held items, teaching LMs.
 - Fixed clicks on buttons inside scrolling lists in the web engine.
 - Tested in Chrome: wild battle, catch, a full trainer battle won (with an evolution), no errors.
+
+## 2026-12-15 — Website fixed
+
+- The site showed "404" because Pages was set to publish the top of the repo, where there was no game page.
+  Pages now uses GitHub Actions (`pages.yml`), which publishes the `Web` folder; removed the duplicate
+  `static.yml`; added a top-level `index.html` that forwards to `Web/` as a fallback. Live and checked:
+  https://frosthanzo.github.io/moncubs-game/
