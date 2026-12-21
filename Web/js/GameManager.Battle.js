@@ -647,7 +647,7 @@ Object.assign(GameManager.prototype, {
 
     const eb = new Rect(ox + 60, 40, 360, 82);
     this.Panel(eb);
-    GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (foe.shiny ? " <color=#FFD54F>★</color>" : "") + (this.save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", this.label);
+    GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + foe.GenderTag + (foe.shiny ? " <color=#FFD54F>★</color>" : "") + (this.save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", this.label);
     const fst = StageTags(this.enAtk, this.enDef, this.enSpd, this.enCrit);
     if (fst !== "") GUI.Label(new Rect(eb.x + 12, eb.yMax - 2, 340, 22), "<size=12>" + fst + "</size>", this.small);
     GUI.Label(new Rect(eb.x + 270, eb.y + 6, 80, 28), "Lv " + foe.level, this.label);
@@ -676,7 +676,7 @@ Object.assign(GameManager.prototype, {
 
     const pb = new Rect(ox + 560, 270, 360, 108);
     this.Panel(pb);
-    GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>" + (me.shiny ? " <color=#FFD54F>★</color>" : "") + "<size=13>" + StatusTag(me.status) + "</size>", this.label);
+    GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>" + me.GenderTag + (me.shiny ? " <color=#FFD54F>★</color>" : "") + "<size=13>" + StatusTag(me.status) + "</size>", this.label);
     GUI.Label(new Rect(pb.x + 270, pb.y + 6, 80, 28), "Lv " + me.level, this.label);
     this.HpBar(new Rect(pb.x + 12, pb.y + 42, 336, 18), this.dispPlayerHp, me.MaxHp);
     const boosts = StageTags(this.stAtk, this.stDef, this.stSpd, this.stCrit);
@@ -726,7 +726,7 @@ Object.assign(GameManager.prototype, {
       const c = this.save.party[i], r = new Rect(area.x + 10, area.y + 40 + i * 52, area.width - 20, 48);
       GUI.enabled = pickTarget || (!c.Fainted && i !== this.activeIdx);
       const status = c.Fainted ? "fainted" : (!pickTarget && i === this.activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
-      if (GUI.Button(r, "<b>" + c.Name + "</b>  Lv " + c.level + "   <size=14>" + status + "</size>", this.button)) {
+      if (GUI.Button(r, "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + "   <size=14>" + status + "</size>", this.button)) {
         if (pickTarget) StartCoroutine(this.UseBattleItem(this.bagSel, i)); else StartCoroutine(this.SwapTo(i));
       }
       GUI.enabled = true;

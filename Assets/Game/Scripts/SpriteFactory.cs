@@ -211,6 +211,18 @@ namespace MonsterGame
             return cv.ToTexture();
         }
 
+        // a MonCub Egg: cream with soft green spots
+        public static Texture2D Egg()
+        {
+            var cv = new Canvas(16, 18);
+            cv.Ellipse(8, 8, 6f, 7.5f, H("#FFF8E1"));
+            cv.Ellipse(6.5f, 10.5f, 2.4f, 2.6f, H("#FFFDF5"));
+            cv.Ellipse(10, 5, 1.8f, 1.5f, H("#9CCC65")); cv.Ellipse(5, 6, 1.4f, 1.2f, H("#9CCC65")); cv.Ellipse(9, 12.5f, 1.3f, 1.1f, H("#9CCC65"));
+            cv.Ellipse(8, 2.5f, 4f, 1.4f, H("#EADFC4"));
+            cv.Outline(H("#5D4A2E"));
+            return cv.ToTexture();
+        }
+
         public static Texture2D Surfboard()
         {
             var cv = new Canvas(16, 16);

@@ -43,6 +43,7 @@ namespace MonsterGame
         bool hasSave, confirmNew;
         string continueInfo = "";      // shown under Continue on the title screen
         string nameInput = "";
+        int nameGender;          // 0 boy, 1 girl (chosen on the name screen)
 
         Camera cam;
         SpriteRenderer mapSr;
@@ -167,11 +168,7 @@ namespace MonsterGame
             mapSr = mapGo.AddComponent<SpriteRenderer>();
             mapSr.sortingOrder = -10;
 
-            playerSprites = new Sprite[9];
-            for (int f = 0; f < 3; f++)
-                for (int fr = 0; fr < 3; fr++)
-                    playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(
-                        SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 8f / SpriteFactory.PersonH));
+            BuildPlayerSprites(0);
             var pGo = new GameObject("Player");
             playerSr = pGo.AddComponent<SpriteRenderer>();
             playerSr.sortingOrder = 10;
@@ -801,6 +798,7 @@ namespace MonsterGame
 
         void OnArrive()
         {
+            if (DaycareStep()) return;   // an Egg hatched
             char c = World.TileAt(pos.x, pos.y);
             if (SpriteFactory.IsTallGrass(c)) Rustle(TileCenter(pos));
 
@@ -915,6 +913,9 @@ namespace MonsterGame
                 case "clerk":
                     TalkToClerk(n);
                     break;
+                case "daycare": TalkToDaycareLady(n); break;
+                case "daycareman": TalkToDaycareMan(n); break;
+                case "tutor": TalkToTutor(n); break;
                 case "healer":
                     foreach (var p in save.party) p.Heal();
                     Save();
@@ -1120,8 +1121,20 @@ namespace MonsterGame
             };
             save.AddItem("potion", 5);
             save.trainerId = Random.Range(10000, 99999);
-            nameInput = "";
+            nameInput = ""; nameGender = 0; BuildPlayerSprites(0);
             mode = Mode.Name;
+        }
+
+        // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)
+        void BuildPlayerSprites(int gender)
+        {
+            playerSprites = new Sprite[9];
+            for (int f = 0; f < 3; f++)
+                for (int fr = 0; fr < 3; fr++)
+                    playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(gender == 1
+                        ? SpriteFactory.Person(f, fr, Dex.Hex("#F5F5F5"), Dex.Hex("#E53935"), Dex.Hex("#4E342E"), true, true)
+                        : SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 8f / SpriteFactory.PersonH));
+            if (playerSr != null) SetPlayerSprite(0);
         }
 
         void ConfirmName()
@@ -1130,6 +1143,7 @@ namespace MonsterGame
             if (n.Length == 0) n = "Alex";
             if (n.Length > 12) n = n.Substring(0, 12);
             save.playerName = n;
+            save.playerGender = nameGender;
             EnterWorld();
             ShowDialog("", new[]
             {
@@ -1171,6 +1185,7 @@ namespace MonsterGame
 
         void EnterWorld()
         {
+            BuildPlayerSprites(save.playerGender);
             player.gameObject.SetActive(true);
             LoadMap(save.mapId, new Vector2Int(save.x, save.y), Mathf.Clamp(save.facing, 0, 3));
             foreach (var n in npcs) n.T.gameObject.SetActive(true);

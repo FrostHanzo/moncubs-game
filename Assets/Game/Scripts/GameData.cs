@@ -264,6 +264,36 @@ namespace MonsterGame
         public int evHp, evAtk, evDef, evSpd;              // permanent boosts from Drops and Feathers (0-100 each)
         public bool shiny;                                 // a rare different-coloured MonCub (1 in ShinyOdds wild encounters)
         public const int ShinyOdds = 4096;
+        public int gender;                                 // 1 male, 2 female, 3 neither (legendaries); 0 = not decided yet (old saves)
+
+        // Like Pokemon: legendaries have no gender, first partners are usually male (7 in 8), everyone else is 50/50.
+        public static float FemaleChance(int id)
+        {
+            var s = Dex.Species[id];
+            if (s.Legendary) return -1f;
+            for (int start = 0; start <= 2; start++)
+                for (int k = start, guard = 0; k >= 0 && guard < 4; k = Dex.Species[k].EvolvesTo, guard++)
+                    if (k == id) return 0.125f;
+            return 0.5f;
+        }
+        public static int RollGender(int id)
+        {
+            float f = FemaleChance(id);
+            return f < 0 ? 3 : (UnityEngine.Random.value < f ? 2 : 1);
+        }
+        // The first form of a MonCub's family (what hatches from its Egg).
+        public static int BaseForm(int id)
+        {
+            for (int guard = 0; guard < 4; guard++)
+            {
+                int prev = -1;
+                foreach (var s in Dex.Species) if (s.EvolvesTo == id) { prev = s.Id; break; }
+                if (prev < 0) break;
+                id = prev;
+            }
+            return id;
+        }
+        public string GenderTag { get { return gender == 1 ? " <color=#64B5F6>♂</color>" : gender == 2 ? " <color=#F48FB1>♀</color>" : ""; } }
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
         public string Name { get { return Species.Name; } }
@@ -280,6 +310,7 @@ namespace MonsterGame
         public static Creature Create(int id, int lvl)
         {
             var c = new Creature { speciesId = id, level = lvl, xp = 0 };
+            c.gender = RollGender(id);
             c.hp = c.MaxHp;
             c.moves = c.LevelMoves();
             return c;
@@ -389,6 +420,8 @@ namespace MonsterGame
         }
     }
 
+    [Serializable] public class Egg { public int speciesId; public int steps; }
+
     [Serializable]
     public class SaveData
     {
@@ -426,9 +459,21 @@ namespace MonsterGame
         public List<string> flags = new List<string>();   // story progress (see Tools/gen_story.py)
         public bool HasFlag(string f) { return string.IsNullOrEmpty(f) || (flags != null && flags.Contains(f)); }   // beaten trainers, claimed gifts and picked-up items
         public int mapVersion;
+        public int playerGender;                        // 0 boy, 1 girl
+        public List<Creature> daycare = new List<Creature>();   // up to 2 MonCubs left at the Day Care
+        public List<int> daycareFrom = new List<int>();         // the level each one was when you left it
+        public int daycareSteps;
+        public bool daycareEgg;                                   // the Day Care Man is holding an Egg for you
+        public List<Egg> eggs = new List<Egg>();                  // Eggs you're carrying (they hatch as you walk)
 
         public void FixUp()
         {
+            if (daycare == null) daycare = new List<Creature>();
+            if (daycareFrom == null) daycareFrom = new List<int>();
+            while (daycareFrom.Count < daycare.Count) daycareFrom.Add(daycare[daycareFrom.Count].level);
+            if (eggs == null) eggs = new List<Egg>();
+            foreach (var list in new[] { party, box, daycare })
+                if (list != null) foreach (var c in list) if (c.gender == 0) c.gender = Creature.RollGender(c.speciesId);
             if (party == null) party = new List<Creature>();
             if (box == null) box = new List<Creature>();
             if (seenIds == null) seenIds = new List<int>();

@@ -1042,7 +1042,7 @@ namespace MonsterGame
         public const int PersonH = 22;   // people are 16 x 22: a big head on a small body, like the Gen 4 overworld
 
         // facing: 0 down, 1 up, 2 side (flip for left). frame: 0 stand, 1 & 2 walking steps.
-        public static Texture2D Person(int facing, int frame, Color cap, Color shirt, Color hair, bool hasCap)
+        public static Texture2D Person(int facing, int frame, Color cap, Color shirt, Color hair, bool hasCap, bool longHair = false)
         {
             var cv = new Canvas(16, PersonH);
             Color32 skin = H("#F6CCA0"), skinD = H("#E0A878"), pants = H("#3A4A7A"), pantsD = H("#2A3458"), shoe = H("#4A3428");
@@ -1165,6 +1165,12 @@ namespace MonsterGame
                 cv.Set(12, 12, H("#F2A0A0")); cv.Set(13, 12, H("#F2A0A0"));                    // rosy cheek
             }
 
+            if (longHair)   // hair down to the shoulders
+            {
+                if (facing == 1) cv.Rect(3, 8, 12, 11, hairC);
+                else if (!side) { cv.Rect(2, 8, 3, 14, hairC); cv.Rect(12, 8, 13, 14, hairC); }
+                else cv.Rect(2, 8, 5, 14, hairC);
+            }
             int bob = frame == 0 ? 0 : -1;
             for (int y = 0; y < PersonH; y++)
                 for (int x = 0; x < 16; x++)

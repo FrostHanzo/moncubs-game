@@ -118,6 +118,16 @@ export const SpriteFactory = {
     for (let x = 4; x <= 11; x++) if (cv.Get(x, 0).a === 0) cv.Set(x, 0, new Color32(0, 0, 0, 60));
     return cv.ToTexture();
   },
+  // a MonCub Egg: cream with soft green spots
+  Egg() {
+    const cv = new Canvas(16, 18);
+    cv.Ellipse(8, 8, 6, 7.5, H("#FFF8E1"));
+    cv.Ellipse(6.5, 10.5, 2.4, 2.6, H("#FFFDF5"));
+    cv.Ellipse(10, 5, 1.8, 1.5, H("#9CCC65")); cv.Ellipse(5, 6, 1.4, 1.2, H("#9CCC65")); cv.Ellipse(9, 12.5, 1.3, 1.1, H("#9CCC65"));
+    cv.Ellipse(8, 2.5, 4, 1.4, H("#EADFC4"));
+    cv.Outline(H("#5D4A2E"));
+    return cv.ToTexture();
+  },
   Surfboard() {
     const cv = new Canvas(16, 16);
     cv.Ellipse(8, 5, 7.5, 3.2, H("#FFB300")); cv.Ellipse(8, 5, 6, 2, H("#FFD54F")); cv.Rect(2, 5, 13, 5, H("#E65100"));

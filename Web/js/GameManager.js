@@ -100,9 +100,7 @@ export class GameManager {
     this.mapSr = new GameObject("Map").AddComponent(SpriteRenderer);
     this.mapSr.sortingOrder = -10;
 
-    for (let f = 0; f < 3; f++)
-      for (let fr = 0; fr < 3; fr++)
-        this.playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), P(0.5, 8 / SpriteFactory.PersonH));
+    this.BuildPlayerSprites(0);
     const pGo = new GameObject("Player");
     this.playerSr = pGo.AddComponent(SpriteRenderer); this.playerSr.sortingOrder = 10;
     this.player = pGo.transform; pGo.SetActive(false);
@@ -426,6 +424,7 @@ export class GameManager {
   }
 
   OnArrive() {
+    if (this.DaycareStep()) return;   // an Egg hatched
     const c = World.TileAt(this.pos.x, this.pos.y);
     if (SpriteFactory.IsTallGrass(c)) this.Rustle(TileCenter(this.pos));
     if (this.save.repelSteps > 0) { this.save.repelSteps--; if (this.save.repelSteps === 0) this.Toast("The Repel Spray wore off."); }
@@ -498,6 +497,9 @@ export class GameManager {
         break;
       case "nurse": this.TalkToNurse(n); break;
       case "clerk": this.TalkToClerk(n); break;
+      case "daycare": this.TalkToDaycareLady(n); break;
+      case "daycareman": this.TalkToDaycareMan(n); break;
+      case "tutor": this.TalkToTutor(n); break;
       case "healer": for (const p of this.save.party) p.Heal(); this.Save(); this.ShowDialog(d.name, d.lines, null); break;
       case "scientist": if (this.save.party.length === 0) this.ShowDialog(d.name, d.lines, null); else this.ShowDialog(d.name, [d.after], null); break;
       case "legend": this.ShowDialog("", d.lines, () => this.StartLegendBattle(n)); break;
@@ -610,13 +612,23 @@ export class GameManager {
     this.save = Object.assign(new SaveData(), { version: 3, mapId: World.StartMap, x: World.StartX, y: World.StartY, coins: 3000, healMap: World.StartMap, healX: World.StartX, healY: World.StartY, mapVersion: World.MapVersion });
     this.save.AddItem("potion", 5);
     this.save.trainerId = Random.Range(10000, 99999);
-    this.nameInput = ""; this.mode = Mode.Name;
+    this.nameInput = ""; this.nameGender = 0; this.BuildPlayerSprites(0); this.mode = Mode.Name;
+  }
+  // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)
+  BuildPlayerSprites(gender) {
+    for (let f = 0; f < 3; f++)
+      for (let fr = 0; fr < 3; fr++)
+        this.playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(gender === 1
+          ? SpriteFactory.Person(f, fr, Dex.Hex("#F5F5F5"), Dex.Hex("#E53935"), Dex.Hex("#4E342E"), true, true)
+          : SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5, 8 / SpriteFactory.PersonH));
+    if (this.playerSr) this.SetPlayerSprite(0);
   }
   ConfirmName() {
     let n = (this.nameInput || "").trim();
     if (!n.length) n = "Alex";
     if (n.length > 12) n = n.substring(0, 12);
     this.save.playerName = n;
+    this.save.playerGender = this.nameGender | 0;
     this.EnterWorld();
     this.ShowDialog("", ["Welcome to the world of MonCubs, " + n + "!", "Dr. Hazel is waiting for you at her MonCub Lab. It's the building with the green roof, just up the path.", "She'll let you choose your very first MonCub!"], null);
   }
@@ -632,6 +644,7 @@ export class GameManager {
   }
   Continue() { if (!this.Load()) { this.Toast("Couldn't read the save, starting fresh."); this.NewGame(); return; } this.EnterWorld(); this.Toast("Welcome back!"); }
   EnterWorld() {
+    this.BuildPlayerSprites(this.save.playerGender | 0);
     this.player.gameObject.SetActive(true);
     this.LoadMap(this.save.mapId, new Vector2Int(this.save.x, this.save.y), Mathf.Clamp(this.save.facing, 0, 3));
     for (const n of this.npcs) n.T.gameObject.SetActive(true);

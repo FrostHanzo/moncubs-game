@@ -116,6 +116,11 @@ Object.assign(GameManager.prototype, {
   DrawNameEntry(vw) {
     this.Fill(new Rect(0, 0, vw, 540), new Color(0.04, 0.07, 0.14, 0.92));
     GUI.DrawTexture(new Rect(vw / 2 - 35, 70, (96 * 16) / SpriteFactory.PersonH, 96), this.playerSprites[0].texture);
+    for (let g = 0; g < 2; g++) {   // boy or girl?
+      const b = new Rect(vw / 2 - 230 + g * 360, 90, 100, 40);
+      if ((this.nameGender | 0) === g) this.Fill(new Rect(b.x - 3, b.y - 3, b.width + 6, b.height + 6), new Color(0.95, 0.8, 0.3, 1));
+      if (GUI.Button(b, g === 0 ? "Boy" : "Girl", this.button) && (this.nameGender | 0) !== g) { this.nameGender = g; this.BuildPlayerSprites(g); }
+    }
     GUI.Label(new Rect(0, 180, vw, 40), "<size=28><b>What's your name?</b></size>", this.labelCenter);
     GUI.SetNextControlName("NameField");
     const field = GUIStyle.from(GUI.skin.textField, { fontSize: 26, alignment: TextAnchor.MiddleCenter });
@@ -187,7 +192,7 @@ Object.assign(GameManager.prototype, {
       const c = this.save.party[i], r = new Rect(x0 + (i % 2) * 450, 78 + Math.trunc(i / 2) * 136, 430, 125);
       this.Panel(r);
       GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), this.Front(c));
-      GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), this.label);
+      GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), this.label);
       this.TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
       this.HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
       GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : ""), this.small);
@@ -204,6 +209,7 @@ Object.assign(GameManager.prototype, {
         [this.save.party[0], this.save.party[i]] = [this.save.party[i], this.save.party[0]]; this.Save();
       }
     }
+    this.DrawEggs(vw);
     GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + this.save.box.length + " MonCubs     P or Esc to close", this.labelCenter);
     if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", this.button)) this.CloseSub();
   },

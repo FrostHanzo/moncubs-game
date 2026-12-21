@@ -114,6 +114,15 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Day Care, Move Tutors and genders (Unity + web)
+- **Genders:** every MonCub is now male ♂, female ♀ or (legendaries) genderless. First-partner families are 7 in 8 male, everyone else 50/50. Shown in battle and on the team screen. Old saves get genders rolled on load.
+- **Boy or Girl:** the name screen has Boy / Girl buttons. The girl wears a white hat, a red top and long hair (`Person(..., longHair)` in both SpriteFactories). Saved as `playerGender`.
+- **Day Care** (new building in Meadowbrook, `daycare_town2`): the Day Care Lady looks after up to 2 MonCubs, which gain 1 XP per step you walk. Getting one back costs 100 Coins + 100 per level gained. A male and a female that share a type (no legendaries) can leave an Egg with the Day Care Man (checked every 256 steps). Eggs (up to 6) show on the team screen and hatch after 800 steps into the mother's first form at Lv 1, with a shiny roll.
+- **Move Tutor House** (new building in Harborlight, `tutor_town6`): three tutors, 6 moves each (all 18 types), 2500 Coins per lesson. A MonCub can learn a move that matches one of its types (Normal moves: anyone); with 4 moves it picks one to forget.
+- Code: `GameManager.DayCare.cs` / `Web/js/GameManager.DayCare.js`; new save fields `daycare`, `daycareFrom`, `daycareSteps`, `daycareEgg`, `eggs`, `playerGender`; NPC kinds `daycare`, `daycareman`, `tutor` (tutor moves in `item`, price in `count`).
+- Generator: `gen_overworld.py` now always starts from `Tools/data/maps_base_v4.json`, so it can be rerun safely. Order: gen_overworld → gen_centers → gen_marts → sync_web_data. Map version 6 (old saves wake at their last Rest Center). Two extra houses (`house_town2_4`, `house_town6_5`) made way for the new buildings.
+- Checked: C# compiles; world check 0 problems over 123 maps; Chrome test of the Girl choice, leaving/collecting, Egg found and hatched, tutoring and reload; Unity vs web pixels match.
+
 ### 2026-12-15 — Started the web version (like Pip's Treehouse)
 - Decision: rebuild MonCubs as a plain JavaScript web game (installable app, offline, auto-updates on every push) and keep the Unity version alongside. Both share the same JSON data and generators.
 - Done: `Web/js/engine.js`, a mini-Unity in JavaScript (sprites, camera, input, coroutines, IMGUI menus, saves, Web Audio). Tested in real Chrome.

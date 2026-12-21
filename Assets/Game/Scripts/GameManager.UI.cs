@@ -287,7 +287,7 @@ namespace MonsterGame
 
             var eb = new Rect(ox + 60, 40, 360, 82);
             Panel(eb);
-            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + (foe.shiny ? " <color=#FFD54F>★</color>" : "") + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", label);
+            GUI.Label(new Rect(eb.x + 12, eb.y + 6, 250, 28), "<b>" + foe.Name + "</b>" + foe.GenderTag + (foe.shiny ? " <color=#FFD54F>★</color>" : "") + (save.Caught(foe.speciesId) ? "  <size=13><color=#FFD54F>(caught)</color></size>" : "") + "<size=13>" + StatusTag(foe.status) + "</size>", label);
             string fst = StageTags(enAtk, enDef, enSpd, enCrit);
             if (fst != "") GUI.Label(new Rect(eb.x + 12, eb.yMax - 2, 340, 22), "<size=12>" + fst + "</size>", small);
             GUI.Label(new Rect(eb.x + 270, eb.y + 6, 80, 28), "Lv " + foe.level, label);
@@ -327,7 +327,7 @@ namespace MonsterGame
 
             var pb = new Rect(ox + 560, 270, 360, 108);
             Panel(pb);
-            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>" + (me.shiny ? " <color=#FFD54F>★</color>" : "") + "<size=13>" + StatusTag(me.status) + "</size>", label);
+            GUI.Label(new Rect(pb.x + 12, pb.y + 6, 250, 28), "<b>" + me.Name + "</b>" + me.GenderTag + (me.shiny ? " <color=#FFD54F>★</color>" : "") + "<size=13>" + StatusTag(me.status) + "</size>", label);
             GUI.Label(new Rect(pb.x + 270, pb.y + 6, 80, 28), "Lv " + me.level, label);
             HpBar(new Rect(pb.x + 12, pb.y + 42, 336, 18), dispPlayerHp, me.MaxHp);
             string boosts = StageTags(stAtk, stDef, stSpd, stCrit);
@@ -403,7 +403,7 @@ namespace MonsterGame
                 bool can = pickTarget || (!c.Fainted && i != activeIdx);
                 GUI.enabled = can;
                 string status = c.Fainted ? "fainted" : (!pickTarget && i == activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
-                if (GUI.Button(r, "<b>" + c.Name + "</b>  Lv " + c.level + "   <size=14>" + status + "</size>", button))
+                if (GUI.Button(r, "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + "   <size=14>" + status + "</size>", button))
                 {
                     int pick = i;
                     if (pickTarget) StartCoroutine(UseBattleItem(bagSel, pick));
@@ -793,7 +793,7 @@ namespace MonsterGame
                 Panel(r);
                 GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), Front(c));
                 if (c.shiny) GUI.Label(new Rect(r.x + 8, r.y + 4, 30, 30), "<color=#FFD54F><size=22>★</size></color>", label);
-                GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), label);
+                GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), label);
                 TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
                 HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
                 GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : StatusTag(c.status)), small);
@@ -818,6 +818,7 @@ namespace MonsterGame
                     Save();
                 }
             }
+            DrawEggs(vw);
             GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs     \"Follow\" picks who walks with you     P or Esc to close", labelCenter);
             if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", button)) CloseSub();
         }
@@ -1006,6 +1007,13 @@ namespace MonsterGame
         {
             Fill(new Rect(0, 0, vw, 540), new Color(0.04f, 0.07f, 0.14f, 0.92f));
             GUI.DrawTexture(new Rect(vw / 2 - 35, 70, 96f * 16f / SpriteFactory.PersonH, 96), playerSprites[0].texture);
+            // boy or girl?
+            for (int g = 0; g < 2; g++)
+            {
+                var b = new Rect(vw / 2 - 230 + g * 360, 90, 100, 40);
+                if (nameGender == g) Fill(new Rect(b.x - 3, b.y - 3, b.width + 6, b.height + 6), new Color(0.95f, 0.8f, 0.3f));
+                if (GUI.Button(b, g == 0 ? "Boy" : "Girl", button) && nameGender != g) { nameGender = g; BuildPlayerSprites(g); }
+            }
             GUI.Label(new Rect(0, 180, vw, 40), "<size=28><b>What's your name?</b></size>", labelCenter);
             GUI.SetNextControlName("NameField");
             var field = new GUIStyle(GUI.skin.textField) { fontSize = 26, alignment = TextAnchor.MiddleCenter };

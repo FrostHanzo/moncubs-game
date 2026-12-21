@@ -26,6 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RES = os.path.join(HERE, '..', 'Assets', 'Game', 'Resources')
 MAPS = os.path.join(RES, 'maps.json')
 DEX = os.path.join(RES, 'moncubs.json')
+BASE = os.path.join(HERE, 'data', 'maps_base_v4.json')
 
 import sys
 sys.path.insert(0, HERE)
@@ -33,7 +34,7 @@ from gen_houses import TEMPLATES, SPOTS, NAMES, TIPS, FLAVOUR   # noqa: E402
 
 WALK = set('.,;:"=SBFHmGoEJDux%^')
 GRASSY = set(',;:"')
-MAP_VERSION = 5
+MAP_VERSION = 6
 
 # ---------------------------------------------------------------- grid helpers
 class Grid:
@@ -244,6 +245,7 @@ BUILD = {   # roof, wall, door, width, height
     'center': ('C', 'Q', 'H', 5, 3), 'mart': ('M', 'N', 'm', 5, 3), 'gym': ('Y', 'y', 'G', 7, 5),
     'house': ('R', 'W', 'D', 5, 3), 'bighouse': ('R', 'W', 'D', 6, 4), 'story': ('R', 'W', 'D', 5, 3),
     'dept': ('L', 'l', 'J', 7, 5), 'museum': ('R', 'W', 'D', 7, 4), 'school': ('R', 'W', 'D', 7, 4),
+    'daycare': ('R', 'W', 'D', 6, 4), 'tutor': ('R', 'W', 'D', 6, 4),
 }
 
 
@@ -404,7 +406,7 @@ def build_lake(mid, name, w, h, seed, south_pos):
 
 # ---------------------------------------------------------------- the plan
 def main():
-    d = json.load(open(MAPS))
+    d = json.load(open(BASE))   # always start from the pre-overworld map set, so this can be rerun
     dex = json.load(open(DEX))
     SP = dex['species']
     M = {m['id']: m for m in d['maps']}
@@ -412,11 +414,11 @@ def main():
 
     TOWNS = {   # size, buildings (in order), side exits
         'town1': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
-        'town2': ('town', ['center', 'mart', 'school', 'house', 'house', 'house', 'bighouse', 'house'], [('N', 20)]),
+        'town2': ('town', ['center', 'mart', 'school', 'daycare', 'house', 'house', 'bighouse', 'house'], [('N', 20)]),
         'town3': ('town', ['center', 'mart', 'gym', 'house', 'house', 'house', 'bighouse', 'house'], []),
         'town4': ('village', ['center', 'mart', 'gym', 'story', 'house', 'house', 'house'], []),
         'town5': ('city', ['center', 'mart', 'gym', 'dept', 'story', 'house', 'house', 'house', 'bighouse', 'house', 'house'], []),
-        'town6': ('town', ['center', 'mart', 'house', 'house', 'bighouse', 'house', 'house', 'house'], []),
+        'town6': ('town', ['center', 'mart', 'tutor', 'house', 'bighouse', 'house', 'house', 'house'], []),
         'town7': ('town', ['center', 'mart', 'gym', 'museum', 'house', 'house', 'house', 'house'], []),
         'town8': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
         'town9': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house', 'house'], []),
@@ -465,6 +467,8 @@ def main():
             elif kind == 'dept': target = 'dept_%s_1f' % tid
             elif kind == 'museum': target = 'museum_%s' % tid
             elif kind == 'school': target = 'school_%s' % tid
+            elif kind == 'daycare': target = 'daycare_%s' % tid
+            elif kind == 'tutor': target = 'tutor_%s' % tid
             else: continue   # Rest Center and Mart insides are made by gen_centers.py / gen_marts.py
             door_of[target] = (tid, x, r)
             warps.append({'target': target, 'x': x, 'r': r})
@@ -854,6 +858,52 @@ def main():
     ], signs=[(4, 1, "BLACKBOARD: Strong against: Water > Fire > Grass > Water. Electric > Water. Ice > Dragon."),
               (8, 1, "BLACKBOARD: Held items! Give one to a MonCub from the Satchel and it works by itself in battle.")])
 
+    # Day Care (Meadowbrook): a cosy room with a fenced play pen at the back
+    daycare = ["wwwwwwwwwwwww",
+               "wbbOwwwwwObbw",
+               "wooooooooooow",
+               "woooAAoooUUow",
+               "wooooooooooow",
+               "wkoooooooookw",
+               "wooooooooooow",
+               "wUooooooooocw",
+               "woooooEooooow",
+               "wwwwwwwwwwwww"]
+    interior('daycare_town2', 'MonCub Day Care', 'house', daycare, 'daycare_town2', [
+        ppl('Day Care Lady', 4, 2, ["Hello, dear! Welcome to the MonCub Day Care.",
+                                    "We can look after up to two of your MonCubs. They'll grow a little with every step you take!"],
+            kind='daycare', cols=('', '#F48FB1', '#BDBDBD')),
+        ppl('Day Care Man', 8, 2, ["I'm the Day Care Man. I keep an eye on the MonCubs out back.",
+                                   "If two MonCubs get along, sometimes we find an Egg. Funny how that happens!"],
+            kind='daycareman', cols=('#8D6E63', '#7CB342', '#BDBDBD')),
+        ppl('Breeder', 10, 6, ["A male and a female MonCub that share a type get along best.",
+                               "Their Egg hatches into the first form of the mother's family. Keep walking and it'll hatch!"], facing=2, cols=('', '#FFB74D', '#5D4037')),
+    ], signs=[(1, 5, "DAY CARE RULES: Two MonCubs at most. 100 Coins to collect, plus 100 for every level gained."),
+              (11, 5, "NOTICE: Eggs hatch faster the more you walk. Carry up to six at once!")])
+
+    # Move Tutor House (Harborlight): three tutors, each teaching a set of strong moves
+    tutor = ["wwwwwwwwwwwww",
+             "wbbOwbbbwObbw",
+             "wooooooooooow",
+             "wooooooooooow",
+             "woAAooAAooAAw",
+             "wooooooooooow",
+             "wkoooooooookw",
+             "wUoooooooooUw",
+             "woooooEooooow",
+             "wwwwwwwwwwwww"]
+    tut = lambda name, x, moves, line, cols: ppl(name, x, 3, [line, "Each lesson costs 2500 Coins. Your MonCub must share the move's type."],
+                                                kind='tutor', cols=cols, item=','.join(moves), count=2500)
+    interior('tutor_town6', 'Move Tutor House', 'house', tutor, 'tutor_town6', [
+        tut('Tutor Blaze', 2, ['Firestream', 'Riptide', 'Bramble Whip', 'Arc Strike', 'Glacial Beam', 'Mudslide'],
+            "I teach the power of the elements! Fire, water, grass, lightning, ice and earth.", ('#E53935', '#FF7043', '#3E2723')),
+        tut('Tutor Grit', 6, ['Vital Drain', 'Rockfall', 'Iron Smash', 'Swarm Charge', 'Toxic Wave', 'Belly Flop'],
+            "Tough moves for tough MonCubs. Fighting, rock, steel, bug, poison and more!", ('', '#8D6E63', '#212121')),
+        tut('Tutor Mystic', 10, ['Psyburst', 'Phantom Orb', 'Dread Pulse', 'Wyrm Wave', 'Prism Lance', 'Sky Dive'],
+            "Mysterious moves... psychic, ghost, dark, dragon, fairy and flying.", ('#7E57C2', '#9575CD', '#ECEFF1')),
+        ppl('Student', 9, 6, ["The tutors only teach a MonCub moves of its own type. Normal moves, anyone can learn!"], facing=1, cols=('', '#4DB6AC', '#6D4C41')),
+    ], signs=[(1, 6, "LESSON BOARD: 2500 Coins per move. A MonCub knows 4 moves at most, so it may have to forget one.")])
+
     # Museum (Stonereach)
     museum = ["wwwwwwwwwwwwwww",
               "wbbbbwOwOwbbbbw",
@@ -973,7 +1023,8 @@ def main():
         nm['warps'] = [w for w in nm['warps'] if 'target' not in w] + door_warps
         # building signs
         for kind, x, r in nm['doors']:
-            txt = {'school': 'TRAINER SCHOOL - Learn the basics of battle!', 'museum': 'STONEREACH MUSEUM - The history of MonCubs.',
+            txt = {'daycare': 'MONCUB DAY CARE - We raise your MonCubs for you!', 'tutor': 'MOVE TUTOR HOUSE - Teach your MonCubs powerful moves!',
+                   'school': 'TRAINER SCHOOL - Learn the basics of battle!', 'museum': 'STONEREACH MUSEUM - The history of MonCubs.',
                    'dept': nm['name'].upper() + ' DEPARTMENT STORE - Two floors of shopping!', 'gym': None}.get(kind)
             if txt:
                 sx = x - 3 if nm['G'].get(x - 3, r + 1) == '.' else x + 3

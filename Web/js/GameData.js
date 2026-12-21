@@ -137,9 +137,23 @@ export class Creature {
   constructor() {
     this.speciesId = 0; this.level = 1; this.xp = 0; this.hp = 0; this.following = false;
     this.moves = []; this.status = ""; this.sleepTurns = 0; this.held = "";
-    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false;
+    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false; this.gender = 0;
   }
   static get ShinyOdds() { return 4096; }
+  // Like Pokemon: legendaries have no gender, first partners are usually male (7 in 8), everyone else is 50/50.
+  static FemaleChance(id) {
+    const s = Dex.Species[id];
+    if (s.Legendary) return -1;
+    for (let start = 0; start <= 2; start++)
+      for (let k = start, guard = 0; k >= 0 && guard < 4; k = Dex.Species[k].EvolvesTo, guard++) if (k === id) return 0.125;
+    return 0.5;
+  }
+  static RollGender(id) { const f = Creature.FemaleChance(id); return f < 0 ? 3 : (Random.value < f ? 2 : 1); }
+  static BaseForm(id) {
+    for (let guard = 0; guard < 4; guard++) { const prev = Dex.Species.find((s) => s.EvolvesTo === id); if (!prev) break; id = prev.Id; }
+    return id;
+  }
+  get GenderTag() { return this.gender === 1 ? " <color=#64B5F6>♂</color>" : this.gender === 2 ? " <color=#F48FB1>♀</color>" : ""; }
   static from(o) { return Object.assign(new Creature(), o); }
 
   get Species() { return Dex.Species[this.speciesId]; }
@@ -156,6 +170,7 @@ export class Creature {
 
   static Create(id, lvl) {
     const c = new Creature(); c.speciesId = id; c.level = lvl; c.xp = 0;
+    c.gender = Creature.RollGender(id);
     c.hp = c.MaxHp; c.moves = c.LevelMoves();
     return c;
   }
@@ -222,18 +237,22 @@ export class SaveData {
     this.badges = []; this.visited = []; this.champion = false; this.bag = [];
     this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.whistle = 0;
     this.party = []; this.box = []; this.seenIds = []; this.caughtIds = []; this.defeated = []; this.flags = []; this.mapVersion = 0;
+    this.playerGender = 0; this.daycare = []; this.daycareFrom = []; this.daycareSteps = 0; this.daycareEgg = false; this.eggs = [];
   }
   static fromJson(json) {
     const s = Object.assign(new SaveData(), JSON.parse(json));
     s.party = (s.party || []).map((c) => Creature.from(c));
     s.box = (s.box || []).map((c) => Creature.from(c));
+    s.daycare = (s.daycare || []).map((c) => Creature.from(c));
     s.bag = (s.bag || []).map((b) => Object.assign(new BagItem(), b));
     return s;
   }
   HasFlag(f) { return !f || (!!this.flags && this.flags.includes(f)); }
 
   FixUp() {
-    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags"]) if (!this[k]) this[k] = [];
+    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs"]) if (!this[k]) this[k] = [];
+    while (this.daycareFrom.length < this.daycare.length) this.daycareFrom.push(this.daycare[this.daycareFrom.length].level);
+    for (const list of [this.party, this.box, this.daycare]) for (const c of list) if (!c.gender) c.gender = Creature.RollGender(c.speciesId);
     if (!this.playerName) this.playerName = "Trainer";
     if (this.trainerId === 0) this.trainerId = Random.Range(10000, 99999);
     for (const c of this.party) { this.MarkCaught(c.speciesId); c.EnsureMoves(); }

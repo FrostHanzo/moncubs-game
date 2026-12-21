@@ -582,7 +582,7 @@ function Mat(cv, ox, oy) { cv.Rect(ox + 1, oy + 1, ox + 14, oy + 11, Ink); cv.Re
 
 // ---------------- people (16 x 22, big head) ----------------
 // facing: 0 down, 1 up, 2 side (flip for left). frame: 0 stand, 1 & 2 walking steps.
-SpriteFactory.Person = function (facing, frame, cap, shirt, hair, hasCap) {
+SpriteFactory.Person = function (facing, frame, cap, shirt, hair, hasCap, longHair = false) {
   const PersonH = 22;
   let cv = new Canvas(16, PersonH);
   const skin = H("#F6CCA0"), skinD = H("#E0A878"), pants = H("#3A4A7A"), pantsD = H("#2A3458"), shoe = H("#4A3428");
@@ -627,6 +627,11 @@ SpriteFactory.Person = function (facing, frame, cap, shirt, hair, hasCap) {
     if (hasCap) { cv.Ellipse(7.4, 18.6, 6.2, 3.4, capC); cv.Ellipse(6.6, 20, 2, 0.8, capL); cv.Ellipse(12.6, 16.3, 2.4, 0.95, capD); cv.Rect(3, 16, 9, 16, capD); }
     else { cv.Ellipse(7.4, 18, 6.2, 3.8, hairC); cv.Ellipse(11.3, 16.2, 2, 1.2, hairC); cv.Ellipse(6.4, 19.5, 2, 0.9, Mix(hair, Color.white, 0.35)); }
     cv.Rect(11, 13, 11, 14, Ink); cv.Set(11, 15, Ink); cv.Set(11, 14, H("#FFFFFF")); cv.Set(12, 12, H("#F2A0A0")); cv.Set(13, 12, H("#F2A0A0"));
+  }
+  if (longHair) {   // hair down to the shoulders
+    if (facing === 1) cv.Rect(3, 8, 12, 11, hairC);
+    else if (!side) { cv.Rect(2, 8, 3, 14, hairC); cv.Rect(12, 8, 13, 14, hairC); }
+    else cv.Rect(2, 8, 5, 14, hairC);
   }
   const bob = frame === 0 ? 0 : -1;
   for (let y = 0; y < PersonH; y++) for (let x = 0; x < 16; x++) { const c = cv.Get(x, y); if (c.a > 0 && y + bob >= 0) leg.Set(x, y + bob, c); }

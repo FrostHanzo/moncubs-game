@@ -2,7 +2,7 @@
 "start": "pebble",
 "startX": 6,
 "startY": 4,
-"mapVersion": 5,
+"mapVersion": 6,
 "badges": [
 "Leaf Badge",
 "Tide Badge",
@@ -1400,14 +1400,14 @@
 "TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTT",
 "TT.............F....=................F....TT",
 "TT..................=..................T..TT",
-"TT..F...............=TRRRRRRR....F........TT",
-"TT...CCXCC...MMMMM..=.RRRRRRR..RRRRR......TT",
-"TT...CCCCC...MMMMM..=.RRRRRRR..RRRRR......TT",
-"TT...QQHQQ...NNmNN..=.WWWDWWW..WWDWW......TT",
+"TT..F...............=TRRRRRRR..RRRRRR.....TT",
+"TT...CCXCC...MMMMM..=.RRRRRRR..RRRRRR.....TT",
+"TT...CCCCC...MMMMM..=.RRRRRRR..RRRRRR.....TT",
+"TT...QQHQQ...NNmNN..=.WWWDWWW..WWWDWWs....TT",
 "TT.======================================.TT",
 "TT.=........................s...........=.TT",
 "TT.=....................................=.TT",
-"TT.=....................................=.TT",
+"TT.=....F...............................=.TT",
 "TT.=....F........F..RRRRRR..............=.TT",
 "TT.=.RRRRR..RRRRR...RRRRRR...RRRRR......=.TT",
 "TT.=sRRRRR..RRRRR.T.RRRRRR...RRRRR......=.TT",
@@ -1464,16 +1464,16 @@
 "y": 22
 },
 {
-"x": 33,
-"to": "house_town2_0",
-"tx": 5,
+"x": 34,
+"to": "daycare_town2",
+"tx": 6,
 "ty": 2,
 "face": 1,
 "y": 22
 },
 {
 "x": 7,
-"to": "house_town2_1",
+"to": "house_town2_0",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -1481,7 +1481,7 @@
 },
 {
 "x": 14,
-"to": "house_town2_2",
+"to": "house_town2_1",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -1489,7 +1489,7 @@
 },
 {
 "x": 23,
-"to": "house_town2_3",
+"to": "house_town2_2",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -1497,7 +1497,7 @@
 },
 {
 "x": 31,
-"to": "house_town2_4",
+"to": "house_town2_3",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -1668,6 +1668,11 @@
 "x": 28,
 "y": 20,
 "text": "TRAINER SCHOOL - Learn the basics of battle!"
+},
+{
+"x": 37,
+"y": 22,
+"text": "MONCUB DAY CARE - We raise your MonCubs for you!"
 }
 ],
 "grass": [
@@ -2870,30 +2875,30 @@
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TT..........F..........................F..TT",
 "TT........T...............................TT",
-"TT.F......................................TT",
-"TT...CCXCC..MMMMM..RRRRRF.RRRRR...........TT",
-"TT...CCCCC..MMMMM..RRRRRF.RRRRR...........TT",
-"TT...QQHQQ..NNmNN..WWDWW..WWDWW...........TT",
+"TT.F...............RRRRRR...............T.TT",
+"TT...CCXCC..MMMMM..RRRRRR..RRRRR..........TT",
+"TT...CCCCC..MMMMM..RRRRRR..RRRRR..........TT",
+"TT...QQHQQ..NNmNN..WWWDWWs.WWDWW.........TTT",
 "TT.======================================.TT",
 "TT.=....................................=.TT",
 "TT.=....................................=.TT",
 "TT.=....................................=.TT",
-"TT.=.RRRRRR..........................F..=.TT",
+"TT.=.RRRRRR.............................=.TT",
 "TT.=.RRRRRR..RRRRR..RRRRR..RRRRR........=.TT",
-"TT.=sRRRRRR.TRRRRR..RRRRR..RRRRR........=.TT",
+"TT.=sRRRRRR..RRRRR..RRRRR..RRRRR........=.TT",
 "TT.=sWWWDWW..WWDWW..WWDWW..WWDWW........=.TT",
 "============================================",
 "TT........................................TT",
-"TT................................F....F..TT",
-"TT........TF.T.T....~~~~~.TF...T...T......TT",
-"TT....F....~~~~~...~~~~~fffffffff.........TT",
+"TT.............F..................F....F..TT",
+"TT........TF.T.T....~~~~~.T....T...T......TT",
+"TT.........~~~~~...~~~~~fffffffff.........TT",
 "TT......T.~~~~~~~~~~~~~~fFFFFFFFfF........TT",
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.........TT",
 "TT.....T...~~~~~..~~~~~~ffff.ffff.........TT",
 "TT................~~~~~~~~~...............TT",
 "TT.........F.......~~~~~~~................TT",
-"TT..................~~~~~T................TT",
-"TT.T...............................FT.....TT",
+"TT..................~~~~~.................TT",
+"TT.T................................T.....TT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
@@ -2917,7 +2922,15 @@
 "y": 13
 },
 {
-"x": 21,
+"x": 22,
+"to": "tutor_town6",
+"tx": 6,
+"ty": 2,
+"face": 1,
+"y": 22
+},
+{
+"x": 29,
 "to": "house_town6_0",
 "tx": 5,
 "ty": 2,
@@ -2925,16 +2938,8 @@
 "y": 22
 },
 {
-"x": 28,
-"to": "house_town6_1",
-"tx": 5,
-"ty": 2,
-"face": 1,
-"y": 22
-},
-{
 "x": 8,
-"to": "house_town6_2",
+"to": "house_town6_1",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -2942,7 +2947,7 @@
 },
 {
 "x": 15,
-"to": "house_town6_3",
+"to": "house_town6_2",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -2950,7 +2955,7 @@
 },
 {
 "x": 22,
-"to": "house_town6_4",
+"to": "house_town6_3",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -2958,7 +2963,7 @@
 },
 {
 "x": 29,
-"to": "house_town6_5",
+"to": "house_town6_4",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -3147,6 +3152,11 @@
 "x": 4,
 "y": 15,
 "text": "HARBORLIGHT - Home of brave trainers."
+},
+{
+"x": 25,
+"y": 22,
+"text": "MOVE TUTOR HOUSE - Teach your MonCubs powerful moves!"
 }
 ],
 "grass": [
@@ -12001,8 +12011,8 @@
 "x": 5,
 "y": 1,
 "to": "town2",
-"tx": 33,
-"ty": 21,
+"tx": 7,
+"ty": 13,
 "face": 0
 }
 ],
@@ -12080,7 +12090,7 @@
 "x": 5,
 "y": 1,
 "to": "town2",
-"tx": 7,
+"tx": 14,
 "ty": 13,
 "face": 0
 }
@@ -12182,7 +12192,7 @@
 "x": 5,
 "y": 1,
 "to": "town2",
-"tx": 14,
+"tx": 23,
 "ty": 13,
 "face": 0
 }
@@ -12261,7 +12271,7 @@
 "x": 5,
 "y": 1,
 "to": "town2",
-"tx": 23,
+"tx": 31,
 "ty": 13,
 "face": 0
 }
@@ -12781,7 +12791,7 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 21,
+"tx": 29,
 "ty": 21,
 "face": 0
 }
@@ -12883,8 +12893,8 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 28,
-"ty": 21,
+"tx": 8,
+"ty": 13,
 "face": 0
 }
 ],
@@ -12961,7 +12971,7 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 8,
+"tx": 15,
 "ty": 13,
 "face": 0
 }
@@ -13064,7 +13074,7 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 15,
+"tx": 22,
 "ty": 13,
 "face": 0
 }
@@ -16597,6 +16607,254 @@
 "grass": []
 },
 {
+"id": "daycare_town2",
+"name": "MonCub Day Care",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbOwwwwwObbw",
+"wooooooooooow",
+"woooAAoooUUow",
+"wooooooooooow",
+"wkoooooooookw",
+"wooooooooooow",
+"wUooooooooocw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town2",
+"tx": 34,
+"ty": 21,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6026,
+"name": "Day Care Lady",
+"kind": "daycare",
+"x": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#BDBDBD",
+"lines": [
+"Hello, dear! Welcome to the MonCub Day Care.",
+"We can look after up to two of your MonCubs. They'll grow a little with every step you take!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 7
+},
+{
+"id": 6027,
+"name": "Day Care Man",
+"kind": "daycareman",
+"x": 8,
+"facing": 0,
+"sight": 0,
+"cap": "#8D6E63",
+"shirt": "#7CB342",
+"hair": "#BDBDBD",
+"lines": [
+"I'm the Day Care Man. I keep an eye on the MonCubs out back.",
+"If two MonCubs get along, sometimes we find an Egg. Funny how that happens!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 7
+},
+{
+"id": 6028,
+"name": "Breeder",
+"kind": "talker",
+"x": 10,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#5D4037",
+"lines": [
+"A male and a female MonCub that share a type get along best.",
+"Their Egg hatches into the first form of the mother's family. Keep walking and it'll hatch!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 3
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 4,
+"text": "DAY CARE RULES: Two MonCubs at most. 100 Coins to collect, plus 100 for every level gained."
+},
+{
+"x": 11,
+"y": 4,
+"text": "NOTICE: Eggs hatch faster the more you walk. Carry up to six at once!"
+}
+],
+"grass": []
+},
+{
+"id": "tutor_town6",
+"name": "Move Tutor House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbOwbbbwObbw",
+"wooooooooooow",
+"wooooooooooow",
+"woAAooAAooAAw",
+"wooooooooooow",
+"wkoooooooookw",
+"wUoooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town6",
+"tx": 22,
+"ty": 21,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6029,
+"name": "Tutor Blaze",
+"kind": "tutor",
+"x": 2,
+"facing": 0,
+"sight": 0,
+"cap": "#E53935",
+"shirt": "#FF7043",
+"hair": "#3E2723",
+"lines": [
+"I teach the power of the elements! Fire, water, grass, lightning, ice and earth.",
+"Each lesson costs 2500 Coins. Your MonCub must share the move's type."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Firestream,Riptide,Bramble Whip,Arc Strike,Glacial Beam,Mudslide",
+"count": 2500,
+"y": 6
+},
+{
+"id": 6030,
+"name": "Tutor Grit",
+"kind": "tutor",
+"x": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#8D6E63",
+"hair": "#212121",
+"lines": [
+"Tough moves for tough MonCubs. Fighting, rock, steel, bug, poison and more!",
+"Each lesson costs 2500 Coins. Your MonCub must share the move's type."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Vital Drain,Rockfall,Iron Smash,Swarm Charge,Toxic Wave,Belly Flop",
+"count": 2500,
+"y": 6
+},
+{
+"id": 6031,
+"name": "Tutor Mystic",
+"kind": "tutor",
+"x": 10,
+"facing": 0,
+"sight": 0,
+"cap": "#7E57C2",
+"shirt": "#9575CD",
+"hair": "#ECEFF1",
+"lines": [
+"Mysterious moves... psychic, ghost, dark, dragon, fairy and flying.",
+"Each lesson costs 2500 Coins. Your MonCub must share the move's type."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Psyburst,Phantom Orb,Dread Pulse,Wyrm Wave,Prism Lance,Sky Dive",
+"count": 2500,
+"y": 6
+},
+{
+"id": 6032,
+"name": "Student",
+"kind": "talker",
+"x": 9,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#6D4C41",
+"lines": [
+"The tutors only teach a MonCub moves of its own type. Normal moves, anyone can learn!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 3
+}
+],
+"signs": [
+{
+"x": 1,
+"y": 3,
+"text": "LESSON BOARD: 2500 Coins per move. A MonCub knows 4 moves at most, so it may have to forget one."
+}
+],
+"grass": []
+},
+{
 "id": "museum_town7",
 "name": "Stonereach Museum",
 "theme": "lab",
@@ -16625,7 +16883,7 @@
 ],
 "npcs": [
 {
-"id": 6026,
+"id": 6033,
 "name": "Curator Flint",
 "kind": "talker",
 "x": 7,
@@ -16649,7 +16907,7 @@
 "y": 7
 },
 {
-"id": 6027,
+"id": 6034,
 "name": "Visitor",
 "kind": "talker",
 "x": 12,
@@ -16672,7 +16930,7 @@
 "y": 5
 },
 {
-"id": 6028,
+"id": 6035,
 "name": "Old Professor",
 "kind": "gift",
 "x": 4,
@@ -16766,7 +17024,7 @@
 ],
 "npcs": [
 {
-"id": 6029,
+"id": 6036,
 "name": "Orb Clerk",
 "kind": "clerk",
 "x": 1,
@@ -16790,7 +17048,7 @@
 "y": 7
 },
 {
-"id": 6030,
+"id": 6037,
 "name": "Medicine Clerk",
 "kind": "clerk",
 "x": 3,
@@ -16814,7 +17072,7 @@
 "y": 7
 },
 {
-"id": 6031,
+"id": 6038,
 "name": "Field Clerk",
 "kind": "clerk",
 "x": 5,
@@ -16838,7 +17096,7 @@
 "y": 7
 },
 {
-"id": 6032,
+"id": 6039,
 "name": "Shopper",
 "kind": "talker",
 "x": 9,
@@ -16899,7 +17157,7 @@
 ],
 "npcs": [
 {
-"id": 6033,
+"id": 6040,
 "name": "Stone Clerk",
 "kind": "clerk",
 "x": 1,
@@ -16923,7 +17181,7 @@
 "y": 7
 },
 {
-"id": 6034,
+"id": 6041,
 "name": "LM Clerk",
 "kind": "clerk",
 "x": 3,
@@ -16947,7 +17205,7 @@
 "y": 7
 },
 {
-"id": 6035,
+"id": 6042,
 "name": "Held Item Clerk",
 "kind": "clerk",
 "x": 5,
@@ -16971,7 +17229,7 @@
 "y": 7
 },
 {
-"id": 6036,
+"id": 6043,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 9,
@@ -17034,7 +17292,7 @@
 ],
 "npcs": [
 {
-"id": 6037,
+"id": 6044,
 "name": "Orb Clerk",
 "kind": "clerk",
 "x": 1,
@@ -17058,7 +17316,7 @@
 "y": 7
 },
 {
-"id": 6038,
+"id": 6045,
 "name": "Medicine Clerk",
 "kind": "clerk",
 "x": 3,
@@ -17082,7 +17340,7 @@
 "y": 7
 },
 {
-"id": 6039,
+"id": 6046,
 "name": "Field Clerk",
 "kind": "clerk",
 "x": 5,
@@ -17106,7 +17364,7 @@
 "y": 7
 },
 {
-"id": 6040,
+"id": 6047,
 "name": "Shopper",
 "kind": "talker",
 "x": 9,
@@ -17167,7 +17425,7 @@
 ],
 "npcs": [
 {
-"id": 6041,
+"id": 6048,
 "name": "Stone Clerk",
 "kind": "clerk",
 "x": 1,
@@ -17191,7 +17449,7 @@
 "y": 7
 },
 {
-"id": 6042,
+"id": 6049,
 "name": "LM Clerk",
 "kind": "clerk",
 "x": 3,
@@ -17215,7 +17473,7 @@
 "y": 7
 },
 {
-"id": 6043,
+"id": 6050,
 "name": "Held Item Clerk",
 "kind": "clerk",
 "x": 5,
@@ -17239,7 +17497,7 @@
 "y": 7
 },
 {
-"id": 6044,
+"id": 6051,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 9,
@@ -17260,83 +17518,6 @@
 "item": "",
 "count": 0,
 "y": 3
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town2_4",
-"name": "Meadowbrook House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wKKKKwOwbbw",
-"wooooooooow",
-"wooAAAoooow",
-"woococoooUw",
-"wooooooooow",
-"wVoooooooow",
-"wUoooEoooUw",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town2",
-"tx": 31,
-"ty": 13,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 6045,
-"name": "Grandma",
-"kind": "talker",
-"x": 8,
-"y": 5,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#FFD54F",
-"hair": "#FFB300",
-"lines": [
-"Press Esc to open the menu. Don't forget to save your game!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 6046,
-"name": "Bookworm",
-"kind": "talker",
-"x": 6,
-"y": 6,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#BA68C8",
-"hair": "#EEEEEE",
-"lines": [
-"Isn't it cozy in here? I just cleaned up."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
 }
 ],
 "signs": [],
@@ -17370,7 +17551,7 @@
 ],
 "npcs": [
 {
-"id": 6047,
+"id": 6052,
 "name": "Student",
 "kind": "talker",
 "x": 2,
@@ -17393,7 +17574,7 @@
 "count": 0
 },
 {
-"id": 6048,
+"id": 6053,
 "name": "Little Girl",
 "kind": "talker",
 "x": 8,
@@ -17447,7 +17628,7 @@
 ],
 "npcs": [
 {
-"id": 6049,
+"id": 6054,
 "name": "Collector",
 "kind": "talker",
 "x": 3,
@@ -17470,7 +17651,7 @@
 "count": 0
 },
 {
-"id": 6050,
+"id": 6055,
 "name": "Grandpa",
 "kind": "talker",
 "x": 7,
@@ -17524,7 +17705,7 @@
 ],
 "npcs": [
 {
-"id": 6051,
+"id": 6056,
 "name": "Bookworm",
 "kind": "talker",
 "x": 7,
@@ -17547,7 +17728,7 @@
 "count": 0
 },
 {
-"id": 6052,
+"id": 6057,
 "name": "Collector",
 "kind": "talker",
 "x": 8,
@@ -17601,7 +17782,7 @@
 ],
 "npcs": [
 {
-"id": 6053,
+"id": 6058,
 "name": "Cook",
 "kind": "talker",
 "x": 4,
@@ -17624,7 +17805,7 @@
 "count": 0
 },
 {
-"id": 6054,
+"id": 6059,
 "name": "Lady",
 "kind": "talker",
 "x": 8,
@@ -17678,7 +17859,7 @@
 ],
 "npcs": [
 {
-"id": 6055,
+"id": 6060,
 "name": "Mom",
 "kind": "talker",
 "x": 3,
@@ -17701,7 +17882,7 @@
 "count": 0
 },
 {
-"id": 6056,
+"id": 6061,
 "name": "Mom",
 "kind": "talker",
 "x": 8,
@@ -17755,7 +17936,7 @@
 ],
 "npcs": [
 {
-"id": 6057,
+"id": 6062,
 "name": "Mom",
 "kind": "talker",
 "x": 8,
@@ -17809,7 +17990,7 @@
 ],
 "npcs": [
 {
-"id": 6058,
+"id": 6063,
 "name": "Bookworm",
 "kind": "talker",
 "x": 8,
@@ -17863,7 +18044,7 @@
 ],
 "npcs": [
 {
-"id": 6059,
+"id": 6064,
 "name": "Cook",
 "kind": "talker",
 "x": 5,
@@ -17917,7 +18098,7 @@
 ],
 "npcs": [
 {
-"id": 6060,
+"id": 6065,
 "name": "Young Boy",
 "kind": "talker",
 "x": 3,
@@ -17940,7 +18121,7 @@
 "count": 0
 },
 {
-"id": 6061,
+"id": 6066,
 "name": "Lady",
 "kind": "talker",
 "x": 2,
@@ -17987,14 +18168,14 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 22,
+"tx": 29,
 "ty": 13,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6062,
+"id": 6067,
 "name": "Bookworm",
 "kind": "talker",
 "x": 8,
@@ -18017,7 +18198,7 @@
 "count": 0
 },
 {
-"id": 6063,
+"id": 6068,
 "name": "Mom",
 "kind": "talker",
 "x": 4,
@@ -18029,60 +18210,6 @@
 "hair": "#EEEEEE",
 "lines": [
 "When I was young, I wanted to be a Gym Leader. Now I just like watching battles."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": []
-},
-{
-"id": "house_town6_5",
-"name": "Harborlight House",
-"theme": "house",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwww",
-"wbbbbOwbbbw",
-"wooooooooow",
-"woAAoooAAow",
-"wocooooocow",
-"wooooooooow",
-"wUoouuuooUw",
-"wooooEoooow",
-"wwwwwwwwwww"
-],
-"warps": [
-{
-"x": 5,
-"y": 1,
-"to": "town6",
-"tx": 29,
-"ty": 13,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 6064,
-"name": "Twin",
-"kind": "talker",
-"x": 5,
-"y": 5,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#E57373",
-"hair": "#3E2723",
-"lines": [
-"Shh! My little brother is sleeping."
 ],
 "defeat": "",
 "after": "",
@@ -18125,7 +18252,7 @@
 ],
 "npcs": [
 {
-"id": 6065,
+"id": 6069,
 "name": "Bookworm",
 "kind": "talker",
 "x": 5,
@@ -18179,7 +18306,7 @@
 ],
 "npcs": [
 {
-"id": 6066,
+"id": 6070,
 "name": "Hiker",
 "kind": "talker",
 "x": 6,
@@ -18233,7 +18360,7 @@
 ],
 "npcs": [
 {
-"id": 6067,
+"id": 6071,
 "name": "Mom",
 "kind": "talker",
 "x": 7,
@@ -18256,7 +18383,7 @@
 "count": 0
 },
 {
-"id": 6068,
+"id": 6072,
 "name": "Grandma",
 "kind": "talker",
 "x": 8,
@@ -18310,7 +18437,7 @@
 ],
 "npcs": [
 {
-"id": 6069,
+"id": 6073,
 "name": "Lady",
 "kind": "talker",
 "x": 7,
@@ -18333,7 +18460,7 @@
 "count": 0
 },
 {
-"id": 6070,
+"id": 6074,
 "name": "Old Man",
 "kind": "talker",
 "x": 3,
@@ -18387,7 +18514,7 @@
 ],
 "npcs": [
 {
-"id": 6071,
+"id": 6075,
 "name": "Fisherman",
 "kind": "talker",
 "x": 2,
@@ -18441,7 +18568,7 @@
 ],
 "npcs": [
 {
-"id": 6072,
+"id": 6076,
 "name": "Bookworm",
 "kind": "talker",
 "x": 2,
@@ -18464,7 +18591,7 @@
 "count": 0
 },
 {
-"id": 6073,
+"id": 6077,
 "name": "Student",
 "kind": "talker",
 "x": 3,
@@ -18518,7 +18645,7 @@
 ],
 "npcs": [
 {
-"id": 6074,
+"id": 6078,
 "name": "Hiker",
 "kind": "talker",
 "x": 6,
@@ -18572,7 +18699,7 @@
 ],
 "npcs": [
 {
-"id": 6075,
+"id": 6079,
 "name": "Mom",
 "kind": "talker",
 "x": 4,
@@ -18595,7 +18722,7 @@
 "count": 0
 },
 {
-"id": 6076,
+"id": 6080,
 "name": "Little Girl",
 "kind": "talker",
 "x": 2,
