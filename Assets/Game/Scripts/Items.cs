@@ -154,13 +154,32 @@ namespace MonsterGame
         }
 
         // What a town's Mart sells: the basics (unlocked by badges) plus a few specials per town.
-        public static List<ItemData> MartStock(string mapId, int badges)
+        // Like the Poke Marts of Black/White: the main counter sells the same standard supplies in every
+        // town, and its stock grows with your badges. The second counter sells things special to that town.
+        public static readonly Dictionary<string, int> StandardStock = new Dictionary<string, int>
+        {
+            { "catch_orb", 0 }, { "potion", 0 },
+            { "super_orb", 1 }, { "super_potion", 1 }, { "venom_rinse", 1 }, { "zap_ease", 1 }, { "wake_mist", 1 },
+            { "burn_salve", 1 }, { "thaw_wrap", 1 }, { "repel", 1 },
+            { "escape_rope", 2 },
+            { "hyper_potion", 3 }, { "revive", 3 }, { "super_repel", 3 },
+            { "ultra_orb", 5 }, { "cure_spray", 5 }, { "max_repel", 5 },
+            { "max_potion", 7 },
+            { "full_restore", 8 },
+        };
+
+        public static List<ItemData> MartStock(string mapId, int badges, string counter)
         {
             var list = new List<ItemData>();
+            if (counter != "special")
+            {
+                foreach (var d in All) { int need; if (StandardStock.TryGetValue(d.Id, out need) && need <= badges) list.Add(d); }
+                return list;
+            }
             foreach (var d in All)
             {
-                if (d.Price <= 0 || d.MinBadges > badges || d.MinBadges >= 99 || IsSpecialOrb(d.Id)) continue;
-                if (string.IsNullOrEmpty(d.Mart)) { if (!IsFromFile(d)) list.Add(d); continue; }   // the original Mart basics
+                if (d.Price <= 0 || d.MinBadges > badges || d.MinBadges >= 99 || IsSpecialOrb(d.Id) || StandardStock.ContainsKey(d.Id)) continue;
+                if (string.IsNullOrEmpty(d.Mart)) { if (!IsFromFile(d)) list.Add(d); continue; }   // battle tonics and other extras
                 if (d.Mart == "all" || Array.IndexOf(d.Mart.Split(','), mapId) >= 0) list.Add(d);
             }
             string[] extra = null;

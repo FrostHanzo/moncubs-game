@@ -317,6 +317,7 @@ function SpecFor(id) {
     case "surf": Object.assign(s, { Style: Style.Surf, Bpm: 112, Swing: true }); break;
     case "lab": Object.assign(s, { Style: Style.Lab, Bpm: 112 }); break;
     case "center": Object.assign(s, { Style: Style.Lab, Bpm: 100, Scale: Major, MelodyDuty: 0.25 }); break;
+    case "mart": Object.assign(s, { Style: Style.Lab, Bpm: 120, Scale: Lydian, MelodyDuty: 0.5, Swing: true }); break;
     case "title": Object.assign(s, { Style: Style.Title, Bpm: 128, Scale: Major, MelodyDuty: 0.5 }); break;
     case "victory": Object.assign(s, { Style: Style.Victory, Bpm: 120, Scale: Major, MelodyDuty: 0.5 }); break;
     case "battle":

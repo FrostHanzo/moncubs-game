@@ -677,11 +677,16 @@ namespace MonsterGame
         }
 
         // ---------------- Mart ----------------
-        void OpenShop()
+        string shopTown = "", shopCounter = "main";
+        void OpenShop(string counter, bool selling)
         {
-            shopStock = Items.MartStock(World.Cur.id, BadgeCount);
-            shopMsg = "Welcome! What would you like?";
-            shopSelling = false;
+            // inside a Mart, the stock belongs to the town outside
+            string town = World.Cur.id;
+            if (town.StartsWith("mart_")) { foreach (var w in World.Cur.warps) { MapData tm; if (World.Maps.TryGetValue(w.to, out tm) && tm.kind == "outdoor") { town = tm.id; break; } } }
+            shopTown = town; shopCounter = counter;
+            shopStock = Items.MartStock(town, BadgeCount, counter);
+            shopMsg = selling ? "What would you like to sell?" : counter == "special" ? "Here are this town's specialties!" : "What would you like?";
+            shopSelling = selling;
             shopScroll = Vector2.zero;
             mode = Mode.Shop;
         }
@@ -712,7 +717,8 @@ namespace MonsterGame
             Fill(new Rect(0, 0, vw, 540), new Color(0.04f, 0.07f, 0.14f, 0.9f));
             var area = new Rect(vw / 2 - 450, 20, 900, 500);
             Panel(area);
-            GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + World.Cur.name + " Mart</b></size>", label);
+            MapData stm; string townName = World.Maps.TryGetValue(shopTown, out stm) ? stm.name : World.Cur.name;
+            GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (shopCounter == "special" ? "Specialty counter" : "Main counter") + "</size>", label);
             GUI.Label(new Rect(area.xMax - 128, area.y + 12, 120, 26), "Coins: " + save.coins, small);
             GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + shopMsg + "</color>", small);
 
@@ -739,7 +745,7 @@ namespace MonsterGame
             }
             GUI.EndScrollView();
             }
-            GUI.Label(new Rect(area.x + 14, area.yMax - 52, 600, 40), "<size=13>Earn more badges and the Mart will stock stronger items. Buy 10 Catch Orbs and get a free Super Orb!</size>", small);
+            GUI.Label(new Rect(area.x + 14, area.yMax - 52, 600, 40), "<size=13>" + (shopCounter == "special" ? "Every town's specialty counter sells something different. Try them all!" : "Every badge you earn unlocks more supplies at every Mart. Buy 10 Catch Orbs and get a free Super Orb!") + "</size>", small);
             if (GUI.Button(new Rect(area.xMax - 150, area.yMax - 54, 136, 44), "Leave (Esc)", button)) mode = Mode.World;
         }
 

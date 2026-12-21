@@ -22,7 +22,7 @@ namespace MonsterGame
         {
             public Color32 Ground, TallBase, Blade, Tip, Water, Wave, PathC, PathDot, Floor, FloorLine, WallC;
             public string Tree = "round";   // round, pine, palm, dead, snowpine
-            public bool SandGround, Lava, Reeds, Paved, Wood;
+            public bool SandGround, Lava, Reeds, Paved, Wood, Mart;
         }
         static Theme th;
 
@@ -47,6 +47,7 @@ namespace MonsterGame
                 case "city": t.Ground = H("#84C66A"); t.Paved = true; t.PathC = H("#C8C8C4"); t.PathDot = H("#A8A8A4"); break;
             }
             if (name == "lab") { t.Floor = H("#E8F1F5"); t.FloorLine = H("#CFDDE5"); t.WallC = H("#5F6B78"); }
+            if (name == "mart") { t.Floor = H("#EEF3F8"); t.FloorLine = H("#D3DEEA"); t.WallC = H("#D6E4F4"); t.Mart = true; }   // Mart: pale tiles, light blue walls
             if (name == "center") { t.Floor = H("#F4EFE8"); t.FloorLine = H("#E4D6D0"); t.WallC = H("#F2D4D2"); }   // Rest Center: cream tiles, soft pink walls
             if (name == "house") { t.Wood = true; t.Floor = H("#DDAA6C"); t.FloorLine = H("#B27E48"); t.WallC = H("#F3E3C0"); }
             if (name == "hideout") { t.Floor = H("#4E4A5E"); t.FloorLine = H("#3C384A"); t.WallC = H("#2A2338"); }      // Team Eventide's dark metal base
@@ -135,6 +136,7 @@ namespace MonsterGame
                 case 'z': InWall(cv, rows, col, r, ox, oy); Machine(cv, ox, oy, f, col); break;
                 case 'h': InWall(cv, rows, col, r, ox, oy); HealMachine(cv, ox, oy, f); break;
                 case 'v': Floor(cv, ox, oy, col, r); FrontDesk(cv, ox, oy, At(rows, col - 1, r) != 'v', At(rows, col + 1, r) != 'v'); break;
+                case 'Z': Floor(cv, ox, oy, col, r); Shelf(cv, ox, oy, col, r); break;
                 case 'p': Floor(cv, ox, oy, col, r); PCTerminal(cv, ox, oy, f); break;
                 case 'e': Floor(cv, ox, oy, col, r); Bench(cv, ox, oy, At(rows, col - 1, r) != 'e', At(rows, col + 1, r) != 'e'); break;
                 case 'q': Floor(cv, ox, oy, col, r); StarterTable(cv, ox, oy, lf != 'q' ? 0 : rt != 'q' ? 2 : 1); break;
@@ -690,6 +692,7 @@ namespace MonsterGame
             cv.Rect(ox, oy, ox + 15, oy + 15, th.WallC);
             cv.Rect(ox, oy + 14, ox + 15, oy + 15, Mix((Color)th.WallC, Color.white, 0.25f));
             if (face) cv.Rect(ox, oy, ox + 15, oy + 1, Dk(th.WallC, 0.25f));
+            if (face && th.Mart) { cv.Rect(ox, oy + 2, ox + 15, oy + 8, H("#F4F8FC")); cv.Rect(ox, oy + 8, ox + 15, oy + 9, H("#3F7EDC")); }
             if (face && th.WallC.Equals(H("#F2D4D2")))
             {
                 // Rest Center: cream lower wall with a red stripe under the pink
@@ -833,14 +836,36 @@ namespace MonsterGame
         static void FrontDesk(Canvas cv, int ox, int oy, bool leftEnd, bool rightEnd)
         {
             cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink);
-            cv.Rect(ox, oy + 2, ox + 15, oy + 9, H("#E2504A"));               // front panel
+            cv.Rect(ox, oy + 2, ox + 15, oy + 9, th.Mart ? H("#3F7EDC") : H("#E2504A"));               // front panel
             cv.Rect(ox, oy + 5, ox + 15, oy + 6, H("#FFFFFF"));
-            cv.Rect(ox, oy + 2, ox + 15, oy + 2, H("#B23A35"));
+            cv.Rect(ox, oy + 2, ox + 15, oy + 2, th.Mart ? H("#2C5AA8") : H("#B23A35"));
             cv.Rect(ox, oy + 10, ox + 15, oy + 14, H("#FBF7F2"));             // worktop
             cv.Rect(ox, oy + 10, ox + 15, oy + 10, H("#D9CFC6"));
             cv.Ellipse(ox + 8, oy + 12, 3f, 1f, new Color32(0, 0, 0, 20));
             if (leftEnd) cv.Rect(ox, oy + 1, ox, oy + 15, Ink);
             if (rightEnd) cv.Rect(ox + 15, oy + 1, ox + 15, oy + 15, Ink);
+        }
+
+        // a standing Mart shelf, stocked with little boxes and bottles
+        static readonly string[] ShelfGoods = { "#E53935", "#1E88E5", "#43A047", "#FDD835", "#8E24AA", "#FB8C00", "#00ACC1", "#F06292" };
+        static void Shelf(Canvas cv, int ox, int oy, int col, int r)
+        {
+            cv.Rect(ox + 1, oy, ox + 14, oy + 1, new Color32(0, 0, 0, 60));
+            cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink);
+            cv.Rect(ox + 1, oy + 2, ox + 14, oy + 14, H("#B0BEC5"));
+            for (int shelf = 0; shelf < 2; shelf++)
+            {
+                int y = oy + 3 + shelf * 6;
+                cv.Rect(ox + 1, y, ox + 14, y, H("#78909C"));
+                for (int k = 0; k < 4; k++)
+                {
+                    var c = H(ShelfGoods[(col * 3 + r * 5 + shelf * 2 + k) % ShelfGoods.Length]);
+                    int x = ox + 2 + k * 3, top = y + 4 - ((col + k + shelf) % 2);
+                    cv.Rect(x, y + 1, x + 1, top, c);
+                    cv.Set(x, top, Mix(c, Color.white, 0.4f));
+                }
+            }
+            cv.Rect(ox + 1, oy + 14, ox + 14, oy + 14, H("#CFD8DC"));
         }
 
         static void PCTerminal(Canvas cv, int ox, int oy, int f)

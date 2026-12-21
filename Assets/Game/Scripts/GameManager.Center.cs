@@ -9,19 +9,25 @@ namespace MonsterGame
     // Rest Centers: Nurse Maple, the Yes/No box, and the healing machine.
     public partial class GameManager
     {
-        // ---------------- Yes / No ----------------
-        bool askYesNo;          // the last dialog line is a question waiting for Yes / No
-        int yesNoSel;           // 0 = Yes, 1 = No
-        Action onYes, onNo;
+        // ---------------- choice box (Yes / No, and the Mart's Buy / Sell / See ya!) ----------------
+        bool askYesNo;          // the last dialog line is a question waiting for an answer
+        int yesNoSel;           // which choice the cursor is on
+        string[] choiceOpts = { "Yes", "No" };
+        Action<int> onChoice;
         bool cutscene;          // dialog can't be skipped (the nurse is healing)
 
-        void ShowYesNo(string speaker, string[] lines, Action yes, Action no)
+        void ShowChoice(string speaker, string[] lines, string[] options, Action<int> pick)
         {
             ShowDialog(speaker, lines, null);
             askYesNo = true;
             yesNoSel = 0;
-            onYes = yes;
-            onNo = no;
+            choiceOpts = options;
+            onChoice = pick;
+        }
+
+        void ShowYesNo(string speaker, string[] lines, Action yes, Action no)
+        {
+            ShowChoice(speaker, lines, new[] { "Yes", "No" }, i => { var a = i == 0 ? yes : no; if (a != null) a(); });
         }
 
         bool YesNoShowing { get { return askYesNo && dialog.Count == 0; } }
@@ -32,10 +38,11 @@ namespace MonsterGame
             if (YesNoShowing)
             {
                 if (kb == null) return;
-                if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame)
-                    yesNoSel = 1 - yesNoSel;
+                int n = choiceOpts.Length;
+                if (kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame) yesNoSel = (yesNoSel + 1) % n;
+                if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame) yesNoSel = (yesNoSel + n - 1) % n;
                 if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) PickYesNo(yesNoSel);
-                else if (kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) PickYesNo(1);
+                else if (kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) PickYesNo(n - 1);   // the last choice is always "no / leave"
                 return;
             }
             if (AdvancePressed()) NextDialog();
@@ -45,22 +52,37 @@ namespace MonsterGame
         {
             askYesNo = false;
             mode = Mode.World;
-            var a = choice == 0 ? onYes : onNo;
-            onYes = onNo = null;
-            if (a != null) a();
+            var a = onChoice;
+            onChoice = null;
+            if (a != null) a(choice);
         }
 
         void DrawYesNo(Rect box)
         {
-            var r = new Rect(box.xMax - 150, box.y - 96, 140, 90);
+            int n = choiceOpts.Length;
+            float w = 0; foreach (var o in choiceOpts) w = Mathf.Max(w, o.Length);
+            var r = new Rect(box.xMax - 40 - w * 12, box.y - 12 - n * 38, 30 + w * 12, 16 + n * 38);
             Panel(r);
-            string[] opts = { "Yes", "No" };
-            for (int i = 0; i < 2; i++)
+            for (int i = 0; i < n; i++)
             {
                 var b = new Rect(r.x + 10, r.y + 8 + i * 38, r.width - 20, 34);
-                string text = (yesNoSel == i ? "▶ " : "   ") + opts[i];
+                string text = (yesNoSel == i ? "▶ " : "   ") + choiceOpts[i];
                 if (GUI.Button(b, text, yesNoSel == i ? button : label)) { yesNoSel = i; PickYesNo(i); }
             }
+        }
+
+        // ---------------- Mart clerks ----------------
+        // item field of the clerk: "main" (standard supplies) or "special" (this town's specialties)
+        void TalkToClerk(NpcRt n)
+        {
+            var d = n.D;
+            string counter = d.item == "special" ? "special" : "main";
+            ShowChoice(d.name, d.lines, new[] { "Buy", "Sell", "See ya!" }, i =>
+            {
+                if (i == 0) OpenShop(counter, false);
+                else if (i == 1) OpenShop(counter, true);
+                else ShowDialog(d.name, new[] { "Please come again!" }, null);
+            });
         }
 
         // ---------------- Nurse Maple ----------------

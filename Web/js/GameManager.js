@@ -425,7 +425,7 @@ export class GameManager {
       this.save.healMap = World.Cur.id; this.save.healX = this.pos.x; this.save.healY = this.pos.y;
       this.Toast("Welcome to the Rest Center! Your team is fully healed."); this.Save(); return;
     }
-    if (c === "m") { this.OpenShop(); return; }
+    if (c === "m") { this.OpenShop("main", false); return; }   // only for a Mart without an inside
     if (this.CheckTrainerSight()) return;
     const rate = EncounterChance * (this.save.whistle === 1 ? 0.5 : this.save.whistle === 2 ? 1.5 : 1);
     if (SpriteFactory.IsTallGrass(c) && Random.value < rate && this.TryWildBattle(c)) return;
@@ -473,6 +473,7 @@ export class GameManager {
         this.ShowDialog("", ["You found " + (d.count > 1 ? d.count + " " : "a ") + ItemName(d.item) + "!"], null);
         break;
       case "nurse": this.TalkToNurse(n); break;
+      case "clerk": this.TalkToClerk(n); break;
       case "healer": for (const p of this.save.party) p.Heal(); this.Save(); this.ShowDialog(d.name, d.lines, null); break;
       case "scientist": if (this.save.party.length === 0) this.ShowDialog(d.name, d.lines, null); else this.ShowDialog(d.name, [d.after], null); break;
       case "legend": this.ShowDialog("", d.lines, () => this.StartLegendBattle(n)); break;

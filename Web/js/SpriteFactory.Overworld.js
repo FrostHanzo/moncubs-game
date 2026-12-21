@@ -25,6 +25,7 @@ function makeTheme(name) {
     case "city": Object.assign(t, { Ground: H("#84C66A"), Paved: true, PathC: H("#C8C8C4"), PathDot: H("#A8A8A4") }); break;
   }
   if (name === "lab") Object.assign(t, { Floor: H("#E8F1F5"), FloorLine: H("#CFDDE5"), WallC: H("#5F6B78") });
+  if (name === "mart") Object.assign(t, { Floor: H("#EEF3F8"), FloorLine: H("#D3DEEA"), WallC: H("#D6E4F4"), Mart: true });
   if (name === "center") Object.assign(t, { Floor: H("#F4EFE8"), FloorLine: H("#E4D6D0"), WallC: H("#F2D4D2") });
   if (name === "house") Object.assign(t, { Wood: true, Floor: H("#DDAA6C"), FloorLine: H("#B27E48"), WallC: H("#F3E3C0") });
   if (name === "hideout") Object.assign(t, { Floor: H("#4E4A5E"), FloorLine: H("#3C384A"), WallC: H("#2A2338") });
@@ -95,6 +96,7 @@ function drawTile(cv, rows, col, r, ox, oy, ch, rng, f) {
     case "z": InWall(cv, rows, col, r, ox, oy); Machine(cv, ox, oy, f, col); break;
     case "h": InWall(cv, rows, col, r, ox, oy); HealMachine(cv, ox, oy, f); break;
     case "v": Floor(cv, ox, oy, col, r); FrontDesk(cv, ox, oy, At(rows, col - 1, r) !== "v", At(rows, col + 1, r) !== "v"); break;
+    case "Z": Floor(cv, ox, oy, col, r); Shelf(cv, ox, oy, col, r); break;
     case "p": Floor(cv, ox, oy, col, r); PCTerminal(cv, ox, oy, f); break;
     case "e": Floor(cv, ox, oy, col, r); Bench(cv, ox, oy, At(rows, col - 1, r) !== "e", At(rows, col + 1, r) !== "e"); break;
     case "q": Floor(cv, ox, oy, col, r); StarterTable(cv, ox, oy, lf !== "q" ? 0 : rt !== "q" ? 2 : 1); break;
@@ -408,6 +410,7 @@ function InWall(cv, rows, col, r, ox, oy) {
   cv.Rect(ox, oy, ox + 15, oy + 15, th.WallC);
   cv.Rect(ox, oy + 14, ox + 15, oy + 15, Mix(th.WallC, Color.white, 0.25));
   if (face) cv.Rect(ox, oy, ox + 15, oy + 1, Dk(th.WallC, 0.25));
+  if (face && th.Mart) { cv.Rect(ox, oy + 2, ox + 15, oy + 8, H("#F4F8FC")); cv.Rect(ox, oy + 8, ox + 15, oy + 9, H("#3F7EDC")); }
   if (face && th.WallC.eq(H("#F2D4D2"))) { cv.Rect(ox, oy + 2, ox + 15, oy + 8, H("#FBF4EE")); cv.Rect(ox, oy + 8, ox + 15, oy + 9, H("#E2504A")); }
   if (face && (th.WallC.eq(H("#150D26")) || th.WallC.eq(H("#2A2338"))) && col % 4 === 1) {
     cv.Rect(ox + 3, oy + 2, ox + 12, oy + 13, Ink); cv.Rect(ox + 4, oy + 3, ox + 11, oy + 13, H("#3D2E6B"));
@@ -472,10 +475,24 @@ function HealMachine(cv, ox, oy, f) {
   cv.Set(ox + 12, oy + 12, H("#E53935"));
 }
 function FrontDesk(cv, ox, oy, leftEnd, rightEnd) {
-  cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink); cv.Rect(ox, oy + 2, ox + 15, oy + 9, H("#E2504A")); cv.Rect(ox, oy + 5, ox + 15, oy + 6, H("#FFFFFF")); cv.Rect(ox, oy + 2, ox + 15, oy + 2, H("#B23A35"));
+  cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink); cv.Rect(ox, oy + 2, ox + 15, oy + 9, th.Mart ? H("#3F7EDC") : H("#E2504A")); cv.Rect(ox, oy + 5, ox + 15, oy + 6, H("#FFFFFF")); cv.Rect(ox, oy + 2, ox + 15, oy + 2, th.Mart ? H("#2C5AA8") : H("#B23A35"));
   cv.Rect(ox, oy + 10, ox + 15, oy + 14, H("#FBF7F2")); cv.Rect(ox, oy + 10, ox + 15, oy + 10, H("#D9CFC6")); cv.Ellipse(ox + 8, oy + 12, 3, 1, C32(0, 0, 0, 20));
   if (leftEnd) cv.Rect(ox, oy + 1, ox, oy + 15, Ink);
   if (rightEnd) cv.Rect(ox + 15, oy + 1, ox + 15, oy + 15, Ink);
+}
+// a standing Mart shelf, stocked with little boxes and bottles
+const ShelfGoods = ["#E53935", "#1E88E5", "#43A047", "#FDD835", "#8E24AA", "#FB8C00", "#00ACC1", "#F06292"];
+function Shelf(cv, ox, oy, col, r) {
+  cv.Rect(ox + 1, oy, ox + 14, oy + 1, C32(0, 0, 0, 60)); cv.Rect(ox, oy + 1, ox + 15, oy + 15, Ink); cv.Rect(ox + 1, oy + 2, ox + 14, oy + 14, H("#B0BEC5"));
+  for (let shelf = 0; shelf < 2; shelf++) {
+    const y = oy + 3 + shelf * 6;
+    cv.Rect(ox + 1, y, ox + 14, y, H("#78909C"));
+    for (let k = 0; k < 4; k++) {
+      const c = H(ShelfGoods[(col * 3 + r * 5 + shelf * 2 + k) % ShelfGoods.length]), x = ox + 2 + k * 3, top = y + 4 - ((col + k + shelf) % 2);
+      cv.Rect(x, y + 1, x + 1, top, c); cv.Set(x, top, Mix(c, Color.white, 0.4));
+    }
+  }
+  cv.Rect(ox + 1, oy + 14, ox + 14, oy + 14, H("#CFD8DC"));
 }
 function PCTerminal(cv, ox, oy, f) {
   cv.Ellipse(ox + 8, oy + 1.5, 5.5, 1.3, C32(30, 20, 10, 60)); cv.Rect(ox + 2, oy + 1, ox + 13, oy + 14, Ink); cv.Rect(ox + 3, oy + 2, ox + 12, oy + 13, H("#CFD8DC"));

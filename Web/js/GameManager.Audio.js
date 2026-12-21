@@ -53,6 +53,7 @@ Object.assign(GameManager.prototype, {
     if (th.startsWith("gym_")) return "gym";
     if (m.id === "lab") return "lab";
     if (m.id.startsWith("center_")) return "center";
+    if (m.id.startsWith("mart_")) return "mart";
     if (m.id.startsWith("route")) return "route:" + th;
     if (m.id.startsWith("house_")) {
       const town = m.id.substring(6, m.id.lastIndexOf("_")), tm = World.Maps.get(town);

@@ -470,3 +470,15 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
   follows you (pick it with "Follow" on the team screen, P). Team screen also gets "Take" for held items.
 - Fixed in both versions: the Mart's coin count was hidden under the Sell button; the Town Map's info line was cut off.
 - The web version now has every feature the Unity version has.
+
+## 2026-12-21 — Marts work like Pokémon's (Gen 4–5)
+
+- Every town's Mart now has an **inside** (`Tools/gen_marts.py`, 12 Marts): a blue counter with two clerks,
+  stocked shelves, shoppers with tips, and its own bouncy shop music. Walk in through the door; talk to a clerk
+  across the counter for **Buy / Sell / See ya!** (new general choice box, which the Yes/No box now uses too).
+- **Main clerk** — the same standard supplies in every Mart, unlocked by badges like Black/White
+  (`Items.StandardStock`): 0 Catch Orb, Potion · 1 Super Orb, Super Potion, status cures, Repel · 2 Escape Rope ·
+  3 Hyper Potion, Revive, Super Repel · 5 Ultra Orb, Cure Spray, Max Repel · 7 Max Potion · 8 Full Restore.
+- **Specialty clerk** — what only that town sells (local snacks, special orbs, drinks, stones, LMs, battle tonics).
+- New art: "mart" theme (light blue walls, blue counter) and standing shelves (`Z` tile). Both versions.
+- Generator run order: gen_region → gen_houses → gen_centers → **gen_marts** → gen_content → gen_story → gen_levels.

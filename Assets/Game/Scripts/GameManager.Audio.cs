@@ -104,6 +104,7 @@ namespace MonsterGame
             if (th.StartsWith("gym_")) return "gym";
             if (m.id == "lab") return "lab";
             if (m.id.StartsWith("center_")) return "center";
+            if (m.id.StartsWith("mart_")) return "mart";
             if (m.id.StartsWith("route")) return "route:" + th;
             if (m.id.StartsWith("house_"))
             {

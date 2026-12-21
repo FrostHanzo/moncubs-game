@@ -71,10 +71,15 @@ export const Items = {
 
   Get(id) { return id != null ? byId.get(id) || null : null; },
 
-  MartStock(mapId, badges) {
-    const list = [];
+  // Like Black/White's Poke Marts: the main counter has the same supplies everywhere, unlocked by badges;
+  // the second counter sells this town's specialties.
+  StandardStock: { catch_orb: 0, potion: 0, super_orb: 1, super_potion: 1, venom_rinse: 1, zap_ease: 1, wake_mist: 1, burn_salve: 1, thaw_wrap: 1, repel: 1,
+    escape_rope: 2, hyper_potion: 3, revive: 3, super_repel: 3, ultra_orb: 5, cure_spray: 5, max_repel: 5, max_potion: 7, full_restore: 8 },
+  MartStock(mapId, badges, counter) {
+    const list = [], std = this.StandardStock;
+    if (counter !== "special") { for (const d of this.All) if (d.Id in std && std[d.Id] <= badges) list.push(d); return list; }
     for (const d of this.All) {
-      if (d.Price <= 0 || d.MinBadges > badges || d.MinBadges >= 99 || isSpecialOrb(d.Id)) continue;
+      if (d.Price <= 0 || d.MinBadges > badges || d.MinBadges >= 99 || isSpecialOrb(d.Id) || d.Id in std) continue;
       if (!d.Mart) { if (builtIn.has(d.Id)) list.push(d); continue; }
       if (d.Mart === "all" || d.Mart.split(",").includes(mapId)) list.push(d);
     }

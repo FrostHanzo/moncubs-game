@@ -811,7 +811,7 @@ namespace MonsterGame
                 Save();
                 return;
             }
-            if (c == 'm') { OpenShop(); return; }
+            if (c == 'm') { OpenShop("main", false); return; }   // only for a Mart without an inside
             if (CheckTrainerSight()) return;
             float rate = EncounterChance * (save.whistle == 1 ? 0.5f : save.whistle == 2 ? 1.5f : 1f);   // Black / White Whistle
             if (SpriteFactory.IsTallGrass(c) && Random.value < rate && TryWildBattle(c)) return;
@@ -883,6 +883,9 @@ namespace MonsterGame
                     break;
                 case "nurse":
                     TalkToNurse(n);
+                    break;
+                case "clerk":
+                    TalkToClerk(n);
                     break;
                 case "healer":
                     foreach (var p in save.party) p.Heal();

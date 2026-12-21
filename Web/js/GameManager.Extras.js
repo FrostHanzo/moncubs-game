@@ -137,10 +137,14 @@ Object.assign(GameManager.prototype, {
   },
 
   // ================= Mart =================
-  OpenShop() {
-    this.shopStock = Items.MartStock(World.Cur.id, this.BadgeCount);
-    this.shopMsg = "Welcome! What would you like?";
-    this.shopSelling = false; this.shopScroll = Vector2.zero;
+  OpenShop(counter, selling) {
+    // inside a Mart, the stock belongs to the town outside
+    let town = World.Cur.id;
+    if (town.startsWith("mart_")) for (const w of World.Cur.warps || []) { const tm = World.Maps.get(w.to); if (tm && tm.kind === "outdoor") { town = tm.id; break; } }
+    this.shopTown = town; this.shopCounter = counter || "main";
+    this.shopStock = Items.MartStock(town, this.BadgeCount, this.shopCounter);
+    this.shopMsg = selling ? "What would you like to sell?" : this.shopCounter === "special" ? "Here are this town's specialties!" : "What would you like?";
+    this.shopSelling = !!selling; this.shopScroll = Vector2.zero;
     this.mode = Mode.Shop;
   },
   SellItem(d, n) {
@@ -168,7 +172,8 @@ Object.assign(GameManager.prototype, {
     this.Fill(new Rect(0, 0, vw, 540), new Color(0.04, 0.07, 0.14, 0.9));
     const area = new Rect(vw / 2 - 450, 20, 900, 500);
     this.Panel(area);
-    GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + World.Cur.name + " Mart</b></size>", this.label);
+    const stm = World.Maps.get(this.shopTown), townName = stm ? stm.name : World.Cur.name;
+    GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (this.shopCounter === "special" ? "Specialty counter" : "Main counter") + "</size>", this.label);
     GUI.Label(new Rect(area.xMax - 128, area.y + 12, 120, 26), "Coins: " + this.save.coins, this.small);
     GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + this.shopMsg + "</color>", this.small);
     if (GUI.Button(new Rect(area.xMax - 340, area.y + 8, 100, 32), this.shopSelling ? "Buy" : "<b>Buy</b>", this.button)) { this.shopSelling = false; this.shopScroll = Vector2.zero; }
@@ -191,7 +196,7 @@ Object.assign(GameManager.prototype, {
       }
       GUI.EndScrollView();
     }
-    GUI.Label(new Rect(area.x + 14, area.yMax - 52, 600, 40), "<size=13>Earn more badges and the Mart will stock stronger items. Buy 10 Catch Orbs and get a free Super Orb!</size>", this.small);
+    GUI.Label(new Rect(area.x + 14, area.yMax - 52, 600, 40), "<size=13>" + (this.shopCounter === "special" ? "Every town's specialty counter sells something different. Try them all!" : "Every badge you earn unlocks more supplies at every Mart. Buy 10 Catch Orbs and get a free Super Orb!") + "</size>", this.small);
     if (GUI.Button(new Rect(area.xMax - 150, area.yMax - 54, 136, 44), "Leave (Esc)", this.button)) this.mode = Mode.World;
   },
   DrawSellList(listR) {

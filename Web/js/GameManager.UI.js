@@ -317,32 +317,43 @@ Object.assign(GameManager.prototype, {
     return y + 42;
   },
 
-  // ---------------- Yes / No and Nurse Maple (GameManager.Center.cs) ----------------
-  ShowYesNo(speaker, lines, yes, no) { this.ShowDialog(speaker, lines, null); this.askYesNo = true; this.yesNoSel = 0; this.onYes = yes; this.onNo = no; },
+  // ---------------- choice box (Yes / No, the Mart's Buy / Sell / See ya!) and Nurse Maple (GameManager.Center.cs) ----------------
+  ShowChoice(speaker, lines, options, pick) { this.ShowDialog(speaker, lines, null); this.askYesNo = true; this.yesNoSel = 0; this.choiceOpts = options; this.onChoice = pick; },
+  ShowYesNo(speaker, lines, yes, no) { this.ShowChoice(speaker, lines, ["Yes", "No"], (i) => { const a = i === 0 ? yes : no; if (a) a(); }); },
   UpdateDialog(kb) {
     if (this.cutscene) return;
     if (this.YesNoShowing) {
-      if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame) this.yesNoSel = 1 - this.yesNoSel;
+      const n = this.choiceOpts.length;
+      if (kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame) this.yesNoSel = (this.yesNoSel + 1) % n;
+      if (kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame) this.yesNoSel = (this.yesNoSel + n - 1) % n;
       if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) this.PickYesNo(this.yesNoSel);
-      else if (kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) this.PickYesNo(1);
+      else if (kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) this.PickYesNo(n - 1);
       return;
     }
     if (AdvancePressed()) this.NextDialog();
   },
   PickYesNo(choice) {
     this.askYesNo = false; this.mode = Mode.World;
-    const a = choice === 0 ? this.onYes : this.onNo;
-    this.onYes = this.onNo = null;
-    if (a) a();
+    const a = this.onChoice;
+    this.onChoice = null;
+    if (a) a(choice);
   },
   DrawYesNo(box) {
-    const r = new Rect(box.xMax - 150, box.y - 96, 140, 90);
+    const n = this.choiceOpts.length, w = Math.max(...this.choiceOpts.map((o) => o.length));
+    const r = new Rect(box.xMax - 40 - w * 12, box.y - 12 - n * 38, 30 + w * 12, 16 + n * 38);
     this.Panel(r);
-    const opts = ["Yes", "No"];
-    for (let i = 0; i < 2; i++) {
+    for (let i = 0; i < n; i++) {
       const b = new Rect(r.x + 10, r.y + 8 + i * 38, r.width - 20, 34);
-      if (GUI.Button(b, (this.yesNoSel === i ? "▶ " : "   ") + opts[i], this.yesNoSel === i ? this.button : this.label)) { this.yesNoSel = i; this.PickYesNo(i); }
+      if (GUI.Button(b, (this.yesNoSel === i ? "▶ " : "   ") + this.choiceOpts[i], this.yesNoSel === i ? this.button : this.label)) { this.yesNoSel = i; this.PickYesNo(i); }
     }
+  },
+  TalkToClerk(n) {
+    const d = n.D, counter = d.item === "special" ? "special" : "main";
+    this.ShowChoice(d.name, d.lines, ["Buy", "Sell", "See ya!"], (i) => {
+      if (i === 0) this.OpenShop(counter, false);
+      else if (i === 1) this.OpenShop(counter, true);
+      else this.ShowDialog(d.name, ["Please come again!"], null);
+    });
   },
   TalkToNurse(n) {
     const d = n.D;

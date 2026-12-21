@@ -79,6 +79,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 14,
+"y": 11,
+"to": "mart_pebble",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1166,6 +1174,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town1",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -1442,6 +1458,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town2",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town2",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -1731,6 +1755,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town3",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town3",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -2160,6 +2192,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town4",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -2406,6 +2446,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town5",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town5",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -2718,6 +2766,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town6",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town6",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -3037,6 +3093,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town7",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -3312,6 +3376,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town8",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town8",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -3594,6 +3666,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town9",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town9",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -3944,6 +4024,14 @@
 "tx": 6,
 "ty": 2,
 "face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town10",
+"tx": 6,
+"ty": 2,
+"face": 1
 }
 ],
 "npcs": [
@@ -4250,6 +4338,14 @@
 "x": 5,
 "y": 13,
 "to": "center_town11",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 11,
+"y": 13,
+"to": "mart_town11",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -16105,6 +16201,1449 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
+"grass": []
+},
+{
+"id": "mart_pebble",
+"name": "Pebble Town Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "pebble",
+"tx": 14,
+"ty": 10,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4001,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#212121",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4002,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#F5D06F",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Pebble Town.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4003,
+"name": "Lady",
+"kind": "talker",
+"x": 2,
+"y": 3,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#F5D06F",
+"lines": [
+"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4004,
+"name": "Lass",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#F5D06F",
+"lines": [
+"Every time you earn a Gym badge, all the Marts start selling more supplies."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town1",
+"name": "Willowmere Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town1",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4005,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#C62828",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4006,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#212121",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Willowmere.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4007,
+"name": "Lass",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 1,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#BA68C8",
+"hair": "#E0E0E0",
+"lines": [
+"I always stock up on Potions before a long route."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4008,
+"name": "Hiker",
+"kind": "talker",
+"x": 11,
+"y": 5,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#212121",
+"lines": [
+"Buy 10 Catch Orbs at once and they throw in a free Super Orb!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town2",
+"name": "Meadowbrook Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town2",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4009,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#8D6E63",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4010,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#B0BEC5",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Meadowbrook.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4011,
+"name": "Youngster",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#64B5F6",
+"hair": "#F5D06F",
+"lines": [
+"I always stock up on Potions before a long route."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4012,
+"name": "Ace Trainer",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#8D6E63",
+"lines": [
+"I'm saving up for Ultra Orbs. They only sell them once you have 5 badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town3",
+"name": "Coralport Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town3",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4013,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#B0BEC5",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4014,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#B0BEC5",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Coralport.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4015,
+"name": "Camper",
+"kind": "talker",
+"x": 11,
+"y": 5,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"Every time you earn a Gym badge, all the Marts start selling more supplies."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town4",
+"name": "Emberfall Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town4",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4016,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#3E2723",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4017,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#B0BEC5",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Emberfall.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4018,
+"name": "Shopper",
+"kind": "talker",
+"x": 2,
+"y": 3,
+"facing": 1,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#A1887F",
+"hair": "#212121",
+"lines": [
+"Repel Spray keeps weaker wild MonCubs away. Handy when you just want to get somewhere!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4019,
+"name": "Camper",
+"kind": "talker",
+"x": 6,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#81C784",
+"hair": "#3E2723",
+"lines": [
+"I always stock up on Potions before a long route."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town5",
+"name": "Sparkton Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town5",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4020,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#8D6E63",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4021,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#212121",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Sparkton.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4022,
+"name": "Camper",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#64B5F6",
+"hair": "#5D4037",
+"lines": [
+"Repel Spray keeps weaker wild MonCubs away. Handy when you just want to get somewhere!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4023,
+"name": "Old Man",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 1,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#A1887F",
+"hair": "#5D4037",
+"lines": [
+"I'm saving up for Ultra Orbs. They only sell them once you have 5 badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town6",
+"name": "Harborlight Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town6",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4024,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#C62828",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4025,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#3E2723",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Harborlight.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4026,
+"name": "Lady",
+"kind": "talker",
+"x": 11,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#212121",
+"lines": [
+"You can sell treasures and spare items here too. The clerk pays half what they cost."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4027,
+"name": "Lady",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#90A4AE",
+"hair": "#E0E0E0",
+"lines": [
+"Repel Spray keeps weaker wild MonCubs away. Handy when you just want to get somewhere!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town7",
+"name": "Stonereach Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town7",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4028,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#B0BEC5",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4029,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#C62828",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Stonereach.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4030,
+"name": "Camper",
+"kind": "talker",
+"x": 7,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#F57C00",
+"shirt": "#FFB74D",
+"hair": "#F5D06F",
+"lines": [
+"I'm saving up for Ultra Orbs. They only sell them once you have 5 badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4031,
+"name": "Shopper",
+"kind": "talker",
+"x": 2,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#7B1FA2",
+"shirt": "#81C784",
+"hair": "#3E2723",
+"lines": [
+"Repel Spray keeps weaker wild MonCubs away. Handy when you just want to get somewhere!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town8",
+"name": "Frostpeak Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town8",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4032,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#212121",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4033,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#5D4037",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Frostpeak.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4034,
+"name": "Old Man",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 1,
+"sight": 0,
+"cap": "#388E3C",
+"shirt": "#E57373",
+"hair": "#5D4037",
+"lines": [
+"You can sell treasures and spare items here too. The clerk pays half what they cost."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town9",
+"name": "Mistvale Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town9",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4035,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#212121",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4036,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#E0E0E0",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Mistvale.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4037,
+"name": "Old Man",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#B0BEC5",
+"lines": [
+"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town10",
+"name": "Drakespire Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town10",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4038,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#B0BEC5",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4039,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#E0E0E0",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Drakespire.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4040,
+"name": "Youngster",
+"kind": "talker",
+"x": 2,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#F06292",
+"hair": "#F5D06F",
+"lines": [
+"I always stock up on Potions before a long route."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4041,
+"name": "Lady",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#5D4037",
+"lines": [
+"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": []
+},
+{
+"id": "mart_town11",
+"name": "Summit City Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town11",
+"tx": 11,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4042,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#C62828",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4043,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#E0E0E0",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Summit City.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4044,
+"name": "Hiker",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#E0E0E0",
+"lines": [
+"I'm saving up for Ultra Orbs. They only sell them once you have 5 badges."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4045,
+"name": "Camper",
+"kind": "talker",
+"x": 11,
+"y": 5,
+"facing": 1,
+"sight": 0,
+"cap": "#D32F2F",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
 "grass": []
 }
 ]
