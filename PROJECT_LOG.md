@@ -462,3 +462,11 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - Added `Web/manifest.webmanifest`, `Web/sw.js` and app icons: Chrome/Edge offer **Install app**, which gives MonCubs
   its own window and icon. The whole game is saved for offline play on the first visit, and it always checks the
   website first so updates still arrive. Title screen shows "⬇ Install app" and "⛶ Full screen" buttons (title only).
+
+## 2026-12-21 — Web version: Town Map, Mart, MonDex, walking partner
+
+- Ported the rest of the Unity game's features to the web version (`Web/js/GameManager.Extras.js`,
+  `SpriteFactory.RegionMap.js`): the Town Map (N), the Mart (buy and sell), the MonDex (M), and a MonCub that
+  follows you (pick it with "Follow" on the team screen, P). Team screen also gets "Take" for held items.
+- Fixed in both versions: the Mart's coin count was hidden under the Sell button; the Town Map's info line was cut off.
+- The web version now has every feature the Unity version has.

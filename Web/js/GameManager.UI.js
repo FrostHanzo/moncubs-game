@@ -45,6 +45,9 @@ Object.assign(GameManager.prototype, {
       case Mode.Dialog: this.DrawWorldHud(vw); this.DrawDialog(vw); break;
       case Mode.Party: this.DrawParty(vw); break;
       case Mode.Battle: this.DrawBattle(vw); break;
+      case Mode.Dex: this.DrawDex(vw); break;
+      case Mode.Shop: this.DrawShop(vw); break;
+      case Mode.Map: this.DrawMap(vw); break;
       case Mode.Bag: this.DrawBag(vw, new Rect(vw / 2 - 450, 20, 900, 500)); break;
       default: if (this.DrawOther) this.DrawOther(vw); break;
     }
@@ -148,7 +151,7 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + this.save.party.length + "/6    Coins " + this.save.coins, this.small);
     GUI.Label(new Rect(r.x + 10, r.y + 26, r.width - 20, 24), "MonDex: " + this.save.caughtIds.length + " caught / " + this.save.seenIds.length + " seen", this.small);
     this.BadgeRow(r.x + 10, r.y + 54, 16);
-    if (this.mode === Mode.World) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team</size>", this.small);
+    if (this.mode === Mode.World) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   N map</size>", this.small);
     if (this.banner && Time.time < this.bannerUntil) { const b = new Rect(vw / 2 - 170, 14, 340, 40); this.Panel(b); GUI.Label(b, "<b>" + this.banner + "</b>", this.labelCenter); }
     if (this.mode === Mode.World && this.toast && Time.time < this.toastUntil) {
       const t = new Rect(vw / 2 - 330, 420, 660, 70);
@@ -184,12 +187,18 @@ Object.assign(GameManager.prototype, {
       const c = this.save.party[i], r = new Rect(x0 + (i % 2) * 450, 78 + Math.trunc(i / 2) * 136, 430, 125);
       this.Panel(r);
       GUI.DrawTexture(new Rect(r.x + 6, r.y + 6, 112, 112), this.Front(c));
-      GUI.Label(new Rect(r.x + 125, r.y + 6, 260, 28), "<b>" + c.Name + "</b>  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), this.label);
+      GUI.Label(new Rect(r.x + 125, r.y + 6, 200, 28), "<b>" + c.Name + "</b>  Lv " + c.level + (c.shiny ? "  <color=#FFD54F>★</color>" : ""), this.label);
       this.TypeBadges(r.x + 125, r.y + 34, c.Species, 76, 18);
       this.HpBar(new Rect(r.x + 125, r.y + 58, 290, 14), c.hp, c.MaxHp);
       GUI.Label(new Rect(r.x + 125, r.y + 72, 200, 22), c.hp + " / " + c.MaxHp + " HP" + (c.Fainted ? "  (fainted)" : ""), this.small);
-      GUI.Label(new Rect(r.x + 125, r.y + 94, 290, 30), "<size=12>" + c.KnownMoves().join(" · ") + "</size>", this.small);
-      if (c.held) GUI.Label(new Rect(r.x + 6, r.y + 100, 112, 22), "<size=11>Holds: " + ItemName(c.held) + "</size>", this.small);
+      GUI.Label(new Rect(r.x + 125, r.y + 94, 200, 30), "<size=12>" + c.KnownMoves().join(" · ") + "</size>", this.small);
+      if (c.held) {
+        GUI.Label(new Rect(r.x + 6, r.y + 100, 112, 22), "<size=11>Holds: " + ItemName(c.held) + "</size>", this.small);
+        if (GUI.Button(new Rect(r.x + 300, r.y + 34, 60, 22), "<size=11>Take</size>", this.button)) { this.save.AddItem(c.held, 1); c.held = ""; this.Save(); }
+      } else if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(r.x + 300, r.y + 72, 125, 22), "<size=12>Evolves at Lv " + c.Species.EvolveLevel + "</size>", this.small);
+      const fb = new Rect(r.x + 330, r.y + 6, 94, 26);
+      if (c.following) this.Fill(new Rect(fb.x - 2, fb.y - 2, fb.width + 4, fb.height + 4), new Color(0.95, 0.8, 0.3, 1));
+      if (GUI.Button(fb, c.following ? "<size=13><b>Following</b></size>" : "<size=13>Follow</size>", this.button)) { this.SetFollower(c); this.Save(); }
       if (i === 0) GUI.Label(new Rect(r.x + 340, r.y + 96, 85, 26), "<b>Leader</b>", this.small);
       else if (GUI.Button(new Rect(r.x + 322, r.y + 92, 100, 28), "<size=14>Make leader</size>", this.button)) {
         [this.save.party[0], this.save.party[i]] = [this.save.party[i], this.save.party[0]]; this.Save();

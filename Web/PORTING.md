@@ -26,15 +26,15 @@ The Unity project stays as it is. Both versions share the data in `Assets/Game/R
 - [x] engine.js (mini-Unity)
 - [x] GameData.cs, Items.cs, WorldData.cs -> data modules (+ NetRandom.js, a copy of .NET's System.Random so maps draw identically)
 - [x] SpriteFactory.cs, SpriteFactory.Overworld.cs (checked against Unity's output: same pixels, apart from 1/255 colour rounding)
-- [ ] SpriteFactory.RegionMap.cs
+- [x] SpriteFactory.RegionMap.cs
 - [x] ChipMusic.cs + GameManager.Audio.cs (same tunes as Unity, sample for sample; each takes well under a second to compose)
 - [x] GameManager.cs (start-up, maps, movement, NPCs, dialogue, saving). Battles, Satchel, Mart, MonDex and Town Map show "coming soon" stubs at the bottom of GameManager.js
 - [x] GameManager.UI.cs: title, name, starter, HUD, dialog, team, Esc menu, trainer card, save, options
 - [x] GameManager.UI.cs: battle screen, Satchel (in battle and on the map)
-- [ ] GameManager.UI.cs: Mart, MonDex
+- [x] GameManager.UI.cs: Mart, MonDex (in GameManager.Extras.js)
 - [x] GameManager.Battle.cs, .Fx.cs, .Catch.cs (wild/trainer/Gym battles, every move animation, the Gen 5 catch, evolving, shiny sparkles)
 - [x] GameManager.Center.cs (Yes/No box, Nurse Maple) — in GameManager.UI.js
-- [ ] GameManager.Follow.cs, .Map.cs
+- [x] GameManager.Follow.cs, .Map.cs (in GameManager.Extras.js)
 - [x] index.html (loader)
 - [ ] Install button + manifest + sw.js (copy from Assets/WebGLTemplates/MonCubs and point it at the JS game)
 - [ ] Play-test with Playwright + real Chrome (`/usr/bin/google-chrome`): title, starter, walk, grass battle, catch, Rest Center, Town Map, save/reload

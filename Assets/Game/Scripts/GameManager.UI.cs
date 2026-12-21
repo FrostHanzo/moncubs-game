@@ -713,7 +713,7 @@ namespace MonsterGame
             var area = new Rect(vw / 2 - 450, 20, 900, 500);
             Panel(area);
             GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + World.Cur.name + " Mart</b></size>", label);
-            GUI.Label(new Rect(area.xMax - 220, area.y + 12, 206, 26), "Your Coins: " + save.coins, small);
+            GUI.Label(new Rect(area.xMax - 128, area.y + 12, 120, 26), "Coins: " + save.coins, small);
             GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + shopMsg + "</color>", small);
 
             if (GUI.Button(new Rect(area.xMax - 340, area.y + 8, 100, 32), shopSelling ? "Buy" : "<b>Buy</b>", button)) { shopSelling = false; shopScroll = Vector2.zero; }

@@ -634,9 +634,4 @@ export class GameManager {
   }
   SaveExists() { return PlayerPrefs.HasKey(WebSaveKey); }
 
-  // ---------------- not ported yet: Mart, MonDex, Town Map ----------------
-  Soon(what) { this.Toast(what + " is coming soon to the web version!"); this.mode = Mode.World; }
-  OpenDex() { this.Soon("The MonDex"); }
-  OpenShop() { this.Soon("The Mart"); }
-  OpenMap() { this.Soon("The Town Map"); }
 }

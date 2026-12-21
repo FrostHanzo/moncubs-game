@@ -133,8 +133,8 @@ namespace MonsterGame
             bool seen = save.visited.Contains(sel.Id);
             MapData m; World.Maps.TryGetValue(sel.Id, out m);
             string name = seen && m != null ? m.name : "???";
-            GUI.Label(new Rect(info.x + 16, info.y + 8, 420, 30), "<b><size=22>" + name + "</size></b>" + (sel.Id == here ? "   <color=#FF8A80>You are here</color>" : ""), label);
-            GUI.Label(new Rect(info.x + 16, info.y + 40, info.width - 32, 26), seen && m != null ? MapPlaceInfo(m) : "You haven't been here yet.", label);
+            GUI.Label(new Rect(info.x + 16, info.y + 4, 420, 30), "<b><size=22>" + name + "</size></b>" + (sel.Id == here ? "   <color=#FF8A80>You are here</color>" : ""), label);
+            GUI.Label(new Rect(info.x + 16, info.y + 34, info.width - 32, 22), seen && m != null ? MapPlaceInfo(m) : "You haven't been here yet.", small);
             GUI.Label(new Rect(info.xMax - 330, info.y + 10, 314, 24), "<size=14>←/→ move   ·   N or Esc: close</size>", new GUIStyle(small) { alignment = TextAnchor.UpperRight });
         }
 

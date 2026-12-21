@@ -7,6 +7,7 @@ const FILES = [
   "data/moncubs.json", "data/maps.json", "data/items.json",
   "js/engine.js", "js/NetRandom.js", "js/GameData.js", "js/WorldData.js", "js/Items.js", "js/SpriteFactory.js", "js/SpriteFactory.Overworld.js",
   "js/ChipMusic.js", "js/GameManager.js", "js/GameManager.UI.js", "js/GameManager.Audio.js", "js/GameManager.Fx.js", "js/GameManager.Battle.js",
+  "js/GameManager.Extras.js", "js/SpriteFactory.RegionMap.js",
 ];
 
 self.addEventListener("install", (e) => {
