@@ -482,3 +482,24 @@ For reference, Gen 5 (Black 2/White 2) has about 620 items (incl. ~100 TMs/HMs, 
 - **Specialty clerk** — what only that town sells (local snacks, special orbs, drinks, stones, LMs, battle tonics).
 - New art: "mart" theme (light blue walls, blue counter) and standing shelves (`Z` tile). Both versions.
 - Generator run order: gen_region → gen_houses → gen_centers → **gen_marts** → gen_content → gen_story → gen_levels.
+
+## 2026-12-21 — New overworld, like Gen 3–5 (map version 5)
+
+- `Tools/gen_overworld.py` rebuilds Routes 2–12 and Towns 1–11, then `gen_centers.py` and `gen_marts.py` remake
+  the Rest Center and Mart insides. **Run order from now on:** gen_overworld → gen_centers → gen_marts → sync_web_data.
+  Don't run gen_region / gen_houses again (they'd undo this).
+- **Routes**: each has its own shape: wide winding paths with clearings, a fork that loops back, dead-end corners
+  with items, one-way **ledges** to hop down, rivers with bridges, ponds with treasure islands, cliffs and rocks.
+- **Towns** come in three sizes (villages, towns, cities) with **more houses** (31 new house interiors), parks with
+  ponds and flower gardens, and **special buildings**: Meadowbrook **Trainer School** (teacher, two students to
+  battle, blackboards), Stonereach **Museum** (six exhibits, a gift), and two-floor **Department Stores** in Sparkton
+  and Summit City (six counters: orbs, medicine, battle/field items, stones/vitamins, LMs, held items/berries).
+- **Side areas**: Route 13 (a loop from Meadowbrook's north exit to Route 4), Glimmer Cave (two entrances on Route 3),
+  Mirror Lake (north of Route 7; Surfboard for the island treasure) and Ember Cavern (off Route 11, strong MonCubs).
+  Each has its own wild MonCubs (rarer ones first), trainers and items, and shows on the Town Map.
+- **Walk off the edge** of a town or route straight into the next (no fade), like Gen 3–5.
+- New tiles in both versions: `_` ledge, `%` cave floor (wild MonCubs anywhere on it), `^` cave mouth; "cave" theme
+  and music. Every trainer, item, gift, story scene, house and Gym kept its id, so progress carries over; old saves
+  wake up at their last Rest Center.
+- Checked: every warp, person and item is reachable on foot (or by surfing for island items), every map connects
+  back to Pebble Town, and Unity and the web version draw the new maps the same.

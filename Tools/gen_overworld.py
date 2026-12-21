@@ -1,0 +1,1044 @@
+"""Rebuilds the overworld in maps.json so it plays like the Gen 3-5 games.
+
+Run from the project folder:   python Tools/gen_overworld.py
+then:                          python Tools/gen_centers.py && python Tools/gen_marts.py && python Tools/sync_web_data.py
+
+What it does
+  * Routes 2-12 get their own shapes: winding paths, forks that loop back, dead-end corners with items,
+    one-way ledges ("_"), ponds with bridges, cliffs and rocks.
+  * Towns 1-11 come in three sizes (village, town, city) with more houses and special buildings:
+    a Trainer School (Meadowbrook), a Museum (Stonereach), and two-floor Department Stores (Sparkton, Summit City).
+  * Side areas off the main road: Route 13 (a loop above Meadowbrook), Glimmer Cave (two entrances on Route 3),
+    Mirror Lake (north of Route 7, needs the Surfboard) and Ember Cavern (off Route 11).
+  * Towns and routes join at their edges: walk off one into the next (warps with "edge": 1).
+  * Everything that already existed keeps its id: trainers, items, gifts, story scenes, houses, Gyms and the
+    story buildings are moved onto the new maps, so saves keep their progress (mapVersion goes up; old saves
+    wake up at their last Rest Center).
+
+Pebble Town and Route 1 are hand-made and are kept as they are (their connections become edges).
+This replaces gen_region.py and gen_houses.py for the towns: don't run those again after this.
+Interior maps are left alone, except that their exits are pointed at the new doors.
+"""
+import json, os, random, copy
+from collections import deque
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RES = os.path.join(HERE, '..', 'Assets', 'Game', 'Resources')
+MAPS = os.path.join(RES, 'maps.json')
+DEX = os.path.join(RES, 'moncubs.json')
+
+import sys
+sys.path.insert(0, HERE)
+from gen_houses import TEMPLATES, SPOTS, NAMES, TIPS, FLAVOUR   # noqa: E402
+
+WALK = set('.,;:"=SBFHmGoEJDux%^')
+GRASSY = set(',;:"')
+MAP_VERSION = 5
+
+# ---------------------------------------------------------------- grid helpers
+class Grid:
+    def __init__(self, w, h, fill='T'):
+        self.w, self.h = w, h
+        self.g = [[fill] * w for _ in range(h)]
+    def ok(self, x, r): return 0 <= x < self.w and 0 <= r < self.h
+    def get(self, x, r): return self.g[r][x] if self.ok(x, r) else 'T'
+    def put(self, x, r, c):
+        if self.ok(x, r): self.g[r][x] = c
+    def rect(self, x0, r0, x1, r1, c, only=None):
+        for r in range(min(r0, r1), max(r0, r1) + 1):
+            for x in range(min(x0, x1), max(x0, x1) + 1):
+                if self.ok(x, r) and (only is None or self.g[r][x] in only): self.g[r][x] = c
+    def ellipse(self, cx, cr, rx, ry, c, only='.'):
+        for r in range(max(0, int(cr - ry - 1)), min(self.h, int(cr + ry + 2))):
+            for x in range(max(0, int(cx - rx - 1)), min(self.w, int(cx + rx + 2))):
+                if ((x - cx) / rx) ** 2 + ((r - cr) / ry) ** 2 <= 1 and self.g[r][x] in only: self.g[r][x] = c
+    def rows(self): return [''.join(r) for r in self.g]
+    def count(self, c): return sum(row.count(c) for row in self.g)
+
+
+def neighbors4(x, r):
+    return ((x + 1, r), (x - 1, r), (x, r + 1), (x, r - 1))
+
+
+def reach(grid, starts, blocked=(), surf=False):
+    """Tiles reachable on foot (ledges hop down only)."""
+    ok = WALK | ({'~'} if surf else set())
+    seen = set(s for s in starts)
+    q = deque(seen)
+    blocked = set(blocked)
+    while q:
+        x, r = q.popleft()
+        for nx, nr in neighbors4(x, r):
+            c = grid.get(nx, nr)
+            if c == '_' and nr == r + 1:          # hop down a ledge
+                land = (nx, nr + 1)
+                if grid.get(*land) in ok and land not in seen and land not in blocked:
+                    seen.add(land); q.append(land)
+                continue
+            if (nx, nr) in seen or (nx, nr) in blocked or c not in ok: continue
+            seen.add((nx, nr)); q.append((nx, nr))
+    return seen
+
+
+# ---------------------------------------------------------------- routes
+def carve(G, x0, r0, x1, r1, width, path=True, rng=None, horiz_first=True):
+    """An L-shaped corridor of open ground with a dirt path down the middle."""
+    half = width // 2
+    def band(xa, ra, xb, rb):
+        for r in range(min(ra, rb) - half, max(ra, rb) + half + 1):
+            for x in range(min(xa, xb) - half, max(xa, xb) + half + 1):
+                if 1 <= x < G.w - 1 and 1 <= r < G.h - 1 and G.g[r][x] == 'T': G.g[r][x] = '.'
+    def line(xa, ra, xb, rb):
+        for r in range(min(ra, rb), max(ra, rb) + 1):
+            for x in range(min(xa, xb), max(xa, xb) + 1):
+                if G.ok(x, r) and path: G.g[r][x] = '='
+    if horiz_first:
+        band(x0, r0, x1, r0); band(x1, r0, x1, r1); line(x0, r0, x1, r0); line(x1, r0, x1, r1)
+    else:
+        band(x0, r0, x0, r1); band(x0, r1, x1, r1); line(x0, r0, x0, r1); line(x0, r1, x1, r1)
+
+
+class RouteBuild:
+    def __init__(self, mid, name, theme, w, h, seed):
+        self.id, self.name, self.theme = mid, name, theme
+        self.G = Grid(w, h)
+        self.rng = random.Random(seed)
+        self.openings = {}        # key -> (x, r) of the edge tile
+        self.pockets = []         # dead-end corners (good for items)
+        self.islands = []
+        self.cave_mouths = {}     # key -> (x, r)
+        self.main_path = []
+
+    def opening(self, key, side, pos):
+        G = self.G
+        x, r = {'W': (0, pos), 'E': (G.w - 1, pos), 'N': (pos, 0), 'S': (pos, G.h - 1)}[side]
+        inner = {'W': (1, pos), 'E': (G.w - 2, pos), 'N': (pos, 1), 'S': (pos, G.h - 2)}[side]
+        G.put(x, r, '='); G.put(*inner, '=')
+        self.openings[key] = (x, r, side)
+        return inner
+
+
+def build_route(mid, name, theme, w, h, seed, west_row, east_row, extra=None):
+    """A winding route from the west edge to the east edge, with a fork, pockets, ledges and water."""
+    for attempt in range(60):
+        R = RouteBuild(mid, name, theme, w, h, seed * 101 + attempt)
+        G, rng = R.G, R.rng
+        a = R.opening('W', 'W', west_row)
+        b = R.opening('E', 'E', east_row)
+        # waypoints: a meander that uses the full height of the map
+        n = rng.randint(3, 4)
+        xs = sorted(rng.sample(range(8, w - 8), n))
+        pts = [a]
+        for i, x in enumerate(xs):
+            r = rng.randint(4, h - 5) if i % 2 == 0 else (rng.randint(4, h // 2 - 1) if pts[-1][1] > h // 2 else rng.randint(h // 2 + 1, h - 5))
+            pts.append((x, r))
+        pts.append(b)
+        widths = [rng.choice([5, 5, 7]) for _ in pts]
+        for i in range(len(pts) - 1):
+            carve(G, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], widths[i], True, rng, horiz_first=(i % 2 == 0))
+        R.main_path = pts
+        # clearings along the way, so it opens up like a Gen 3-5 route instead of a tunnel
+        for (px, pr) in pts[1:-1]:
+            G.ellipse(px, pr, rng.uniform(5, 8), rng.uniform(3, 5), '.', only='T')
+        for _ in range(3):
+            px, pr = rng.choice([(x, r) for r in range(h) for x in range(6, w - 6) if G.g[r][x] == '='])
+            G.ellipse(px, pr, rng.uniform(4, 7), rng.uniform(2.5, 4), '.', only='T')
+        G.rect(0, 0, w - 1, 0, 'T'); G.rect(0, h - 1, w - 1, h - 1, 'T'); G.rect(0, 0, 0, h - 1, 'T'); G.rect(w - 1, 0, w - 1, h - 1, 'T')
+        # a fork that loops back: a wilder trail between two waypoints, far from the main one
+        i = rng.randint(0, len(pts) - 3)
+        p, q = pts[i], pts[i + 2]
+        far = 3 if (p[1] + q[1]) / 2 > h / 2 else h - 4
+        carve(G, p[0], p[1], p[0], far, 5, False)
+        carve(G, p[0], far, q[0], far, 5, False)
+        carve(G, q[0], far, q[0], q[1], 5, False)
+        # dead-end pockets for items
+        for _ in range(3):
+            px, pr = rng.choice([(x, r) for r in range(h) for x in range(6, w - 6) if G.g[r][x] == '='])
+            dirn = rng.choice([(0, -1), (0, 1)])
+            L = rng.randint(4, 7)
+            ex, er = px, max(3, min(h - 4, pr + dirn[1] * L))
+            if abs(er - pr) < 3: continue
+            carve(G, px, pr, ex, er, 1, False)
+            G.rect(ex - 1, er - 1, ex + 1, er + 1, '.', only='T')
+            R.pockets.append((ex, er))
+        # grass: big fields, and one or two right across the path
+        for _ in range(rng.randint(5, 7)):
+            cx, cr = rng.randint(5, w - 6), rng.randint(3, h - 4)
+            G.ellipse(cx, cr, rng.uniform(3, 6.5), rng.uniform(2, 3.5), ',', only='.')
+        for _ in range(2):
+            px, pr = rng.choice(pts[1:-1])
+            G.ellipse(px, pr, 2.5, 2, ',', only='.=')
+        # ledges: in wide open ground, hop down a little drop (the path goes round)
+        for _ in range(rng.randint(2, 3)):
+            for _try in range(30):
+                x0, r0 = rng.randint(4, w - 12), rng.randint(5, h - 6)
+                L = rng.randint(4, 7)
+                if all(G.get(x, r0) in '.,' and G.get(x, r0 - 1) in '.,=' and G.get(x, r0 + 1) in '.,=' for x in range(x0, x0 + L)) \
+                        and G.get(x0 - 1, r0) in '.,=T' and G.get(x0 + L, r0) in '.,=T':
+                    for x in range(x0, x0 + L): G.put(x, r0, '_')
+                    break
+        # water by theme
+        if theme == 'beach':
+            top = h - 6
+            for r in range(top, h - 1):
+                for x in range(1, w - 1):
+                    if G.g[r][x] in '.,T' and not (r == top and rng.random() < 0.4): G.g[r][x] = '~'
+            ix = rng.randint(12, w - 12)
+            G.ellipse(ix, h - 3.5, 3, 1.2, 'S', only='~')
+            if G.get(ix, h - 4) == 'S': R.islands.append((ix, h - 4))
+            elif G.get(ix, h - 3) == 'S': R.islands.append((ix, h - 3))
+        elif theme != 'volcanic':
+            # a stream across the route, with a bridge where the path crosses it
+            sx = rng.randint(w // 3, 2 * w // 3)
+            col_has_path = [r for r in range(h) if G.g[r][sx] == '=']
+            if col_has_path:
+                for r in range(1, h - 1):
+                    for x in (sx, sx + 1):
+                        if G.g[r][x] == '=': G.g[r][x] = 'B'
+                        elif G.g[r][x] in '.,T_': G.g[r][x] = '~'
+                # stepping stones aren't a thing: the open corridor that isn't the path keeps a ford of sand
+            # and a pond with an island somewhere open
+            for _try in range(20):
+                cx, cr = rng.randint(8, w - 9), rng.randint(4, h - 5)
+                if G.get(cx, cr) in '.,':
+                    G.ellipse(cx, cr, rng.uniform(3, 5), rng.uniform(1.8, 2.6), '~', only='.,T')
+                    if theme in ('snow', 'marsh', 'forest', 'meadow', 'mountain'):
+                        G.ellipse(cx, cr, 1.4, 0.8, 'S', only='~')
+                        if G.get(cx, cr) == 'S': R.islands.append((cx, cr))
+                    break
+        else:
+            for _try in range(20):
+                cx, cr = rng.randint(8, w - 9), rng.randint(3, h - 4)
+                if G.get(cx, cr) == '.':
+                    G.ellipse(cx, cr, rng.uniform(3, 4.5), 1.8, '~', only='.T'); break
+        if theme in ('mountain', 'volcanic'):
+            for _ in range(24):
+                x, r = rng.randint(1, w - 2), rng.randint(1, h - 2)
+                if G.g[r][x] == '.' and '=' not in [G.get(*p) for p in neighbors4(x, r)]: G.g[r][x] = 'r'
+            # cliffs along the edges of the open ground
+            for r in range(1, h - 1):
+                for x in range(1, w - 1):
+                    if G.g[r][x] == 'T' and G.get(x, r + 1) in '.,' and rng.random() < 0.35: G.g[r][x] = '#'
+        # decoration: lone trees and flowers in open ground, never next to the path
+        for _ in range((w * h) // 60):
+            x, r = rng.randint(2, w - 3), rng.randint(2, h - 3)
+            if G.g[r][x] == '.' and all(G.get(*p) not in '=B_' for p in neighbors4(x, r)):
+                G.g[r][x] = 'T' if rng.random() < 0.6 else 'F'
+        # side-area hooks
+        if extra: extra(R)
+        # keep the openings clear
+        for key, (x, r, side) in R.openings.items():
+            G.put(x, r, '=')
+            ix, ir = {'W': (1, r), 'E': (w - 2, r), 'N': (x, 1), 'S': (x, h - 2)}[side]
+            G.put(ix, ir, '=')
+        # must be possible to walk every way between all openings and cave mouths
+        ends = [(x, r) for (x, r, s) in R.openings.values()] + list(R.cave_mouths.values())
+        good = all(e2 in reach(G, [e1]) for e1 in ends for e2 in ends)
+        if good and all(p in reach(G, [ends[0]]) for p in R.pockets):
+            return R
+    raise SystemExit("couldn't build " + mid)
+
+
+# ---------------------------------------------------------------- towns
+BUILD = {   # roof, wall, door, width, height
+    'center': ('C', 'Q', 'H', 5, 3), 'mart': ('M', 'N', 'm', 5, 3), 'gym': ('Y', 'y', 'G', 7, 5),
+    'house': ('R', 'W', 'D', 5, 3), 'bighouse': ('R', 'W', 'D', 6, 4), 'story': ('R', 'W', 'D', 5, 3),
+    'dept': ('L', 'l', 'J', 7, 5), 'museum': ('R', 'W', 'D', 7, 4), 'school': ('R', 'W', 'D', 7, 4),
+}
+
+
+def place_building(G, x, bottom, kind):
+    roof, wall, door, bw, bh = BUILD[kind]
+    top = bottom - bh + 1
+    G.rect(x, top, x + bw - 1, bottom - 1, roof)
+    G.rect(x, bottom, x + bw - 1, bottom, wall)
+    dx = x + bw // 2
+    G.put(dx, bottom, door)
+    if kind == 'center': G.put(x + bw // 2, top, 'X')
+    return (dx, bottom)
+
+
+def build_town(tid, name, theme, size, buildings, seed, side_exits=()):
+    """buildings: list of kinds in the order they should appear. Returns (grid, doors list [(kind, x, r)], exits)."""
+    rng = random.Random(seed)
+    W, H = {'village': (40, 27), 'town': (44, 30), 'city': (52, 36)}[size]
+    G = Grid(W, H, '.')
+    G.rect(0, 0, W - 1, 1, 'T'); G.rect(0, H - 2, W - 1, H - 1, 'T')
+    G.rect(0, 0, 1, H - 1, 'T'); G.rect(W - 2, 0, W - 1, H - 1, 'T')
+    # bands of buildings, each sitting on a road; roads joined by streets at both ends
+    band_h = 6
+    roads = []
+    r = 2
+    while r + band_h + 1 < H - 3:
+        roads.append(r + band_h)
+        r += band_h + 2
+    main = roads[len(roads) // 2] if len(roads) > 1 else roads[0]
+    doors = []
+    queue = list(buildings)
+    # fill the bands left to right, top band first; big buildings first in their band
+    for bi, rr in enumerate(roads):
+        x = 5
+        while queue:
+            kind = queue[0]
+            bw = BUILD[kind][3]
+            if size == 'city' and x <= W // 2 <= x + bw: x = W // 2 + 2
+            for side_, pos_ in side_exits:
+                if bi == 0 and side_ == 'N' and x - 1 <= pos_ <= x + bw: x = pos_ + 2
+                if bi == len(roads) - 1 and side_ == 'S' and x - 1 <= pos_ <= x + bw: x = pos_ + 2
+            if x + bw > W - 5: break
+            queue.pop(0)
+            dx, dr = place_building(G, x, rr - 1, kind)
+            doors.append((kind, dx, dr))
+            x += bw + rng.choice([2, 2, 3])
+        # leftover space in a band: trees, flowers, a fence or a little pond
+        if not queue or x < W - 5:
+            pass
+    if queue: raise SystemExit("%s: %d buildings didn't fit" % (tid, len(queue)))
+    used = sorted(set([rr for rr in roads if any(dr == rr - 1 for (_, _, dr) in doors)] + [main]))
+    for rr in used: G.rect(3, rr, W - 4, rr, '=')
+    for sx in (3, W - 4): G.rect(sx, used[0], sx, used[-1], '=')
+    if size == 'city': G.rect(W // 2, used[0], W // 2, used[-1], '=')
+    G.rect(0, main, 3, main, '='); G.rect(W - 4, main, W - 1, main, '=')
+    # empty bands become a park: a pond, a fenced flower garden and trees
+    for rr in roads:
+        if rr in used: continue
+        top, bot = rr - band_h + 1, rr
+        G.ellipse(W * 0.3, (top + bot) / 2, max(3, W // 9), 1.8, '~')
+        gx0, gx1 = int(W * 0.55), int(W * 0.55) + 8
+        G.rect(gx0, top + 1, gx1, top + 1, 'f'); G.rect(gx0, bot - 1, gx1, bot - 1, 'f')
+        G.rect(gx0, top + 1, gx0, bot - 1, 'f'); G.rect(gx1, top + 1, gx1, bot - 1, 'f')
+        G.put(gx0 + 4, bot - 1, '.')
+        G.rect(gx0 + 1, top + 2, gx1 - 1, bot - 2, 'F', only='.')
+        for k in range(6):
+            x = rng.randint(4, W - 5)
+            if G.get(x, top) == '.': G.put(x, top, 'T')
+    # parks: a pond, flowers and trees in the empty corners
+    below = used[-1] + 2
+    if below < H - 3:
+        G.ellipse(W // 2, (below + H - 3) / 2, max(3, W // 8), max(1.2, (H - 3 - below) / 2.2), '~')
+    for _ in range(W * H // 40):
+        x, rr = rng.randint(2, W - 3), rng.randint(2, H - 3)
+        if G.g[rr][x] == '.' and all(G.get(*p) not in '=HmGDJB' for p in neighbors4(x, rr)) and G.get(x, rr + 1) not in 'HmGDJ':
+            G.g[rr][x] = rng.choice('FFFTT')
+    # exits: through the tree border
+    exits = {'W': (0, main), 'E': (W - 1, main)}
+    for side, pos in side_exits:
+        if side == 'N':
+            sx = pos if pos else W // 2
+            G.rect(sx, 0, sx, roads[0], '=')
+            exits['N'] = (sx, 0)
+        if side == 'S':
+            sx = pos if pos else W // 2
+            G.rect(sx, roads[-1], sx, H - 1, '=')
+            exits['S'] = (sx, H - 1)
+    # the town sign by the west entrance
+    G.put(4, main - 1, 's') if G.get(4, main - 1) == '.' else None
+    return G, doors, exits, main
+
+
+# ---------------------------------------------------------------- side areas
+def build_cave(mid, name, w, h, seed, entrances):
+    """Rock corridors with rough floor (wild MonCubs anywhere on it), a dark pool and treasure corners.
+    entrances: list of (key, side, pos)."""
+    for attempt in range(60):
+        rng = random.Random(seed * 37 + attempt)
+        G = Grid(w, h, 'T')
+        ends = []
+        for key, side, pos in entrances:
+            x, r = {'W': (0, pos), 'E': (w - 1, pos), 'N': (pos, 0), 'S': (pos, h - 1)}[side]
+            ends.append((key, x, r, side))
+        # chambers joined by tunnels
+        rooms = []
+        for _ in range(rng.randint(5, 7)):
+            cx, cr = rng.randint(5, w - 6), rng.randint(4, h - 5)
+            rx, ry = rng.uniform(2.5, 5), rng.uniform(2, 3.5)
+            G.ellipse(cx, cr, rx, ry, '%', only='T')
+            rooms.append((cx, cr))
+        pts = [(x if side in 'NS' else (1 if side == 'W' else w - 2), r if side in 'WE' else (1 if side == 'N' else h - 2)) for (_, x, r, side) in ends]
+        allp = pts + rooms
+        order = sorted(allp, key=lambda p: (p[0], p[1]))
+        for i in range(len(order) - 1):
+            (x0, r0), (x1, r1) = order[i], order[i + 1]
+            for x in range(min(x0, x1), max(x0, x1) + 1): G.put(x, r0, '%') if G.get(x, r0) == 'T' else None
+            for r in range(min(r0, r1), max(r0, r1) + 1): G.put(x1, r, '%') if G.get(x1, r) == 'T' else None
+        # smooth floor near the entrances (no wild MonCubs right at the door)
+        for (key, x, r, side) in ends:
+            G.put(x, r, '=')
+            G.ellipse(x, r, 2.2, 2.2, '.', only='%T')
+            G.put(x, r, '=')
+        # a dark pool, boulders
+        cx, cr = rng.choice(rooms)
+        G.ellipse(cx, cr, 2.2, 1.4, '~', only='%')
+        for _ in range(8):
+            x, r = rng.randint(1, w - 2), rng.randint(1, h - 2)
+            if G.g[r][x] == '%' and sum(G.get(*p) in '%.' for p in neighbors4(x, r)) == 4: G.g[r][x] = 'r'
+        starts = [(x, r) for (_, x, r, _) in ends]
+        seen = reach(G, starts[:1])
+        if all(s in seen for s in starts):
+            pockets = [p for p in rooms if p in seen and G.get(*p) == '%']
+            return G, {k: (x, r, s) for (k, x, r, s) in ends}, pockets
+    raise SystemExit("couldn't build " + mid)
+
+
+def build_lake(mid, name, w, h, seed, south_pos):
+    """A big lake with a shore path, a fishing pier and islands (Surfboard needed for the treasure)."""
+    rng = random.Random(seed)
+    G = Grid(w, h, 'T')
+    G.ellipse(w / 2, h / 2, w / 2 - 2, h / 2 - 2, '.', only='T')
+    G.ellipse(w / 2, h / 2 - 1, w / 2 - 6, h / 2 - 5, '~', only='.')
+    islands = []
+    for cx, cr in ((w * 0.3, h * 0.42), (w * 0.68, h * 0.38), (w * 0.5, h * 0.62)):
+        G.ellipse(cx, cr, 2.2, 1.2, 'S', only='~')
+        if G.get(int(cx), int(cr)) == 'S': islands.append((int(cx), int(cr)))
+    # a path in from the south, around the west shore; a pier
+    G.rect(south_pos, h - 1, south_pos, h - 6, '=')
+    for _ in range(9):
+        cx, cr = rng.randint(3, w - 4), rng.randint(3, h - 4)
+        G.ellipse(cx, cr, rng.uniform(2, 3.5), rng.uniform(1.2, 2), ',', only='.')
+    for _ in range(w * h // 50):
+        x, r = rng.randint(2, w - 3), rng.randint(2, h - 3)
+        if G.g[r][x] == '.' and G.get(x + 1, r) != '=' and G.get(x - 1, r) != '=': G.g[r][x] = rng.choice('FTF')
+    G.put(south_pos, h - 1, '=')
+    return G, islands
+
+
+# ---------------------------------------------------------------- the plan
+def main():
+    d = json.load(open(MAPS))
+    dex = json.load(open(DEX))
+    SP = dex['species']
+    M = {m['id']: m for m in d['maps']}
+    old = copy.deepcopy(M)
+
+    TOWNS = {   # size, buildings (in order), side exits
+        'town1': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
+        'town2': ('town', ['center', 'mart', 'school', 'house', 'house', 'house', 'bighouse', 'house'], [('N', 20)]),
+        'town3': ('town', ['center', 'mart', 'gym', 'house', 'house', 'house', 'bighouse', 'house'], []),
+        'town4': ('village', ['center', 'mart', 'gym', 'story', 'house', 'house', 'house'], []),
+        'town5': ('city', ['center', 'mart', 'gym', 'dept', 'story', 'house', 'house', 'house', 'bighouse', 'house', 'house'], []),
+        'town6': ('town', ['center', 'mart', 'house', 'house', 'bighouse', 'house', 'house', 'house'], []),
+        'town7': ('town', ['center', 'mart', 'gym', 'museum', 'house', 'house', 'house', 'house'], []),
+        'town8': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
+        'town9': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house', 'house'], []),
+        'town10': ('town', ['center', 'mart', 'gym', 'story', 'house', 'house', 'bighouse', 'house'], []),
+        'town11': ('city', ['center', 'mart', 'gym', 'dept', 'house', 'house', 'bighouse', 'house', 'house', 'house'], []),
+    }
+    ROUTE_SIZE = {'route2': (56, 26), 'route3': (60, 30), 'route4': (58, 28), 'route5': (62, 30), 'route6': (60, 28), 'route7': (62, 30),
+                  'route8': (60, 32), 'route9': (62, 30), 'route10': (64, 32), 'route11': (62, 30), 'route12': (66, 34)}
+    chain = ['route1', 'route2', 'town1', 'route3', 'town2', 'route4', 'town3', 'route5', 'town4', 'route6', 'town5',
+             'route7', 'town6', 'route8', 'town7', 'route9', 'town8', 'route10', 'town9', 'route11', 'town10', 'route12', 'town11']
+
+    new = {}         # id -> dict(grid, warps, npcs, signs, grass, name, theme)
+    door_of = {}     # interior id -> (outdoor id, x, r)  new door positions
+    story_door = {'town4': 'eventide_hideout', 'town5': 'tower_1f', 'town10': 'spire_1f'}
+    next_id = [6000]
+
+    def nid():
+        next_id[0] += 1
+        return next_id[0]
+
+    # ---------- towns ----------
+    town_main_row = {}
+    town_exits = {}
+    for i in range(1, 12):
+        tid = 'town%d' % i
+        o = old[tid]
+        size, blds, side = TOWNS[tid]
+        G, doors, exits, main_row = build_town(tid, o['name'], o['theme'], size, blds, 500 + i, side)
+        town_main_row[tid] = main_row
+        town_exits[tid] = exits
+        warps = []
+        # interiors behind the doors: keep the old ones, in the same order
+        old_houses = sorted([w['to'] for w in o['warps'] if w['to'].startswith('house_')], key=lambda s: int(s.rsplit('_', 1)[1]))
+        hk = 0
+        extra_houses = []
+        for kind, x, r in doors:
+            if kind == 'gym':
+                target = 'league' if tid == 'town11' else 'gym%d' % i
+            elif kind == 'story':
+                target = story_door[tid]
+            elif kind in ('house', 'bighouse'):
+                if hk < len(old_houses): target = old_houses[hk]
+                else:
+                    target = 'house_%s_%d' % (tid, hk); extra_houses.append((target, x, r))
+                hk += 1
+            elif kind == 'dept': target = 'dept_%s_1f' % tid
+            elif kind == 'museum': target = 'museum_%s' % tid
+            elif kind == 'school': target = 'school_%s' % tid
+            else: continue   # Rest Center and Mart insides are made by gen_centers.py / gen_marts.py
+            door_of[target] = (tid, x, r)
+            warps.append({'target': target, 'x': x, 'r': r})
+        new[tid] = {'G': G, 'warps': warps, 'npcs': [], 'signs': [], 'grass': copy.deepcopy(o['grass']), 'name': o['name'],
+                    'theme': o['theme'], 'extra_houses': extra_houses, 'doors': doors}
+
+    # ---------- routes ----------
+    def route_extra(rid):
+        def f(R):
+            G = R.G
+            if rid == 'route4':      # Route 13 loops off to the north
+                R.opening('N13', 'N', G.w - 14)
+                carve(G, G.w - 14, 1, G.w - 14, G.h // 2, 3, True)
+            if rid == 'route3':      # two ways into Glimmer Cave
+                for key, x in (('cave_a', 14), ('cave_b', G.w - 16)):
+                    carve(G, x, 3, x, G.h // 2, 3, True)
+                    G.put(x, 2, '^'); G.rect(x - 1, 1, x + 1, 1, 'T'); G.put(x - 1, 2, '#'); G.put(x + 1, 2, '#')
+                    R.cave_mouths[key] = (x, 2)
+            if rid == 'route7':      # Mirror Lake to the north
+                R.opening('Nlake', 'N', G.w // 2)
+                carve(G, G.w // 2, 1, G.w // 2, G.h // 2, 3, True)
+            if rid == 'route11':     # Ember Cavern to the south
+                x = 18
+                carve(G, x, G.h // 2, x, G.h - 4, 3, True)
+                G.put(x, G.h - 3, '^'); G.rect(x - 1, G.h - 2, x + 1, G.h - 2, 'T'); G.put(x - 1, G.h - 3, '#'); G.put(x + 1, G.h - 3, '#')
+                R.cave_mouths['ember'] = (x, G.h - 3)
+        return f
+
+    routes = {}
+    for k in range(2, 13):
+        rid = 'route%d' % k
+        o = old[rid]
+        w, h = ROUTE_SIZE[rid]
+        R = build_route(rid, o['name'], o['theme'], w, h, 900 + k, west_row=random.Random(k).randint(5, h - 6),
+                        east_row=random.Random(k * 7).randint(5, h - 6), extra=route_extra(rid))
+        routes[rid] = R
+        new[rid] = {'G': R.G, 'warps': [], 'npcs': [], 'signs': [], 'grass': copy.deepcopy(o['grass']), 'name': o['name'], 'theme': o['theme'], 'R': R}
+
+    # ---------- side areas ----------
+    r13 = build_route('route13', 'Route 13', 'meadow', 52, 24, 1313, west_row=8, east_row=14)
+    # Route 13 is entered from the south on both ends: reuse its west/east openings as the two ends of the loop
+    new['route13'] = {'G': r13.G, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Route 13', 'theme': 'meadow', 'R': r13}
+    gc, gc_ends, gc_pockets = build_cave('cave_glimmer', 'Glimmer Cave', 44, 26, 77, [('a', 'S', 10), ('b', 'S', 33)])
+    new['cave_glimmer'] = {'G': gc, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Glimmer Cave', 'theme': 'cave', 'pockets': gc_pockets}
+    ec, ec_ends, ec_pockets = build_cave('cave_ember', 'Ember Cavern', 40, 28, 99, [('a', 'N', 12)])
+    new['cave_ember'] = {'G': ec, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Ember Cavern', 'theme': 'cave', 'pockets': ec_pockets}
+    lk, lk_islands = build_lake('lake_mirror', 'Mirror Lake', 44, 30, 55, 22)
+    new['lake_mirror'] = {'G': lk, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Mirror Lake', 'theme': 'meadow', 'islands': lk_islands}
+
+    # ---------- connections (edges) ----------
+    def edge(a, ax, ar, b, bx, br, face):
+        """A step onto (ax, ar) in map a lands on (bx, br) in map b."""
+        new_or_old = new.get(a)
+        hb = (new[b]['G'].h if b in new else len(old[b]['rows']))
+        warp = {'x': ax, 'to': b, 'tx': bx, 'ty': hb - 1 - br, 'face': face, 'edge': 1}
+        if new_or_old: new_or_old['warps'].append(dict(warp, r=ar))
+        else: return warp
+    def inner(G, x, r, side):
+        return {'W': (x + 1, r), 'E': (x - 1, r), 'N': (x, r + 1), 'S': (x, r - 1)}[side]
+
+    # route 1 (kept) -> route 2
+    r2 = routes['route2']; wx, wr, _ = r2.openings['W']
+    r1 = M['route1']
+    for wp in r1['warps']:
+        if wp['to'] == 'route2':
+            wp.update({'tx': 1, 'ty': r2.G.h - 1 - wr, 'face': 2, 'edge': 1})
+            r1_exit = (wp['x'] - 1, wp['y'])
+        if wp['to'] == 'pebble': wp['edge'] = 1
+    for wp in M['pebble']['warps']:
+        if wp['to'] == 'route1': wp['edge'] = 1
+    new['route2']['warps'].append({'x': wx, 'r': wr, 'to': 'route1', 'tx': r1_exit[0], 'ty': r1_exit[1], 'face': 3, 'edge': 1})
+    # the main chain: route k <-> town k-1 (west) and town k-1 ... built in pairs
+    for k in range(2, 13):
+        rid = 'route%d' % k
+        R = routes[rid]
+        west = 'route1' if k == 2 else 'town%d' % (k - 2)
+        east = 'town%d' % (k - 1)
+        ex, er, _ = R.openings['E']
+        tG = new[east]['G']; tx, tr = town_exits[east]['W']
+        edge(rid, ex, er, east, *inner(tG, tx, tr, 'W'), 2)
+        edge(east, tx, tr, rid, *inner(R.G, ex, er, 'E'), 3)
+        if k > 2:
+            wx, wr, _ = R.openings['W']
+            sG = new[west]['G']; sx, sr = town_exits[west]['E']
+            edge(rid, wx, wr, west, *inner(sG, sx, sr, 'E'), 3)
+            edge(west, sx, sr, rid, *inner(R.G, wx, wr, 'W'), 2)
+    # Route 13: Meadowbrook's north exit <-> Route 13's west end; Route 13's east end <-> Route 4's north opening
+    t2 = new['town2']['G']; nx_, nr_ = town_exits['town2']['N']
+    wx, wr, _ = r13.openings['W']; ex, er, _ = r13.openings['E']
+    edge('town2', nx_, nr_, 'route13', *inner(r13.G, wx, wr, 'W'), 2)
+    edge('route13', wx, wr, 'town2', *inner(t2, nx_, nr_, 'N'), 0)
+    R4 = routes['route4']; qx, qr, _ = R4.openings['N13']
+    edge('route13', ex, er, 'route4', *inner(R4.G, qx, qr, 'N'), 0)
+    edge('route4', qx, qr, 'route13', *inner(r13.G, ex, er, 'E'), 3)
+    # Glimmer Cave <-> Route 3 (two cave mouths)
+    R3 = routes['route3']
+    for key, ck in (('cave_a', 'a'), ('cave_b', 'b')):
+        mx, mr = R3.cave_mouths[key]
+        cx, cr, cs = gc_ends[ck]
+        new['route3']['warps'].append({'x': mx, 'r': mr, 'to': 'cave_glimmer', 'tx': cx, 'ty': gc.h - 1 - (cr - 1), 'face': 1})
+        new['cave_glimmer']['warps'].append({'x': cx, 'r': cr, 'to': 'route3', 'tx': mx, 'ty': R3.G.h - 1 - (mr + 1), 'face': 0})
+    # Ember Cavern <-> Route 11
+    R11 = routes['route11']; mx, mr = R11.cave_mouths['ember']; cx, cr, cs = ec_ends['a']
+    new['route11']['warps'].append({'x': mx, 'r': mr, 'to': 'cave_ember', 'tx': cx, 'ty': ec.h - 1 - (cr + 1), 'face': 0})
+    new['cave_ember']['warps'].append({'x': cx, 'r': cr, 'to': 'route11', 'tx': mx, 'ty': R11.G.h - 1 - (mr - 1), 'face': 1})
+    # Mirror Lake <-> Route 7
+    R7 = routes['route7']; qx, qr, _ = R7.openings['Nlake']
+    edge('route7', qx, qr, 'lake_mirror', 22, lk.h - 2, 1)
+    edge('lake_mirror', 22, lk.h - 1, 'route7', *inner(R7.G, qx, qr, 'N'), 0)
+
+    # ---------- people, items and signs ----------
+    def free_tiles(nm, allow='.F', avoid=True):
+        G = nm['G']
+        taken = {(n['x'], n['r']) for n in nm['npcs']} | {(w['x'], w['r']) for w in nm['warps']}
+        out = []
+        for r in range(2, G.h - 2):
+            for x in range(2, G.w - 2):
+                if G.g[r][x] not in allow or (x, r) in taken: continue
+                if avoid and any(G.get(x + dx, r + dy) in 'HmGDJ^' for dx in (-1, 0, 1) for dy in (-1, 0, 1)): continue
+                out.append((x, r))
+        return out
+
+    def reach_of(nm):
+        G = nm['G']
+        st = [(w['x'], w['r']) for w in nm['warps'] if w.get('edge')] or [(w['x'], w['r']) for w in nm['warps']]
+        return reach(G, st[:1]) if st else None
+
+    def nearest_free(nm, x, r, allow='.F', min_gap=3, avoid=True):
+        can = reach_of(nm)
+        cands = [p for p in free_tiles(nm, allow, avoid) if can is None or p in can]
+        others = [(n['x'], n['r']) for n in nm['npcs'] if n['kind'] not in ('gate', 'pickup')]
+        best, bd = None, 1e9
+        for (cx, cr) in cands:
+            if any(abs(cx - ox) + abs(cr - orr) < min_gap for ox, orr in others): continue
+            dd = abs(cx - x) + abs(cr - r)
+            if dd < bd: best, bd = (cx, cr), dd
+        if best is None and min_gap > 1: return nearest_free(nm, x, r, allow, min_gap - 1, avoid)
+        return best
+
+    def put_npc(nm, n, x, r, facing=None):
+        n = dict(n); n['x'], n['r'] = x, r
+        if facing is not None: n['facing'] = facing
+        nm['npcs'].append(n)
+        return n
+
+    pending_signs = []
+    for mid in list(new.keys()):
+        if mid not in old: continue
+        o, nm = old[mid], new[mid]
+        oh, ow = len(o['rows']), len(o['rows'][0])
+        G = nm['G']
+        is_town = mid.startswith('town')
+        oexit_r = oh - 1 - 10 if is_town else None
+        npcs = [dict(n, r=oh - 1 - n['y']) for n in o['npcs']]
+        # 1) blockers at the east exit (badge gates, and story grunts standing in the way)
+        if is_town:
+            ex, er = town_exits[mid]['E']
+            for n in npcs:
+                if n['x'] == ow - 2 and n['r'] == 10 and n['kind'] in ('gate', 'trainer'):
+                    put_npc(nm, n, ex - 1, er, 3); n['done'] = True
+        # 2) next to a special door (the League guard): same spot relative to the new door
+        for n in npcs:
+            if n.get('done'): continue
+            for w in o['warps']:
+                if w['to'] in ('league',) or w['to'].startswith('gym') or w['to'] in story_door.values():
+                    wr_ = oh - 1 - w['y']
+                    if abs(n['x'] - w['x']) <= 1 and 0 < n['r'] - wr_ <= 2 and w['to'] in door_of:
+                        _, dx, dr = door_of[w['to']]
+                        put_npc(nm, n, dx + (n['x'] - w['x']), dr + (n['r'] - wr_)); n['done'] = True; break
+        # 3) route trainers: next to the path, facing it
+        if not is_town:
+            R = nm['R']
+            cands = []
+            for r in range(3, G.h - 3):
+                for x in range(6, G.w - 6):
+                    if G.g[r][x] != '=': continue
+                    for dx, dr, face in ((0, -2, 0), (0, 2, 1), (-2, 0, 2), (2, 0, 3)):
+                        tx, tr = x + dx, r + dr
+                        mid_ = (x + dx // 2, r + dr // 2)
+                        if G.get(tx, tr) in '.,F' and G.get(*mid_) in '.,F=' :
+                            cands.append((tx, tr, face))
+            random.Random(mid).shuffle(cands)
+            placed = []
+            story_tr = [n for n in npcs if n['kind'] == 'trainer' and (n.get('setFlag') or n.get('needFlag') or n.get('hideFlag'))]
+            plain_tr = [n for n in npcs if n['kind'] == 'trainer' and n not in story_tr]
+            for n in plain_tr:
+                for (x, r, face) in cands:
+                    if any(abs(x - px) + abs(r - pr) < 7 for px, pr in placed): continue
+                    if (x, r) in [(m_['x'], m_['r']) for m_ in nm['npcs']]: continue
+                    put_npc(nm, n, x, r, face); placed.append((x, r)); n['done'] = True; break
+            # story scenes keep their shape: anchor the group on the path, at the same distance along the route
+            groups = [n for n in npcs if not n.get('done') and (n.get('setFlag') or n.get('needFlag') or n.get('hideFlag') or n.get('story'))]
+            if groups:
+                ax = min(n['x'] for n in groups); ar = min(n['r'] for n in groups)
+                target_x = int(ax / ow * G.w)
+                path = sorted([(x, r) for r in range(G.h) for x in range(G.w) if G.g[r][x] == '='], key=lambda p: abs(p[0] - target_x))
+                px, pr = path[0]
+                for n in groups:
+                    x, r = px + (n['x'] - ax), pr + (n['r'] - ar)
+                    if G.get(x, r) not in WALK - set('HmGDJ^') or any((m_['x'], m_['r']) == (x, r) and m_['name'] != n['name'] for m_ in nm['npcs']):
+                        x, r = nearest_free(nm, x, r, allow='.F=,', min_gap=1, avoid=False)
+                    put_npc(nm, n, x, r); n['done'] = True
+        # 4) items: dead-end corners first, islands for the surf-only ones
+        pockets = list(nm['R'].pockets) if 'R' in nm else []
+        islands = list(nm['R'].islands) if 'R' in nm else []
+        for n in npcs:
+            if n.get('done') or n['kind'] != 'pickup': continue
+            if n.get('surfOnly') and islands:
+                x, r = islands.pop(0); put_npc(nm, n, x, r); n['done'] = True; continue
+            n.pop('surfOnly', None)
+            if pockets:
+                x, r = pockets.pop(0)
+            else:
+                x, r = int(n['x'] / ow * G.w), int(n['r'] / oh * G.h)
+            sp = nearest_free(nm, x, r, allow='.F,', min_gap=1, avoid=True)
+            put_npc(nm, n, sp[0], sp[1]); n['done'] = True
+        # 5) everyone else: about the same place on the bigger map, off the roads
+        for n in npcs:
+            if n.get('done'): continue
+            x, r = int(n['x'] / ow * G.w), int(n['r'] / oh * G.h)
+            sp = nearest_free(nm, x, r, allow='.F', min_gap=4)
+            if sp is None: sp = nearest_free(nm, x, r, allow='.F,=', min_gap=1, avoid=False)
+            put_npc(nm, n, sp[0], sp[1])
+        # signs: the town sign, the route sign
+        for s in o['signs']:
+            sr = oh - 1 - s['y']
+            if is_town:
+                tx, tr = 4, town_main_row[mid] - 1
+            else:
+                R = nm['R']; wx, wr, _ = R.openings['W']; tx, tr = 2, wr - 1
+            text = s['text']
+            if not is_town and 'West:' in text:
+                text = text.split('.')[0] + '.  ' + text.split('.', 1)[1].strip()
+            pending_signs.append((nm, tx, tr, text))
+            break
+
+    def place_sign(nm, x, r, txt):
+        """Put a sign near (x, r) on a spot that doesn't block anything."""
+        G = nm['G']
+        before = reach_of(nm)
+        need = [(w['x'], w['r']) for w in nm['warps']] + [(n['x'], n['r']) for n in nm['npcs']]
+        cands = sorted([p for p in free_tiles(nm, '.F', avoid=False) if p in before], key=lambda p: abs(p[0] - x) + abs(p[1] - r))
+        for (cx, cr) in cands[:60]:
+            old_c = G.g[cr][cx]; G.g[cr][cx] = 's'
+            after = reach_of(nm)
+            if all(p in after or any(q in after for q in neighbors4(*p)) for p in need) and len(after) >= len(before) - 1:
+                nm['signs'].append({'x': cx, 'r': cr, 'text': txt}); return
+            G.g[cr][cx] = old_c
+
+    for (nm_, x_, r_, t_) in pending_signs: place_sign(nm_, x_, r_, t_)
+
+    # ---------- new things to find in the side areas ----------
+    def pickup(nm, x, r, item, count=1, surf=False):
+        n = {'id': nid(), 'name': 'item', 'kind': 'pickup', 'x': x, 'r': r, 'facing': 0, 'sight': 0, 'cap': '', 'shirt': '#FFFFFF', 'hair': '#FFFFFF',
+             'lines': [], 'defeat': '', 'after': '', 'team': [], 'reward': 0, 'badge': -1, 'needBadges': 0, 'item': item, 'count': count}
+        if surf: n['surfOnly'] = True
+        nm['npcs'].append(n)
+
+    def person(nm, name, x, r, lines, kind='talker', facing=0, cols=('', '#90A4AE', '#5D4037'), **kw):
+        n = {'id': nid(), 'name': name, 'kind': kind, 'x': x, 'r': r, 'facing': facing, 'sight': kw.get('sight', 0), 'cap': cols[0], 'shirt': cols[1],
+             'hair': cols[2], 'lines': lines, 'defeat': kw.get('defeat', ''), 'after': kw.get('after', ''), 'team': kw.get('team', []),
+             'reward': kw.get('reward', 0), 'badge': -1, 'needBadges': 0, 'item': kw.get('item', ''), 'count': kw.get('count', 0)}
+        nm['npcs'].append(n)
+        return n
+
+    def stage_ok(s, level):
+        if s['legendary'] or s['id'] <= 2: return False
+        if level < 16: return s['stage'] == 1
+        if level < 32: return s['stage'] == 2 or (s['stage'] == 1 and s['evolvesTo'] == -1)
+        return s['evolvesTo'] == -1
+
+    found_count = {}
+    for m in d['maps']:
+        for g in m.get('grass') or []:
+            for sid in g['species']: found_count[sid] = found_count.get(sid, 0) + 1
+    def pick_species(types, level, n, rng):
+        c = [s for s in SP if (s['type'] in types or s['type2'] in types) and stage_ok(s, level)]
+        c.sort(key=lambda s: (found_count.get(s['id'], 0), rng.random()))   # rarer ones first
+        out = [s['id'] for s in c[:n]]
+        for sid in out: found_count[sid] = found_count.get(sid, 0) + 1
+        return out
+    def team(types, levels, rng):
+        out = []
+        for lv in levels:
+            c = [s for s in SP if (s['type'] in types or s['type2'] in types) and stage_ok(s, lv)]
+            out.append({'id': rng.choice(c)['id'], 'level': lv})
+        return out
+
+    rng = random.Random(4242)
+    def zone(mid, tile, method, types, lo, hi, n=7):
+        new[mid]['grass'].append({'tile': tile, 'method': method, 'types': types, 'species': pick_species(types, lo, n, rng), 'min': lo, 'max': hi})
+    def water(mid, lo, hi, extra_types):
+        zone(mid, '~', 'rod1', ['Water'], max(2, lo - 3), lo, 2)
+        zone(mid, '~', 'rod2', ['Water'], lo, hi, 3)
+        zone(mid, '~', 'rod3', ['Water'] + extra_types, hi, hi + 5, 4)
+        zone(mid, '~', 'surf', ['Water'] + extra_types, lo + 1, hi + 2, 4)
+
+    zone('route13', ',', 'grass', ['Normal', 'Fairy', 'Bug', 'Flying'], 13, 17)
+    water('route13', 13, 17, ['Flying'])
+    zone('cave_glimmer', '%', 'grass', ['Rock', 'Ground', 'Bug', 'Dark', 'Steel'], 10, 14)
+    water('cave_glimmer', 10, 14, ['Rock'])
+    zone('lake_mirror', ',', 'grass', ['Water', 'Flying', 'Grass', 'Fairy'], 23, 27)
+    water('lake_mirror', 25, 30, ['Flying', 'Ice'])
+    zone('cave_ember', '%', 'grass', ['Fire', 'Rock', 'Dragon', 'Dark'], 40, 45)
+    water('cave_ember', 40, 45, ['Dragon'])
+
+    PEOPLE = [('#E65100', '#FFCC80', '#4E342E'), ('', '#F48FB1', '#6D4C41'), ('#455A64', '#90A4AE', '#212121'), ('#33691E', '#689F38', '#3E2723'),
+              ('', '#26A69A', '#FFB300'), ('#1565C0', '#64B5F6', '#3E2723'), ('', '#EF5350', '#212121'), ('#F9A825', '#FFF176', '#5D4037')]
+    def side_trainers(mid, count, types, lo, hi, titles):
+        nm = new[mid]; G = nm['G']
+        starts = [(w['x'], w['r']) for w in nm['warps']]
+        can = reach(G, starts[:1])
+        spots = [p for p in free_tiles(nm, '.%', avoid=True) if p in can]
+        rng.shuffle(spots)
+        placed = []
+        for (x, r) in spots:
+            if len(placed) >= count: break
+            if any(abs(x - a) + abs(r - b) < 8 for a, b in placed): continue
+            lv = rng.randint(lo, hi)
+            person(nm, rng.choice(titles) + ' ' + rng.choice(NAMES)[0], x, r, [rng.choice(["Our eyes met! Let's battle!", "You came all the way out here? Then battle me!",
+                   "I've been training in this spot for days!"])], kind='trainer', facing=rng.choice([0, 1, 2, 3]), cols=rng.choice(PEOPLE), sight=3,
+                   team=team(types, [lv - 1, lv], rng), defeat=rng.choice(["You're tough!", "What a battle!", "I'll train harder."]),
+                   after="There are rare MonCubs around here, you know.", reward=lv * 35)
+            placed.append((x, r))
+
+    side_trainers('route13', 3, ['Normal', 'Fairy', 'Flying', 'Bug'], 14, 18, ['Picnicker', 'Camper', 'Birdkeeper'])
+    side_trainers('cave_glimmer', 2, ['Rock', 'Ground', 'Steel'], 12, 15, ['Hiker', 'Explorer'])
+    side_trainers('lake_mirror', 2, ['Water', 'Flying'], 25, 28, ['Fisher', 'Swimmer'])
+    side_trainers('cave_ember', 3, ['Fire', 'Dragon', 'Rock'], 42, 46, ['Ace Trainer', 'Explorer', 'Hiker'])
+    for mid, items in (('cave_glimmer', ['super_orb', 'level_treat', 'revive']), ('cave_ember', ['max_revive', 'level_treat', 'full_restore'])):
+        nm = new[mid]
+        for it, (x, r) in zip(items, nm['pockets'] + [(5, 5)] * 3):
+            sp = nearest_free(nm, x, r, allow='%.', min_gap=1)
+            pickup(nm, sp[0], sp[1], it)
+    for it, (x, r) in zip(['level_treat', 'ultra_orb', 'max_revive'], new['lake_mirror']['islands']):
+        pickup(new['lake_mirror'], x, r, it, surf=True)
+    for (x, r) in r13.pockets[:2]:
+        sp = nearest_free(new['route13'], x, r, allow='.F,', min_gap=1)
+        pickup(new['route13'], sp[0], sp[1], rng.choice(['super_potion', 'super_orb', 'level_treat']))
+    for mid, txt in (('route13', 'ROUTE 13.  A quiet trail above Meadowbrook.'), ('lake_mirror', 'MIRROR LAKE.  Surfers welcome! Treasure on the islands, they say.'),
+                     ('cave_glimmer', 'GLIMMER CAVE.  Watch your step, trainer.'), ('cave_ember', 'EMBER CAVERN.  Only strong trainers should go deeper.')):
+        nm = new[mid]; G = nm['G']
+        w0 = nm['warps'][0]
+        sp = nearest_free(nm, w0['x'] + 2, w0['r'] - 1 if w0['r'] > G.h // 2 else w0['r'] + 1, allow='.', min_gap=1, avoid=False)
+        place_sign(nm, sp[0], sp[1], txt)
+
+    # ---------- special buildings ----------
+    interiors = []
+    def interior(mid, name, theme, rows, exit_to, npcs, signs=(), extra_warps=()):
+        ih = len(rows)
+        mat = next((c, ih - 1 - r) for r, row in enumerate(rows) for c, ch in enumerate(row) if ch == 'E')
+        town, dx, dr = door_of[exit_to] if exit_to in door_of else (None, 0, 0)
+        tH = new[town]['G'].h
+        warps = [{'x': mat[0], 'y': mat[1], 'to': town, 'tx': dx, 'ty': tH - 1 - (dr + 1), 'face': 0}] + list(extra_warps)
+        m = {'id': mid, 'name': name, 'theme': theme, 'kind': 'indoor', 'rows': rows, 'warps': warps,
+             'npcs': [dict(n, y=ih - 1 - n.pop('r')) for n in npcs], 'signs': [{'x': s[0], 'y': ih - 1 - s[1], 'text': s[2]} for s in signs], 'grass': []}
+        interiors.append(m)
+        new[town]['warps'] = [w for w in new[town]['warps']]
+        return m, mat
+
+    def ppl(name, x, r, lines, kind='talker', facing=0, cols=('', '#90A4AE', '#5D4037'), **kw):
+        return {'id': nid(), 'name': name, 'kind': kind, 'x': x, 'r': r, 'facing': facing, 'sight': kw.get('sight', 0), 'cap': cols[0], 'shirt': cols[1],
+                'hair': cols[2], 'lines': lines, 'defeat': kw.get('defeat', ''), 'after': kw.get('after', ''), 'team': kw.get('team', []),
+                'reward': kw.get('reward', 0), 'badge': -1, 'needBadges': 0, 'item': kw.get('item', ''), 'count': kw.get('count', 0)}
+
+    # Trainer School (Meadowbrook)
+    school = ["wwwwwwwwwwwww",
+              "wbbOwbbbwObbw",
+              "wooooooooooow",
+              "woAAoAAoAAoow",
+              "wocooocooocow",
+              "woAAoAAoAAoow",
+              "wocooocooocow",
+              "wUoooooooooUw",
+              "woooooEooooow",
+              "wwwwwwwwwwwww"]
+    interior('school_town2', 'Meadowbrook Trainer School', 'house', school, 'school_town2', [
+        ppl('Teacher Elm', 6, 2, ["Welcome to the Trainer School! Here we learn the basics of MonCub battles.",
+                                  "Remember: a move that matches its user's type is 50% stronger. That's called a type bonus!",
+                                  "Status moves don't do damage, but a sleeping or paralyzed foe is much easier to beat. And to catch!"],
+            cols=('', '#6D4C41', '#212121')),
+        ppl('Student Pip', 1, 4, ["Let's see what you've learned!"], kind='trainer', facing=2, cols=('', '#64B5F6', '#3E2723'), sight=0,
+            team=team(['Normal', 'Grass'], [9, 10], rng), defeat="I'll study harder!", after="Water beats Fire, Fire beats Grass... I've got it now.", reward=300),
+        ppl('Student Rue', 11, 4, ["My MonCub and I got top marks this week. Battle?"], kind='trainer', facing=3, cols=('', '#F48FB1', '#6D4C41'), sight=0,
+            team=team(['Water', 'Fairy'], [10, 11], rng), defeat="You'd ace the exam!", after="Ghost moves can't hit Normal MonCubs. Neat, right?", reward=320),
+        ppl('Kid', 5, 6, ["The blackboard says: catch a MonCub when its HP is low, and it'll be easier!"], facing=1, cols=('#F9A825', '#FFF176', '#5D4037')),
+    ], signs=[(4, 1, "BLACKBOARD: Strong against: Water > Fire > Grass > Water. Electric > Water. Ice > Dragon."),
+              (8, 1, "BLACKBOARD: Held items! Give one to a MonCub from the Satchel and it works by itself in battle.")])
+
+    # Museum (Stonereach)
+    museum = ["wwwwwwwwwwwwwww",
+              "wbbbbwOwOwbbbbw",
+              "wooooooooooooow",
+              "wokoookoookooow",
+              "wooooooooooooow",
+              "wokoookoookooow",
+              "wooooooooooooow",
+              "wUooooooooooooUw"[:15],
+              "wooooooEooooooow"[:15],
+              "wwwwwwwwwwwwwww"]
+    museum[7] = "wUoooooooooooUw"; museum[8] = "woooooooEoooooow"[:15]
+    museum[8] = "wooooooEoooooow"
+    exhibits = [(2, 3, "EXHIBIT: The first MonCub ever recorded was a tiny Pebblit, found sleeping under a rock near Stonereach."),
+                (6, 3, "EXHIBIT: Long ago, three great MonCubs were said to guard the sky, the sea and the deep earth."),
+                (10, 3, "EXHIBIT: An ancient Catch Orb, made of hollowed stone. It still works... probably."),
+                (2, 5, "EXHIBIT: Evolution stones form deep underground where volcanic heat meets cold water."),
+                (6, 5, "EXHIBIT: A map of the region, drawn 300 years ago. Summit City was just a mountain path then."),
+                (10, 5, "EXHIBIT: Feathers shed by a MonCub that flew over Frostpeak. They never melt.")]
+    interior('museum_town7', 'Stonereach Museum', 'lab', museum, 'museum_town7', [
+        ppl('Curator Flint', 7, 2, ["Welcome to the Stonereach Museum! Every exhibit tells a story about MonCubs and our region.",
+                                    "Look closely at each one. Some say the old legends are true..."], cols=('', '#5D4037', '#BDBDBD')),
+        ppl('Visitor', 12, 4, ["Three great MonCubs guarding the sky, the sea and the earth... I wonder if they're still out there."], facing=1, cols=('', '#26A69A', '#FFB300')),
+        ppl('Old Professor', 4, 6, ["I've studied fossils for forty years. Here, take this. I found it on a dig and I have plenty."],
+            kind='gift', facing=0, cols=('', '#795548', '#EEEEEE'), item='level_treat', count=2, after="Train well, young one. The past is full of surprises."),
+    ], signs=[(x, r, t) for (x, r, t) in exhibits])
+    # the exhibits are statues ('k') with a sign on each: put the sign on the statue tile's front
+    # (signs are read by facing the tile, so the statue itself carries the text)
+
+    # Department Stores (Sparkton, Summit City): 2 floors joined by stairs
+    for town in ('town5', 'town11'):
+        tname = new[town]['name']
+        f1 = ["wwwwwwwwwwwwwww",
+              "wbbbbOwwwObbbbw",
+              "wooooooooooooxw",
+              "wvvvvvoZZoZZoow",
+              "wooooooooooooow",
+              "wUooooZZoZZooow",
+              "wooooooooooooow",
+              "wUoooooooooooUw",
+              "wooooooEoooooow",
+              "wwwwwwwwwwwwwww"]
+        f2 = ["wwwwwwwwwwwwwww",
+              "wbbbbOwwwObbbbw",
+              "wooooooooooooxw",
+              "wvvvvvoZZoZZoow",
+              "wooooooooooooow",
+              "wUooooZZoZZooow",
+              "wooooooooooooow",
+              "wUoooooooooooUw",
+              "wooooooooooooow",
+              "wwwwwwwwwwwwwww"]
+        clerk = lambda name, x, r, counter, line: ppl(name, x, r, [line, "What would you like?"], kind='clerk', item=counter, cols=('#43A047', '#43A047', '#5D4037'))
+        id1, id2 = 'dept_%s_1f' % town, 'dept_%s_2f' % town
+        stairs1 = (13, len(f1) - 1 - 2); stairs2 = (13, len(f2) - 1 - 2)
+        m1, mat1 = interior(id1, '%s Department Store 1F' % tname, 'mart', f1, id1, [
+            clerk('Orb Clerk', 1, 2, 'dept:orbs', "Welcome to 1F! Every kind of orb we stock is here."),
+            clerk('Medicine Clerk', 3, 2, 'dept:medicine', "Potions, cures and revives, right here!"),
+            clerk('Field Clerk', 5, 2, 'dept:battle', "Battle tonics, repels and escape ropes!"),
+            ppl('Shopper', 9, 6, ["This place has everything! The second floor sells stones and Learning Machines."], facing=1, cols=('', '#F48FB1', '#6D4C41')),
+        ], signs=[(6, 1, "1F: Orbs, Medicine, Battle & field items.   2F: Stones, Learning Machines, Held items.")],
+            extra_warps=[{'x': stairs1[0], 'y': stairs1[1], 'to': id2, 'tx': stairs2[0] - 1, 'ty': stairs2[1], 'face': 3}])
+        h2 = len(f2)
+        m2 = {'id': id2, 'name': '%s Department Store 2F' % tname, 'theme': 'mart', 'kind': 'indoor', 'rows': f2,
+              'warps': [{'x': stairs2[0], 'y': stairs2[1], 'to': id1, 'tx': stairs1[0] - 1, 'ty': stairs1[1], 'face': 3}],
+              'npcs': [dict(n, y=h2 - 1 - n.pop('r')) for n in [
+                  clerk('Stone Clerk', 1, 2, 'dept:stones', "Evolution stones and vitamins, the best in the region!"),
+                  clerk('LM Clerk', 3, 2, 'dept:lms', "Learning Machines teach your MonCubs new moves."),
+                  clerk('Held Item Clerk', 5, 2, 'dept:held', "Held items and berries! Give them to your MonCubs."),
+                  ppl('Ace Trainer', 9, 6, ["I come here before every Gym battle. Held items make a huge difference!"], facing=1, cols=('#1565C0', '#64B5F6', '#3E2723'))]],
+              'signs': [], 'grass': []}
+        interiors.append(m2)
+
+    # brand-new houses behind the new doors
+    def new_house(hid, town, dx, dr, k):
+        hr = random.Random(hid)
+        t = hr.randrange(len(TEMPLATES))
+        tpl = TEMPLATES[t]
+        ih = len(tpl)
+        mat = next((c, ih - 1 - r) for r, row in enumerate(tpl) for c, ch in enumerate(row) if ch == 'E')
+        spots = SPOTS[t][:]; hr.shuffle(spots)
+        npcs = []
+        for i in range(hr.choice([1, 2, 2])):
+            x, y = spots[i]
+            nm_, _ = hr.choice(NAMES)
+            lines = [hr.choice(TIPS)] if hr.random() < 0.5 else [hr.choice(FLAVOUR)]
+            npcs.append({'id': nid(), 'name': nm_, 'kind': 'talker', 'x': x, 'y': ih - 1 - y, 'facing': hr.choice([0, 0, 2, 3]), 'sight': 0,
+                         'cap': '', 'shirt': hr.choice(['#E57373', '#64B5F6', '#81C784', '#FFD54F', '#BA68C8', '#4DB6AC']),
+                         'hair': hr.choice(['#3E2723', '#5D4037', '#212121', '#FFB300', '#8D6E63', '#EEEEEE']),
+                         'lines': lines, 'defeat': '', 'after': '', 'team': [], 'reward': 0, 'badge': -1, 'needBadges': 0, 'item': '', 'count': 0})
+        tH = new[town]['G'].h
+        interiors.append({'id': hid, 'name': '%s House' % new[town]['name'], 'theme': 'house', 'kind': 'indoor', 'rows': tpl,
+                          'warps': [{'x': mat[0], 'y': mat[1], 'to': town, 'tx': dx, 'ty': tH - 1 - (dr + 1), 'face': 0}],
+                          'npcs': npcs, 'signs': [], 'grass': []})
+        return mat
+
+    # door warps (outdoor side) for every building with an inside, and fix the insides' exits
+    by_id = {m['id']: m for m in d['maps']}
+    for i in range(1, 12):
+        tid = 'town%d' % i
+        nm = new[tid]
+        tH = nm['G'].h
+        door_warps = []
+        for w in nm['warps']:
+            if 'target' not in w: continue
+            target, x, r = w['target'], w['x'], w['r']
+            inside = by_id.get(target) or next((m for m in interiors if m['id'] == target), None)
+            if inside is None:
+                mat = new_house(target, tid, x, r, 0)
+                inside = interiors[-1]
+            # the inside's way out comes back to just below this door
+            for iw in inside['warps']:
+                if iw['to'] == tid:
+                    iw['tx'], iw['ty'] = x, tH - 1 - (r + 1)
+            mat = next(((iw['x'], iw['y']) for iw in inside['warps'] if iw['to'] == tid), (6, 1))
+            door_warps.append({'x': x, 'r': r, 'to': target, 'tx': mat[0], 'ty': mat[1] + 1, 'face': 1})
+        nm['warps'] = [w for w in nm['warps'] if 'target' not in w] + door_warps
+        # building signs
+        for kind, x, r in nm['doors']:
+            txt = {'school': 'TRAINER SCHOOL - Learn the basics of battle!', 'museum': 'STONEREACH MUSEUM - The history of MonCubs.',
+                   'dept': nm['name'].upper() + ' DEPARTMENT STORE - Two floors of shopping!', 'gym': None}.get(kind)
+            if txt:
+                sx = x - 3 if nm['G'].get(x - 3, r + 1) == '.' else x + 3
+                place_sign(nm, sx, r + 1, txt)
+
+    # ---------- write ----------
+    def to_json(mid, nm, kind='outdoor'):
+        G = nm['G']
+        return {'id': mid, 'name': nm['name'], 'theme': nm['theme'], 'kind': kind, 'rows': G.rows(),
+                'warps': [{k: v for k, v in dict(w, y=G.h - 1 - w['r']).items() if k not in ('r', 'target')} for w in nm['warps']],
+                'npcs': [{k: v for k, v in dict(n, y=G.h - 1 - n['r']).items() if k not in ('r', 'done')} for n in nm['npcs']],
+                'signs': [{'x': s['x'], 'y': G.h - 1 - s['r'], 'text': s['text']} for s in nm['signs']],
+                'grass': nm['grass']}
+
+    # water zones for routes and towns that now have water but didn't before (copy the nearest route's)
+    for mid, nm in new.items():
+        if not any('~' in row for row in nm['G'].g) or any(g['tile'] == '~' for g in nm['grass']): continue
+        if mid in old and old[mid]['theme'] == 'volcanic' or nm['theme'] == 'volcanic': continue
+        idx = chain.index(mid) if mid in chain else 0
+        for j in list(range(idx, -1, -1)) + list(range(idx, len(chain))):
+            src = new.get(chain[j]) or M.get(chain[j])
+            wz = [g for g in (src['grass'] if src else []) if g['tile'] == '~']
+            if wz: nm['grass'] += copy.deepcopy(wz); break
+
+    out_maps = []
+    for m in d['maps']:
+        if m['id'] in new: out_maps.append(to_json(m['id'], new[m['id']]))
+        else: out_maps.append(m)
+    for mid in ('route13', 'cave_glimmer', 'lake_mirror', 'cave_ember'):
+        out_maps.append(to_json(mid, new[mid]))
+    out_maps += interiors
+    d['maps'] = out_maps
+    d['mapVersion'] = MAP_VERSION
+
+    # ---------- checks ----------
+    problems = []
+    ids = {m['id']: m for m in out_maps}
+    for m in out_maps:
+        rows = m['rows']; H = len(rows)
+        G = Grid(len(rows[0]), H); G.g = [list(r) for r in rows]
+        for w in m['warps']:
+            t = ids.get(w['to'])
+            if not t: problems.append(('missing map', m['id'], w['to'])); continue
+            tr = len(t['rows']) - 1 - w['ty']
+            if not (0 <= tr < len(t['rows']) and 0 <= w['tx'] < len(t['rows'][0])) or t['rows'][tr][w['tx']] not in WALK:
+                problems.append(('bad warp target', m['id'], w['to'], w['tx'], w['ty']))
+        if m['kind'] == 'outdoor' and m['id'] in new:
+            starts = [(w['x'], H - 1 - w['y']) for w in m['warps'] if w.get('edge') or m['id'].startswith('cave')]
+            seen = reach(G, starts[:1]) if starts else set()
+            seen_s = reach(G, starts[:1], surf=True) if starts else set()
+            for w in m['warps']:
+                if (w['x'], H - 1 - w['y']) not in seen: problems.append(('unreachable warp', m['id'], w['to']))
+            for n in m['npcs']:
+                x, r = n['x'], H - 1 - n['y']
+                S = seen_s if n.get('surfOnly') else seen
+                if G.get(x, r) not in WALK and G.get(x, r) != '~':
+                    problems.append(('npc on wall', m['id'], n['name'], x, r, G.get(x, r)))
+                if not any(p in S for p in neighbors4(x, r)) and (x, r) not in S:
+                    problems.append(('npc unreachable', m['id'], n['name'], x, r))
+    for p in problems[:40]: print("PROBLEM", p)
+    json.dump(d, open(MAPS, 'w'), indent=0)
+    print("rebuilt %d maps, added %d, %d problems" % (len(new) - 4, 4 + len(interiors), len(problems)))
+    for mid in ('town2', 'route3', 'cave_glimmer'):
+        print(mid); print('\n'.join(ids[mid]['rows']))
+
+
+if __name__ == '__main__':
+    main()

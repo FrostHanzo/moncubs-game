@@ -38,7 +38,7 @@ namespace MonsterGame
     }
 
     [Serializable] public class SignData { public int x, y; public string text; }
-    [Serializable] public class WarpData { public int x, y; public string to; public int tx, ty, face; }
+    [Serializable] public class WarpData { public int x, y; public string to; public int tx, ty, face, edge; }   // edge: walk straight on into the next area (no fade)
     // A place MonCubs live: tall grass ("grass"), surfing ("surf") or fishing with a rod ("rod1", "rod2", "rod3").
     [Serializable] public class GrassData { public string tile; public string method; public string[] types; public int[] species; public int min, max; }
 
@@ -163,7 +163,7 @@ namespace MonsterGame
             switch (c)
             {
                 case '.': case ',': case ';': case ':': case '"': case '=': case 'S': case 'B': case 'F':
-                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': case 'x': return true;
+                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': case 'x': case '%': case '^': return true;
                 default: return false;
             }
         }
@@ -181,6 +181,6 @@ namespace MonsterGame
         }
 
         // Dark places make Dusk Orbs stronger.
-        public static bool IsDark { get { return Cur.theme == "forest" || Cur.theme == "marsh" || Cur.theme == "volcanic" || Cur.theme == "hideout" || Cur.theme == "spire"; } }
+        public static bool IsDark { get { return Cur.theme == "forest" || Cur.theme == "marsh" || Cur.theme == "volcanic" || Cur.theme == "hideout" || Cur.theme == "spire" || Cur.theme == "cave"; } }
     }
 }

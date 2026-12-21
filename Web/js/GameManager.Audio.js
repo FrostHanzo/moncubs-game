@@ -49,6 +49,8 @@ Object.assign(GameManager.prototype, {
     if (this.save.surfing && m.kind === "outdoor") return "surf";
     const th = m.theme || "";
     if (th === "hideout" || th === "spire" || m.id.startsWith("tower")) return "eventide";
+    if (th === "cave") return "cave";
+    if (m.id.startsWith("dept_")) return "mart";
     if (m.id === "league") return "league";
     if (th.startsWith("gym_")) return "gym";
     if (m.id === "lab") return "lab";

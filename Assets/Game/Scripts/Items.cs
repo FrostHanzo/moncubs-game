@@ -171,6 +171,25 @@ namespace MonsterGame
         public static List<ItemData> MartStock(string mapId, int badges, string counter)
         {
             var list = new List<ItemData>();
+            // Department Store floors: one kind of goods per counter, whatever's unlocked by your badges
+            if (counter.StartsWith("dept:"))
+            {
+                string what = counter.Substring(5);
+                foreach (var d in All)
+                {
+                    if (d.Price <= 0 || d.MinBadges >= 99) continue;
+                    int need; int gate = StandardStock.TryGetValue(d.Id, out need) ? need : d.MinBadges;
+                    if (gate > badges) continue;
+                    bool ok = what == "orbs" ? d.Kind == ItemKind.Orb
+                        : what == "medicine" ? d.Kind == ItemKind.Medicine || d.Kind == ItemKind.Revive
+                        : what == "battle" ? d.Kind == ItemKind.Battle || d.Kind == ItemKind.Field
+                        : what == "stones" ? d.Kind == ItemKind.Evolution || d.Kind == ItemKind.Vitamin
+                        : what == "lms" ? d.Kind == ItemKind.LM
+                        : what == "held" ? d.Kind == ItemKind.Held || d.Kind == ItemKind.Berry : false;
+                    if (ok) list.Add(d);
+                }
+                return list;
+            }
             if (counter != "special")
             {
                 foreach (var d in All) { int need; if (StandardStock.TryGetValue(d.Id, out need) && need <= badges) list.Add(d); }

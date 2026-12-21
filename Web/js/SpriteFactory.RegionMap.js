@@ -17,10 +17,14 @@ function BuildSpots() {
     route9: [towns.town7, V(210, 70), V(210, 54), towns.town8], route10: [towns.town8, V(162, 54), V(162, 66), towns.town9],
     route11: [towns.town9, V(110, 66), V(110, 48), towns.town10], route12: [towns.town10, V(86, 22), towns.town11],
   };
-  const order = ["pebble", "route1", "route2", "town1", "route3", "town2", "route4", "town3", "route5", "town4", "route6", "town5",
-    "route7", "town6", "route8", "town7", "route9", "town8", "route10", "town9", "route11", "town10", "route12", "town11"];
+  // side areas: Route 13 loops above Meadowbrook; caves and the lake sit beside their routes
+  routes.route13 = [towns.town2, V(100, 94), V(122, 94), V(122, 110)];
+  const places = { cave_glimmer: V(68, 86), lake_mirror: V(256, 104), cave_ember: V(104, 78) };
+  const order = ["pebble", "route1", "route2", "town1", "route3", "cave_glimmer", "town2", "route13", "route4", "town3", "route5", "town4", "route6", "town5",
+    "route7", "lake_mirror", "town6", "route8", "town7", "route9", "town8", "route10", "town9", "route11", "cave_ember", "town10", "route12", "town11"];
   return order.map((id) => {
     if (towns[id]) return { Id: id, IsTown: true, Path: [towns[id]], Label: towns[id] };
+    if (places[id]) return { Id: id, IsTown: false, Path: [places[id]], Label: places[id] };
     const p = routes[id];
     let total = 0;
     for (let i = 1; i < p.length; i++) total += Vector2.Distance(p[i - 1], p[i]);
@@ -126,6 +130,12 @@ function RegionMap(themes) {
     const x = R(LeaguePos.x), y = RegionH - 1 - R(LeaguePos.y);
     cv.Rect(x - 5, y - 5, x + 5, y + 6, ink); cv.Rect(x - 4, y - 4, x + 4, y + 5, H("#ECEFF1"));
     cv.Rect(x - 4, y + 2, x + 4, y + 5, H("#FDD835")); cv.Rect(x - 1, y - 4, x + 1, y - 1, H("#5C6BC0"));
+  }
+  for (const s of RegionSpots) {
+    if (!s.Id.startsWith("cave_") && !s.Id.startsWith("lake_")) continue;
+    const x = R(s.Label.x), y = RegionH - 1 - R(s.Label.y);
+    if (s.Id.startsWith("lake_")) { cv.Ellipse(x, y, 7, 4.5, H("#2C5E8E")); cv.Ellipse(x, y, 6, 3.6, H("#5AA0E0")); }
+    else { cv.Rect(x - 3, y - 3, x + 3, y + 2, ink); cv.Rect(x - 2, y - 2, x + 2, y + 1, H("#8D7B68")); cv.Rect(x - 1, y - 2, x + 1, y, H("#1A1410")); }
   }
   for (const k in RegionLandmarks) {
     const v = RegionLandmarks[k], x = R(v.x), y = RegionH - 1 - R(v.y);

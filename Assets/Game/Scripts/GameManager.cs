@@ -570,13 +570,14 @@ namespace MonsterGame
                 // The newest key always wins, even mid-step: pressing the opposite way turns you
                 // around on the spot and walks you straight back (no waiting for the tile to finish).
                 var newest = HeldDir(kb);
-                if (newest != Vector2Int.zero && newest == prevPos - pos) ReverseStep();
+                if (!hopping && newest != Vector2Int.zero && newest == prevPos - pos) ReverseStep();
 
                 float speed = save.surfing ? SurfSpeed : Running(kb) ? RunSpeed : WalkSpeed;
+                if (hopping) speed = WalkSpeed * 0.75f;   // a hop over a ledge covers two tiles in one smooth arc
                 moveT += Time.deltaTime * speed;
                 if (moveT < 1f)
                 {
-                    player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT));
+                    player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT) + (hopping ? Vector3.up * Mathf.Sin(moveT * Mathf.PI) * 0.6f : Vector3.zero));
                     // Gen 5 style: the stride pose is held for most of each step (feet alternate every step),
                     // passing through the standing pose only briefly as one step rolls into the next
                     float a = Running(kb) ? 0.05f : 0.12f;
@@ -585,6 +586,7 @@ namespace MonsterGame
                 }
                 float carry = moveT - 1f;
                 moving = false;
+                if (hopping) { hopping = false; carry = 0f; }
                 player.position = moveTo;
                 OnArrive();
                 if (mode != Mode.World || moving) return;          // a battle, warp or talk started
@@ -643,10 +645,29 @@ namespace MonsterGame
         }
 
         // Starts a step in that direction. Returns false (and plays the bump) if the way is blocked.
+        bool hopping;   // jumping down a ledge
+
         bool TryStep(Vector2Int dir, float carry)
         {
             facing = DirToFacing(dir);
             var target = pos + dir;
+            // ledges: hop down over them (they can't be climbed from below)
+            if (World.TileAt(target.x, target.y) == '_' && dir == Vector2Int.down)
+            {
+                var land = target + dir;
+                if (CanStand(land) && World.TileAt(land.x, land.y) != '~')
+                {
+                    bumpT = 0f;
+                    moveFrom = TileCenter(pos); moveTo = TileCenter(land);
+                    prevPos = pos; pos = land;
+                    moveT = 0f; moving = true; hopping = true;
+                    FollowerStep(prevPos);
+                    steps++;
+                    UpdateGrassOver();
+                    Sfx("drop");
+                    return true;
+                }
+            }
             if (!CanStand(target))
             {
                 // walk in place against walls and people
@@ -801,6 +822,13 @@ namespace MonsterGame
                     "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town." }, null);
                 return;
             }
+            if (warp != null && warp.edge != 0)
+            {
+                // the edge of a town or route: walk straight on into the next area, like Gen 3-5
+                LoadMap(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face);
+                Save();
+                return;
+            }
             if (warp != null) { StartCoroutine(Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); return; }
 
             if (c == 'H')
@@ -814,7 +842,7 @@ namespace MonsterGame
             if (c == 'm') { OpenShop("main", false); return; }   // only for a Mart without an inside
             if (CheckTrainerSight()) return;
             float rate = EncounterChance * (save.whistle == 1 ? 0.5f : save.whistle == 2 ? 1.5f : 1f);   // Black / White Whistle
-            if (SpriteFactory.IsTallGrass(c) && Random.value < rate && TryWildBattle(c)) return;
+            if ((SpriteFactory.IsTallGrass(c) || c == '%') && Random.value < rate && TryWildBattle(c)) return;   // tall grass, or anywhere on a cave floor
             if (save.surfing && c == '~' && Random.value < 0.08f && TryWaterBattle("surf")) return;
             if (steps % 20 == 0) Save();
         }

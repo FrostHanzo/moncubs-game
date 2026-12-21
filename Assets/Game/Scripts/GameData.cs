@@ -455,9 +455,10 @@ namespace MonsterGame
             }
             if (mapVersion < World.MapVersion)
             {
-                // the world layout changed: start again from Pebble Town (team, items and badges are kept)
-                mapId = World.StartMap; x = World.StartX; y = World.StartY;
-                healMap = World.StartMap; healX = World.StartX; healY = World.StartY;
+                // the world layout changed: wake up at the last Rest Center you used (their insides don't change);
+                // with no Rest Center yet, start again from Pebble Town. Team, items and badges are kept.
+                if (!string.IsNullOrEmpty(healMap) && healMap.StartsWith("center_") && World.Maps.ContainsKey(healMap)) { mapId = healMap; x = healX; y = healY; }
+                else { mapId = World.StartMap; x = World.StartX; y = World.StartY; healMap = World.StartMap; healX = World.StartX; healY = World.StartY; }
                 surfing = false;
                 mapVersion = World.MapVersion;
             }

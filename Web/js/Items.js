@@ -77,6 +77,19 @@ export const Items = {
     escape_rope: 2, hyper_potion: 3, revive: 3, super_repel: 3, ultra_orb: 5, cure_spray: 5, max_repel: 5, max_potion: 7, full_restore: 8 },
   MartStock(mapId, badges, counter) {
     const list = [], std = this.StandardStock;
+    // Department Store floors: one kind of goods per counter, whatever's unlocked by your badges
+    if (counter && counter.startsWith("dept:")) {
+      const what = counter.substring(5), K = ItemKind;
+      for (const d of this.All) {
+        if (d.Price <= 0 || d.MinBadges >= 99) continue;
+        if ((d.Id in std ? std[d.Id] : d.MinBadges) > badges) continue;
+        const ok = what === "orbs" ? d.Kind === K.Orb : what === "medicine" ? d.Kind === K.Medicine || d.Kind === K.Revive
+          : what === "battle" ? d.Kind === K.Battle || d.Kind === K.Field : what === "stones" ? d.Kind === K.Evolution || d.Kind === K.Vitamin
+          : what === "lms" ? d.Kind === K.LM : what === "held" ? d.Kind === K.Held || d.Kind === K.Berry : false;
+        if (ok) list.push(d);
+      }
+      return list;
+    }
     if (counter !== "special") { for (const d of this.All) if (d.Id in std && std[d.Id] <= badges) list.push(d); return list; }
     for (const d of this.All) {
       if (d.Price <= 0 || d.MinBadges > badges || d.MinBadges >= 99 || isSpecialOrb(d.Id) || d.Id in std) continue;

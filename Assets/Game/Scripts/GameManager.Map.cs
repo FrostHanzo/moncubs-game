@@ -141,7 +141,7 @@ namespace MonsterGame
         string MapPlaceInfo(MapData m)
         {
             var bits = new List<string>();
-            if (m.id.StartsWith("route"))
+            if (m.id.StartsWith("route") || m.id.StartsWith("cave_") || m.id.StartsWith("lake_"))
             {
                 int lo = 999, hi = 0;
                 if (m.grass != null) foreach (var g in m.grass) if (g.method == "grass") { lo = Mathf.Min(lo, g.min); hi = Mathf.Max(hi, g.max); }

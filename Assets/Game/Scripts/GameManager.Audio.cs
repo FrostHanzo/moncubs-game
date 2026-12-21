@@ -100,6 +100,8 @@ namespace MonsterGame
             if (save.surfing && m.kind == "outdoor") return "surf";
             string th = m.theme ?? "";
             if (th == "hideout" || th == "spire" || m.id.StartsWith("tower")) return "eventide";
+            if (th == "cave") return "cave";
+            if (m.id.StartsWith("dept_")) return "mart";
             if (m.id == "league") return "league";
             if (th.StartsWith("gym_")) return "gym";
             if (m.id == "lab") return "lab";

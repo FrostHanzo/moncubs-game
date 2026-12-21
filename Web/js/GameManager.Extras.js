@@ -106,7 +106,7 @@ Object.assign(GameManager.prototype, {
   },
   MapPlaceInfo(m) {
     const bits = [];
-    if (m.id.startsWith("route")) {
+    if (m.id.startsWith("route") || m.id.startsWith("cave_") || m.id.startsWith("lake_")) {
       let lo = 999, hi = 0;
       for (const g of m.grass || []) if (g.method === "grass") { lo = Math.min(lo, g.min); hi = Math.max(hi, g.max); }
       if (hi > 0) bits.push("Wild MonCubs: Lv " + lo + "–" + hi);
@@ -173,7 +173,7 @@ Object.assign(GameManager.prototype, {
     const area = new Rect(vw / 2 - 450, 20, 900, 500);
     this.Panel(area);
     const stm = World.Maps.get(this.shopTown), townName = stm ? stm.name : World.Cur.name;
-    GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (this.shopCounter === "special" ? "Specialty counter" : "Main counter") + "</size>", this.label);
+    GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (this.shopCounter === "special" ? "Specialty counter" : this.shopCounter.startsWith("dept:") ? ({ "dept:orbs": "Orb counter", "dept:medicine": "Medicine counter", "dept:battle": "Battle & field items", "dept:stones": "Stones & vitamins", "dept:lms": "Learning Machines", "dept:held": "Held items & berries" }[this.shopCounter] || "Counter") : "Main counter") + "</size>", this.label);
     GUI.Label(new Rect(area.xMax - 128, area.y + 12, 120, 26), "Coins: " + this.save.coins, this.small);
     GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + this.shopMsg + "</color>", this.small);
     if (GUI.Button(new Rect(area.xMax - 340, area.y + 8, 100, 32), this.shopSelling ? "Buy" : "<b>Buy</b>", this.button)) { this.shopSelling = false; this.shopScroll = Vector2.zero; }

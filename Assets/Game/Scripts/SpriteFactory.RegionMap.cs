@@ -45,12 +45,16 @@ namespace MonsterGame
                 new KeyValuePair<string, Vector2[]>("route11", new[] { towns["town9"], V(110, 66), V(110, 48), towns["town10"] }),
                 new KeyValuePair<string, Vector2[]>("route12", new[] { towns["town10"], V(86, 22), towns["town11"] }),
             };
-            string[] order = { "pebble", "route1", "route2", "town1", "route3", "town2", "route4", "town3", "route5", "town4", "route6", "town5",
-                               "route7", "town6", "route8", "town7", "route9", "town8", "route10", "town9", "route11", "town10", "route12", "town11" };
+            // side areas: Route 13 loops above Meadowbrook; caves and the lake sit beside their routes
+            routes.Add(new KeyValuePair<string, Vector2[]>("route13", new[] { towns["town2"], V(100, 94), V(122, 94), V(122, 110) }));
+            var places = new Dictionary<string, Vector2> { { "cave_glimmer", V(68, 86) }, { "lake_mirror", V(256, 104) }, { "cave_ember", V(104, 78) } };
+            string[] order = { "pebble", "route1", "route2", "town1", "route3", "cave_glimmer", "town2", "route13", "route4", "town3", "route5", "town4", "route6", "town5",
+                               "route7", "lake_mirror", "town6", "route8", "town7", "route9", "town8", "route10", "town9", "route11", "cave_ember", "town10", "route12", "town11" };
             var list = new List<RegionSpot>();
             foreach (var id in order)
             {
                 if (towns.ContainsKey(id)) { list.Add(new RegionSpot { Id = id, IsTown = true, Path = new[] { towns[id] }, Label = towns[id] }); continue; }
+                if (places.ContainsKey(id)) { list.Add(new RegionSpot { Id = id, IsTown = false, Path = new[] { places[id] }, Label = places[id] }); continue; }
                 var p = routes.Find(k => k.Key == id).Value;
                 // the cursor sits halfway along the road
                 float total = 0; for (int i = 1; i < p.Length; i++) total += Vector2.Distance(p[i - 1], p[i]);
@@ -202,6 +206,14 @@ namespace MonsterGame
                 cv.Rect(x - 4, y - 4, x + 4, y + 5, H("#ECEFF1"));
                 cv.Rect(x - 4, y + 2, x + 4, y + 5, H("#FDD835"));
                 cv.Rect(x - 1, y - 4, x + 1, y - 1, H("#5C6BC0"));
+            }
+            // caves (dark arches) and the lake (a blue pool)
+            foreach (var s in RegionSpots)
+            {
+                if (!s.Id.StartsWith("cave_") && !s.Id.StartsWith("lake_")) continue;
+                int x = Mathf.RoundToInt(s.Label.x), y = RegionH - 1 - Mathf.RoundToInt(s.Label.y);
+                if (s.Id.StartsWith("lake_")) { cv.Ellipse(x, y, 7f, 4.5f, H("#2C5E8E")); cv.Ellipse(x, y, 6f, 3.6f, H("#5AA0E0")); }
+                else { cv.Rect(x - 3, y - 3, x + 3, y + 2, ink); cv.Rect(x - 2, y - 2, x + 2, y + 1, H("#8D7B68")); cv.Rect(x - 1, y - 2, x + 1, y, H("#1A1410")); }
             }
             // Team Eventide's places: small violet marks
             foreach (var kv in RegionLandmarks)

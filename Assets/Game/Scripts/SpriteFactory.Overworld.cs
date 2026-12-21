@@ -22,7 +22,7 @@ namespace MonsterGame
         {
             public Color32 Ground, TallBase, Blade, Tip, Water, Wave, PathC, PathDot, Floor, FloorLine, WallC;
             public string Tree = "round";   // round, pine, palm, dead, snowpine
-            public bool SandGround, Lava, Reeds, Paved, Wood, Mart;
+            public bool SandGround, Lava, Reeds, Paved, Wood, Mart, Cave;
         }
         static Theme th;
 
@@ -45,6 +45,8 @@ namespace MonsterGame
                     t.Water = H("#8CC6EA"); t.Wave = H("#E2F4FF"); t.PathC = H("#D4DEE6"); t.PathDot = H("#B4C4D0"); break;
                 case "mountain": t.Ground = H("#A4C467"); t.TallBase = H("#7E9A3E"); t.Blade = H("#4E6224"); t.Tip = H("#D2DE8A"); t.Tree = "pine"; break;
                 case "city": t.Ground = H("#84C66A"); t.Paved = true; t.PathC = H("#C8C8C4"); t.PathDot = H("#A8A8A4"); break;
+                case "cave": t.Cave = true; t.Ground = H("#7A6656"); t.Tree = "rock"; t.PathC = H("#9A8470"); t.PathDot = H("#806C5A");
+                    t.Water = H("#2E5E8E"); t.Wave = H("#7FA8D8"); t.TallBase = H("#5E4E42"); t.Blade = H("#3E322A"); t.Tip = H("#8E7A68"); break;
             }
             if (name == "lab") { t.Floor = H("#E8F1F5"); t.FloorLine = H("#CFDDE5"); t.WallC = H("#5F6B78"); }
             if (name == "mart") { t.Floor = H("#EEF3F8"); t.FloorLine = H("#D3DEEA"); t.WallC = H("#D6E4F4"); t.Mart = true; }   // Mart: pale tiles, light blue walls
@@ -92,7 +94,7 @@ namespace MonsterGame
 
         static void Ground(Canvas cv, int ox, int oy, System.Random rng, int col, int r)
         {
-            if (th.SandGround) Sand(cv, ox, oy, rng); else Grass(cv, ox, oy, th.Ground, col, r);
+            if (th.Cave) CaveFloor(cv, ox, oy, rng, false); else if (th.SandGround) Sand(cv, ox, oy, rng); else Grass(cv, ox, oy, th.Ground, col, r);
         }
 
         static void DrawTile(Canvas cv, string[] rows, int col, int r, int ox, int oy, char ch, System.Random rng, int f)
@@ -159,6 +161,9 @@ namespace MonsterGame
                 case ';': ForestFloor(cv, ox, oy, rng); TallGrass(cv, ox, oy, f, H("#2F6A30"), H("#4E9446"), H("#1A3E1E"), H("#7CC466")); break;
                 case ':': Grass(cv, ox, oy, H("#A4C467"), col, r); TallGrass(cv, ox, oy, f, H("#6E8A34"), H("#8EAE4A"), H("#45581E"), H("#D2DE8A")); break;
                 case '"': Reeds(cv, ox, oy, rng, f); break;
+                case '%': CaveFloor(cv, ox, oy, rng, true); break;                        // cave floor where wild MonCubs live
+                case '_': Ground(cv, ox, oy, rng, col, r); Ledge(cv, ox, oy, At(rows, col - 1, r) != '_', At(rows, col + 1, r) != '_'); break;   // hop down only
+                case '^': CaveMouth(cv, ox, oy, rng); break;
                 case ',':
                     if (th.Reeds) Reeds(cv, ox, oy, rng, f);
                     else { Ground(cv, ox, oy, rng, col, r); TallGrass(cv, ox, oy, f, th.TallBase, Lt(th.TallBase, 0.1f), th.Blade, th.Tip); }
@@ -368,6 +373,7 @@ namespace MonsterGame
                 case "snowpine": Pine(cv, ox, oy, true); break;
                 case "palm": Palm(cv, ox, oy); break;
                 case "dead": DeadTree(cv, ox, oy); break;
+                case "rock": RockWall(cv, ox, oy); break;
                 default: Tree(cv, ox, oy); break;
             }
         }
@@ -439,6 +445,46 @@ namespace MonsterGame
                 cv.Set(x, y, H("#FFB300"));
                 cv.Set(x - 2, y, Ink); cv.Set(x + 2, y, Ink); cv.Set(x, y + 2, Ink);
             }
+        }
+
+        // ---- caves and ledges ----
+        static void CaveFloor(Canvas cv, int ox, int oy, System.Random rng, bool rough)
+        {
+            var baseC = rough ? H("#6A5848") : H("#7A6656");
+            cv.Rect(ox, oy, ox + 15, oy + 15, baseC);
+            for (int i = 0; i < (rough ? 12 : 6); i++)
+                cv.Set(ox + rng.Next(16), oy + rng.Next(16), i % 3 == 0 ? H("#958070") : H("#54443A"));
+            if (rough) { cv.Rect(ox + 3, oy + 4, ox + 5, oy + 4, H("#54443A")); cv.Rect(ox + 10, oy + 11, ox + 12, oy + 11, H("#54443A")); }
+        }
+
+        static void RockWall(Canvas cv, int ox, int oy)
+        {
+            cv.Rect(ox, oy, ox + 15, oy + 15, H("#4A3C32"));
+            cv.Ellipse(ox + 5, oy + 10, 5.5f, 4.5f, H("#6E5A4A"));
+            cv.Ellipse(ox + 11, oy + 5, 5f, 4.5f, H("#655244"));
+            cv.Ellipse(ox + 4.5f, oy + 11.5f, 2.5f, 1.5f, H("#8A7462"));
+            cv.Ellipse(ox + 10.5f, oy + 6.5f, 2.2f, 1.3f, H("#7E6A58"));
+            cv.Rect(ox, oy, ox + 15, oy, H("#2E241E"));
+        }
+
+        static void Ledge(Canvas cv, int ox, int oy, bool leftEnd, bool rightEnd)
+        {
+            var face = Dk(th.Ground, 0.3f);
+            cv.Rect(ox, oy, ox + 15, oy + 4, face);                       // the little drop
+            cv.Rect(ox, oy + 5, ox + 15, oy + 5, Ink);
+            cv.Rect(ox, oy + 6, ox + 15, oy + 6, Lt(th.Ground, 0.35f));    // the lip you hop off
+            for (int x = 1; x < 16; x += 4) cv.Set(ox + x, oy + 2, Dk(th.Ground, 0.45f));
+            if (leftEnd) { cv.Rect(ox, oy, ox + 1, oy + 6, Dk(th.Ground, 0.15f)); }
+            if (rightEnd) { cv.Rect(ox + 14, oy, ox + 15, oy + 6, Dk(th.Ground, 0.15f)); }
+        }
+
+        static void CaveMouth(Canvas cv, int ox, int oy, System.Random rng)
+        {
+            cv.Rect(ox, oy, ox + 15, oy + 15, H("#8D7B68"));
+            for (int y = 3; y < 16; y += 5) { cv.Rect(ox, oy + y, ox + 15, oy + y, H("#6E5C4A")); cv.Rect(ox, oy + y + 1, ox + 15, oy + y + 1, H("#A8947E")); }
+            cv.Ellipse(ox + 8, oy + 4, 6.5f, 8.5f, Ink);
+            cv.Ellipse(ox + 8, oy + 4, 5.5f, 7.5f, H("#1A1410"));
+            cv.Rect(ox + 2, oy, ox + 13, oy + 1, H("#1A1410"));
         }
 
         static void Boulder(Canvas cv, int ox, int oy)

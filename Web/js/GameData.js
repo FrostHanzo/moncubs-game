@@ -248,8 +248,9 @@ export class SaveData {
       this.version = 3;
     }
     if (this.mapVersion < World.MapVersion) {
-      this.mapId = World.StartMap; this.x = World.StartX; this.y = World.StartY;
-      this.healMap = World.StartMap; this.healX = World.StartX; this.healY = World.StartY;
+      // the world layout changed: wake up at the last Rest Center you used (their insides don't change)
+      if (this.healMap && this.healMap.startsWith("center_") && World.Maps.has(this.healMap)) { this.mapId = this.healMap; this.x = this.healX; this.y = this.healY; }
+      else { this.mapId = World.StartMap; this.x = World.StartX; this.y = World.StartY; this.healMap = World.StartMap; this.healX = World.StartX; this.healY = World.StartY; }
       this.surfing = false;
       this.mapVersion = World.MapVersion;
     }

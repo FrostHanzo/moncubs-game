@@ -678,6 +678,11 @@ namespace MonsterGame
 
         // ---------------- Mart ----------------
         string shopTown = "", shopCounter = "main";
+        static string DeptName(string c)
+        {
+            switch (c) { case "dept:orbs": return "Orb counter"; case "dept:medicine": return "Medicine counter"; case "dept:battle": return "Battle & field items";
+                case "dept:stones": return "Stones & vitamins"; case "dept:lms": return "Learning Machines"; case "dept:held": return "Held items & berries"; default: return "Counter"; }
+        }
         void OpenShop(string counter, bool selling)
         {
             // inside a Mart, the stock belongs to the town outside
@@ -718,7 +723,7 @@ namespace MonsterGame
             var area = new Rect(vw / 2 - 450, 20, 900, 500);
             Panel(area);
             MapData stm; string townName = World.Maps.TryGetValue(shopTown, out stm) ? stm.name : World.Cur.name;
-            GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (shopCounter == "special" ? "Specialty counter" : "Main counter") + "</size>", label);
+            GUI.Label(new Rect(area.x + 14, area.y + 8, 500, 34), "<size=26><b>" + townName + " Mart</b></size>  <size=15>" + (shopCounter == "special" ? "Specialty counter" : shopCounter.StartsWith("dept:") ? DeptName(shopCounter) : "Main counter") + "</size>", label);
             GUI.Label(new Rect(area.xMax - 128, area.y + 12, 120, 26), "Coins: " + save.coins, small);
             GUI.Label(new Rect(area.x + 14, area.y + 46, area.width - 28, 26), "<color=#FFD54F>" + shopMsg + "</color>", small);
 

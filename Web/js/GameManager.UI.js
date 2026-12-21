@@ -348,7 +348,7 @@ Object.assign(GameManager.prototype, {
     }
   },
   TalkToClerk(n) {
-    const d = n.D, counter = d.item === "special" ? "special" : "main";
+    const d = n.D, counter = d.item || "main";   // main, special, or dept:<goods>
     this.ShowChoice(d.name, d.lines, ["Buy", "Sell", "See ya!"], (i) => {
       if (i === 0) this.OpenShop(counter, false);
       else if (i === 1) this.OpenShop(counter, true);

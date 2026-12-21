@@ -289,17 +289,20 @@ export class GameManager {
   UpdateWorld(kb) {
     if (this.moving) {
       const newest = this.HeldDir(kb);
-      if (!newest.eq(Vector2Int.zero) && newest.eq(this.prevPos.sub(this.pos))) this.ReverseStep();
-      const speed = this.save.surfing ? SurfSpeed : this.Running(kb) ? RunSpeed : WalkSpeed;
+      if (!this.hopping && !newest.eq(Vector2Int.zero) && newest.eq(this.prevPos.sub(this.pos))) this.ReverseStep();
+      let speed = this.save.surfing ? SurfSpeed : this.Running(kb) ? RunSpeed : WalkSpeed;
+      if (this.hopping) speed = WalkSpeed * 0.75;   // a hop over a ledge covers two tiles in one smooth arc
       this.moveT += Time.deltaTime * speed;
       if (this.moveT < 1) {
-        this.player.position = this.SnapPx(Vector3.Lerp(this.moveFrom, this.moveTo, this.moveT));
+        const lift = this.hopping ? Math.sin(this.moveT * Math.PI) * 0.6 : 0;
+        this.player.position = this.SnapPx(Vector3.Lerp(this.moveFrom, this.moveTo, this.moveT).add(new Vector3(0, lift, 0)));
         const a = this.Running(kb) ? 0.05 : 0.12;
         this.SetPlayerSprite(this.moveT >= a && this.moveT < 1 - a ? (this.steps % 2 === 0 ? 1 : 2) : 0);
         return;
       }
-      const carry = this.moveT - 1;
+      let carry = this.moveT - 1;
       this.moving = false;
+      if (this.hopping) { this.hopping = false; carry = 0; }
       this.player.position = this.moveTo;
       this.OnArrive();
       if (this.mode !== Mode.World || this.moving) return;
@@ -344,6 +347,21 @@ export class GameManager {
   TryStep(dir, carry) {
     this.facing = DirToFacing(dir);
     const target = this.pos.add(dir);
+    // ledges: hop down over them (they can't be climbed from below)
+    if (World.TileAt(target.x, target.y) === "_" && dir.eq(Vector2Int.down)) {
+      const land = target.add(dir);
+      if (this.CanStand(land) && World.TileAt(land.x, land.y) !== "~") {
+        this.bumpT = 0;
+        this.moveFrom = TileCenter(this.pos); this.moveTo = TileCenter(land);
+        this.prevPos = this.pos; this.pos = land;
+        this.moveT = 0; this.moving = true; this.hopping = true;
+        if (this.FollowerStep) this.FollowerStep(this.prevPos);
+        this.steps++;
+        this.UpdateGrassOver();
+        if (this.Sfx) this.Sfx("drop");
+        return true;
+      }
+    }
     if (!this.CanStand(target)) {
       this.bumpT += Time.deltaTime;
       const ph = Math.floor(this.bumpT * 4) % 4;
@@ -419,6 +437,12 @@ export class GameManager {
       this.ShowDialog("Grandma Rose", ["Wait, dear! It's dangerous to go out without a MonCub!", "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town."], null);
       return;
     }
+    if (warp && warp.edge) {
+      // the edge of a town or route: walk straight on into the next area, like Gen 3-5
+      this.LoadMap(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face);
+      this.Save();
+      return;
+    }
     if (warp) { StartCoroutine(this.Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); return; }
     if (c === "H") {
       for (const p of this.save.party) p.Heal();
@@ -428,7 +452,7 @@ export class GameManager {
     if (c === "m") { this.OpenShop("main", false); return; }   // only for a Mart without an inside
     if (this.CheckTrainerSight()) return;
     const rate = EncounterChance * (this.save.whistle === 1 ? 0.5 : this.save.whistle === 2 ? 1.5 : 1);
-    if (SpriteFactory.IsTallGrass(c) && Random.value < rate && this.TryWildBattle(c)) return;
+    if ((SpriteFactory.IsTallGrass(c) || c === "%") && Random.value < rate && this.TryWildBattle(c)) return;   // tall grass, or anywhere on a cave floor
     if (this.save.surfing && c === "~" && Random.value < 0.08 && this.TryWaterBattle("surf")) return;
     if (this.steps % 20 === 0) this.Save();
   }

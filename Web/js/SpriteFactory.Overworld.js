@@ -23,6 +23,7 @@ function makeTheme(name) {
     case "snow": Object.assign(t, { Ground: H("#EEF5FA"), TallBase: H("#C8DEE8"), Blade: H("#7FA6BA"), Tip: H("#FFFFFF"), Tree: "snowpine", Water: H("#8CC6EA"), Wave: H("#E2F4FF"), PathC: H("#D4DEE6"), PathDot: H("#B4C4D0") }); break;
     case "mountain": Object.assign(t, { Ground: H("#A4C467"), TallBase: H("#7E9A3E"), Blade: H("#4E6224"), Tip: H("#D2DE8A"), Tree: "pine" }); break;
     case "city": Object.assign(t, { Ground: H("#84C66A"), Paved: true, PathC: H("#C8C8C4"), PathDot: H("#A8A8A4") }); break;
+    case "cave": Object.assign(t, { Cave: true, Ground: H("#7A6656"), Tree: "rock", PathC: H("#9A8470"), PathDot: H("#806C5A"), Water: H("#2E5E8E"), Wave: H("#7FA8D8"), TallBase: H("#5E4E42"), Blade: H("#3E322A"), Tip: H("#8E7A68") }); break;
   }
   if (name === "lab") Object.assign(t, { Floor: H("#E8F1F5"), FloorLine: H("#CFDDE5"), WallC: H("#5F6B78") });
   if (name === "mart") Object.assign(t, { Floor: H("#EEF3F8"), FloorLine: H("#D3DEEA"), WallC: H("#D6E4F4"), Mart: true });
@@ -58,7 +59,7 @@ function At(rows, col, r) { if (r < 0 || r >= rows.length || col < 0 || col >= r
 const In = (c, set) => set.indexOf(c) >= 0;
 const WallChars = "WDQHNmyGlJ", PathLike = "=BHmGJDE";
 
-function Ground(cv, ox, oy, rng, col, r) { if (th.SandGround) Sand(cv, ox, oy, rng); else Grass(cv, ox, oy, th.Ground, col, r); }
+function Ground(cv, ox, oy, rng, col, r) { if (th.Cave) CaveFloor(cv, ox, oy, rng, false); else if (th.SandGround) Sand(cv, ox, oy, rng); else Grass(cv, ox, oy, th.Ground, col, r); }
 
 function drawTile(cv, rows, col, r, ox, oy, ch, rng, f) {
   const up = At(rows, col, r - 1), dn = At(rows, col, r + 1), lf = At(rows, col - 1, r), rt = At(rows, col + 1, r);
@@ -118,6 +119,9 @@ function drawTile(cv, rows, col, r, ox, oy, ch, rng, f) {
     case ";": ForestFloor(cv, ox, oy, rng); TallGrass(cv, ox, oy, f, H("#2F6A30"), H("#4E9446"), H("#1A3E1E"), H("#7CC466")); break;
     case ":": Grass(cv, ox, oy, H("#A4C467"), col, r); TallGrass(cv, ox, oy, f, H("#6E8A34"), H("#8EAE4A"), H("#45581E"), H("#D2DE8A")); break;
     case '"': Reeds(cv, ox, oy, rng, f); break;
+    case "%": CaveFloor(cv, ox, oy, rng, true); break;
+    case "_": Ground(cv, ox, oy, rng, col, r); Ledge(cv, ox, oy, lf !== "_", rt !== "_"); break;
+    case "^": CaveMouth(cv, ox, oy, rng); break;
     case ",":
       if (th.Reeds) Reeds(cv, ox, oy, rng, f);
       else { Ground(cv, ox, oy, rng, col, r); TallGrass(cv, ox, oy, f, th.TallBase, Lt(th.TallBase, 0.1), th.Blade, th.Tip); }
@@ -255,7 +259,7 @@ function Cliff(cv, rows, col, r, ox, oy, rng) {
 }
 
 // ---------------- nature ----------------
-function ThemeTree(cv, ox, oy) { switch (th.Tree) { case "pine": Pine(cv, ox, oy, false); break; case "snowpine": Pine(cv, ox, oy, true); break; case "palm": Palm(cv, ox, oy); break; case "dead": DeadTree(cv, ox, oy); break; default: Tree(cv, ox, oy); } }
+function ThemeTree(cv, ox, oy) { switch (th.Tree) { case "pine": Pine(cv, ox, oy, false); break; case "snowpine": Pine(cv, ox, oy, true); break; case "palm": Palm(cv, ox, oy); break; case "dead": DeadTree(cv, ox, oy); break; case "rock": RockWall(cv, ox, oy); break; default: Tree(cv, ox, oy); } }
 function Tree(cv, ox, oy) {
   const o = H("#1C3A20"), d = H("#2F6B34"), m = H("#45934A"), l = H("#6DBA5C"), hl = H("#A2DE84");
   cv.Ellipse(ox + 8, oy + 1.5, 6.5, 1.8, C32(20, 40, 20, 90));
@@ -306,6 +310,31 @@ function Flowers(cv, ox, oy, col, r, f) {
     cv.Set(x - 1, y - 1, Dk(petal, 0.25)); cv.Set(x + 1, y - 1, Dk(petal, 0.25));
     cv.Set(x, y, H("#FFB300")); cv.Set(x - 2, y, Ink); cv.Set(x + 2, y, Ink); cv.Set(x, y + 2, Ink);
   }
+}
+// ---- caves and ledges ----
+function CaveFloor(cv, ox, oy, rng, rough) {
+  cv.Rect(ox, oy, ox + 15, oy + 15, rough ? H("#6A5848") : H("#7A6656"));
+  for (let i = 0; i < (rough ? 12 : 6); i++) cv.Set(ox + rng.Next(16), oy + rng.Next(16), i % 3 === 0 ? H("#958070") : H("#54443A"));
+  if (rough) { cv.Rect(ox + 3, oy + 4, ox + 5, oy + 4, H("#54443A")); cv.Rect(ox + 10, oy + 11, ox + 12, oy + 11, H("#54443A")); }
+}
+function RockWall(cv, ox, oy) {
+  cv.Rect(ox, oy, ox + 15, oy + 15, H("#4A3C32"));
+  cv.Ellipse(ox + 5, oy + 10, 5.5, 4.5, H("#6E5A4A")); cv.Ellipse(ox + 11, oy + 5, 5, 4.5, H("#655244"));
+  cv.Ellipse(ox + 4.5, oy + 11.5, 2.5, 1.5, H("#8A7462")); cv.Ellipse(ox + 10.5, oy + 6.5, 2.2, 1.3, H("#7E6A58"));
+  cv.Rect(ox, oy, ox + 15, oy, H("#2E241E"));
+}
+function Ledge(cv, ox, oy, leftEnd, rightEnd) {
+  const face = Dk(th.Ground, 0.3);
+  cv.Rect(ox, oy, ox + 15, oy + 4, face); cv.Rect(ox, oy + 5, ox + 15, oy + 5, Ink); cv.Rect(ox, oy + 6, ox + 15, oy + 6, Lt(th.Ground, 0.35));
+  for (let x = 1; x < 16; x += 4) cv.Set(ox + x, oy + 2, Dk(th.Ground, 0.45));
+  if (leftEnd) cv.Rect(ox, oy, ox + 1, oy + 6, Dk(th.Ground, 0.15));
+  if (rightEnd) cv.Rect(ox + 14, oy, ox + 15, oy + 6, Dk(th.Ground, 0.15));
+}
+function CaveMouth(cv, ox, oy, rng) {
+  cv.Rect(ox, oy, ox + 15, oy + 15, H("#8D7B68"));
+  for (let y = 3; y < 16; y += 5) { cv.Rect(ox, oy + y, ox + 15, oy + y, H("#6E5C4A")); cv.Rect(ox, oy + y + 1, ox + 15, oy + y + 1, H("#A8947E")); }
+  cv.Ellipse(ox + 8, oy + 4, 6.5, 8.5, Ink); cv.Ellipse(ox + 8, oy + 4, 5.5, 7.5, H("#1A1410"));
+  cv.Rect(ox + 2, oy, ox + 13, oy + 1, H("#1A1410"));
 }
 function Boulder(cv, ox, oy) {
   cv.Ellipse(ox + 8, oy + 2, 7, 1.8, C32(20, 30, 20, 90)); cv.Ellipse(ox + 8, oy + 7, 7.4, 6.4, Ink); cv.Ellipse(ox + 8, oy + 7, 6.5, 5.5, H("#8E8A86"));

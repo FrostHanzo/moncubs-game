@@ -76,7 +76,7 @@ namespace MonsterGame
         void TalkToClerk(NpcRt n)
         {
             var d = n.D;
-            string counter = d.item == "special" ? "special" : "main";
+            string counter = string.IsNullOrEmpty(d.item) ? "main" : d.item;   // main, special, or dept:<goods>
             ShowChoice(d.name, d.lines, new[] { "Buy", "Sell", "See ya!" }, i =>
             {
                 if (i == 0) OpenShop(counter, false);
