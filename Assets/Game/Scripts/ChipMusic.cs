@@ -32,6 +32,7 @@ namespace MonsterGame
             public int[] Scale;
             public bool Swing;
             public float MelodyDuty = 0.5f;
+            public bool Fanfare;     // starts with a fanfare (victory, the opening)
         }
 
         // ---------------- scales and chords ----------------
@@ -233,7 +234,7 @@ namespace MonsterGame
 
             // ---- the intro ----
             if (battle) BattleIntro(s, intro, rng);
-            else if (s.Style == Style.Victory) FanfareIntro(s, intro);
+            else if (s.Style == Style.Victory || s.Fanfare) FanfareIntro(s, intro);
 
             // ---- A section (8 bars) + B section (8 bars) ----
             int bar = 0;
@@ -602,6 +603,7 @@ namespace MonsterGame
                 case "center": s.Style = Style.Lab; s.Bpm = 100; s.Scale = Major; s.MelodyDuty = 0.25f; break;
                 case "mart": s.Style = Style.Lab; s.Bpm = 120; s.Scale = Lydian; s.MelodyDuty = 0.5f; s.Swing = true; break;   // a bouncy shop tune
                 case "intro": s.Style = Style.Lab; s.Bpm = 96; s.Scale = Major; s.MelodyDuty = 0.25f; break;   // Dr. Hazel's gentle welcome
+                case "opening": s.Style = Style.League; s.Bpm = 146; s.Key = 2; s.Scale = Major; s.MelodyDuty = 0.5f; s.Fanfare = true; break;   // the Gen 4-style opening: heroic, in D
                 case "title": s.Style = Style.Title; s.Bpm = 128; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "victory": s.Style = Style.Victory; s.Bpm = 120; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "battle":

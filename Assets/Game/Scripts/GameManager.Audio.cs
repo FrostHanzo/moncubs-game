@@ -36,7 +36,7 @@ namespace MonsterGame
             foreach (var s in new[] { musIntro, musLoop, sfxSrc }) { s.playOnAwake = false; s.spatialBlend = 0f; }
             musLoop.loop = true;
             // get the tunes you'll hear first ready early
-            Prepare("title");
+            Prepare("opening"); Prepare("title");
 #if !UNITY_WEBGL || UNITY_EDITOR
             Prepare("battle:wild"); Prepare("battle:trainer");
 #endif
@@ -86,7 +86,8 @@ namespace MonsterGame
         {
             if (!string.IsNullOrEmpty(musicOverride)) return musicOverride;
             if (mode == Mode.Intro) return "intro";
-            if (mode == Mode.Opening || mode == Mode.Title || mode == Mode.Name || save == null) return "title";
+            if (mode == Mode.Opening) return "opening";
+            if (mode == Mode.Title || mode == Mode.Name || save == null) return "title";
             if (mode == Mode.Battle)
             {
                 if (legendFight != null) return "battle:legend";

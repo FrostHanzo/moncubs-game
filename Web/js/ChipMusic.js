@@ -111,7 +111,7 @@ function Compose(s, intro, loop) {
   if (rhyB === rhyA) rhyB = lib[(lib.indexOf(rhyA) + 1) % lib.length];
   const motifA = MakeContour(rng, rhyA.length / 2), motifB = MakeContour(rng, rhyB.length / 2);
   if (battle) BattleIntro(s, intro);
-  else if (s.Style === Style.Victory) FanfareIntro(s, intro);
+  else if (s.Style === Style.Victory || s.Fanfare) FanfareIntro(s, intro);
   let bar = 0;
   for (let half = 0; half < 2; half++) {
     const prog = half === 0 ? progA : progB, rhy = half === 0 ? rhyA : rhyB, motif = half === 0 ? motifA : motifB;
@@ -337,6 +337,7 @@ function SpecFor(id) {
     case "center": Object.assign(s, { Style: Style.Lab, Bpm: 100, Scale: Major, MelodyDuty: 0.25 }); break;
     case "mart": Object.assign(s, { Style: Style.Lab, Bpm: 120, Scale: Lydian, MelodyDuty: 0.5, Swing: true }); break;
     case "intro": Object.assign(s, { Style: Style.Lab, Bpm: 96, Scale: Major, MelodyDuty: 0.25 }); break;   // Dr. Hazel's gentle welcome
+    case "opening": Object.assign(s, { Style: Style.League, Bpm: 146, Key: 2, Scale: Major, MelodyDuty: 0.5, Fanfare: true }); break;   // the Gen 4-style opening: heroic, in D
     case "title": Object.assign(s, { Style: Style.Title, Bpm: 128, Scale: Major, MelodyDuty: 0.5 }); break;
     case "victory": Object.assign(s, { Style: Style.Victory, Bpm: 120, Scale: Major, MelodyDuty: 0.5 }); break;
     case "battle":

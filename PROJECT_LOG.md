@@ -114,6 +114,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Music for the opening (Unity + web)
+- The Gen 4-style opening now has its own theme, "opening": heroic League-style chiptune in D major at 146 BPM, starting with a fanfare (new `Spec.Fanfare` flag). It hands over to the title theme at the title screen.
+- It's composed as soon as the game starts, so it's ready when the opening begins. In a browser, the first click turns the sound on and restarts the opening and its music from the top, so they stay together.
+
 ### 2026-12-21 — Phone controls, phone keyboard, and Gen 3–5 style characters (web + Unity)
 - **Playing on a phone** (web): on touch screens a D-pad and A / B buttons appear. A = talk / OK (Space). B = back and menu (Esc) on a tap, and run (Shift) while held as you walk, like the Pokémon games. Slide your thumb around the D-pad to change direction. Held upright, the game sits at the top with the controls underneath. Pinch-zoom and page scrolling are switched off so taps go to the game. The keyboard-help line is hidden on touch screens.
 - **Typing on a phone**: tapping a text box (your name) now opens the phone keyboard, through a hidden real text box over the game's field (`engine.js`). Enter / Done confirms and closes the keyboard.

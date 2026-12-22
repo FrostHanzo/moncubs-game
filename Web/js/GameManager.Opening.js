@@ -39,7 +39,7 @@ Object.assign(GameManager.prototype, {
       if (!this.shotTex[i] && World.Maps.has(ShotMap[i])) { const m = World.Maps.get(ShotMap[i]); this.shotTex[i] = SpriteFactory.BuildMap(m.rows, 0, m.theme); break; }
     if (this.openT > 0.2 && AnyPress(kb)) {
       // in a browser the first click only turns the sound on, so start the opening again with music
-      if (!this.openSound) { this.openSound = true; this.openT = 0; return; }
+      if (!this.openSound) { this.openSound = true; this.openT = 0; this.curTrack = ""; return; }   // and the music starts again from the top
       this.EndOpening(); return;
     }
     if (AudioState.unlocked) this.openSound = true;
