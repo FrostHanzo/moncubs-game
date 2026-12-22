@@ -5,6 +5,6 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 src = os.path.join(root, "Assets", "Game", "Resources")
 dst = os.path.join(root, "Web", "data")
 os.makedirs(dst, exist_ok=True)
-for name in ("moncubs.json", "maps.json", "items.json"):
+for name in ("moncubs.json", "maps.json", "items.json", "people.json"):
     shutil.copyfile(os.path.join(src, name), os.path.join(dst, name))
     print("copied", name)

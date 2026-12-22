@@ -1,5 +1,5 @@
 // Port of SpriteFactory.Overworld.cs: HeartGold-style map tiles, buildings, interiors and people.
-import { Mathf, Color, Color32, toColor32, toColor } from "./engine.js";
+import { Mathf, Color, Color32, toColor32, toColor, Resources } from "./engine.js";
 import { Dex, ElementTypeNames } from "./GameData.js";
 import { SpriteFactory, Canvas, H, Mix } from "./SpriteFactory.js";
 import { NetRandom } from "./NetRandom.js";
@@ -10,7 +10,7 @@ const Tile = 16;
 let th = null;
 
 SpriteFactory.IsTallGrass = (c) => c === "," || c === ";" || c === ":" || c === '"';
-SpriteFactory.PersonH = 22;
+SpriteFactory.PersonH = 24;
 
 function makeTheme(name) {
   const t = { Ground: H("#8CCF6A"), TallBase: H("#58A84C"), Blade: H("#2F6E33"), Tip: H("#9EE07E"), Water: H("#5A9AF0"), Wave: H("#B8DCFF"), PathC: H("#E6D19C"), PathDot: H("#C9AE74"),
@@ -580,64 +580,35 @@ function Cage(cv, ox, oy, col, f) {
 }
 function Mat(cv, ox, oy) { cv.Rect(ox + 1, oy + 1, ox + 14, oy + 11, Ink); cv.Rect(ox + 2, oy + 2, ox + 13, oy + 10, H("#B23434")); cv.Rect(ox + 4, oy + 4, ox + 11, oy + 8, H("#D64545")); for (let x = 3; x < 13; x += 2) cv.Set(ox + x, oy + 3, H("#E87070")); }
 
-// ---------------- people (16 x 22, big head) ----------------
-// facing: 0 down, 1 up, 2 side (flip for left). frame: 0 stand, 1 & 2 walking steps.
+// ---------------- people: Gen 3-5 style, 16 x 24, from the templates in data/people.json (Tools/gen_people.py) ----------------
+// facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps.
+let peopleLayers = null;
+function PeopleRows(name) {
+  if (!peopleLayers) { peopleLayers = new Map(); for (const l of JSON.parse(Resources.Load("people").text).layers) peopleLayers.set(l.name, l.rows); }
+  return peopleLayers.get(name) || null;
+}
 SpriteFactory.Person = function (facing, frame, cap, shirt, hair, hasCap, longHair = false) {
-  const PersonH = 22;
-  let cv = new Canvas(16, PersonH);
-  const skin = H("#F6CCA0"), skinD = H("#E0A878"), pants = H("#3A4A7A"), pantsD = H("#2A3458"), shoe = H("#4A3428");
-  const capC = toColor32(cap), capD = Mix(cap, Color.black, 0.3), capL = Mix(cap, Color.white, 0.3);
-  const shirtC = toColor32(shirt), shirtD = Mix(shirt, Color.black, 0.25), shirtL = Mix(shirt, Color.white, 0.25);
-  const hairC = toColor32(hair), hairD = Mix(hair, Color.black, 0.3);
-  const side = facing === 2;
-  if (side) {
-    if (frame === 0) { cv.Rect(6, 1, 9, 4, pants); cv.Rect(7, 1, 7, 4, pantsD); cv.Rect(6, 0, 10, 1, shoe); }
-    else {
-      const nearC = frame === 1 ? pants : pantsD, farC = frame === 1 ? pantsD : pants;
-      cv.Rect(4, 1, 5, 2, farC); cv.Rect(5, 3, 6, 4, farC); cv.Rect(3, 0, 5, 1, shoe);
-      cv.Rect(10, 1, 11, 2, nearC); cv.Rect(9, 3, 10, 4, nearC); cv.Rect(10, 0, 12, 1, shoe);
-      cv.Rect(7, 4, 8, 4, pantsD);
+  const PH = SpriteFactory.PersonH, cv = new Canvas(16, PH);
+  const pal = {
+    O: Ink, E: Ink, S: H("#F6CCA0"), s: H("#E0A878"),
+    H: toColor32(hair), h: Mix(hair, Color.black, 0.3), i: Mix(hair, Color.white, 0.35),
+    C: toColor32(cap), c: Mix(cap, Color.black, 0.3), k: Mix(cap, Color.white, 0.35),
+    T: toColor32(shirt), t: Mix(shirt, Color.black, 0.25), u: Mix(shirt, Color.white, 0.25),
+    P: H("#3A4A7A"), p: H("#2A3458"), F: H("#4A3428"),
+  };
+  cv.Ellipse(7.5, 0.8, 5.5, 1.3, new Color32(0, 0, 0, 60));   // a soft shadow under the feet
+  const bob = frame === 0 ? 0 : 1;                               // the body dips a pixel on each step
+  const names = ["body_" + facing + "_" + frame, "head_" + facing + (hasCap ? "_cap" : "_hair")];
+  if (longHair) names.push("long_" + facing);
+  for (const n of names) {
+    const rows = PeopleRows(n);
+    if (!rows) continue;
+    for (let r = 0; r < rows.length; r++) {
+      const y = PH - 1 - (r + bob);
+      if (y < 0) continue;
+      for (let x = 0; x < 16 && x < rows[r].length; x++) { const ch = rows[r][x]; if (ch !== "." && pal[ch]) cv.Set(x, y, pal[ch]); }
     }
-  } else {
-    if (frame === 0) { cv.Rect(5, 1, 7, 4, pants); cv.Rect(5, 0, 7, 1, shoe); cv.Rect(9, 1, 11, 4, pants); cv.Rect(9, 0, 11, 1, shoe); }
-    else {
-      const leftLifted = frame === 1, lx = leftLifted ? 5 : 9, px = leftLifted ? 9 : 5;
-      cv.Rect(px, 1, px + 2, 4, pants); cv.Rect(px + (leftLifted ? 0 : -1), 0, px + (leftLifted ? 3 : 2), 1, shoe);
-      cv.Rect(lx + (leftLifted ? 1 : 0), 3, lx + (leftLifted ? 2 : 1), 4, pantsD); cv.Rect(lx + (leftLifted ? 1 : 0), 2, lx + (leftLifted ? 2 : 1), 2, shoe);
-    }
-    cv.Rect(7, 3, 9, 4, pantsD);
   }
-  const leg = cv;
-  cv = new Canvas(16, PersonH);
-  cv.Rect(4, 5, 11, 10, shirtC); cv.Rect(4, 5, 11, 5, shirtD); cv.Rect(5, 9, 10, 10, shirtL);
-  if (!side) { const aA = frame === 1 ? 2 : frame === 2 ? -2 : 0; cv.Rect(3, 6 + aA, 3, 9 + aA, shirtD); cv.Set(3, 5 + aA, skin); cv.Rect(12, 6 - aA, 12, 9 - aA, shirtD); cv.Set(12, 5 - aA, skin); }
-  else { const aA = frame === 1 ? -1 : frame === 2 ? 1 : 0; cv.Rect(8 + aA, 6, 9 + aA, 9, shirtD); cv.Set(8 + aA, 5, skin); }
-  if (side) { cv.Ellipse(7.8, 15.3, 6.1, 5.7, skin); cv.Ellipse(11.6, 13.6, 2.6, 2.2, skin); } else cv.Ellipse(8, 15.5, 6.4, 5.6, skin);
-  if (!side) cv.EllipseIf(8, 11.2, 4.6, 1.3, skinD, skin); else cv.EllipseIf(9.6, 10.9, 2.6, 0.9, skinD, skin);
-  if (facing === 1) {
-    cv.Ellipse(8, 15.5, 6.4, 5.6, hairC); cv.Ellipse(8, 13, 5, 2.2, hairD);
-    if (hasCap) { cv.Ellipse(8, 17.5, 6.4, 3.6, capC); cv.Rect(3, 16, 12, 16, capD); cv.Ellipse(8, 19, 2.4, 1.2, capL); }
-  } else if (!side) {
-    if (hasCap) { cv.Ellipse(8, 18, 6.6, 3.8, capC); cv.Rect(2, 15, 13, 16, capD); cv.Rect(3, 16, 12, 16, capC); cv.Ellipse(8, 19.5, 2.2, 1.1, capL); cv.Rect(2, 13, 3, 15, hairC); cv.Rect(12, 13, 13, 15, hairC); }
-    else { cv.Ellipse(8, 18, 6.6, 3.8, hairC); cv.Rect(2, 12, 3, 17, hairC); cv.Rect(12, 12, 13, 17, hairC); cv.Rect(4, 15, 6, 16, hairC); cv.Rect(9, 15, 11, 16, hairC); cv.Ellipse(6, 19.5, 2, 0.9, Mix(hair, Color.white, 0.35)); }
-    cv.Rect(5, 12, 5, 14, Ink); cv.Rect(10, 12, 10, 14, Ink); cv.Set(5, 14, H("#FFFFFF")); cv.Set(10, 14, H("#FFFFFF")); cv.Set(4, 12, H("#F2A0A0")); cv.Set(11, 12, H("#F2A0A0"));
-  } else {
-    cv.EllipseIf(4.6, 16.2, 4.4, 5.2, hairC, skin); cv.EllipseIf(3.6, 14.2, 2.6, 2.6, hairD, hairC);
-    cv.Set(7, 13, skinD); cv.Set(7, 14, skinD); cv.Set(8, 14, skin);
-    if (hasCap) { cv.Ellipse(7.4, 18.6, 6.2, 3.4, capC); cv.Ellipse(6.6, 20, 2, 0.8, capL); cv.Ellipse(12.6, 16.3, 2.4, 0.95, capD); cv.Rect(3, 16, 9, 16, capD); }
-    else { cv.Ellipse(7.4, 18, 6.2, 3.8, hairC); cv.Ellipse(11.3, 16.2, 2, 1.2, hairC); cv.Ellipse(6.4, 19.5, 2, 0.9, Mix(hair, Color.white, 0.35)); }
-    cv.Rect(11, 13, 11, 14, Ink); cv.Set(11, 15, Ink); cv.Set(11, 14, H("#FFFFFF")); cv.Set(12, 12, H("#F2A0A0")); cv.Set(13, 12, H("#F2A0A0"));
-  }
-  if (longHair) {   // hair down to the shoulders
-    if (facing === 1) cv.Rect(3, 8, 12, 11, hairC);
-    else if (!side) { cv.Rect(2, 8, 3, 14, hairC); cv.Rect(12, 8, 13, 14, hairC); }
-    else cv.Rect(2, 8, 5, 14, hairC);
-  }
-  const bob = frame === 0 ? 0 : -1;
-  for (let y = 0; y < PersonH; y++) for (let x = 0; x < 16; x++) { const c = cv.Get(x, y); if (c.a > 0 && y + bob >= 0) leg.Set(x, y + bob, c); }
-  cv = leg;
-  cv.Outline(Ink);
-  for (let x = 3; x <= 12; x++) if (cv.Get(x, 0).a === 0) cv.Set(x, 0, C32(0, 0, 0, 70));
   return cv.ToTexture();
 };
 

@@ -324,8 +324,40 @@ export const Mouse = { get current() { return mouse; } };
 // typed characters (for text boxes)
 const typed = [];
 
+// ---- touch screens ----
+// Phones only open their keyboard for a real text box, so a hidden one sits over the game's text field and takes the typing.
+// The on-screen buttons (index.html) press keys through virtualKey().
+let hiddenInput = null, fieldRect = null, fieldFrame = -10, fieldText = "";
+function getHiddenInput() {
+  if (hiddenInput) return hiddenInput;
+  const i = document.createElement("input");
+  Object.assign(i, { type: "text", autocomplete: "off", spellcheck: false });
+  i.setAttribute("autocapitalize", "words"); i.setAttribute("enterkeyhint", "done"); i.setAttribute("aria-label", "Name");
+  Object.assign(i.style, { position: "fixed", left: "0", top: "0", width: "10px", height: "10px", opacity: "0", fontSize: "16px", border: "0", padding: "0", zIndex: "1" });
+  i.addEventListener("keydown", (e) => { if (e.key === "Enter") { virtualKey("Enter", true); setTimeout(() => virtualKey("Enter", false), 60); e.preventDefault(); } });
+  document.body.appendChild(i);
+  hiddenInput = i;
+  return i;
+}
+function typingInHiddenInput() { return !!hiddenInput && document.activeElement === hiddenInput; }
+function focusHiddenInput() {
+  const i = getHiddenInput(), c = engine.canvas, r = c.getBoundingClientRect(), sx = r.width / c.width, sy = r.height / c.height;
+  Object.assign(i.style, { left: r.left + fieldRect.x * sx + "px", top: r.top + fieldRect.y * sy + "px", width: Math.max(10, fieldRect.w * sx) + "px", height: Math.max(10, fieldRect.h * sy) + "px" });
+  i.value = fieldText;
+  i.focus({ preventScroll: true });
+  try { i.setSelectionRange(i.value.length, i.value.length); } catch (e) { /* some inputs refuse */ }
+}
+export function virtualKey(code, down) {
+  const b = byCode[code];
+  if (!b) return;
+  if (down) { if (!b._down) b._pressed = true; b._down = true; resumeAudio(); }
+  else if (b._down) { b._down = false; b._released = true; }
+}
+const isTouch = () => window.matchMedia("(pointer: coarse)").matches || "ontouchstart" in window;
+
 function installInput(canvas) {
   window.addEventListener("keydown", (e) => {
+    if (typingInHiddenInput()) return;   // the phone keyboard types into the hidden box; TextField reads it
     const b = byCode[e.code];
     if (b) { if (!b._down) b._pressed = true; b._down = true; }
     if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab", "F3", "F4", "Backspace"].includes(e.code)) e.preventDefault();
@@ -336,6 +368,17 @@ function installInput(canvas) {
   window.addEventListener("blur", () => { for (const k in keyboard) { if (keyboard[k]._down) keyboard[k]._released = true; keyboard[k]._down = false; } });
   const toLocal = (e) => { const r = canvas.getBoundingClientRect(); return new Vector2((e.clientX - r.left) * (canvas.width / r.width), (e.clientY - r.top) * (canvas.height / r.height)); };
   canvas.addEventListener("pointermove", (e) => { const p = toLocal(e); mouse.position.x = p.x; mouse.position.y = p.y; });
+  canvas.addEventListener("pointerdown", (e) => {
+    const p0 = toLocal(e);
+    const onField = fieldRect && Time.frameCount - fieldFrame < 3 && p0.x >= fieldRect.x && p0.x <= fieldRect.x + fieldRect.w && p0.y >= fieldRect.y && p0.y <= fieldRect.y + fieldRect.h;
+    if (e.pointerType !== "mouse" && onField) focusHiddenInput();
+    else if (typingInHiddenInput()) hiddenInput.blur();
+  });
+  canvas.addEventListener("click", (e) => {   // some phones only open the keyboard from a click
+    if (e.pointerType === "mouse" || !isTouch() || typingInHiddenInput()) return;
+    const p0 = toLocal(e);
+    if (fieldRect && Time.frameCount - fieldFrame < 3 && p0.x >= fieldRect.x && p0.x <= fieldRect.x + fieldRect.w && p0.y >= fieldRect.y && p0.y <= fieldRect.y + fieldRect.h) focusHiddenInput();
+  });
   canvas.addEventListener("pointerdown", (e) => { const p = toLocal(e); mouse.position.x = p.x; mouse.position.y = p.y; const b = e.button === 2 ? mouse.rightButton : mouse.leftButton; b._pressed = true; b._down = true; resumeAudio(); });
   window.addEventListener("pointerup", (e) => { const b = e.button === 2 ? mouse.rightButton : mouse.leftButton; if (b._down) b._released = true; b._down = false; });
   canvas.addEventListener("wheel", (e) => { mouse.scroll += e.deltaY; e.preventDefault(); }, { passive: false });
@@ -343,6 +386,7 @@ function installInput(canvas) {
 }
 
 function latchInput() {
+  if (typingInHiddenInput() && Time.frameCount - fieldFrame > 3) hiddenInput.blur();
   for (const b of [...Object.values(keyboard), mouse.leftButton, mouse.rightButton]) {
     b.wasPressedThisFrame = b._pressed; b.wasReleasedThisFrame = b._released; b.isPressed = b._down || b._pressed;
     b._pressed = false; b._released = false;
@@ -574,7 +618,15 @@ export const GUI = {
     if (mouse.leftButton.wasPressedThisFrame && r.Contains(m)) gui.focus = name;
     ctx.fillStyle = "rgba(255,255,255,0.95)"; ctx.fillRect(r.x, r.y, r.width, r.height);
     ctx.strokeStyle = gui.focus === name ? "#3a6fd8" : "#888"; ctx.lineWidth = 2; ctx.strokeRect(r.x + 1, r.y + 1, r.width - 2, r.height - 2);
-    if (gui.focus === name || gui.focus === null) {
+    // where the field is on the canvas, so a tap on it can open the phone keyboard
+    { const m2 = gui.matrix; let ox = 0, oy = 0; for (const o of gui.offsetStack) { ox += o.x; oy += o.y; }
+      const a = m2.MultiplyPoint(new Vector2(r.x + ox, r.y + oy)), b2 = m2.MultiplyPoint(new Vector2(r.x + r.width + ox, r.y + r.height + oy));
+      fieldRect = { x: a.x, y: a.y, w: b2.x - a.x, h: b2.y - a.y }; fieldFrame = Time.frameCount; fieldText = text; }
+    if (typingInHiddenInput()) {
+      gui.focus = name;
+      text = hiddenInput.value.slice(0, maxLen || 9999);
+      if (hiddenInput.value !== text) hiddenInput.value = text;
+    } else if (gui.focus === name || gui.focus === null) {
       gui.focus = name;
       for (const k of gui.typedNow) {
         if (k === "Backspace") text = text.slice(0, -1);
@@ -722,6 +774,7 @@ function drawText(r, text, style, state) {
 // The loop: Update -> coroutines -> draw sprites -> OnGUI
 // =====================================================================
 export const engine = {
+  virtualKey, isTouch,
   canvas: null, camera: null, behaviours: [], running: false,
   pixelSnap: true,
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <title>MonCubs Amethyst</title>
   <meta name="claude:search" content="MonCubs is a pixel-art monster-catching adventure game played in the browser. You name your trainer, choose a starter MonCub, explore towns and routes, talk to people and heal at the Rest Center. It resembles classic handheld monster-collecting RPGs.">
   <link rel="icon" href="favicon.png">
@@ -19,12 +19,33 @@
     #install { right: 10px; }
     #full { right: 10px; }
     #install.show ~ #full { right: 140px; }
+    /* touch controls: a D-pad and A / B buttons, shown only on touch screens */
+    body.touch, body.touch #game { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #touch { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 4; }
+    body.touch #touch { display: block; }
+    #dpad { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 18px; width: 150px; height: 150px; pointer-events: auto; touch-action: none; }
+    #dpad div { position: absolute; width: 50px; height: 50px; background: rgba(30,34,58,.55); border: 2px solid rgba(255,255,255,.55); color: #fff; font: 20px Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+    #dpad .u { left: 50px; top: 0; border-radius: 10px 10px 0 0; } #dpad .d { left: 50px; top: 100px; border-radius: 0 0 10px 10px; }
+    #dpad .l { left: 0; top: 50px; border-radius: 10px 0 0 10px; } #dpad .r { left: 100px; top: 50px; border-radius: 0 10px 10px 0; }
+    #dpad .c { left: 50px; top: 50px; border: 0; background: rgba(30,34,58,.55); }
+    #dpad div.on { background: rgba(255,214,90,.75); color: #222; }
+    .tb { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); color: #fff; font: bold 22px Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+    #btnA { right: max(18px, env(safe-area-inset-right)); bottom: 70px; width: 72px; height: 72px; background: rgba(216,58,58,.6); }
+    #btnB { right: calc(max(18px, env(safe-area-inset-right)) + 82px); bottom: 22px; width: 62px; height: 62px; background: rgba(58,111,216,.6); }
+    .tb.on { filter: brightness(1.5); transform: scale(.94); }
+    #touchHint { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 150px; color: rgba(255,255,255,.75); font: 11px Arial, sans-serif; text-align: right; }
   </style>
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
   <button class="btn" id="install" title="Put MonCubs on your computer like an app">⬇ Install app</button>
   <button class="btn" id="full" title="Full screen">⛶ Full screen</button>
+  <div id="touch">
+    <div id="dpad"><div class="u">▲</div><div class="l">◀</div><div class="c"></div><div class="r">▶</div><div class="d">▼</div></div>
+    <div class="tb" id="btnB">B</div>
+    <div class="tb" id="btnA">A</div>
+    <div id="touchHint">A: talk / OK · B: back, menu<br>hold B while walking to run</div>
+  </div>
   <div id="loading"><img src="logo.png" alt=""><div id="loadText">Loading MonCubs...</div></div>
   <script type="module">
     import { engine, Resources } from "./js/engine.js";
@@ -40,18 +61,23 @@
     import "./js/GameManager.Opening.js";
     import "./js/GameManager.Scene.js";
     try {
-      await Resources.preload(["moncubs", "maps", "items"]);
+      await Resources.preload(["moncubs", "maps", "items", "people"]);
       Dex.init();
       Items.init();
       const canvas = document.getElementById("game");
       // keep the game 16:9 and as big as fits, centred, with black bars on the spare sides
+      // on a phone held upright the game sits at the top and the controls go underneath
       const fit = () => {
         const W = window.innerWidth, H = window.innerHeight, w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
-        Object.assign(canvas.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (H - h) / 2 + "px" });
+        const portraitTouch = document.body.classList.contains("touch") && H > W;
+        Object.assign(canvas.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (portraitTouch ? Math.min(40, (H - h) / 4) : (H - h) / 2) + "px" });
       };
+      if (engine.isTouch()) document.body.classList.add("touch");
+      window.addEventListener("touchstart", () => { if (!document.body.classList.contains("touch")) { document.body.classList.add("touch"); fit(); } }, { passive: true });
       fit(); window.addEventListener("resize", fit);
       const game = new GameManager();
       window.moncubs = game;   // handy for testing from the browser console
+      window.moncubsKey = engine.virtualKey;   // the touch controls press keys through this
       engine.start(canvas, game);
       document.getElementById("loading").remove();
       canvas.focus();
@@ -77,6 +103,42 @@
       if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {});
       document.getElementById("game").focus();
     };
+    // ---- touch controls ----
+    (function () {
+      var key = function (code, down) { if (window.moncubsKey) window.moncubsKey(code, down); };
+      var capture = function (el, e) { try { el.setPointerCapture(e.pointerId); } catch (err) { /* a very quick tap can end before capture */ } };
+      // D-pad: slide your thumb around it; the direction under it is held down
+      var dpad = document.getElementById("dpad"), cur = null, parts = { ArrowUp: ".u", ArrowDown: ".d", ArrowLeft: ".l", ArrowRight: ".r" };
+      var setDir = function (d) {
+        if (d === cur) return;
+        if (cur) { key(cur, false); dpad.querySelector(parts[cur]).classList.remove("on"); }
+        cur = d;
+        if (d) { key(d, true); dpad.querySelector(parts[d]).classList.add("on"); if (navigator.vibrate) navigator.vibrate(8); }
+        if (d) bWalked = true;   // B held while walking means run, not "back"
+      };
+      var dirAt = function (e) {
+        var r = dpad.getBoundingClientRect(), x = e.clientX - (r.left + r.width / 2), y = e.clientY - (r.top + r.height / 2);
+        if (Math.abs(x) < 12 && Math.abs(y) < 12) return cur;
+        return Math.abs(x) > Math.abs(y) ? (x > 0 ? "ArrowRight" : "ArrowLeft") : (y > 0 ? "ArrowDown" : "ArrowUp");
+      };
+      dpad.addEventListener("pointerdown", function (e) { capture(dpad, e); setDir(dirAt(e)); e.preventDefault(); });
+      dpad.addEventListener("pointermove", function (e) { if (cur) setDir(dirAt(e)); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (t) { dpad.addEventListener(t, function () { setDir(null); }); });
+      // A = Space (talk, OK). B = hold to run (Shift) while walking, tap for back / menu (Esc), like the Pokémon games
+      var a = document.getElementById("btnA"), b = document.getElementById("btnB"), bAt = 0, bWalked = false;
+      a.addEventListener("pointerdown", function (e) { capture(a, e); a.classList.add("on"); key("Space", true); e.preventDefault(); });
+      ["pointerup", "pointercancel"].forEach(function (t) { a.addEventListener(t, function () { a.classList.remove("on"); key("Space", false); }); });
+      b.addEventListener("pointerdown", function (e) { capture(b, e); b.classList.add("on"); bAt = Date.now(); bWalked = !!cur; key("ShiftLeft", true); e.preventDefault(); });
+      ["pointerup", "pointercancel"].forEach(function (t) {
+        b.addEventListener(t, function () {
+          if (!b.classList.contains("on")) return;
+          b.classList.remove("on"); key("ShiftLeft", false);
+          if (t === "pointerup" && !bWalked && !cur && Date.now() - bAt < 400) { key("Escape", true); setTimeout(function () { key("Escape", false); }, 60); }
+        });
+      });
+      // hide the hint after a while
+      setTimeout(function () { var h = document.getElementById("touchHint"); if (h) h.style.display = "none"; }, 20000);
+    })();
     // the buttons only show on the title screen, so they never cover the game
     setInterval(function () {
       var g = window.moncubs, onTitle = !!g && g.mode === "Title";

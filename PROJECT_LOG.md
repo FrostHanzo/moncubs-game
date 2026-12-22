@@ -114,6 +114,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Phone controls, phone keyboard, and Gen 3–5 style characters (web + Unity)
+- **Playing on a phone** (web): on touch screens a D-pad and A / B buttons appear. A = talk / OK (Space). B = back and menu (Esc) on a tap, and run (Shift) while held as you walk, like the Pokémon games. Slide your thumb around the D-pad to change direction. Held upright, the game sits at the top with the controls underneath. Pinch-zoom and page scrolling are switched off so taps go to the game. The keyboard-help line is hidden on touch screens.
+- **Typing on a phone**: tapping a text box (your name) now opens the phone keyboard, through a hidden real text box over the game's field (`engine.js`). Enter / Done confirms and closes the keyboard.
+- **Characters redrawn in a Gen 3–5 style** (both versions): 16×24 (was 16×22), a clear head with bangs and 2-pixel eyes, a torso with arms and hands that swing a little, trousers and shoes that step, a cap brim that juts forward in profile, long hair down past the shoulders (a ponytail from the side), and a soft shadow under the feet. Drawn from hand-placed templates in `Resources/people.json`, made by `Tools/gen_people.py` (also copied to `Web/data`), so Unity and the web draw the same pixels.
+- Checked: C# compiles; in Chrome on a simulated phone (touch, landscape and portrait): D-pad picks Girl, A confirms, tapping the name box opens the keyboard and typing works, Enter confirms, holding the D-pad walks; battles and the world still work.
+
 ### 2026-12-21 — Gen 4/5 presentation pass: battle scenes, send-outs, day/night, rain, cries (Unity + web)
 - Compared MonCubs with Pokémon Gen 1–5. The full list of what's built and what's missing (with priorities) is in the **MonCubs Amethyst feature tracker** Sheet in Claude.
 - **Battle backdrops and platforms** (`SpriteFactory.Battle.cs/.js`): a painted scene for meadow, forest, beach, sea (surfing/fishing), marsh, volcanic, mountain, cave, snow, city, indoors and gyms/villain bases, with an oval platform under each MonCub.

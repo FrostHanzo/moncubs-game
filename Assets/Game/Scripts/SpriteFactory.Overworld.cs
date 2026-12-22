@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace MonsterGame
@@ -1039,149 +1040,57 @@ namespace MonsterGame
         }
 
         // =============================== PEOPLE ===============================
-        public const int PersonH = 22;   // people are 16 x 22: a big head on a small body, like the Gen 4 overworld
+        // Gen 3-5 style: 16 x 24, a clear head with bangs and eyes, a torso with arms and hands, legs that step, a cap brim
+        // that sticks out, and a small shadow under the feet. Drawn from hand-placed pixel templates in Resources/people.json
+        // (made by Tools/gen_people.py), so the Unity and web versions draw the same pixels.
+        public const int PersonH = 24;
 
-        // facing: 0 down, 1 up, 2 side (flip for left). frame: 0 stand, 1 & 2 walking steps.
+        [System.Serializable] class PeopleLayer { public string name; public string[] rows; }
+        [System.Serializable] class PeopleFile { public int width, height; public PeopleLayer[] layers; }
+        static Dictionary<string, string[]> peopleLayers;
+        static string[] PeopleRows(string name)
+        {
+            if (peopleLayers == null)
+            {
+                peopleLayers = new Dictionary<string, string[]>();
+                var file = JsonUtility.FromJson<PeopleFile>(Resources.Load<TextAsset>("people").text);
+                foreach (var l in file.layers) peopleLayers[l.name] = l.rows;
+            }
+            string[] rows;
+            return peopleLayers.TryGetValue(name, out rows) ? rows : null;
+        }
+
+        // facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps.
         public static Texture2D Person(int facing, int frame, Color cap, Color shirt, Color hair, bool hasCap, bool longHair = false)
         {
             var cv = new Canvas(16, PersonH);
-            Color32 skin = H("#F6CCA0"), skinD = H("#E0A878"), pants = H("#3A4A7A"), pantsD = H("#2A3458"), shoe = H("#4A3428");
-            Color32 capC = cap, capD = Mix(cap, Color.black, 0.3f), capL = Mix(cap, Color.white, 0.3f);
-            Color32 shirtC = shirt, shirtD = Mix(shirt, Color.black, 0.25f), shirtL = Mix(shirt, Color.white, 0.25f);
-            Color32 hairC = hair, hairD = Mix(hair, Color.black, 0.3f);
-            bool side = facing == 2;
-
-            // legs and shoes. Side view: on a stride the front leg reaches forward and the back leg
-            // pushes back, and the two strides swap which leg is in front (lighter = near leg).
-            int lA = frame == 1 ? 1 : 0, lB = frame == 2 ? 1 : 0;
-            if (side)
+            var pal = new Dictionary<char, Color32>
             {
-                if (frame == 0)
+                { 'O', Ink }, { 'E', Ink }, { 'S', H("#F6CCA0") }, { 's', H("#E0A878") },
+                { 'H', hair }, { 'h', Mix(hair, Color.black, 0.3f) }, { 'i', Mix(hair, Color.white, 0.35f) },
+                { 'C', cap }, { 'c', Mix(cap, Color.black, 0.3f) }, { 'k', Mix(cap, Color.white, 0.35f) },
+                { 'T', shirt }, { 't', Mix(shirt, Color.black, 0.25f) }, { 'u', Mix(shirt, Color.white, 0.25f) },
+                { 'P', H("#3A4A7A") }, { 'p', H("#2A3458") }, { 'F', H("#4A3428") },
+            };
+            cv.Ellipse(7.5f, 0.8f, 5.5f, 1.3f, new Color32(0, 0, 0, 60));   // a soft shadow under the feet
+            int bob = frame == 0 ? 0 : 1;                                     // the body dips a pixel on each step
+            var names = new List<string> { "body_" + facing + "_" + frame, "head_" + facing + (hasCap ? "_cap" : "_hair") };
+            if (longHair) names.Add("long_" + facing);
+            foreach (var n in names)
+            {
+                var rows = PeopleRows(n);
+                if (rows == null) continue;
+                for (int r = 0; r < rows.Length; r++)
                 {
-                    cv.Rect(6, 1, 9, 4, pants); cv.Rect(7, 1, 7, 4, pantsD); cv.Rect(6, 0, 10, 1, shoe);
-                }
-                else
-                {
-                    Color32 nearC = frame == 1 ? pants : pantsD, farC = frame == 1 ? pantsD : pants;
-                    // back leg (angled back), then front leg (angled forward, foot lifted at the heel)
-                    cv.Rect(4, 1, 5, 2, farC); cv.Rect(5, 3, 6, 4, farC); cv.Rect(3, 0, 5, 1, shoe);
-                    cv.Rect(10, 1, 11, 2, nearC); cv.Rect(9, 3, 10, 4, nearC); cv.Rect(10, 0, 12, 1, shoe);
-                    cv.Rect(7, 4, 8, 4, pantsD);
+                    int y = PersonH - 1 - (r + bob);
+                    if (y < 0) continue;
+                    for (int x = 0; x < 16 && x < rows[r].Length; x++)
+                    {
+                        Color32 c;
+                        if (rows[r][x] != '.' && pal.TryGetValue(rows[r][x], out c)) cv.Set(x, y, c);
+                    }
                 }
             }
-            else
-            {
-                // front/back stride: the stepping leg is lifted and tucked in (2px), the other leg plants wide
-                if (frame == 0)
-                {
-                    cv.Rect(5, 1, 7, 4, pants); cv.Rect(5, 0, 7, 1, shoe);
-                    cv.Rect(9, 1, 11, 4, pants); cv.Rect(9, 0, 11, 1, shoe);
-                }
-                else
-                {
-                    bool leftLifted = frame == 1;
-                    int lx = leftLifted ? 5 : 9, px = leftLifted ? 9 : 5;
-                    cv.Rect(px, 1, px + 2, 4, pants); cv.Rect(px + (leftLifted ? 0 : -1), 0, px + (leftLifted ? 3 : 2), 1, shoe);   // planted foot, splayed out
-                    cv.Rect(lx + (leftLifted ? 1 : 0), 3, lx + (leftLifted ? 2 : 1), 4, pantsD); cv.Rect(lx + (leftLifted ? 1 : 0), 2, lx + (leftLifted ? 2 : 1), 2, shoe);  // lifted foot, tucked under
-                }
-                cv.Rect(7, 3, 9, 4, pantsD);
-            }
-
-            // everything above the legs is drawn on its own layer, then dropped 1px on stride frames
-            // (the little bob every step that makes Gen 4/5 walking look bouncy)
-            var leg = cv;
-            cv = new Canvas(16, PersonH);
-            // body
-            cv.Rect(4, 5, 11, 10, shirtC);
-            cv.Rect(4, 5, 11, 5, shirtD);
-            cv.Rect(5, 9, 10, 10, shirtL);
-            if (!side)
-            {
-                int aA = frame == 1 ? 2 : frame == 2 ? -2 : 0;   // arms swing opposite the legs
-                cv.Rect(3, 6 + aA, 3, 9 + aA, shirtD); cv.Set(3, 5 + aA, skin);
-                cv.Rect(12, 6 - aA, 12, 9 - aA, shirtD); cv.Set(12, 5 - aA, skin);
-            }
-            else
-            {
-                int aA = frame == 1 ? -1 : frame == 2 ? 1 : 0;
-                cv.Rect(8 + aA, 6, 9 + aA, 9, shirtD); cv.Set(8 + aA, 5, skin);
-            }
-
-            // big round head (a touch narrower from the side, so the face stays a smooth oval)
-            if (side) { cv.Ellipse(7.8f, 15.3f, 6.1f, 5.7f, skin); cv.Ellipse(11.6f, 13.6f, 2.6f, 2.2f, skin); }   // round cheek
-            else cv.Ellipse(8, 15.5f, 6.4f, 5.6f, skin);
-            if (!side) cv.EllipseIf(8f, 11.2f, 4.6f, 1.3f, skinD, skin);   // soft, curved chin shadow
-            else cv.EllipseIf(9.6f, 10.9f, 2.6f, 0.9f, skinD, skin);
-
-            if (facing == 1)
-            {
-                // back of the head: all hair (and cap)
-                cv.Ellipse(8, 15.5f, 6.4f, 5.6f, hairC);
-                cv.Ellipse(8, 13f, 5f, 2.2f, hairD);
-                if (hasCap) { cv.Ellipse(8, 17.5f, 6.4f, 3.6f, capC); cv.Rect(3, 16, 12, 16, capD); cv.Ellipse(8, 19f, 2.4f, 1.2f, capL); }
-            }
-            else if (!side)
-            {
-                if (hasCap)
-                {
-                    cv.Ellipse(8, 18f, 6.6f, 3.8f, capC);
-                    cv.Rect(2, 15, 13, 16, capD);                 // brim
-                    cv.Rect(3, 16, 12, 16, capC);
-                    cv.Ellipse(8, 19.5f, 2.2f, 1.1f, capL);
-                    cv.Rect(2, 13, 3, 15, hairC); cv.Rect(12, 13, 13, 15, hairC);
-                }
-                else
-                {
-                    cv.Ellipse(8, 18f, 6.6f, 3.8f, hairC);
-                    cv.Rect(2, 12, 3, 17, hairC); cv.Rect(12, 12, 13, 17, hairC);
-                    cv.Rect(4, 15, 6, 16, hairC); cv.Rect(9, 15, 11, 16, hairC);   // fringe
-                    cv.Ellipse(6, 19.5f, 2f, 0.9f, Mix(hair, Color.white, 0.35f));
-                }
-                // eyes
-                cv.Rect(5, 12, 5, 14, Ink); cv.Rect(10, 12, 10, 14, Ink);
-                cv.Set(5, 14, H("#FFFFFF")); cv.Set(10, 14, H("#FFFFFF"));
-                cv.Set(4, 12, H("#F2A0A0")); cv.Set(11, 12, H("#F2A0A0"));   // rosy cheeks
-            }
-            else
-            {
-                // side view (facing right): a round face, hair curving round the back of the head, a small ear
-                cv.EllipseIf(4.6f, 16.2f, 4.4f, 5.2f, hairC, skin);          // hair over the back half of the head
-                cv.EllipseIf(3.6f, 14.2f, 2.6f, 2.6f, hairD, hairC);         // shading at the nape
-                cv.Set(7, 13, skinD); cv.Set(7, 14, skinD); cv.Set(8, 14, skin);   // ear
-                if (hasCap)
-                {
-                    cv.Ellipse(7.4f, 18.6f, 6.2f, 3.4f, capC);
-                    cv.Ellipse(6.6f, 20f, 2f, 0.8f, capL);
-                    cv.Ellipse(12.6f, 16.3f, 2.4f, 0.95f, capD);             // short, rounded bill
-                    cv.Rect(3, 16, 9, 16, capD);                             // band where the cap meets the hair
-                }
-                else
-                {
-                    cv.Ellipse(7.4f, 18f, 6.2f, 3.8f, hairC);
-                    cv.Ellipse(11.3f, 16.2f, 2f, 1.2f, hairC);                // a little fringe over the forehead
-                    cv.Ellipse(6.4f, 19.5f, 2f, 0.9f, Mix(hair, Color.white, 0.35f));
-                }
-                cv.Rect(11, 13, 11, 14, Ink); cv.Set(11, 15, Ink); cv.Set(11, 14, H("#FFFFFF"));   // eye
-                cv.Set(12, 12, H("#F2A0A0")); cv.Set(13, 12, H("#F2A0A0"));                    // rosy cheek
-            }
-
-            if (longHair)   // hair down to the shoulders
-            {
-                if (facing == 1) cv.Rect(3, 8, 12, 11, hairC);
-                else if (!side) { cv.Rect(2, 8, 3, 14, hairC); cv.Rect(12, 8, 13, 14, hairC); }
-                else cv.Rect(2, 8, 5, 14, hairC);
-            }
-            int bob = frame == 0 ? 0 : -1;
-            for (int y = 0; y < PersonH; y++)
-                for (int x = 0; x < 16; x++)
-                {
-                    var c = cv.Get(x, y);
-                    if (c.a > 0 && y + bob >= 0) leg.Set(x, y + bob, c);
-                }
-            cv = leg;
-            cv.Outline(Ink);
-            // a soft shadow under the feet
-            for (int x = 3; x <= 12; x++) if (cv.Get(x, 0).a == 0) cv.Set(x, 0, new Color32(0, 0, 0, 70));
             return cv.ToTexture();
         }
     }

@@ -4,7 +4,7 @@
 const CACHE = "moncubs-web";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "logo.png", "favicon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png",
-  "data/moncubs.json", "data/maps.json", "data/items.json",
+  "data/moncubs.json", "data/maps.json", "data/items.json", "data/people.json",
   "js/engine.js", "js/NetRandom.js", "js/GameData.js", "js/WorldData.js", "js/Items.js", "js/SpriteFactory.js", "js/SpriteFactory.Overworld.js",
   "js/ChipMusic.js", "js/GameManager.js", "js/GameManager.UI.js", "js/GameManager.Audio.js", "js/GameManager.Fx.js", "js/GameManager.Battle.js",
   "js/GameManager.Extras.js", "js/GameManager.DayCare.js", "js/GameManager.Intro.js", "js/GameManager.Opening.js", "js/GameManager.Scene.js", "js/SpriteFactory.Battle.js", "js/SpriteFactory.RegionMap.js",
