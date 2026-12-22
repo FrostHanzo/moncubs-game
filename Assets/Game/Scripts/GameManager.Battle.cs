@@ -37,6 +37,7 @@ namespace MonsterGame
         {
             var e = Enemy;
             if (e == null) return;
+            UpdateLowHp();
             dispEnemyHp = Mathf.MoveTowards(dispEnemyHp, e.hp, Time.deltaTime * 60f);
             dispPlayerHp = Mathf.MoveTowards(dispPlayerHp, Active.hp, Time.deltaTime * 60f);
             enemyShake = Mathf.Max(0, enemyShake - Time.deltaTime);
@@ -91,6 +92,7 @@ namespace MonsterGame
 
         bool TryWaterBattle(string method)
         {
+            if (method == "surf" && TryRoamer()) return true;
             Zone z;
             if (!World.Cur.WaterZones.TryGetValue(method, out z) || z.Pool.Count == 0) return false;
             int lvl = Random.Range(z.MinLevel, z.MaxLevel + 1);
@@ -110,7 +112,7 @@ namespace MonsterGame
         void StartTrainerBattle(NpcRt n)
         {
             enemyTeam.Clear();
-            foreach (var s in n.D.team) enemyTeam.Add(Creature.Create(s.id, s.level));
+            foreach (var s in n.D.team) enemyTeam.Add(Creature.Create(RivalSpecies(s.id), s.level));   // the rival's partner depends on yours
             if (enemyTeam.Count == 0) return;
             enemyIdx = 0;
             trainer = n;
@@ -181,6 +183,7 @@ namespace MonsterGame
             // beating or catching a legendary moves the story on
             if (legendFight != null && ((Enemy != null && Enemy.Fainted) || caughtThisBattle)) SetFlag(legendFight.setFlag);
             legendFight = null;
+            roaming = false;
             caughtThisBattle = false;
             enemyTeam.Clear();
             trainer = null;
@@ -193,7 +196,10 @@ namespace MonsterGame
             mode = Mode.World;
             Save();
             RefreshStory();
+            if (endingNext) { endingNext = false; StartEnding(); return; }
+            AfterBattleChecks();   // e.g. "Give a nickname to the caught ...?"
         }
+        bool endingNext;   // the Hall of Fame follows the Champion battle
 
         static string RandomMove(Creature c)
         {
@@ -322,6 +328,7 @@ namespace MonsterGame
         // The foe gets a free attack (after you use an item, switch, or fail to run).
         IEnumerator FoeTurn()
         {
+            if (RoamerFlees()) { yield return RoamerRun(); yield break; }
             flinchP = flinchE = false;
             yield return Attack(Enemy, Active, FoeMove(Enemy, Active), false);
             yield return ResolveFaints(); if (turnStop) yield break;
@@ -569,12 +576,16 @@ namespace MonsterGame
             {
                 int g = Active.held == "lucky_charm" ? gain * 3 / 2 : gain;
                 yield return Say(Active.Name + " gained " + g + " XP!");
+                int lvBefore = Active.level;
+                var before = StatsOf(Active);
                 foreach (var msg in Active.GainXp(g))
                 {
                     dispPlayerHp = Active.hp;
                     yield return Say(msg);
+                    if (msg.Contains(" grew to level ")) { yield return ShowStatBox(before, Active); before = StatsOf(Active); }
                 }
-                if (Active.CanEvolve) yield return Evolve(Active);
+                // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
+                if (Active.level > lvBefore && Active.CanEvolve) yield return Evolve(Active);
             }
             // MonCubs holding a Share Ribbon learn from watching
             for (int i = 0; i < save.party.Count; i++)
@@ -624,6 +635,8 @@ namespace MonsterGame
                 if (d.kind == "champion")
                 {
                     save.champion = true;
+                    SetFlag("champion");
+                    endingNext = true;
                     save.AddItem("prime_orb", 1);
                     yield return Say("You are the new MonCub Champion!");
                     yield return Say("Aurora gave you a Prime Orb. It never fails!");
@@ -655,13 +668,22 @@ namespace MonsterGame
             yield return Say("What? " + oldName + " is evolving!");
             evolving = true;
             evoT = 0;
-            battleText = "...";
-            while (evoT < 3f) yield return null;
+            battleText = "...  (B to stop it)";
+            while (evoT < 3f)
+            {
+                if (CancelPressed())   // like Gen 1-5, B stops the evolution
+                {
+                    evolving = false;
+                    yield return Say("Huh? " + oldName + " stopped evolving!");
+                    yield break;
+                }
+                yield return null;
+            }
             c.Evolve();
             save.MarkCaught(c.speciesId);
             dispPlayerHp = c.hp;
             evolving = false;
-            yield return Say("Congratulations! " + oldName + " evolved into " + c.Name + "!");
+            yield return Say("Congratulations! " + oldName + " evolved into " + c.Species.Name + "!");
         }
 
         IEnumerator PlayerFainted()
@@ -772,7 +794,10 @@ namespace MonsterGame
                 caughtThisBattle = true;
                 if (orbId == "heal_orb") foe.Heal();
                 save.caught++;
+                bool newEntry = !save.Caught(foe.speciesId);
                 save.MarkCaught(foe.speciesId);
+                if (newEntry) { Sfx("shiny"); yield return Say(foe.Species.Name + "'s data was added to the MonDex!"); }
+                pendingNick = foe;
                 if (save.party.Count < 6)
                 {
                     save.party.Add(foe);

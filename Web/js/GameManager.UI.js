@@ -41,6 +41,8 @@ Object.assign(GameManager.prototype, {
       case Mode.Name: this.DrawNameEntry(vw); break;
       case Mode.Intro: this.DrawIntro(vw); break;
       case Mode.Opening: this.DrawOpening(vw); break;
+      case Mode.Nickname: this.DrawNickname(vw); break;
+      case Mode.Ending: this.DrawEnding(vw); break;
       case Mode.Menu: this.DrawWorldHud(vw); this.DrawMenu(vw); break;
       case Mode.Starter: this.DrawStarter(vw); break;
       case Mode.World: case Mode.Cutscene: this.DrawWorldHud(vw); this.DrawMoveDebug(); break;

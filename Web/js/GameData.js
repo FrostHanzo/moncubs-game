@@ -157,7 +157,7 @@ export class Creature {
   static from(o) { return Object.assign(new Creature(), o); }
 
   get Species() { return Dex.Species[this.speciesId]; }
-  get Name() { return this.Species.Name; }
+  get Name() { return this.nickname ? this.nickname : this.Species.Name; }
   Bonus(ev) { return idiv(ev * this.level, 400); }
   get MaxHp() { return idiv(this.Species.BaseHp * 2 * this.level, 50) + this.level + 10 + this.Bonus(this.evHp); }
   get Atk() { return idiv(this.Species.BaseAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk); }
@@ -237,6 +237,7 @@ export class SaveData {
     this.badges = []; this.visited = []; this.champion = false; this.bag = [];
     this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.whistle = 0;
     this.party = []; this.box = []; this.seenIds = []; this.caughtIds = []; this.defeated = []; this.flags = []; this.mapVersion = 0;
+    this.starter = -1; this.roamHp = 0; this.hallOfFame = [];
     this.playerGender = 0; this.daycare = []; this.daycareFrom = []; this.daycareSteps = 0; this.daycareEgg = false; this.eggs = [];
   }
   static fromJson(json) {
@@ -250,7 +251,9 @@ export class SaveData {
   HasFlag(f) { return !f || (!!this.flags && this.flags.includes(f)); }
 
   FixUp() {
-    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs"]) if (!this[k]) this[k] = [];
+    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame"]) if (!this[k]) this[k] = [];
+    if (this.starter === undefined) this.starter = -1;
+    if (this.champion && !this.flags.includes("champion")) this.flags.push("champion");
     while (this.daycareFrom.length < this.daycare.length) this.daycareFrom.push(this.daycare[this.daycareFrom.length].level);
     for (const list of [this.party, this.box, this.daycare]) for (const c of list) if (!c.gender) c.gender = Creature.RollGender(c.speciesId);
     if (!this.playerName) this.playerName = "Trainer";

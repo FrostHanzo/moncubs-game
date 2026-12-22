@@ -296,7 +296,8 @@ namespace MonsterGame
         public string GenderTag { get { return gender == 1 ? " <color=#64B5F6>♂</color>" : gender == 2 ? " <color=#F48FB1>♀</color>" : ""; } }
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
-        public string Name { get { return Species.Name; } }
+        public string nickname;                            // given after a catch (null: none)
+        public string Name { get { return string.IsNullOrEmpty(nickname) ? Species.Name : nickname; } }
         int Bonus(int ev) { return ev * level / 400; }
         public int MaxHp { get { return Species.BaseHp * 2 * level / 50 + level + 10 + Bonus(evHp); } }
         public int Atk { get { return Species.BaseAtk * 2 * level / 50 + 5 + Bonus(evAtk); } }
@@ -460,6 +461,9 @@ namespace MonsterGame
         public bool HasFlag(string f) { return string.IsNullOrEmpty(f) || (flags != null && flags.Contains(f)); }   // beaten trainers, claimed gifts and picked-up items
         public int mapVersion;
         public int playerGender;                        // 0 boy, 1 girl
+        public int starter = -1;                        // 0 Cindercub, 1 Driplet, 2 Thornling (-1: not known yet)
+        public int roamHp;                              // the roaming legendary keeps its damage between meetings
+        public List<string> hallOfFame = new List<string>();   // "date|Name LvN;..." for each time you became Champion
         public List<Creature> daycare = new List<Creature>();   // up to 2 MonCubs left at the Day Care
         public List<int> daycareFrom = new List<int>();         // the level each one was when you left it
         public int daycareSteps;
@@ -469,6 +473,8 @@ namespace MonsterGame
         public void FixUp()
         {
             if (daycare == null) daycare = new List<Creature>();
+            if (hallOfFame == null) hallOfFame = new List<string>();
+            if (champion && !flags.Contains("champion")) flags.Add("champion");
             if (daycareFrom == null) daycareFrom = new List<int>();
             while (daycareFrom.Count < daycare.Count) daycareFrom.Add(daycare[daycareFrom.Count].level);
             if (eggs == null) eggs = new List<Egg>();

@@ -114,6 +114,14 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Story, legendaries and the little Gen 3–5 details (Unity + web)
+- Compared with Gen 3–5 (story beats, legendaries, the small things players take for granted). Full details in **STORY.md**.
+- **Rival Rook**: picks the partner strong against yours (team ids 9000–9002 are swapped for his partner's family at battle start; `save.starter`). Battles on Route 1, at the Coralport and Sparkton entrances, on Route 12 before the League, and a post-League rematch in Pebble Town. He spots you as you arrive. Own battle theme ("battle:rival").
+- **All 8 legendaries can now be found**: Stormcrown (Route 8 peak, by day), Terragon (Ember Cavern depths), **Abyssora roaming** while you surf after the League (flees after a round, keeps its damage in `save.roamHp`), Glaciel (Route 9 at night), Verdantus (Whisperwood glade), Solarmane (sunrise shrine, Route 12, by day, after Nocturnis), Lumivale (Mirror Lake at night, after the League). Each has an inscription stone; Legend Hunter Iris in the Museum shares the rumours. New NpcData field `time` ("day" 6–19 / "night").
+- **Small details**: nickname a MonCub after catching it (`Creature.nickname`); "X's data was added to the MonDex!" for new catches; the low-HP warning beep; a level-up stat box (+HP/Atk/Def/Spd); **B stops an evolution** (and a MonCub only tries to evolve on level-up); "Use another Repel Spray?" when one wears off; **Dr. Hazel rates your MonDex** like Professor Oak; the **Hall of Fame** (saved entries) and **credits** after becoming Champion, then you wake up at home.
+- New generator `Tools/gen_legends.py` (run last, rerunnable). New files `GameManager.Details.cs/.js`. New music: rival theme, credits theme, low-HP beep.
+- Checked: C# compiles; world check 0 problems; in Chrome: Rook spotted me on Route 1 with Driplet against my Cindercub; Stormcrown by day, gone at night; Abyssora appeared, fled and kept its HP; nickname "Fluffy"; Dr. Hazel's rating; Hall of Fame → credits → home with Mom; stat box; B stopped an evolution.
+
 ### 2026-12-21 — Touch buttons no longer overlap
 - On phones held upright, MAP and MENU were on top of the D-pad and B. Now, held upright, MAP and MENU sit just under the game screen, and the D-pad and A / B sit lower down in the empty space. On narrow screens all the buttons shrink a little (`--s` in index.html, set in fit()).
 - Checked on 12 screen sizes (phones from 320×568 to 932×430 both ways, iPad both ways): no buttons overlap.

@@ -284,6 +284,60 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 9516,
+"name": "Rival Rook",
+"kind": "trainer",
+"x": 6,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "#2E7D32",
+"shirt": "#FB8C00",
+"hair": "#3E2723",
+"lines": [
+"Champion! You did it! Everybody in Pebble Town is talking about you.",
+"But I've been training the whole time. Rematch?"
+],
+"defeat": "Still the Champion. One day, though... one day!",
+"after": "",
+"team": [
+{
+"id": 17,
+"level": 58
+},
+{
+"id": 14,
+"level": 58
+},
+{
+"id": 16,
+"level": 59
+},
+{
+"id": 18,
+"level": 59
+},
+{
+"id": 19,
+"level": 60
+},
+{
+"id": 9002,
+"level": 62
+}
+],
+"reward": 8000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "champion",
+"hideFlag": "rival5_done",
+"setFlag": "rival5_done",
+"showBadges": 0,
+"time": ""
 }
 ],
 "signs": [
@@ -918,6 +972,75 @@
 "item": "dryplum_berry",
 "count": 3,
 "ground": true
+},
+{
+"id": 9512,
+"name": "Rival Rook",
+"kind": "trainer",
+"x": 28,
+"y": 35,
+"facing": 3,
+"sight": 4,
+"cap": "#2E7D32",
+"shirt": "#FB8C00",
+"hair": "#3E2723",
+"lines": [
+"Hey, wait up! It's me, Rook, from next door!",
+"Dr. Hazel gave me a MonCub too. And I picked the one that's strong against yours. Ha!",
+"First battle of our journey. Let's go!"
+],
+"defeat": "Aww, you got lucky! Next time I'll be ready.",
+"after": "",
+"team": [
+{
+"id": 9000,
+"level": 5
+}
+],
+"reward": 300,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "rival1_done",
+"setFlag": "rival1_done",
+"showBadges": 0,
+"time": ""
+},
+{
+"id": 9520,
+"name": "Verdantus",
+"kind": "legend",
+"x": 3,
+"y": 26,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The leaves rustle, though there's no wind. Flowers bloom all around...",
+"Verdantus steps out of the forest!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 306,
+"level": 50
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "verdantus_done",
+"setFlag": "verdantus_done",
+"showBadges": 8,
+"time": ""
 }
 ],
 "signs": [
@@ -940,6 +1063,12 @@
 "x": 51,
 "y": 23,
 "text": "CRAGTOP HIGHLANDS. Strong MonCubs ahead."
+},
+{
+"x": 1,
+"y": 26,
+"text": "MOSSY STONE: \"The spirit of Whisperwood shows itself only to a trainer who has earned eight badges.\"",
+"legend": true
 }
 ],
 "grass": [
@@ -2131,6 +2260,48 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 9513,
+"name": "Rival Rook",
+"kind": "trainer",
+"x": 4,
+"y": 13,
+"facing": 3,
+"sight": 3,
+"cap": "#2E7D32",
+"shirt": "#FB8C00",
+"hair": "#3E2723",
+"lines": [
+"There you are! I already caught a bunch of MonCubs on Route 4.",
+"Let's see whose team got stronger!"
+],
+"defeat": "Whoa... you really are good. I'm going to train like crazy.",
+"after": "",
+"team": [
+{
+"id": 5,
+"level": 13
+},
+{
+"id": 4,
+"level": 13
+},
+{
+"id": 9000,
+"level": 15
+}
+],
+"reward": 900,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "rival1_done",
+"hideFlag": "rival2_done",
+"setFlag": "rival2_done",
+"showBadges": 1,
+"time": ""
 }
 ],
 "signs": [
@@ -2793,6 +2964,52 @@
 "setFlag": "",
 "showBadges": 3,
 "story": true
+},
+{
+"id": 9514,
+"name": "Rival Rook",
+"kind": "trainer",
+"x": 4,
+"y": 19,
+"facing": 3,
+"sight": 3,
+"cap": "#2E7D32",
+"shirt": "#FB8C00",
+"hair": "#3E2723",
+"lines": [
+"Did you hear? Team Eventide is up to something at the Broadcast Tower.",
+"Before we go stop them, one battle. To warm up!"
+],
+"defeat": "Okay, okay! You win. Let's go show Eventide what we've got.",
+"after": "",
+"team": [
+{
+"id": 17,
+"level": 22
+},
+{
+"id": 14,
+"level": 22
+},
+{
+"id": 15,
+"level": 23
+},
+{
+"id": 9001,
+"level": 25
+}
+],
+"reward": 2000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "rival2_done",
+"hideFlag": "rival3_done",
+"setFlag": "rival3_done",
+"showBadges": 3,
+"time": ""
 }
 ],
 "signs": [
@@ -8216,6 +8433,40 @@
 "item": "spooky_slate",
 "count": 1,
 "ground": true
+},
+{
+"id": 9517,
+"name": "Stormcrown",
+"kind": "legend",
+"x": 35,
+"y": 27,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The sky darkens. Thunder rolls across the peak...",
+"Stormcrown descends from the clouds!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 307,
+"level": 45
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "tower_done",
+"hideFlag": "stormcrown_done",
+"setFlag": "stormcrown_done",
+"showBadges": 5,
+"time": "day"
 }
 ],
 "signs": [
@@ -8223,6 +8474,12 @@
 "x": 2,
 "y": 20,
 "text": "ROUTE 8.  West: Harborlight   East: Stonereach"
+},
+{
+"x": 37,
+"y": 27,
+"text": "ANCIENT STONE: \"The crown of storms rests on the highest peak while the sun is up.\"",
+"legend": true
 }
 ],
 "grass": [
@@ -8785,6 +9042,40 @@
 "item": "shell_feather",
 "count": 2,
 "ground": true
+},
+{
+"id": 9519,
+"name": "Glaciel",
+"kind": "legend",
+"x": 7,
+"y": 28,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The air turns bitterly cold. Snowflakes freeze in mid-air...",
+"Glaciel appears under the night sky!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 308,
+"level": 45
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "frost_done",
+"hideFlag": "glaciel_done",
+"setFlag": "glaciel_done",
+"showBadges": 0,
+"time": "night"
 }
 ],
 "signs": [
@@ -8792,6 +9083,12 @@
 "x": 2,
 "y": 11,
 "text": "ROUTE 9.  West: Stonereach   East: Frostpeak"
+},
+{
+"x": 9,
+"y": 28,
+"text": "ANCIENT STONE: \"When the stars come out over the snow, the frozen one wanders here.\"",
+"legend": true
 }
 ],
 "grass": [
@@ -10289,6 +10586,95 @@
 "item": "level_treat",
 "count": 1,
 "ground": true
+},
+{
+"id": 9515,
+"name": "Rival Rook",
+"kind": "trainer",
+"x": 60,
+"y": 5,
+"facing": 2,
+"sight": 4,
+"cap": "#2E7D32",
+"shirt": "#FB8C00",
+"hair": "#3E2723",
+"lines": [
+"So you made it here too. The MonCub League is right past here.",
+"Ever since Route 1, I've wanted to beat you once. Just once!",
+"This is it. Give me everything you've got!"
+],
+"defeat": "...Ha. I can't even be mad. Go on, Champion-to-be. Win it for both of us.",
+"after": "",
+"team": [
+{
+"id": 17,
+"level": 44
+},
+{
+"id": 14,
+"level": 45
+},
+{
+"id": 16,
+"level": 45
+},
+{
+"id": 18,
+"level": 45
+},
+{
+"id": 19,
+"level": 46
+},
+{
+"id": 9002,
+"level": 48
+}
+],
+"reward": 5000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "rival3_done",
+"hideFlag": "rival4_done",
+"setFlag": "rival4_done",
+"showBadges": 8,
+"time": ""
+},
+{
+"id": 9521,
+"name": "Solarmane",
+"kind": "legend",
+"x": 31,
+"y": 27,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"A golden light spills over the mountains, warm as morning...",
+"Solarmane, who brought back the day, appears!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 304,
+"level": 60
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "spire_done",
+"hideFlag": "solarmane_done",
+"setFlag": "solarmane_done",
+"showBadges": 0,
+"time": "day"
 }
 ],
 "signs": [
@@ -10296,6 +10682,12 @@
 "x": 2,
 "y": 14,
 "text": "ROUTE 12.  West: Drakespire   East: Summit City"
+},
+{
+"x": 29,
+"y": 27,
+"text": "SUNRISE SHRINE: \"When the night has been calmed, the sun's own MonCub returns to greet the day.\"",
+"legend": true
 }
 ],
 "grass": [
@@ -16073,9 +16465,50 @@
 "count": 1,
 "surfOnly": true,
 "y": 11
+},
+{
+"id": 9522,
+"name": "Lumivale",
+"kind": "legend",
+"x": 24,
+"y": 25,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The lake begins to glow a deep violet. A shape rises from the reflection...",
+"Lumivale, the Amethyst MonCub, appears!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 310,
+"level": 60
 }
 ],
-"signs": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "champion",
+"hideFlag": "lumivale_done",
+"setFlag": "lumivale_done",
+"showBadges": 0,
+"time": "night"
+}
+],
+"signs": [
+{
+"x": 26,
+"y": 25,
+"text": "LAKESIDE STONE: \"On clear nights the lake shines like amethyst, and the one who dreams beneath it wakes for the Champion.\"",
+"legend": true
+}
+],
 "grass": [
 {
 "tile": ",",
@@ -16365,9 +16798,50 @@
 "item": "full_restore",
 "count": 1,
 "y": 18
+},
+{
+"id": 9518,
+"name": "Terragon",
+"kind": "legend",
+"x": 27,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#90A4AE",
+"hair": "#5D4037",
+"lines": [
+"The cavern floor trembles. Rocks clatter down from above...",
+"Terragon rises from the earth!"
+],
+"defeat": "",
+"after": "",
+"team": [
+{
+"id": 309,
+"level": 50
 }
 ],
-"signs": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "terragon_done",
+"setFlag": "terragon_done",
+"showBadges": 7,
+"time": ""
+}
+],
+"signs": [
+{
+"x": 25,
+"y": 6,
+"text": "ANCIENT STONE: \"Deepest of all, where the fire sleeps, the earth keeps its guardian.\"",
+"legend": true
+}
+],
 "grass": [
 {
 "tile": "%",
@@ -16951,6 +17425,41 @@
 "item": "level_treat",
 "count": 2,
 "y": 3
+},
+{
+"id": 9523,
+"name": "Legend Hunter Iris",
+"kind": "talker",
+"x": 11,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#6A1B9A",
+"shirt": "#4527A0",
+"hair": "#212121",
+"lines": [
+"I travel the region chasing legends. Want to hear the rumours?",
+"The three guardians of the exhibit are real! Stormcrown rests on Route 8's highest peak, but only by day.",
+"Terragon sleeps in the deepest part of Ember Cavern. They say only strong trainers, with seven badges, can reach it.",
+"And the sea guardian, Abyssora, never stays still. After the League, look for it while you're surfing. It runs fast!",
+"On Route 9, people swear they've seen an icy MonCub, Glaciel, but only at night.",
+"The forest spirit Verdantus hides in Whisperwood on Route 1, deep among the trees.",
+"Once Nocturnis is calmed, Solarmane might return to the sunrise shrine on Route 12.",
+"And the Amethyst MonCub, Lumivale... they say it dreams beneath Mirror Lake and wakes at night for the Champion."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
 }
 ],
 "signs": [

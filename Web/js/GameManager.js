@@ -9,7 +9,7 @@ import { World } from "./WorldData.js";
 import { Items } from "./Items.js";
 import { SpriteFactory } from "./SpriteFactory.Overworld.js";
 
-export const Mode = { Opening: "Opening", Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
+export const Mode = { Opening: "Opening", Nickname: "Nickname", Ending: "Ending", Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
   Party: "Party", Dex: "Dex", Bag: "Bag", Shop: "Shop", Menu: "Menu", Map: "Map" };
 
 const EncounterChance = 0.12;
@@ -177,6 +177,7 @@ export class GameManager {
     if (d.needFlag && !this.save.HasFlag(d.needFlag)) return false;
     if (d.hideFlag && this.save.HasFlag(d.hideFlag)) return false;
     if (this.BadgeCount < (d.showBadges | 0)) return false;
+    if (this.TimeOk && !this.TimeOk(d)) return false;   // some legendaries only by day or at night
     return true;
   }
   SetFlag(f) { if (!f || this.save.flags.includes(f)) return; this.save.flags.push(f); this.storyChanged = true; this.Save(); }
@@ -244,6 +245,7 @@ export class GameManager {
     switch (this.mode) {
       case Mode.World: this.UpdateWorld(kb); break;
       case Mode.Intro: this.UpdateIntro(kb); break;
+      case Mode.Ending: this.UpdateEnding(kb); break;
       case Mode.Opening: this.UpdateOpening(kb); break;
       case Mode.Title: this.UpdateTitle(kb); break;
       case Mode.Dialog: this.UpdateDialog(kb); break;
@@ -434,7 +436,7 @@ export class GameManager {
     if (this.DaycareStep()) return;   // an Egg hatched
     const c = World.TileAt(this.pos.x, this.pos.y);
     if (SpriteFactory.IsTallGrass(c)) this.Rustle(TileCenter(this.pos));
-    if (this.save.repelSteps > 0) { this.save.repelSteps--; if (this.save.repelSteps === 0) this.Toast("The Repel Spray wore off."); }
+    if (this.save.repelSteps > 0) { this.save.repelSteps--; if (this.save.repelSteps === 0) this.RepelWoreOff(); }
     const warp = World.WarpAt(this.pos.x, this.pos.y);
     if (warp && this.save.party.length === 0 && warp.to.startsWith("route")) {
       this.pos = this.prevPos; this.player.position = TileCenter(this.pos);
@@ -508,7 +510,7 @@ export class GameManager {
       case "daycareman": this.TalkToDaycareMan(n); break;
       case "tutor": this.TalkToTutor(n); break;
       case "healer": for (const p of this.save.party) p.Heal(); this.Save(); this.ShowDialog(d.name, d.lines, null); break;
-      case "scientist": if (this.save.party.length === 0) this.ShowDialog(d.name, d.lines, null); else this.ShowDialog(d.name, [d.after], null); break;
+      case "scientist": if (this.save.party.length === 0) this.ShowDialog(d.name, d.lines, null); else if (d.name === "Dr. Hazel") this.ShowDialog(d.name, this.DexRating(), null); else this.ShowDialog(d.name, [d.after], null); break;   // she rates your MonDex, like Professor Oak
       case "legend": this.ShowDialog("", d.lines, () => this.StartLegendBattle(n)); break;
       default:
         if (!d.setFlag) { this.ShowDialog(d.name, d.lines, null); break; }
@@ -642,6 +644,7 @@ export class GameManager {
   OpenStarterChoice() { if (this.save.party.length > 0) { this.ShowDialog("", ["The table is empty now. Your MonCub's orb came from here!"], null); return; } this.mode = Mode.Starter; }
   ChooseStarter(id) {
     this.save.party.push(Creature.Create(id, 5));
+    this.save.starter = id;
     this.save.MarkCaught(id);
     this.save.AddItem("catch_orb", 10);
     this.mode = Mode.World;

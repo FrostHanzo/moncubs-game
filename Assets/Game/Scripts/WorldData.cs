@@ -30,6 +30,7 @@ namespace MonsterGame
         // story (Tools/gen_story.py): only shown once needFlag is set / hidden once hideFlag is set /
         // sets setFlag when beaten or talked to / only shown with at least showBadges badges
         public string needFlag, hideFlag, setFlag;
+        public string time;       // "day" (6-19) or "night": only appears then (legendaries)
         public int showBadges;
         public int badge;         // leaders: badge index (0-7), champion: 8
         public int needBadges;    // gates

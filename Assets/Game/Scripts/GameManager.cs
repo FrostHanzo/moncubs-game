@@ -35,7 +35,7 @@ namespace MonsterGame
 
         const float EncounterChance = 0.12f;   // per step in tall grass
 
-        enum Mode { Opening, Title, Intro, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
+        enum Mode { Opening, Title, Intro, Nickname, Ending, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
 
         Mode mode = Mode.Title;
         SaveData save;
@@ -310,6 +310,7 @@ namespace MonsterGame
             if (!string.IsNullOrEmpty(d.needFlag) && !save.HasFlag(d.needFlag)) return false;
             if (!string.IsNullOrEmpty(d.hideFlag) && save.HasFlag(d.hideFlag)) return false;
             if (BadgeCount < d.showBadges) return false;
+            if (!TimeOk(d)) return false;   // some legendaries only by day or at night
             return true;
         }
 
@@ -452,6 +453,7 @@ namespace MonsterGame
                 case Mode.World: UpdateWorld(kb); break;
                 case Mode.Intro: UpdateIntro(kb); break;
                 case Mode.Opening: UpdateOpening(kb); break;
+                case Mode.Ending: UpdateEnding(kb); break;
                 case Mode.Title: UpdateTitle(kb); break;
                 case Mode.Dialog: UpdateDialog(kb); break;
                 case Mode.Party:
@@ -811,7 +813,7 @@ namespace MonsterGame
             if (save.repelSteps > 0)
             {
                 save.repelSteps--;
-                if (save.repelSteps == 0) Toast("The Repel Spray wore off.");
+                if (save.repelSteps == 0) RepelWoreOff();
             }
 
             var warp = World.WarpAt(pos.x, pos.y);
@@ -929,6 +931,7 @@ namespace MonsterGame
                     break;
                 case "scientist":
                     if (save.party.Count == 0) ShowDialog(d.name, d.lines, null);
+                    else if (d.name == "Dr. Hazel") ShowDialog(d.name, DexRating(d.name), null);   // like Professor Oak, she rates your MonDex
                     else ShowDialog(d.name, new[] { d.after }, null);
                     break;
                 case "legend":
@@ -1169,6 +1172,7 @@ namespace MonsterGame
         void ChooseStarter(int id)
         {
             save.party.Add(Creature.Create(id, 5));
+            save.starter = id;
             save.MarkCaught(id);
             save.AddItem("catch_orb", 10);
             mode = Mode.World;

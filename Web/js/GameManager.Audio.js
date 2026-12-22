@@ -43,6 +43,7 @@ Object.assign(GameManager.prototype, {
       if (!this.trainer) return "battle:wild";
       const d = this.trainer.D;
       if (d.kind === "leader" || d.kind === "champion") return "battle:leader";
+      if (this.IsRival(d)) return "battle:rival";
       if (d.name && (d.name.startsWith("Eventide") || d.name.startsWith("Admin") || d.name.startsWith("Master Vesper"))) return "battle:eventide";
       return "battle:trainer";
     }

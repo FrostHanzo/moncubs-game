@@ -94,6 +94,7 @@ namespace MonsterGame
                 if (trainer == null) return "battle:wild";
                 var d = trainer.D;
                 if (d.kind == "leader" || d.kind == "champion") return "battle:leader";
+                if (IsRival(d)) return "battle:rival";
                 if (d.name != null && (d.name.StartsWith("Eventide") || d.name.StartsWith("Admin") || d.name.StartsWith("Master Vesper"))) return "battle:eventide";
                 return "battle:trainer";
             }

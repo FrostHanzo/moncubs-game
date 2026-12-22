@@ -87,6 +87,7 @@ function Sfx(kind) {
       song.Add(Ch.Bass, 0, 14, 48, 0.4); song.Add(Ch.Bass, 15, 14, 53, 0.4); song.Add(Ch.Bass, 30, 14, 55, 0.4); song.Add(Ch.Bass, 45, 30, 48, 0.4);
       break;
     }
+    case "lowhp": song.Add(Ch.Melody, 0, 3, 93, 0.13, 0.5, false); song.Add(Ch.Melody, 5, 3, 93, 0.13, 0.5, false); break;   // the low-HP warning beep
     case "shiny": {
       const sp = [88, 95, 100, 93, 98, 103];
       for (let i = 0; i < sp.length; i++) song.Add(Ch.Melody, i * 2.5, 3, sp[i], 0.18, 0.125, false);
@@ -339,12 +340,14 @@ function SpecFor(id) {
     case "intro": Object.assign(s, { Style: Style.Lab, Bpm: 96, Scale: Major, MelodyDuty: 0.25 }); break;   // Dr. Hazel's gentle welcome
     case "opening": Object.assign(s, { Style: Style.League, Bpm: 146, Key: 2, Scale: Major, MelodyDuty: 0.5, Fanfare: true }); break;   // the Gen 4-style opening: heroic, in D
     case "title": Object.assign(s, { Style: Style.Title, Bpm: 128, Scale: Major, MelodyDuty: 0.5 }); break;
+    case "credits": Object.assign(s, { Style: Style.Town, Bpm: 100, Key: 7, Scale: Major, MelodyDuty: 0.25 }); break;   // the end credits
     case "victory": Object.assign(s, { Style: Style.Victory, Bpm: 120, Scale: Major, MelodyDuty: 0.5 }); break;
     case "battle":
       s.MelodyDuty = 0.5;
       switch (theme) {
         case "trainer": Object.assign(s, { Style: Style.Trainer, Bpm: 176, Scale: Minor }); break;
         case "leader": Object.assign(s, { Style: Style.Leader, Bpm: 184, Scale: HarmMinor }); break;
+        case "rival": Object.assign(s, { Style: Style.Trainer, Bpm: 180, Key: 9, Scale: Dorian, MelodyDuty: 0.25 }); break;   // Rival Rook's theme
         case "eventide": Object.assign(s, { Style: Style.EvilBattle, Bpm: 172, Scale: HarmMinor, MelodyDuty: 0.25 }); break;
         case "legend": Object.assign(s, { Style: Style.Legend, Bpm: 150, Scale: HarmMinor }); break;
         default: Object.assign(s, { Style: Style.Wild, Bpm: 168, Scale: Minor }); break;

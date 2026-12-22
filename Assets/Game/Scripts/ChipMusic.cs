@@ -180,6 +180,10 @@ namespace MonsterGame
                     song.Add(Ch.Bass, 0, 14, 48, 0.4f); song.Add(Ch.Bass, 15, 14, 53, 0.4f); song.Add(Ch.Bass, 30, 14, 55, 0.4f); song.Add(Ch.Bass, 45, 30, 48, 0.4f);
                     break;
                 }
+                case "lowhp":   // the low-HP warning beep
+                    song.Add(Ch.Melody, 0, 3, 93, 0.13f, 0.5f, false);
+                    song.Add(Ch.Melody, 5, 3, 93, 0.13f, 0.5f, false);
+                    break;
                 case "shiny":   // sparkle
                     int[] sp = { 88, 95, 100, 93, 98, 103 };
                     for (int i = 0; i < sp.Length; i++) song.Add(Ch.Melody, i * 2.5, 3, sp[i], 0.18f, 0.125f, false);
@@ -605,6 +609,7 @@ namespace MonsterGame
                 case "intro": s.Style = Style.Lab; s.Bpm = 96; s.Scale = Major; s.MelodyDuty = 0.25f; break;   // Dr. Hazel's gentle welcome
                 case "opening": s.Style = Style.League; s.Bpm = 146; s.Key = 2; s.Scale = Major; s.MelodyDuty = 0.5f; s.Fanfare = true; break;   // the Gen 4-style opening: heroic, in D
                 case "title": s.Style = Style.Title; s.Bpm = 128; s.Scale = Major; s.MelodyDuty = 0.5f; break;
+                case "credits": s.Style = Style.Town; s.Bpm = 100; s.Key = 7; s.Scale = Major; s.MelodyDuty = 0.25f; break;   // the end credits
                 case "victory": s.Style = Style.Victory; s.Bpm = 120; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "battle":
                     s.MelodyDuty = 0.5f;
@@ -612,6 +617,7 @@ namespace MonsterGame
                     {
                         case "trainer": s.Style = Style.Trainer; s.Bpm = 176; s.Scale = Minor; break;
                         case "leader": s.Style = Style.Leader; s.Bpm = 184; s.Scale = HarmMinor; break;
+                        case "rival": s.Style = Style.Trainer; s.Bpm = 180; s.Key = 9; s.Scale = Dorian; s.MelodyDuty = 0.25f; break;   // Rival Rook's theme
                         case "eventide": s.Style = Style.EvilBattle; s.Bpm = 172; s.Scale = HarmMinor; s.MelodyDuty = 0.25f; break;
                         case "legend": s.Style = Style.Legend; s.Bpm = 150; s.Scale = HarmMinor; break;
                         default: s.Style = Style.Wild; s.Bpm = 168; s.Scale = Minor; break;

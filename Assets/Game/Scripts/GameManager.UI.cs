@@ -54,6 +54,8 @@ namespace MonsterGame
                 case Mode.Name: DrawNameEntry(vw); break;
                 case Mode.Intro: DrawIntro(vw); break;
                 case Mode.Opening: DrawOpening(vw); break;
+                case Mode.Nickname: DrawNickname(vw); break;
+                case Mode.Ending: DrawEnding(vw); break;
                 case Mode.Menu: DrawWorldHud(vw); DrawMenu(vw); break;
                 case Mode.Starter: DrawStarter(vw); break;
                 case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;
@@ -332,6 +334,7 @@ namespace MonsterGame
             cP = new Vector2(ox + 250, 400 - sizeP / 2); sizePDraw = sizeP;
             if (sparkP >= 0f && sparkP < 1.4f) DrawSparkles(cP, sizeP, sparkP);
             DrawFx(vw);
+            DrawStatBox(ox);
 
             var pb = new Rect(ox + 560, 270, 360, 108);
             Panel(pb);

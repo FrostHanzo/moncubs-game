@@ -88,6 +88,7 @@ Object.assign(GameManager.prototype, {
   UpdateBattle() {
     const e = this.Enemy;
     if (!e) return;
+    this.UpdateLowHp();
     const dt = Time.deltaTime;
     this.dispEnemyHp = Mathf.MoveTowards(this.dispEnemyHp, e.hp, dt * 60);
     this.dispPlayerHp = Mathf.MoveTowards(this.dispPlayerHp, this.Active.hp, dt * 60);
@@ -120,6 +121,7 @@ Object.assign(GameManager.prototype, {
     return true;
   },
   TryWaterBattle(method) {
+    if (method === "surf" && this.TryRoamer()) return true;
     this.InitBattle();
     const z = World.Cur.WaterZones.get(method);
     if (!z || z.Pool.length === 0) return false;
@@ -133,7 +135,7 @@ Object.assign(GameManager.prototype, {
   },
   StartTrainerBattle(n) {
     this.InitBattle();
-    this.enemyTeam = n.D.team.map((s) => Creature.Create(s.id, s.level));
+    this.enemyTeam = n.D.team.map((s) => Creature.Create(this.RivalSpecies(s.id), s.level));   // the rival's partner depends on yours
     if (this.enemyTeam.length === 0) return;
     this.enemyIdx = 0; this.trainer = n;
     this.BeginBattle(); this.encounterMethod = "trainer";
@@ -181,13 +183,15 @@ Object.assign(GameManager.prototype, {
   EndTurn() { this.busy = false; this.menu = Menu.Main; this.turnCount++; this.battleText = "What will " + this.Active.Name + " do?"; },
   EndBattle() {
     if (this.legendFight && ((this.Enemy && this.Enemy.Fainted) || this.caughtThisBattle)) this.SetFlag(this.legendFight.setFlag);
-    this.legendFight = null; this.caughtThisBattle = false;
+    this.legendFight = null; this.caughtThisBattle = false; this.roaming = false;
     this.enemyTeam = []; this.trainer = null;
     this.catchPhase = CatchPhase.None; this.musicOverride = ""; this.evolving = false; this.busy = false;
     this.ResetBoosts();
     this.mode = Mode.World;
     this.Save();
     this.RefreshStory();
+    if (this.endingNext) { this.endingNext = false; this.StartEnding(); return; }   // the Hall of Fame follows the Champion battle
+    this.AfterBattleChecks();   // e.g. "Give a nickname to the caught ...?"
   },
   FoeName(c) { return !this.trainer ? "Wild " + c.Name : "Foe " + c.Name; },
   SideName(player) { return player ? this.Active.Name : this.FoeName(this.Enemy); },
@@ -236,6 +240,7 @@ Object.assign(GameManager.prototype, {
     this.EndTurn();
   },
   *FoeTurn() {
+    if (this.RoamerFlees()) { yield this.RoamerRun(); return; }
     this.flinchP = this.flinchE = false;
     yield this.Attack(this.Enemy, this.Active, FoeMove(this.Enemy, this.Active), false);
     yield this.ResolveFaints(); if (this.turnStop) return;
@@ -397,8 +402,14 @@ Object.assign(GameManager.prototype, {
     if (!this.Active.Fainted) {
       const g = this.Active.held === "lucky_charm" ? Math.trunc((gain * 3) / 2) : gain;
       yield this.Say(this.Active.Name + " gained " + g + " XP!");
-      for (const msg of this.Active.GainXp(g)) { this.dispPlayerHp = this.Active.hp; yield this.Say(msg); }
-      if (this.Active.CanEvolve) yield this.Evolve(this.Active);
+      const lvBefore = this.Active.level;
+      let before = this.StatsOf(this.Active);
+      for (const msg of this.Active.GainXp(g)) {
+        this.dispPlayerHp = this.Active.hp; yield this.Say(msg);
+        if (msg.includes(" grew to level ")) { yield this.ShowStatBox(before, this.Active); before = this.StatsOf(this.Active); }
+      }
+      // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
+      if (this.Active.level > lvBefore && this.Active.CanEvolve) yield this.Evolve(this.Active);
     }
     for (let i = 0; i < this.save.party.length; i++) {
       const c = this.save.party[i];
@@ -437,6 +448,7 @@ Object.assign(GameManager.prototype, {
       }
       if (d.kind === "champion") {
         this.save.champion = true;
+        this.SetFlag("champion"); this.endingNext = true;
         this.save.AddItem("prime_orb", 1);
         yield this.Say("You are the new MonCub Champion!");
         yield this.Say("Aurora gave you a Prime Orb. It never fails!");
@@ -448,12 +460,15 @@ Object.assign(GameManager.prototype, {
     this.evoFrom = c.speciesId; this.evoTo = c.Species.EvolvesTo;
     const oldName = c.Name;
     yield this.Say("What? " + oldName + " is evolving!");
-    this.evolving = true; this.evoT = 0; this.battleText = "...";
-    while (this.evoT < 3) yield null;
+    this.evolving = true; this.evoT = 0; this.battleText = "...  (B to stop it)";
+    while (this.evoT < 3) {
+      if (this.CancelPressed()) { this.evolving = false; yield this.Say("Huh? " + oldName + " stopped evolving!"); return; }   // B stops it, like Gen 1-5
+      yield null;
+    }
     c.Evolve();
     this.save.MarkCaught(c.speciesId);
     this.dispPlayerHp = c.hp; this.evolving = false;
-    yield this.Say("Congratulations! " + oldName + " evolved into " + c.Name + "!");
+    yield this.Say("Congratulations! " + oldName + " evolved into " + c.Species.Name + "!");
   },
   *PlayerFainted() {
     this.ResetBoosts();
@@ -522,7 +537,10 @@ Object.assign(GameManager.prototype, {
       this.caughtThisBattle = true;
       if (orbId === "heal_orb") foe.Heal();
       this.save.caught++;
+      const newEntry = !this.save.Caught(foe.speciesId);
       this.save.MarkCaught(foe.speciesId);
+      if (newEntry) { this.Sfx("shiny"); yield this.Say(foe.Species.Name + "'s data was added to the MonDex!"); }
+      this.pendingNick = foe;
       if (this.save.party.length < 6) { this.save.party.push(foe); yield this.Say(foe.Name + " joined your team!"); }
       else { this.save.box.push(foe); yield this.Say("Your team is full, so " + foe.Name + " went to your Storage Box."); }
       this.EndBattle();
@@ -679,6 +697,7 @@ Object.assign(GameManager.prototype, {
     this.cP = new Vector2(ox + 250, 400 - sizeP / 2); this.sizePDraw = sizeP;
     if (this.sparkP >= 0 && this.sparkP < 1.4) this.DrawSparkles(this.cP, sizeP, this.sparkP);
     this.DrawFx(vw);
+    this.DrawStatBox(ox);
 
     const pb = new Rect(ox + 560, 270, 360, 108);
     this.Panel(pb);
