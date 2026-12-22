@@ -114,6 +114,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Touch buttons no longer overlap
+- On phones held upright, MAP and MENU were on top of the D-pad and B. Now, held upright, MAP and MENU sit just under the game screen, and the D-pad and A / B sit lower down in the empty space. On narrow screens all the buttons shrink a little (`--s` in index.html, set in fit()).
+- Checked on 12 screen sizes (phones from 320×568 to 932×430 both ways, iPad both ways): no buttons overlap.
+
 ### 2026-12-21 — MENU and MAP buttons on phones (web)
 - Touch screens now have **☰ MENU** (opens the menu, which pauses the game: MonDex, team, Satchel, Map, Trainer Card, Save, Options; tap again to close) and **MAP** (the Town Map; tap again to close), at the bottom centre like Start and Select on a DS, so they never cover the menu or dialogue.
 - The controls hint now sits above the D-pad and only shows while walking, for the first minute and a half.

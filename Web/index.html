@@ -23,22 +23,29 @@
     body.touch, body.touch #game { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
     #touch { display: none; position: fixed; inset: 0; pointer-events: none; z-index: 4; }
     body.touch #touch { display: block; }
-    #dpad { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 18px; width: 150px; height: 150px; pointer-events: auto; touch-action: none; }
-    #dpad div { position: absolute; width: 50px; height: 50px; background: rgba(30,34,58,.55); border: 2px solid rgba(255,255,255,.55); color: #fff; font: 20px Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-    #dpad .u { left: 50px; top: 0; border-radius: 10px 10px 0 0; } #dpad .d { left: 50px; top: 100px; border-radius: 0 0 10px 10px; }
-    #dpad .l { left: 0; top: 50px; border-radius: 10px 0 0 10px; } #dpad .r { left: 100px; top: 50px; border-radius: 0 10px 10px 0; }
-    #dpad .c { left: 50px; top: 50px; border: 0; background: rgba(30,34,58,.55); }
+    /* sizes scale with --s (set in fit(): smaller on narrow phones) */
+    #touch { --s: 1; --pillTop: auto; }
+    #dpad { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 18px; width: calc(150px * var(--s)); height: calc(150px * var(--s)); pointer-events: auto; touch-action: none; }
+    #dpad div { position: absolute; width: 33.34%; height: 33.34%; background: rgba(30,34,58,.55); border: 2px solid rgba(255,255,255,.55); color: #fff; font: calc(20px * var(--s)) Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+    #dpad .u { left: 33.33%; top: 0; border-radius: 10px 10px 0 0; } #dpad .d { left: 33.33%; top: 66.66%; border-radius: 0 0 10px 10px; }
+    #dpad .l { left: 0; top: 33.33%; border-radius: 10px 0 0 10px; } #dpad .r { left: 66.66%; top: 33.33%; border-radius: 0 10px 10px 0; }
+    #dpad .c { left: 33.33%; top: 33.33%; border: 0; background: rgba(30,34,58,.55); }
     #dpad div.on { background: rgba(255,214,90,.75); color: #222; }
-    .tb { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); color: #fff; font: bold 22px Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-    #btnA { right: max(18px, env(safe-area-inset-right)); bottom: 70px; width: 72px; height: 72px; background: rgba(216,58,58,.6); }
-    #btnB { right: calc(max(18px, env(safe-area-inset-right)) + 82px); bottom: 22px; width: 62px; height: 62px; background: rgba(58,111,216,.6); }
+    .tb { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid rgba(255,255,255,.6); color: #fff; font: bold calc(22px * var(--s)) Arial, sans-serif; display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
+    #btnA { right: max(18px, env(safe-area-inset-right)); bottom: calc(70px * var(--s) + 4px); width: calc(72px * var(--s)); height: calc(72px * var(--s)); background: rgba(216,58,58,.6); }
+    #btnB { right: calc(max(18px, env(safe-area-inset-right)) + 82px * var(--s)); bottom: calc(18px * var(--s) + 4px); width: calc(62px * var(--s)); height: calc(62px * var(--s)); background: rgba(58,111,216,.6); }
     .tb.on { filter: brightness(1.5); transform: scale(.94); }
     /* MENU (pause, save, team, Satchel, MonDex, Options) and MAP, like Start and Select */
     .pill { position: absolute; pointer-events: auto; touch-action: none; bottom: max(6px, env(safe-area-inset-bottom)); padding: 5px 12px; border-radius: 14px; border: 2px solid rgba(255,255,255,.6); background: rgba(30,34,58,.75); color: #fff; font: bold 12px Arial, sans-serif; letter-spacing: .5px; }
     .pill.on { background: rgba(255,214,90,.85); color: #222; }
     #btnMap { right: calc(50% + 6px); }
     #btnMenu { left: calc(50% + 6px); }
-    #touchHint { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 176px; color: rgba(255,255,255,.8); font: 11px Arial, sans-serif; text-shadow: 0 1px 2px #000; }
+    /* held upright: MAP and MENU sit right under the game, the D-pad and A / B lower down in the empty space */
+    body.portrait .pill { top: var(--pillTop); bottom: auto; padding: 8px 18px; font-size: 14px; }
+    body.portrait #dpad { bottom: max(36px, env(safe-area-inset-bottom)); }
+    body.portrait #btnA { bottom: calc(max(36px, env(safe-area-inset-bottom)) + 52px * var(--s)); }
+    body.portrait #btnB { bottom: max(36px, env(safe-area-inset-bottom)); }
+    #touchHint { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: calc(150px * var(--s) + 26px); color: rgba(255,255,255,.8); font: 11px Arial, sans-serif; text-shadow: 0 1px 2px #000; }
   </style>
 </head>
 <body>
@@ -77,7 +84,13 @@
       const fit = () => {
         const W = window.innerWidth, H = window.innerHeight, w = Math.min(W, H * 16 / 9), h = w * 9 / 16;
         const portraitTouch = document.body.classList.contains("touch") && H > W;
-        Object.assign(canvas.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: (portraitTouch ? Math.min(40, (H - h) / 4) : (H - h) / 2) + "px" });
+        const top = portraitTouch ? Math.min(40, (H - h) / 4) : (H - h) / 2;
+        Object.assign(canvas.style, { width: w + "px", height: h + "px", left: (W - w) / 2 + "px", top: top + "px" });
+        // the touch controls: upright, MAP / MENU go just under the game; on narrow screens the buttons shrink a little
+        const touch = document.getElementById("touch");
+        document.body.classList.toggle("portrait", portraitTouch);
+        touch.style.setProperty("--s", String(portraitTouch ? Math.max(0.72, Math.min(1, W / 420)) : Math.max(0.72, Math.min(1, H / 360))));
+        touch.style.setProperty("--pillTop", (top + h + 14) + "px");
       };
       if (engine.isTouch()) document.body.classList.add("touch");
       window.addEventListener("touchstart", () => { if (!document.body.classList.contains("touch")) { document.body.classList.add("touch"); fit(); } }, { passive: true });
