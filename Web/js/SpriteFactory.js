@@ -91,6 +91,14 @@ export const SpriteFactory = {
   MapFrames: 4,
   Canvas, H, Mix, Alpha,
 
+  // a soft oval of light for people to stand on in the intro
+  Spotlight() {
+    const cv = new Canvas(64, 16);
+    cv.Ellipse(32, 8, 31, 7.5, new Color32(255, 255, 255, 40));
+    cv.Ellipse(32, 8, 26, 6, new Color32(255, 255, 255, 70));
+    cv.Ellipse(32, 8, 19, 4.4, new Color32(255, 255, 255, 110));
+    return cv.ToTexture();
+  },
   Solid(c) { const t = new Texture2D(1, 1); t.SetPixel(0, 0, c); t.Apply(); return t; },
   ToSprite(tex, pivot) { return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, SpriteFactory.Tile); },
 

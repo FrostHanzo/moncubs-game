@@ -35,7 +35,7 @@ namespace MonsterGame
 
         const float EncounterChance = 0.12f;   // per step in tall grass
 
-        enum Mode { Title, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
+        enum Mode { Title, Intro, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
 
         Mode mode = Mode.Title;
         SaveData save;
@@ -437,7 +437,7 @@ namespace MonsterGame
             mapAnimT += Time.deltaTime;
             if (mapFrames != null && mapAnimT > 0.4f) { mapAnimT = 0; mapFrame = (mapFrame + 1) % mapFrames.Length; mapSr.sprite = mapFrames[mapFrame]; }
 
-            if (save != null && mode != Mode.Title && mode != Mode.Name) save.playSeconds += Time.deltaTime;
+            if (save != null && mode != Mode.Title && mode != Mode.Name && mode != Mode.Intro) save.playSeconds += Time.deltaTime;
             TrackDirections(kb);
             if (kb != null && kb.f3Key.wasPressedThisFrame) showMoveDebug = !showMoveDebug;
             if (kb != null && kb.f4Key.wasPressedThisFrame && mode == Mode.World) { forceShiny = true; Toast("Testing: the next wild MonCub will be shiny!"); }
@@ -448,6 +448,7 @@ namespace MonsterGame
             switch (mode)
             {
                 case Mode.World: UpdateWorld(kb); break;
+                case Mode.Intro: UpdateIntro(kb); break;
                 case Mode.Dialog: UpdateDialog(kb); break;
                 case Mode.Party:
                     if (kb != null && (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseSub();
@@ -1122,7 +1123,7 @@ namespace MonsterGame
             save.AddItem("potion", 5);
             save.trainerId = Random.Range(10000, 99999);
             nameInput = ""; nameGender = 0; BuildPlayerSprites(0);
-            mode = Mode.Name;
+            StartIntro();   // Dr. Hazel's welcome, then boy/girl and name (GameManager.Intro.cs)
         }
 
         // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)

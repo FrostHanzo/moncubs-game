@@ -114,6 +114,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Pokémon-style intro (Unity + web)
+- New Game now opens with Dr. Hazel on a starry backdrop: she welcomes you, throws a Catch Orb that pops open into a Puffbun, and explains the world (Esc skips her speech).
+- Then "Are you a boy or a girl?" (two sprites to pick from), "What's your name?" and "So your name is …? Yes / No", then "Your very own MonCub story is about to begin!" and you shrink down into Pebble Town, which fades in.
+- Typewriter text (follows the Text Speed option), its own gentle "intro" music, Space / Enter / click to go on, and a short pause before each choice so mashing Space can't skip it.
+- Code: `GameManager.Intro.cs` / `Web/js/GameManager.Intro.js`, `Mode.Intro`, `SpriteFactory.Spotlight()`. The old name screen is still there but no longer used by New Game.
+
 ### 2026-12-21 — Day Care, Move Tutors and genders (Unity + web)
 - **Genders:** every MonCub is now male ♂, female ♀ or (legendaries) genderless. First-partner families are 7 in 8 male, everyone else 50/50. Shown in battle and on the team screen. Old saves get genders rolled on load.
 - **Boy or Girl:** the name screen has Boy / Girl buttons. The girl wears a white hat, a red top and long hair (`Person(..., longHair)` in both SpriteFactories). Saved as `playerGender`.

@@ -35,6 +35,7 @@ Object.assign(GameManager.prototype, {
 
   WantedTrack() {
     if (this.musicOverride) return this.musicOverride;
+    if (this.mode === Mode.Intro) return "intro";
     if (this.mode === Mode.Title || this.mode === Mode.Name || !this.save) return "title";
     if (this.mode === Mode.Battle) {
       if (this.legendFight) return "battle:legend";

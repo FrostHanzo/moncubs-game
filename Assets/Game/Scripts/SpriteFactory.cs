@@ -154,6 +154,16 @@ namespace MonsterGame
         static Color32 Mix(Color a, Color b, float t) { return Color.Lerp(a, b, t); }
         static Color32 Alpha(Color32 c, byte a) { return new Color32(c.r, c.g, c.b, a); }
 
+        // a soft oval of light for people to stand on in the intro
+        public static Texture2D Spotlight()
+        {
+            var cv = new Canvas(64, 16);
+            cv.Ellipse(32, 8, 31, 7.5f, new Color32(255, 255, 255, 40));
+            cv.Ellipse(32, 8, 26, 6f, new Color32(255, 255, 255, 70));
+            cv.Ellipse(32, 8, 19, 4.4f, new Color32(255, 255, 255, 110));
+            return cv.ToTexture();
+        }
+
         public static Texture2D Solid(Color c)
         {
             var t = new Texture2D(1, 1);

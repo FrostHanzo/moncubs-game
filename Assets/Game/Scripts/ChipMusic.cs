@@ -578,6 +578,7 @@ namespace MonsterGame
                 case "lab": s.Style = Style.Lab; s.Bpm = 112; break;
                 case "center": s.Style = Style.Lab; s.Bpm = 100; s.Scale = Major; s.MelodyDuty = 0.25f; break;
                 case "mart": s.Style = Style.Lab; s.Bpm = 120; s.Scale = Lydian; s.MelodyDuty = 0.5f; s.Swing = true; break;   // a bouncy shop tune
+                case "intro": s.Style = Style.Lab; s.Bpm = 96; s.Scale = Major; s.MelodyDuty = 0.25f; break;   // Dr. Hazel's gentle welcome
                 case "title": s.Style = Style.Title; s.Bpm = 128; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "victory": s.Style = Style.Victory; s.Bpm = 120; s.Scale = Major; s.MelodyDuty = 0.5f; break;
                 case "battle":

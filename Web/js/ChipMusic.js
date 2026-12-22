@@ -318,6 +318,7 @@ function SpecFor(id) {
     case "lab": Object.assign(s, { Style: Style.Lab, Bpm: 112 }); break;
     case "center": Object.assign(s, { Style: Style.Lab, Bpm: 100, Scale: Major, MelodyDuty: 0.25 }); break;
     case "mart": Object.assign(s, { Style: Style.Lab, Bpm: 120, Scale: Lydian, MelodyDuty: 0.5, Swing: true }); break;
+    case "intro": Object.assign(s, { Style: Style.Lab, Bpm: 96, Scale: Major, MelodyDuty: 0.25 }); break;   // Dr. Hazel's gentle welcome
     case "title": Object.assign(s, { Style: Style.Title, Bpm: 128, Scale: Major, MelodyDuty: 0.5 }); break;
     case "victory": Object.assign(s, { Style: Style.Victory, Bpm: 120, Scale: Major, MelodyDuty: 0.5 }); break;
     case "battle":

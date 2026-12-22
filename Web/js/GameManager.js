@@ -9,7 +9,7 @@ import { World } from "./WorldData.js";
 import { Items } from "./Items.js";
 import { SpriteFactory } from "./SpriteFactory.Overworld.js";
 
-export const Mode = { Title: "Title", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
+export const Mode = { Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
   Party: "Party", Dex: "Dex", Bag: "Bag", Shop: "Shop", Menu: "Menu", Map: "Map" };
 
 const EncounterChance = 0.12;
@@ -232,7 +232,7 @@ export class GameManager {
     const kb = Keyboard.current;
     this.mapAnimT += Time.deltaTime;
     if (this.mapFrames && this.mapAnimT > 0.4) { this.mapAnimT = 0; this.mapFrame = (this.mapFrame + 1) % this.mapFrames.length; this.mapSr.sprite = this.mapFrames[this.mapFrame]; }
-    if (this.save && this.mode !== Mode.Title && this.mode !== Mode.Name) this.save.playSeconds += Time.deltaTime;
+    if (this.save && this.mode !== Mode.Title && this.mode !== Mode.Name && this.mode !== Mode.Intro) this.save.playSeconds += Time.deltaTime;
     this.TrackDirections(kb);
     if (kb.f3Key.wasPressedThisFrame) this.showMoveDebug = !this.showMoveDebug;
     if (kb.f4Key && kb.f4Key.wasPressedThisFrame && this.mode === Mode.World && this.ForceShiny) { this.ForceShiny(); this.Toast("Testing: the next wild MonCub will be shiny!"); }
@@ -241,6 +241,7 @@ export class GameManager {
     if (this.save && this.player) this.UpdateDrawOrder();
     switch (this.mode) {
       case Mode.World: this.UpdateWorld(kb); break;
+      case Mode.Intro: this.UpdateIntro(kb); break;
       case Mode.Dialog: this.UpdateDialog(kb); break;
       case Mode.Party: if (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) this.CloseSub(); break;
       case Mode.Dex: if (this.UpdateDex) this.UpdateDex(kb); break;
@@ -612,7 +613,7 @@ export class GameManager {
     this.save = Object.assign(new SaveData(), { version: 3, mapId: World.StartMap, x: World.StartX, y: World.StartY, coins: 3000, healMap: World.StartMap, healX: World.StartX, healY: World.StartY, mapVersion: World.MapVersion });
     this.save.AddItem("potion", 5);
     this.save.trainerId = Random.Range(10000, 99999);
-    this.nameInput = ""; this.nameGender = 0; this.BuildPlayerSprites(0); this.mode = Mode.Name;
+    this.nameInput = ""; this.nameGender = 0; this.BuildPlayerSprites(0); this.StartIntro();
   }
   // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)
   BuildPlayerSprites(gender) {

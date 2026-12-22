@@ -352,6 +352,6 @@ Object.assign(GameManager.prototype, {
   },
 });
 Object.defineProperty(GameManager.prototype, "Follower", { get() { if (!this.save) return null; const c = this.save.party.find((x) => x.following); return c && !c.Fainted ? c : null; } });
-Object.defineProperty(GameManager.prototype, "FollowerShown", { get() { return !!this.Follower && !!this.player && this.player.gameObject.activeSelf && !this.save.surfing && this.mode !== Mode.Title && this.mode !== Mode.Name; } });
+Object.defineProperty(GameManager.prototype, "FollowerShown", { get() { return !!this.Follower && !!this.player && this.player.gameObject.activeSelf && !this.save.surfing && this.mode !== Mode.Title && this.mode !== Mode.Name && this.mode !== Mode.Intro; } });
 
 export { GameManager };

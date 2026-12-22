@@ -52,6 +52,7 @@ namespace MonsterGame
             {
                 case Mode.Title: DrawTitle(vw); break;
                 case Mode.Name: DrawNameEntry(vw); break;
+                case Mode.Intro: DrawIntro(vw); break;
                 case Mode.Menu: DrawWorldHud(vw); DrawMenu(vw); break;
                 case Mode.Starter: DrawStarter(vw); break;
                 case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;

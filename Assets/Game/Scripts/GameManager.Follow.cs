@@ -33,7 +33,7 @@ namespace MonsterGame
             get
             {
                 return Follower != null && player != null && player.gameObject.activeSelf && !save.surfing
-                       && mode != Mode.Title && mode != Mode.Name;
+                       && mode != Mode.Title && mode != Mode.Name && mode != Mode.Intro;
             }
         }
 
