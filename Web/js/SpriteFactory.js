@@ -99,6 +99,35 @@ export const SpriteFactory = {
     cv.Ellipse(32, 8, 19, 4.4, new Color32(255, 255, 255, 110));
     return cv.ToTexture();
   },
+  // a black shape of a MonCub with a glowing outline (the legendary on the title screen)
+  Silhouette(src, fill, edge) {
+    const P = 3, w = src.width, h = src.height, px = src.GetPixels32();
+    const solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[y * w + x].a > 40;
+    const cv = new Canvas(w + 2 * P, h + 2 * P);
+    for (let y = 0; y < h + 2 * P; y++)
+      for (let x = 0; x < w + 2 * P; x++) {
+        const sx = x - P, sy = y - P;
+        if (solid(sx, sy)) {   // the inked lines (eyes, limbs) show faintly inside the dark shape
+          const c = px[sy * w + sx];
+          cv.Set(x, y, c.r + c.g + c.b < 150 ? new Color(fill.r + (edge.r - fill.r) * 0.45, fill.g + (edge.g - fill.g) * 0.45, fill.b + (edge.b - fill.b) * 0.45, 1) : fill);
+          continue;
+        }
+        let best = 99;
+        for (let dy = -P; dy <= P; dy++) for (let dx = -P; dx <= P; dx++) if (solid(sx + dx, sy + dy)) best = Math.min(best, Math.max(Math.abs(dx), Math.abs(dy)));
+        if (best <= P) cv.Set(x, y, new Color(edge.r, edge.g, edge.b, best === 1 ? 1 : best === 2 ? 0.45 : 0.16));
+      }
+    return cv.ToTexture();
+  },
+  // a small amethyst gem for the logo
+  Gem() {
+    const cv = new Canvas(10, 12);
+    const d = H("#4A1F7A"), m = H("#8E5BD9"), l = H("#C9A6FF"), w = H("#FFFFFF");
+    cv.Tri(1, 7, 9, 7, 5, 0, m); cv.Tri(5, 7, 9, 7, 5, 0, d);
+    cv.Rect(1, 7, 8, 9, l); cv.Rect(3, 10, 6, 11, l); cv.Rect(1, 10, 2, 10, m); cv.Rect(7, 10, 8, 10, m);
+    cv.Set(3, 9, w); cv.Set(4, 10, w);
+    cv.Outline(H("#1B0A33"));
+    return cv.ToTexture();
+  },
   Solid(c) { const t = new Texture2D(1, 1); t.SetPixel(0, 0, c); t.Apply(); return t; },
   ToSprite(tex, pivot) { return Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), pivot, SpriteFactory.Tile); },
 

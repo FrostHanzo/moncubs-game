@@ -86,7 +86,7 @@ namespace MonsterGame
         {
             if (!string.IsNullOrEmpty(musicOverride)) return musicOverride;
             if (mode == Mode.Intro) return "intro";
-            if (mode == Mode.Title || mode == Mode.Name || save == null) return "title";
+            if (mode == Mode.Opening || mode == Mode.Title || mode == Mode.Name || save == null) return "title";
             if (mode == Mode.Battle)
             {
                 if (legendFight != null) return "battle:legend";

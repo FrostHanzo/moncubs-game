@@ -35,7 +35,7 @@ namespace MonsterGame
 
         const float EncounterChance = 0.12f;   // per step in tall grass
 
-        enum Mode { Title, Intro, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
+        enum Mode { Opening, Title, Intro, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
 
         Mode mode = Mode.Title;
         SaveData save;
@@ -226,6 +226,7 @@ namespace MonsterGame
             // show Pebble Town behind the title screen
             BuildMapVisuals(World.StartMap);
             cam.transform.position = new Vector3(World.StartX, World.StartY, -10f);
+            StartOpening();   // the Gen 4-style opening, then the title (GameManager.Opening.cs)
         }
 
         static Texture2D GrassOver(Color c)
@@ -449,6 +450,8 @@ namespace MonsterGame
             {
                 case Mode.World: UpdateWorld(kb); break;
                 case Mode.Intro: UpdateIntro(kb); break;
+                case Mode.Opening: UpdateOpening(kb); break;
+                case Mode.Title: UpdateTitle(kb); break;
                 case Mode.Dialog: UpdateDialog(kb); break;
                 case Mode.Party:
                     if (kb != null && (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame)) CloseSub();

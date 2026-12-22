@@ -114,6 +114,13 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Gen 4-style opening and the "MonCubs Amethyst" title (Unity + web)
+- The game is now **MonCubs Amethyst** (like Pokémon Diamond / Pearl). Page title and installed-app name updated.
+- Opening (about 19 s, any key or click skips): "FrostHanzo presents" → three slow cinematic pans over real places (Pebble Town, Route 2, Harborlight's shore) with letterbox bars and a MonCub hopping past → fast Gen 4 cut-ins of Cindercub, Driplet and Thornling (type-coloured band, speed lines, name) → the legendary **Lumivale** revealed as a glowing amethyst outline → white flash to the title.
+- Title: starry amethyst sky with rising sparkles, Lumivale's glowing silhouette (its eyes and lines show faintly), the MONCUBS logo with "AMETHYST VERSION" and gems, and a blinking PRESS START before the Continue / New Game menu.
+- In a browser the first click only turns the sound on and restarts the opening, so it plays with music.
+- Code: `GameManager.Opening.cs` / `Web/js/GameManager.Opening.js`, `Mode.Opening`, `SpriteFactory.Silhouette()` and `Gem()`.
+
 ### 2026-12-21 — Pokémon-style intro (Unity + web)
 - New Game now opens with Dr. Hazel on a starry backdrop: she welcomes you, throws a Catch Orb that pops open into a Puffbun, and explains the world (Esc skips her speech).
 - Then "Are you a boy or a girl?" (two sprites to pick from), "What's your name?" and "So your name is …? Yes / No", then "Your very own MonCub story is about to begin!" and you shrink down into Pebble Town, which fades in.

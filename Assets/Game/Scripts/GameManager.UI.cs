@@ -53,6 +53,7 @@ namespace MonsterGame
                 case Mode.Title: DrawTitle(vw); break;
                 case Mode.Name: DrawNameEntry(vw); break;
                 case Mode.Intro: DrawIntro(vw); break;
+                case Mode.Opening: DrawOpening(vw); break;
                 case Mode.Menu: DrawWorldHud(vw); DrawMenu(vw); break;
                 case Mode.Starter: DrawStarter(vw); break;
                 case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;
@@ -168,14 +169,16 @@ namespace MonsterGame
         // ---------------- title + starter ----------------
         void DrawTitle(float vw)
         {
-            Fill(new Rect(0, 0, vw, 540), new Color(0.04f, 0.07f, 0.14f, 0.8f));
-            GUI.Label(new Rect(0, 60, vw, 80), "MONCUBS", title);
-            GUI.Label(new Rect(0, 135, vw, 30), "Catch them, train them, evolve them!", labelCenter);
-
-            for (int i = 0; i < 3; i++)
+            // Gen 4 style: the legendary's glowing outline behind the logo, then PRESS START
+            EnsureTitleArt();
+            DrawAmethystSky(vw, 1f);
+            DrawLegend(vw, 1f, 1f);
+            DrawLogo(vw, 28);
+            if (!titlePressed)
             {
-                float bob = Mathf.Sin(Time.time * 2.5f + i) * 4f;
-                GUI.DrawTexture(new Rect(vw / 2 - 230 + i * 160, 185 + bob, 140, 140), Front(i));
+                if ((int)(Time.time * 1.6f) % 2 == 0) GUI.Label(new Rect(0, 430, vw, 40), "<size=28><b>PRESS START</b></size>", labelCenter);
+                GUI.Label(new Rect(0, 500, vw, 24), "<size=13><color=#D8C8FFAA>© 2026 FrostHanzo · MonCubs Amethyst</color></size>", labelCenter);
+                return;
             }
 
             float bx = vw / 2 - 130;

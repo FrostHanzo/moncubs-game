@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MonCubs</title>
+  <title>MonCubs Amethyst</title>
   <meta name="claude:search" content="MonCubs is a pixel-art monster-catching adventure game played in the browser. You name your trainer, choose a starter MonCub, explore towns and routes, talk to people and heal at the Rest Center. It resembles classic handheld monster-collecting RPGs.">
   <link rel="icon" href="favicon.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -37,6 +37,7 @@
     import "./js/GameManager.Extras.js";
     import "./js/GameManager.DayCare.js";
     import "./js/GameManager.Intro.js";
+    import "./js/GameManager.Opening.js";
     try {
       await Resources.preload(["moncubs", "maps", "items"]);
       Dex.init();

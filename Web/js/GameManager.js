@@ -9,7 +9,7 @@ import { World } from "./WorldData.js";
 import { Items } from "./Items.js";
 import { SpriteFactory } from "./SpriteFactory.Overworld.js";
 
-export const Mode = { Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
+export const Mode = { Opening: "Opening", Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
   Party: "Party", Dex: "Dex", Bag: "Bag", Shop: "Shop", Menu: "Menu", Map: "Map" };
 
 const EncounterChance = 0.12;
@@ -126,6 +126,7 @@ export class GameManager {
     if (this.SetupAudio) this.SetupAudio();
     this.BuildMapVisuals(World.StartMap);
     this.cam.transform.position = new Vector3(World.StartX, World.StartY, -10);
+    this.StartOpening();   // the Gen 4-style opening, then the title (GameManager.Opening.js)
   }
 
   // ---------------- maps ----------------
@@ -242,6 +243,8 @@ export class GameManager {
     switch (this.mode) {
       case Mode.World: this.UpdateWorld(kb); break;
       case Mode.Intro: this.UpdateIntro(kb); break;
+      case Mode.Opening: this.UpdateOpening(kb); break;
+      case Mode.Title: this.UpdateTitle(kb); break;
       case Mode.Dialog: this.UpdateDialog(kb); break;
       case Mode.Party: if (kb.pKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame) this.CloseSub(); break;
       case Mode.Dex: if (this.UpdateDex) this.UpdateDex(kb); break;

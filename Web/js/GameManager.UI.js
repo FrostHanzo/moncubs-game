@@ -40,6 +40,7 @@ Object.assign(GameManager.prototype, {
       case Mode.Title: this.DrawTitle(vw); break;
       case Mode.Name: this.DrawNameEntry(vw); break;
       case Mode.Intro: this.DrawIntro(vw); break;
+      case Mode.Opening: this.DrawOpening(vw); break;
       case Mode.Menu: this.DrawWorldHud(vw); this.DrawMenu(vw); break;
       case Mode.Starter: this.DrawStarter(vw); break;
       case Mode.World: case Mode.Cutscene: this.DrawWorldHud(vw); this.DrawMoveDebug(); break;
@@ -93,10 +94,16 @@ Object.assign(GameManager.prototype, {
 
   // ---------------- title, name, starter ----------------
   DrawTitle(vw) {
-    this.Fill(new Rect(0, 0, vw, 540), new Color(0.04, 0.07, 0.14, 0.8));
-    GUI.Label(new Rect(0, 60, vw, 80), "MONCUBS", this.title);
-    GUI.Label(new Rect(0, 135, vw, 30), "Catch them, train them, evolve them!", this.labelCenter);
-    for (let i = 0; i < 3; i++) GUI.DrawTexture(new Rect(vw / 2 - 230 + i * 160, 185 + Math.sin(Time.time * 2.5 + i) * 4, 140, 140), this.Front(i));
+    // Gen 4 style: the legendary's glowing outline behind the logo, then PRESS START
+    this.EnsureTitleArt();
+    this.DrawAmethystSky(vw, 1);
+    this.DrawLegend(vw, 1, 1);
+    this.DrawLogo(vw, 28);
+    if (!this.titlePressed) {
+      if (Math.floor(Time.time * 1.6) % 2 === 0) GUI.Label(new Rect(0, 430, vw, 40), "<size=28><b>PRESS START</b></size>", this.labelCenter);
+      GUI.Label(new Rect(0, 500, vw, 24), "<size=13><color=#D8C8FFAA>© 2026 FrostHanzo · MonCubs Amethyst</color></size>", this.labelCenter);
+      return;
+    }
     const bx = vw / 2 - 130;
     if (this.confirmNew) {
       GUI.Label(new Rect(0, 350, vw, 30), "Start over? This replaces your saved game.", this.labelCenter);

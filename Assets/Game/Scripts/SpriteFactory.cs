@@ -164,6 +164,44 @@ namespace MonsterGame
             return cv.ToTexture();
         }
 
+        // a black shape of a MonCub with a glowing outline (the legendary on the title screen)
+        public static Texture2D Silhouette(Texture2D src, Color fill, Color edge)
+        {
+            const int P = 3;
+            int w = src.width, h = src.height;
+            var px = src.GetPixels32();
+            System.Func<int, int, bool> solid = (x, y) => x >= 0 && y >= 0 && x < w && y < h && px[y * w + x].a > 40;
+            var cv = new Canvas(w + 2 * P, h + 2 * P);
+            for (int y = 0; y < h + 2 * P; y++)
+                for (int x = 0; x < w + 2 * P; x++)
+                {
+                    int sx = x - P, sy = y - P;
+                    if (solid(sx, sy))   // the inked lines (eyes, limbs) show faintly inside the dark shape
+                    {
+                        var c = px[sy * w + sx];
+                        cv.Set(x, y, (c.r + c.g + c.b) < 150 ? Color.Lerp(fill, edge, 0.45f) : fill);
+                        continue;
+                    }
+                    int best = 99;
+                    for (int dy = -P; dy <= P; dy++) for (int dx = -P; dx <= P; dx++)
+                        if (solid(sx + dx, sy + dy)) best = Mathf.Min(best, Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dy)));
+                    if (best <= P) cv.Set(x, y, new Color(edge.r, edge.g, edge.b, best == 1 ? 1f : best == 2 ? 0.45f : 0.16f));
+                }
+            return cv.ToTexture();
+        }
+
+        // a small amethyst gem for the logo
+        public static Texture2D Gem()
+        {
+            var cv = new Canvas(10, 12);
+            Color32 d = H("#4A1F7A"), m = H("#8E5BD9"), l = H("#C9A6FF"), w = H("#FFFFFF");
+            cv.Tri(1, 7, 9, 7, 5, 0, m); cv.Tri(5, 7, 9, 7, 5, 0, d);
+            cv.Rect(1, 7, 8, 9, l); cv.Rect(3, 10, 6, 11, l); cv.Rect(1, 10, 2, 10, m); cv.Rect(7, 10, 8, 10, m);
+            cv.Set(3, 9, w); cv.Set(4, 10, w);
+            cv.Outline(H("#1B0A33"));
+            return cv.ToTexture();
+        }
+
         public static Texture2D Solid(Color c)
         {
             var t = new Texture2D(1, 1);
