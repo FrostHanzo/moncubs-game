@@ -112,7 +112,8 @@ namespace MonsterGame
         void StartTrainerBattle(NpcRt n)
         {
             enemyTeam.Clear();
-            foreach (var s in n.D.team) enemyTeam.Add(Creature.Create(RivalSpecies(s.id), s.level));   // the rival's partner depends on yours
+            foreach (var s in n.D.team) enemyTeam.Add(Creature.Create(RivalSpecies(s.id), rematchBattle ? RematchLevel(s.level) : s.level));   // the rival's partner depends on yours
+            rematchBattle = false;
             if (enemyTeam.Count == 0) return;
             enemyIdx = 0;
             trainer = n;
@@ -131,6 +132,7 @@ namespace MonsterGame
             enemyIntro = trainer != null ? -1.2f : 0f;   // a trainer stands on the platform first, then throws
             playerIntro = -1f; playerHeld = true;          // you're on screen until "Go, ...!"
             faintE = 0; faintP = 0; fx = null;
+            battleWeather = AreaWeather();
             ResetFoeBoosts();
             aimOn = mistOn = flinchP = flinchE = false;
             menu = Menu.Main;
@@ -155,6 +157,7 @@ namespace MonsterGame
             yield return Say(first);
             playerHeld = false; playerIntro = -0.35f;   // you step away and throw the orb
             yield return Say("Go, " + Active.Name + "!");
+            if (battleWeather != "") yield return Say(battleWeather == "rain" ? "Rain is falling." : battleWeather == "sun" ? "The sunlight is harsh." : "Hail is falling.");
             yield return EntryAbility(false);   // once both are out, like Intimidate
             yield return EntryAbility(true);
             EndTurn();
@@ -280,6 +283,21 @@ namespace MonsterGame
             }
         }
 
+        // ---- weather in battle (from the area: rain in marshes, harsh sun in volcanic places, hail in the snow) ----
+        string battleWeather = "";
+        string AreaWeather()
+        {
+            if (World.Cur == null || World.Cur.kind != "outdoor") return "";
+            switch (World.Cur.theme) { case "marsh": return "rain"; case "volcanic": return "sun"; case "snow": return "hail"; }
+            return "";
+        }
+        float WeatherPower(ElementType t)
+        {
+            if (battleWeather == "rain") return t == ElementType.Water ? 1.5f : t == ElementType.Fire ? 0.5f : 1f;
+            if (battleWeather == "sun") return t == ElementType.Fire ? 1.5f : t == ElementType.Water ? 0.5f : 1f;
+            return 1f;
+        }
+
         // ---- abilities in battle ----
         static float AbilityPower(Creature atk, Creature def, MoveData mv, float mult)
         {
@@ -336,6 +354,7 @@ namespace MonsterGame
             menu = Menu.Main;
             var me = Active;
             var foe = Enemy;
+            if (move != "Struggle") me.UsePP(move);
             string foeMove = FoeMove(foe, me);
             flinchP = flinchE = false;
 
@@ -403,6 +422,11 @@ namespace MonsterGame
                 var c = player ? Active : Enemy;
                 if (c == null || c.Fainted) continue;
                 string who = SideName(player);
+                if (battleWeather == "hail" && !c.Species.HasTypeOf(ElementType.Ice))
+                {
+                    c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is buffeted by the hail!");
+                    if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
+                }
                 if (c.status == "brn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is hurt by its burn!"); }
                 else if (c.status == "psn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 8)); Shake(player); yield return Say(who + " is hurt by poison!"); }
                 if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
@@ -570,7 +594,7 @@ namespace MonsterGame
                 float d = def.Def * Stage(GetStage(!playerSide, "def"));
                 if (def.held == "growth_vest" && def.CanEvolveAtAll) d *= 1.5f;
                 float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
-                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult);
+                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult) * WeatherPower(mv.Type);
                 if (held != null)
                 {
                     if (held.Boost == mv.Type.ToString()) mod *= 1.2f;
@@ -587,6 +611,7 @@ namespace MonsterGame
                 if (dmg >= def.hp)
                 {
                     if (def.Ability == "sturdy" && def.hp == def.MaxHp && def.hp > 1) { dmg = def.hp - 1; notes.Add(dn + " endured the hit with Sturdy!"); }
+                    else if (!playerSide && def.friendship >= 220 && def.hp > 1 && Random.value < 0.1f) { dmg = def.hp - 1; notes.Add(def.Name + " hung on so you wouldn't feel sad!"); }
                     else if (def.held == "grit_ribbon" && def.hp == def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.Add(dn + " held on using its Grit Ribbon!"); }
                     else if (def.held == "tough_headband" && Random.value < 0.1f) { dmg = def.hp - 1; notes.Add(dn + " hung on using its Tough Headband!"); }
                 }
@@ -633,7 +658,7 @@ namespace MonsterGame
                 {
                     dispPlayerHp = Active.hp;
                     yield return Say(msg);
-                    if (msg.Contains(" grew to level ")) { yield return ShowStatBox(before, Active); before = StatsOf(Active); }
+                    if (msg.Contains(" grew to level ")) { Active.AddFriendship(2); yield return ShowStatBox(before, Active); before = StatsOf(Active); }
                 }
                 // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
                 if (Active.level > lvBefore && Active.CanEvolve) yield return Evolve(Active);
@@ -747,6 +772,7 @@ namespace MonsterGame
         IEnumerator PlayerFainted()
         {
             ResetBoosts();
+            if (Active != null) Active.AddFriendship(-2);
             if (save.party.Exists(c => !c.Fainted))
             {
                 forcedSwap = true;
@@ -908,6 +934,11 @@ namespace MonsterGame
                 case ItemKind.Medicine:
                 case ItemKind.Berry:
                 {
+                    if (it.Id == "elixir")
+                    {
+                        if (c.AllPPFull()) { msg = c.Name + "'s moves already have full PP."; return false; }
+                        c.RestorePP(); msg = c.Name + "'s PP was restored!"; return true;
+                    }
                     if (c.Fainted) { msg = c.Name + " has fainted. Use a Revive instead."; return false; }
                     bool cures = !string.IsNullOrEmpty(it.Cure) && c.status != "" && (it.Cure == "all" || it.Cure == c.status);
                     bool heals = it.Heal != 0 && c.hp < c.MaxHp;

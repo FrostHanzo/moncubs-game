@@ -86,6 +86,7 @@ namespace MonsterGame
         public int EvolvesTo = -1;
         public int EvolveLevel;
         public int BaseHp, BaseAtk, BaseDef, BaseSpd;
+        public bool HasTypeOf(ElementType t) { return Type == t || (HasType2 && Type2 == t); }
         public Color Main, Accent;
         public string Feature;     // original-8 art style ("" = part-based art)
         public string Body;
@@ -139,6 +140,8 @@ namespace MonsterGame
 
             foreach (var m in file.moves)
                 Moves[m.name] = new MoveData(m.name, ParseType(m.type), m.power, m.accuracy, m.effect, m.chance, m.amount);
+            // used when a MonCub has no PP left in any move (hurts the user too)
+            Moves["Struggle"] = new MoveData("Struggle", ElementType.Normal, 50, 100, "recoil", 25, 0);
 
             foreach (var j in file.species)
             {
@@ -389,7 +392,34 @@ namespace MonsterGame
             return c;
         }
 
-        public void Heal() { hp = MaxHp; status = ""; sleepTurns = 0; }
+        public void Heal() { hp = MaxHp; status = ""; sleepTurns = 0; RestorePP(); }
+
+        // ---- PP: each move can be used a set number of times until the MonCub rests ----
+        public List<string> ppFor = new List<string>();
+        public List<int> ppLeft = new List<int>();
+        public static int MaxPP(string move)
+        {
+            MoveData m;
+            if (!Dex.Moves.TryGetValue(move, out m)) return 10;
+            if (m.IsStatus) return 20;
+            return m.Power >= 110 ? 5 : m.Power >= 90 ? 10 : m.Power >= 70 ? 15 : m.Power >= 50 ? 25 : 35;
+        }
+        public int PP(string move) { if (ppFor == null) return MaxPP(move); int i = ppFor.IndexOf(move); return i < 0 ? MaxPP(move) : ppLeft[i]; }
+        public void UsePP(string move)
+        {
+            if (ppFor == null) { ppFor = new List<string>(); ppLeft = new List<int>(); }
+            int i = ppFor.IndexOf(move);
+            if (i < 0) { ppFor.Add(move); ppLeft.Add(MaxPP(move)); i = ppFor.Count - 1; }
+            ppLeft[i] = Mathf.Max(0, ppLeft[i] - 1);
+        }
+        public void RestorePP() { if (ppFor != null) { ppFor.Clear(); ppLeft.Clear(); } }
+        public bool AllPPFull() { foreach (var m in KnownMoves()) if (PP(m) < MaxPP(m)) return false; return true; }
+        public bool NoPPLeft() { foreach (var m in KnownMoves()) if (PP(m) > 0) return false; return true; }
+
+        // ---- friendship (Gen 2+): grows as you walk and level up together ----
+        public int friendship = 70;
+        public int Hearts { get { return friendship >= 220 ? 5 : friendship >= 170 ? 4 : friendship >= 120 ? 3 : friendship >= 70 ? 2 : friendship >= 30 ? 1 : 0; } }
+        public void AddFriendship(int n) { friendship = Mathf.Clamp(friendship + n, 0, 255); }
 
         public void Evolve()
         {
@@ -522,7 +552,9 @@ namespace MonsterGame
         public string healMap = "";
         public int healX, healY;
         public int repelSteps;
-        public bool surfing;
+        public bool surfing, biking;
+        public int rematchDay;
+        public List<int> rematched = new List<int>();   // trainers already rematched today
         public int whistle;                             // 1 Black Whistle (fewer wild MonCubs), 2 White Whistle (more)
         public List<Creature> party = new List<Creature>();
         public List<Creature> box = new List<Creature>();
@@ -535,6 +567,7 @@ namespace MonsterGame
         public int playerGender;                        // 0 boy, 1 girl
         public int starter = -1;                        // 0 Cindercub, 1 Driplet, 2 Thornling (-1: not known yet)
         public int roamHp;                              // the roaming legendary keeps its damage between meetings
+        public int friendSteps;                         // every 128 steps, your team grows a little fonder of you
         public List<string> hallOfFame = new List<string>();   // "date|Name LvN;..." for each time you became Champion
         public List<Creature> daycare = new List<Creature>();   // up to 2 MonCubs left at the Day Care
         public List<int> daycareFrom = new List<int>();         // the level each one was when you left it
@@ -546,6 +579,7 @@ namespace MonsterGame
         {
             if (daycare == null) daycare = new List<Creature>();
             if (hallOfFame == null) hallOfFame = new List<string>();
+            if (rematched == null) rematched = new List<int>();
             if (badges != null && badges.Count >= 5 && Count("sky_whistle") == 0) AddItem("sky_whistle", 1);   // Fly came with the 5th badge
             if (champion && !flags.Contains("champion")) flags.Add("champion");
             if (daycareFrom == null) daycareFrom = new List<int>();

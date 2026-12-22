@@ -334,6 +334,7 @@ function SpecFor(id) {
     case "eventide": Object.assign(s, { Style: Style.Evil, Bpm: 112, Scale: HarmMinor, MelodyDuty: 0.25 }); break;
     case "cave": Object.assign(s, { Style: Style.Cave, Bpm: 84, Scale: Minor }); break;
     case "surf": Object.assign(s, { Style: Style.Surf, Bpm: 112, Swing: true }); break;
+    case "bike": Object.assign(s, { Style: Style.Route, Bpm: 164, Key: 9, Scale: Major, MelodyDuty: 0.25 }); break;   // riding the Bike: fast and breezy
     case "lab": Object.assign(s, { Style: Style.Lab, Bpm: 112 }); break;
     case "center": Object.assign(s, { Style: Style.Lab, Bpm: 100, Scale: Major, MelodyDuty: 0.25 }); break;
     case "mart": Object.assign(s, { Style: Style.Lab, Bpm: 120, Scale: Lydian, MelodyDuty: 0.5, Swing: true }); break;

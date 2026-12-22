@@ -114,6 +114,9 @@ function drawTile(cv, rows, col, r, ox, oy, ch, rng, f) {
     case "x": Floor(cv, ox, oy, col, r); Stairs(cv, ox, oy); break;
     case "g": Floor(cv, ox, oy, col, r); Crate(cv, ox, oy); break;
     case "n": InWall(cv, rows, col, r, ox, oy); Cage(cv, ox, oy, col, f); break;
+    case "$": SpriteFactory.IceFloorTile(cv, ox, oy, col, r); break;                       // Gym ice: you slide until something stops you
+    case "&": Floor(cv, ox, oy, col, r); SpriteFactory.WarpPadTile(cv, ox, oy, f); break;  // a warp pad
+    case "+": Floor(cv, ox, oy, col, r); SpriteFactory.FloorSwitchTile(cv, ox, oy); break; // step on it to flip the gates
     case "#": Cliff(cv, rows, col, r, ox, oy, rng); break;
     case "P": ForestFloor(cv, ox, oy, rng); Pine(cv, ox, oy, false); break;
     case ";": ForestFloor(cv, ox, oy, rng); TallGrass(cv, ox, oy, f, H("#2F6A30"), H("#4E9446"), H("#1A3E1E"), H("#7CC466")); break;

@@ -245,6 +245,7 @@ namespace MonsterGame
         void BuildMapVisuals(string mapId)
         {
             World.Cur = World.Maps[mapId];
+            FieldReset();
             if (mapTextures != null) foreach (var t in mapTextures) Destroy(t);
             mapTextures = new Texture2D[SpriteFactory.MapFrames];
             mapFrames = new Sprite[SpriteFactory.MapFrames];
@@ -311,6 +312,7 @@ namespace MonsterGame
             if (!string.IsNullOrEmpty(d.hideFlag) && save.HasFlag(d.hideFlag)) return false;
             if (BadgeCount < d.showBadges) return false;
             if (!TimeOk(d)) return false;   // some legendaries only by day or at night
+            if (!FieldNpcActive(d)) return false;   // cleared trees and rocks, switch gates
             return true;
         }
 
@@ -355,7 +357,7 @@ namespace MonsterGame
             foreach (var d in World.Npcs)
             {
                 if (!NpcActive(d)) continue;
-                var rt = new NpcRt { D = d, Pos = new Vector2Int(d.x, d.y), Facing = d.facing, IdleT = Random.Range(2f, 6f) };
+                var rt = new NpcRt { D = d, Pos = NpcStart(d), Facing = d.facing, IdleT = Random.Range(2f, 6f) };
                 var go = new GameObject("NPC " + d.name);
                 rt.Sr = go.AddComponent<SpriteRenderer>();
                 rt.Sr.sortingOrder = 9;
@@ -364,6 +366,11 @@ namespace MonsterGame
                 if (d.kind == "pickup")
                 {
                     rt.Sr.sprite = itemBallSprite;
+                    rt.Sprites = null;
+                }
+                else if (IsFieldKind(d.kind))
+                {
+                    rt.Sr.sprite = FieldSprite(d.kind);   // a small tree, cracked rock, boulder or gate
                     rt.Sprites = null;
                 }
                 else if (d.kind == "seal")
@@ -571,7 +578,7 @@ namespace MonsterGame
             if (!focused) { heldOrder.Clear(); tapDuringStep = Vector2Int.zero; }
         }
 
-        bool Running(Keyboard kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !save.surfing; }
+        bool Running(Keyboard kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !save.surfing && !save.biking && !sliding; }
 
         void UpdateWorld(Keyboard kb)
         {
@@ -582,9 +589,9 @@ namespace MonsterGame
                 // The newest key always wins, even mid-step: pressing the opposite way turns you
                 // around on the spot and walks you straight back (no waiting for the tile to finish).
                 var newest = HeldDir(kb);
-                if (!hopping && newest != Vector2Int.zero && newest == prevPos - pos) ReverseStep();
+                if (!hopping && !sliding && newest != Vector2Int.zero && newest == prevPos - pos) ReverseStep();
 
-                float speed = save.surfing ? SurfSpeed : Running(kb) ? RunSpeed : WalkSpeed;
+                float speed = sliding ? RunSpeed : save.surfing ? SurfSpeed : save.biking ? BikeSpeed : Running(kb) ? RunSpeed : WalkSpeed;
                 if (hopping) speed = WalkSpeed * 0.75f;   // a hop over a ledge covers two tiles in one smooth arc
                 moveT += Time.deltaTime * speed;
                 if (moveT < 1f)
@@ -594,7 +601,7 @@ namespace MonsterGame
                     // standing tall, feet alternating every tile, so you bob along instead of sliding. Running uses
                     // its own wide strides with the head leaning forward, then rolls through the walking step.
                     int step = steps % 2 == 0 ? 1 : 2;
-                    SetPlayerSprite(Running(kb) && !hopping ? (moveT < 0.6f ? step + 2 : step) : (moveT < 0.5f ? step : 0));
+                    SetPlayerSprite(sliding || save.biking ? 0 : Running(kb) && !hopping ? (moveT < 0.6f ? step + 2 : step) : (moveT < 0.5f ? step : 0));
                     return;
                 }
                 float carry = moveT - 1f;
@@ -625,6 +632,7 @@ namespace MonsterGame
             if (kb.nKey.wasPressedThisFrame) { OpenMap(false); return; }
             if (kb.bKey.wasPressedThisFrame) { fromMenu = false; OpenBag(false); return; }
             if (kb.fKey.wasPressedThisFrame) { TryFish(null); return; }
+            if (kb.rKey.wasPressedThisFrame) { ToggleBike(); return; }
             if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) { Interact(); return; }
 
             var dir = HeldDir(kb);
@@ -681,6 +689,7 @@ namespace MonsterGame
                     return true;
                 }
             }
+            if (!CanStand(target) && TryPushBoulder(target, dir)) { }   // Strength: the boulder rolls on a tile
             if (!CanStand(target))
             {
                 // walk in place against walls and people
@@ -695,6 +704,7 @@ namespace MonsterGame
             if (water != save.surfing)
             {
                 save.surfing = water;
+                if (water && save.biking) { save.biking = false; UpdateBike(); }
                 if (water) Toast("You hopped on your Surfboard!", 2f);
                 UpdateBoard();
             }
@@ -792,6 +802,7 @@ namespace MonsterGame
             int f = facing == 3 ? 2 : facing;
             playerSr.sprite = playerSprites[f * 5 + frame];
             playerSr.flipX = facing == 3;
+            UpdateBike();
         }
 
         readonly Dictionary<string, Sprite> grassOverByTheme = new Dictionary<string, Sprite>();
@@ -818,11 +829,14 @@ namespace MonsterGame
             char c = World.TileAt(pos.x, pos.y);
             if (SpriteFactory.IsTallGrass(c)) Rustle(TileCenter(pos));
 
+            // walking together makes your team fonder of you
+            if (++save.friendSteps >= 128) { save.friendSteps = 0; foreach (var pm in save.party) pm.AddFriendship(1); }
             if (save.repelSteps > 0)
             {
                 save.repelSteps--;
                 if (save.repelSteps == 0) RepelWoreOff();
             }
+            if (FieldArrive(c)) return;   // a warp pad, or sliding on along the ice
 
             var warp = World.WarpAt(pos.x, pos.y);
             if (warp != null && save.party.Count == 0 && warp.to.StartsWith("route"))
@@ -885,6 +899,7 @@ namespace MonsterGame
                 }
             }
             if (TryTalkToFollower(front)) return;
+            if (TryHiddenItem(front) || TryHiddenItem(pos)) return;   // something buried out of sight
             if (World.TileAt(front.x, front.y) == 'q') { OpenStarterChoice(); return; }
             if (World.TileAt(front.x, front.y) == 'p') { OpenPC(); return; }   // the Rest Center PC
             var sign = World.SignAt(front.x, front.y);
@@ -894,12 +909,13 @@ namespace MonsterGame
         void TalkTo(NpcRt n)
         {
             var d = n.D;
+            if (FieldTalk(n)) return;
             switch (d.kind)
             {
                 case "trainer":
                 case "leader":
                 case "champion":
-                    if (save.defeated.Contains(d.id)) ShowDialog(d.name, new[] { d.after }, null);
+                    if (save.defeated.Contains(d.id)) { if (!TryOfferRematch(n)) ShowDialog(d.name, new[] { d.after }, null); }
                     else ShowDialog(d.name, d.lines, () => StartTrainerBattle(n));
                     break;
                 case "gift":

@@ -286,7 +286,7 @@
 "story": true
 },
 {
-"id": 9516,
+"id": 9504,
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 6,
@@ -357,7 +357,22 @@
 "text": "YOUR HOUSE"
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [
+{
+"x": 21,
+"y": 2,
+"item": "elixir",
+"count": 1
+},
+{
+"x": 12,
+"y": 7,
+"item": "ultra_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "lab",
@@ -439,7 +454,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "route1",
@@ -460,7 +477,7 @@
 "TTTTTTTTTTTTTTTTTTTTTTT..T.......,,,,,=,,s.\"=~~~~~~~~~~~~~~~~~\"T",
 "TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=\"~~~~~~~~~~~~~~~\"\"T",
 "TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=\"\"~~~~~~~~~~~~~\"\"\"T",
-"TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=.\"\"\"\"~~~~~~~\"\"\"\"..T",
+"TTTTTTTTTTTTTTTTTTTTT..,,,,,,,...,,,,,=,,...=.\"\"\"\"~~~~~~~\"\"\"\"..T",
 "TTTTTTTTTTTTTTTTTTTTTTT,,,,,,,...,,,,,=,,...=..\"\"\"\"\"\"\"\"\"\"\"\"\"...T",
 "TTTTTTTTTTTTTTTTTTTTTTT..........,,,,,=,,..S=SSSSSrSrSSSSSSSSSST",
 "TTTTTTTTTTTTTTTTTTTTTTT...............=.T..SSSSSSSSSSSSSSrSSSSST",
@@ -974,7 +991,7 @@
 "ground": true
 },
 {
-"id": 9512,
+"id": 9500,
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 28,
@@ -1009,7 +1026,7 @@
 "time": ""
 },
 {
-"id": 9520,
+"id": 9508,
 "name": "Verdantus",
 "kind": "legend",
 "x": 3,
@@ -1041,6 +1058,49 @@
 "setFlag": "verdantus_done",
 "showBadges": 8,
 "time": ""
+},
+{
+"id": 8012,
+"name": "Small Tree",
+"kind": "cut",
+"x": 22,
+"y": 30,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8013,
+"name": "Item",
+"kind": "pickup",
+"x": 21,
+"y": 30,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "elixir",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -1222,7 +1282,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 1,
+"y": 24,
+"item": "dusk_orb",
+"count": 1
+},
+{
+"x": 33,
+"y": 19,
+"item": "level_treat",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town1",
@@ -1517,7 +1592,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 24,
+"y": 24,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"x": 23,
+"y": 14,
+"item": "star_chip",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town2",
@@ -1785,6 +1875,31 @@
 "needBadges": 0,
 "item": "level_treat",
 "count": 3
+},
+{
+"id": 8036,
+"name": "Cyclist Bea",
+"kind": "gift",
+"x": 22,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "#E2504A",
+"shirt": "#F2C14E",
+"hair": "#5A3A22",
+"lines": [
+"Hi there! I run the bike shop that never opened.",
+"You look like you walk a lot. Take this Bike, it's yours!",
+"Press R to hop on and off. Bikes go fast, but not indoors!"
+],
+"defeat": "",
+"after": "Zoom zoom! Press R to ride your Bike outdoors.",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "bike",
+"count": 1
 }
 ],
 "signs": [
@@ -1860,7 +1975,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 23,
+"y": 2,
+"item": "ruby_shard",
+"count": 1
+},
+{
+"x": 25,
+"y": 10,
+"item": "revive",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town3",
@@ -2262,7 +2392,7 @@
 "story": true
 },
 {
-"id": 9513,
+"id": 9501,
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 4,
@@ -2371,7 +2501,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 21,
+"y": 27,
+"item": "revive",
+"count": 1
+},
+{
+"x": 24,
+"y": 2,
+"item": "ultra_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town4",
@@ -2652,7 +2797,22 @@
 "text": "EMBERFALL - Where the wind smells of adventure."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [
+{
+"x": 17,
+"y": 2,
+"item": "max_repel",
+"count": 1
+},
+{
+"x": 20,
+"y": 24,
+"item": "sea_pearl",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town5",
@@ -2966,7 +3126,7 @@
 "story": true
 },
 {
-"id": 9514,
+"id": 9502,
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 4,
@@ -3080,7 +3240,22 @@
 "min": 18,
 "max": 23
 }
-]
+],
+"hidden": [
+{
+"x": 29,
+"y": 33,
+"item": "ruby_shard",
+"count": 1
+},
+{
+"x": 42,
+"y": 33,
+"item": "gold_nugget",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town6",
@@ -3436,7 +3611,22 @@
 "min": 22,
 "max": 27
 }
-]
+],
+"hidden": [
+{
+"x": 25,
+"y": 10,
+"item": "ruby_shard",
+"count": 1
+},
+{
+"x": 10,
+"y": 9,
+"item": "super_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town7",
@@ -3754,7 +3944,22 @@
 "min": 25,
 "max": 30
 }
-]
+],
+"hidden": [
+{
+"x": 10,
+"y": 9,
+"item": "revive",
+"count": 1
+},
+{
+"x": 26,
+"y": 10,
+"item": "gold_nugget",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town8",
@@ -4052,7 +4257,22 @@
 "min": 29,
 "max": 34
 }
-]
+],
+"hidden": [
+{
+"x": 16,
+"y": 3,
+"item": "max_repel",
+"count": 1
+},
+{
+"x": 21,
+"y": 2,
+"item": "revive",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town9",
@@ -4431,7 +4651,22 @@
 "min": 33,
 "max": 38
 }
-]
+],
+"hidden": [
+{
+"x": 20,
+"y": 24,
+"item": "repel",
+"count": 1
+},
+{
+"x": 27,
+"y": 22,
+"item": "star_chip",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town10",
@@ -4783,7 +5018,22 @@
 "min": 37,
 "max": 42
 }
-]
+],
+"hidden": [
+{
+"x": 13,
+"y": 10,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"x": 26,
+"y": 10,
+"item": "level_treat",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "town11",
@@ -5110,7 +5360,22 @@
 "min": 43,
 "max": 50
 }
-]
+],
+"hidden": [
+{
+"x": 37,
+"y": 33,
+"item": "revive",
+"count": 1
+},
+{
+"x": 49,
+"y": 30,
+"item": "dusk_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route2",
@@ -5132,8 +5397,8 @@
 "TTTTTTTTTTTTTTTT..=..TTTTTTTT~~.......................=T",
 "TTTTTTTTTTTTTTTT,.=..TTTTTTTT~~,=======================T",
 "TTTTTTTTTTTTTTTT,.=..TTTTTTTT~~,=,.._______............T",
-"TTTTTTTTTTTTTTTT,.=..TTTTTTTT~~,=,,~~~SSS~~~...........T",
-"TTTTTTTTTTTTTTTT..=.....TTTTT~~,=,..~~~~~~~............T",
+"TTTTTTTTTTTTTTTT,.=..TTTTTT.T~~,=,,~~~SSS~~~...........T",
+"TTTTTTTTTTTTTTTT..=.....TTT.T~~,=,..~~~~~~~............T",
 "TTTTTTTTTTTTTTTF..=.......,,,~~,=..TTT~~~TTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTT..F.=..........~~.=...TTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTT....===========BB==.....TTTTTTTTTTTTTTTTTT",
@@ -5599,6 +5864,49 @@
 "item": "venom_rinse",
 "count": 3,
 "ground": true
+},
+{
+"id": 8000,
+"name": "Small Tree",
+"kind": "cut",
+"x": 27,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8001,
+"name": "Item",
+"kind": "pickup",
+"x": 27,
+"y": 11,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ruby_shard",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -5685,7 +5993,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 43,
+"y": 10,
+"item": "super_potion",
+"count": 1
+},
+{
+"x": 25,
+"y": 17,
+"item": "sapphire_shard",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route3",
@@ -5702,15 +6025,15 @@
 "TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~.,,,,=,,,....TTTTTTTT",
 "TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~..,,,=____...TTTTTTTT",
 "TTTTTTTTTTTTT.=.TTTTTTTTTTTT~~~~~TTTT~~T..,,=,.............T",
-"T.F...........=.TTTTTTTTTTT~~~~~~~TTT~~TTT..==.............T",
-"T..........,,.=.TTTTTTTTTTT~~SSS~~...~~.....================",
+"T.F...........=.TTTT.TTTTTT~~~~~~~TTT~~TTT..==.............T",
+"T..........,,.=.TTTT.TTTTTT~~SSS~~...~~.....================",
 "T.........,,,,=,,,,,,.,,,,,~~~~~~~___~~.....==.............T",
 "==========,,,,=,,,,,,,,,,,,,~~~~~,,,,~~.....==.............T",
 "T........============================BB=======....TTTTTTTTTT",
 "T........=.,,,=,,,,,,,,,,,,,,,.,,,...~~.....=...T.TTTTTTTTTT",
 "T........,....=....,,,,,,,,,,,.......~~.....=....TTTTTTTTTTT",
-"T......,,,,,....TTTTTTTTTTTT,,,....T.~~..........TTTTTTTTTTT",
-"T......,,,,,...TTTTTTTTTTTTTT,..,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
+"T......,,,,,....TTTT.TTTTTTT,,,....T.~~..........TTTTTTTTTTT",
+"T......,,,,,...TTTTT.TTTTTTTT,..,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
 "T....._____,...TTTTTTTTTTTTTT.,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
 "T........,.....TTTTTTTTTTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
 "T...TT.......TTTTTTTTTTTTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
@@ -6093,6 +6416,117 @@
 "item": "bugward_berry",
 "count": 2,
 "ground": true
+},
+{
+"id": 8002,
+"name": "Small Tree",
+"kind": "cut",
+"x": 20,
+"y": 19,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8003,
+"name": "Item",
+"kind": "pickup",
+"x": 20,
+"y": 20,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ruby_shard",
+"count": 1,
+"ground": true
+},
+{
+"id": 8004,
+"name": "Small Tree",
+"kind": "cut",
+"x": 20,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8005,
+"name": "Item",
+"kind": "pickup",
+"x": 20,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "sea_pearl",
+"count": 1,
+"ground": true
+},
+{
+"id": 8037,
+"name": "Treasure Hunter Gale",
+"kind": "gift",
+"x": 30,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "#7A5A2E",
+"shirt": "#3F7E5A",
+"hair": "#222222",
+"lines": [
+"Psst! Not every treasure sits in a shiny ball.",
+"Lots of items lie hidden on the ground where you can't see them.",
+"This Seek Lens glints when one is close. Use it from your Satchel, then search where it points!"
+],
+"defeat": "",
+"after": "Found anything good with the Seek Lens? Press A on the spot it points to!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "seek_lens",
+"count": 1
 }
 ],
 "signs": [],
@@ -6177,7 +6611,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 49,
+"y": 15,
+"item": "dusk_orb",
+"count": 1
+},
+{
+"x": 36,
+"y": 13,
+"item": "dusk_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route4",
@@ -6672,7 +7121,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 14,
+"y": 6,
+"item": "max_potion",
+"count": 1
+},
+{
+"x": 26,
+"y": 15,
+"item": "super_potion",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route5",
@@ -7160,7 +7624,22 @@
 "min": 15,
 "max": 20
 }
-]
+],
+"hidden": [
+{
+"x": 33,
+"y": 6,
+"item": "max_potion",
+"count": 1
+},
+{
+"x": 20,
+"y": 21,
+"item": "max_potion",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route6",
@@ -7194,7 +7673,7 @@
 "T....r....T...T.,,,,,,,.F...........,,,TTTTTTTTTTTTTTTTTTTTT",
 "T...............,,,,,,,....r.......,,,,TTTTTTTTTTTTTTTTTTTTT",
 "T...............,,,,,,,.............,,,TTTTTTTTTTTTTTTTTTTTT",
-"T................,,,,,................,TTTTTTTTTTTTTTTTTTTTT",
+"T................,,,,,................,..TTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
@@ -7540,6 +8019,49 @@
 "item": "wake_mist",
 "count": 1,
 "ground": true
+},
+{
+"id": 8022,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 39,
+"y": 1,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8023,
+"name": "Item",
+"kind": "pickup",
+"x": 40,
+"y": 1,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "dome_shell_fossil",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -7572,7 +8094,22 @@
 "min": 17,
 "max": 21
 }
-]
+],
+"hidden": [
+{
+"x": 47,
+"y": 8,
+"item": "super_potion",
+"count": 1
+},
+{
+"x": 17,
+"y": 17,
+"item": "repel",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route7",
@@ -7603,7 +8140,7 @@
 "TTTTTTTTTTTT...=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTT...=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTT...=....T....____....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT....=....TF..,,,,,....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT....=....TF..,,,,,......TT~~TTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTT....=........,,,,,....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTT.....=.....T..,,,,,....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTT...............,......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
@@ -7963,6 +8500,49 @@
 "item": "emberplum_berry",
 "count": 3,
 "ground": true
+},
+{
+"id": 8006,
+"name": "Small Tree",
+"kind": "cut",
+"x": 33,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8007,
+"name": "Item",
+"kind": "pickup",
+"x": 34,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_potion",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -8049,7 +8629,22 @@
 "min": 22,
 "max": 27
 }
-]
+],
+"hidden": [
+{
+"x": 29,
+"y": 26,
+"item": "max_repel",
+"count": 1
+},
+{
+"x": 23,
+"y": 26,
+"item": "super_potion",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route8",
@@ -8064,17 +8659,17 @@
 "TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~................TTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~.____..,.........#TTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~.....,,,,,........TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT...==BB=====,,,,,=.......TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT#TTT...=.~~.....,,,,,=.......TTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTT.T...==BB=====,,,,,=.......TTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT#T.T...=.~~.....,,,,,=.......TTTTTTTT",
 "TTTTTT#TTTTT#TTTTT##T.....T...=.~~.T.....,..=......TTTTTTTTT",
 "T.............................=.~~.....F....=.....TTTTTTTTTT",
 "T.s..........._____...........=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
 "===============================.~~TTTTTTTT..=..TTTTTTTTTTTTT",
 "T.................._____......=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
 "T.............................=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTT.....T...=.~~TTTTTTTTT.=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT...=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT..,=,~~#TTTTTTT..=..TTTTTTTTTTTTT",
+"TTTTTTTTTTTT.TTTTTTTT.....T...=.~~TTTTTTTTT.=..TTTTTTTTTTTTT",
+"TTTTTTTTTTTT..TTTTTTTTTTTTT...=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
+"TTTTTTTTTTTT.TTTTTTTTTTTTTT..,=,~~#TTTTTTT..=..TTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTT.,,,,=,~~,,TTTTTT..=..TTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTT#,,,,,,,~~,,TTTTTT..=..TTT##T#T#T#TT",
 "TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,,,~~~~~TTTTT..=...r.T........T",
@@ -8435,7 +9030,7 @@
 "ground": true
 },
 {
-"id": 9517,
+"id": 9505,
 "name": "Stormcrown",
 "kind": "legend",
 "x": 35,
@@ -8467,6 +9062,92 @@
 "setFlag": "stormcrown_done",
 "showBadges": 5,
 "time": "day"
+},
+{
+"id": 8020,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 25,
+"y": 23,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8021,
+"name": "Item",
+"kind": "pickup",
+"x": 25,
+"y": 24,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "elixir",
+"count": 1,
+"ground": true
+},
+{
+"id": 8030,
+"name": "Boulder",
+"kind": "boulder",
+"x": 12,
+"y": 16,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8031,
+"name": "Item",
+"kind": "pickup",
+"x": 13,
+"y": 15,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "sail_fossil",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -8564,7 +9245,22 @@
 "min": 25,
 "max": 30
 }
-]
+],
+"hidden": [
+{
+"x": 49,
+"y": 11,
+"item": "max_potion",
+"count": 1
+},
+{
+"x": 36,
+"y": 5,
+"item": "dusk_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route9",
@@ -9044,7 +9740,7 @@
 "ground": true
 },
 {
-"id": 9519,
+"id": 9507,
 "name": "Glaciel",
 "kind": "legend",
 "x": 7,
@@ -9172,7 +9868,22 @@
 "min": 29,
 "max": 34
 }
-]
+],
+"hidden": [
+{
+"x": 6,
+"y": 23,
+"item": "potion",
+"count": 1
+},
+{
+"x": 4,
+"y": 18,
+"item": "ruby_shard",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route10",
@@ -9206,8 +9917,8 @@
 "=========..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..............T",
 "T.......,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTTT",
 "T.....,,,,,..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...,,TTTTTT",
-"TTT...,,,,,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTT..,,,,,.FTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTT...,,,,,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
+"TTTT..,,,,,.FTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
 "TTTT....,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
@@ -9590,6 +10301,49 @@
 "item": "sourgrape_berry",
 "count": 1,
 "ground": true
+},
+{
+"id": 8008,
+"name": "Small Tree",
+"kind": "cut",
+"x": 55,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8009,
+"name": "Item",
+"kind": "pickup",
+"x": 55,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "star_chip",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [],
@@ -9674,7 +10428,22 @@
 "min": 33,
 "max": 38
 }
-]
+],
+"hidden": [
+{
+"x": 13,
+"y": 5,
+"item": "max_repel",
+"count": 1
+},
+{
+"x": 58,
+"y": 18,
+"item": "max_repel",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route11",
@@ -9700,8 +10469,8 @@
 "TTTTTTTTT,,,TTTTT.=.._____..TTTTTTTT.........r...............T",
 "TTT#....,,,,TTT...=.,,,,,...TTTTTTTT.......F..............F..T",
 "T...r..,,,,,,,,,..=.,,,,,...TTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
-"T.s.....,,,,,,,...=.,,,,,...TTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
-"======================,T....TTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
+"T.s.....,,,,,,,...=.,,,,,...TTTTTTT.T.....TTTTTTTTTTTTTTTTTTTT",
+"======================,T....TTTTTT........TTTTTTTTTTTTTTTTTTTT",
 "T.................=.......TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
 "T.................=..r...TTTTTTTTTTTT.TT..TTTTTTTTTTTTTTTTTTTT",
 "TTTT.....TTT.TT...=......TTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
@@ -10080,6 +10849,49 @@
 "item": "full_restore",
 "count": 1,
 "ground": true
+},
+{
+"id": 8032,
+"name": "Boulder",
+"kind": "boulder",
+"x": 36,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8033,
+"name": "Item",
+"kind": "pickup",
+"x": 35,
+"y": 11,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "shield_fossil",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -10112,7 +10924,22 @@
 "min": 36,
 "max": 40
 }
-]
+],
+"hidden": [
+{
+"x": 4,
+"y": 13,
+"item": "sapphire_shard",
+"count": 1
+},
+{
+"x": 38,
+"y": 1,
+"item": "dusk_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "route12",
@@ -10135,7 +10962,7 @@
 "TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
-"TTTTTTT...TTTTTTTTTTTTTTT..=..TTTTTTTTTTTT....=....TTTTTTTTTTTTTTT",
+"TTTTTTT...TTTTTTTTTTTTTTT..=....TTTTTTTTTT....=....TTTTTTTTTTTTTTT",
 "TTTTTTT...#T#TTTTTTTT#TTT..=..TTTTTTTTTTTTT...=..TTTTTTTTTTTTTTTTT",
 "T##T#TT.,,,,,,T##TTT.......=..#TTTTTTTTTTTT...=...TTTTTTTTTTTTTTTT",
 "T...T.,,,,,,,,,,,..........=...TTTTTTTTTTTT...=.T.TTTTTTTTTTTTTTTT",
@@ -10150,8 +10977,8 @@
 "TTTTTTTTTTTTTTTTTTTTTTTTT......,,,,~~~~~............._____......=T",
 "TTTTTTTTTTTTTTTTTTTTTTTTT.........~~SSS~~....r..................==",
 "TTTTTTTTTTTTTTTTTTTTTTTTT..........~~~~~...........T....TTTTTT...T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT...........~~~...r.........T...TTTTTT...T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT....................T...TTTT.T.TTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTT...........~~~...r.........T......TTT...T",
+"TTTTTTTTTTTTTTTTTTTTTTTTT....................T...TTTT.T.T.TTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTT........................TTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
@@ -10588,7 +11415,7 @@
 "ground": true
 },
 {
-"id": 9515,
+"id": 9503,
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 60,
@@ -10643,7 +11470,7 @@
 "time": ""
 },
 {
-"id": 9521,
+"id": 9509,
 "name": "Solarmane",
 "kind": "legend",
 "x": 31,
@@ -10675,6 +11502,92 @@
 "setFlag": "solarmane_done",
 "showBadges": 0,
 "time": "day"
+},
+{
+"id": 8024,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 30,
+"y": 18,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8025,
+"name": "Item",
+"kind": "pickup",
+"x": 31,
+"y": 18,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "hyper_potion",
+"count": 1,
+"ground": true
+},
+{
+"id": 8034,
+"name": "Boulder",
+"kind": "boulder",
+"x": 56,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8035,
+"name": "Item",
+"kind": "pickup",
+"x": 57,
+"y": 2,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "sea_pearl",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -10774,7 +11687,22 @@
 "min": 43,
 "max": 50
 }
-]
+],
+"hidden": [
+{
+"x": 53,
+"y": 2,
+"item": "gold_nugget",
+"count": 1
+},
+{
+"x": 20,
+"y": 10,
+"item": "star_chip",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "gym1",
@@ -10910,7 +11838,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym3",
@@ -11050,7 +11980,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym4",
@@ -11190,7 +12122,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym5",
@@ -11204,14 +12138,14 @@
 "wookoooooookoow",
 "wooooooooooooow",
 "wooooooooooooow",
+"wkkokkkkkkkkkkw",
+"wooooooooooooow",
+"wo+ooooooooo+ow",
 "wookoooooookoow",
-"wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
+"wkkkkkkokkkkkkw",
 "wooooooooooooow",
 "wookoooooookoow",
-"wooooooooooooow",
+"woooooooooo+oow",
 "wooooooooooooow",
 "wooooooEoooooow",
 "wwwwwwwwwwwwwww"
@@ -11231,8 +12165,8 @@
 "id": 115,
 "name": "Gym Trainer Pia",
 "kind": "trainer",
-"x": 5,
-"y": 5,
+"x": 4,
+"y": 4,
 "facing": 2,
 "sight": 3,
 "cap": "#1565C0",
@@ -11263,8 +12197,8 @@
 "id": 116,
 "name": "Gym Trainer Lily",
 "kind": "trainer",
-"x": 9,
-"y": 9,
+"x": 10,
+"y": 8,
 "facing": 3,
 "sight": 3,
 "cap": "#795548",
@@ -11327,10 +12261,54 @@
 "needBadges": 0,
 "item": "",
 "count": 0
+},
+{
+"id": 8039,
+"name": "Red Gate",
+"kind": "gateA",
+"x": 7,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8040,
+"name": "Blue Gate",
+"kind": "gateB",
+"x": 3,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym7",
@@ -11470,7 +12448,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym8",
@@ -11483,15 +12463,15 @@
 "wooooooooooooow",
 "wookoooooookoow",
 "wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
+"w$$$$k$$k$$$$$w",
+"w$$$$$$$$$$$$$w",
+"w$$$$$$$$$$$$$w",
+"w$k$$$$$$$$$$$w",
+"w$$$$$k$$$$$$$w",
+"wk$$$$$k$$k$$$w",
+"w$$$$$$$$$$$$$w",
+"w$$$$$$$$$k$$$w",
+"w$$$$$$$$k$$$$w",
 "wooooooooooooow",
 "wooooooEoooooow",
 "wwwwwwwwwwwwwww"
@@ -11511,8 +12491,8 @@
 "id": 121,
 "name": "Gym Trainer Milo",
 "kind": "trainer",
-"x": 5,
-"y": 5,
+"x": 2,
+"y": 7,
 "facing": 2,
 "sight": 3,
 "cap": "#4A148C",
@@ -11543,8 +12523,8 @@
 "id": 122,
 "name": "Gym Trainer Dot",
 "kind": "trainer",
-"x": 9,
-"y": 9,
+"x": 12,
+"y": 10,
 "facing": 3,
 "sight": 3,
 "cap": "#4A148C",
@@ -11610,7 +12590,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "gym9",
@@ -11623,15 +12605,15 @@
 "wooooooooooooow",
 "wookoooooookoow",
 "wooooooooooooow",
-"wooooooooooooow",
+"woooooo&oooooow",
 "wookoooooookoow",
+"wkkkkkkkkkkkkkw",
+"woooooo&oooooow",
+"wo&koooooook&ow",
 "wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
-"wooooooooooooow",
-"wookoooooookoow",
-"wooooooooooooow",
+"wkkkkkkkkkkkkkw",
+"wookooo&oookoow",
+"wo&ooooooooo&ow",
 "wooooooooooooow",
 "wooooooEoooooow",
 "wwwwwwwwwwwwwww"
@@ -11651,8 +12633,8 @@
 "id": 124,
 "name": "Gym Trainer Finn",
 "kind": "trainer",
-"x": 5,
-"y": 5,
+"x": 4,
+"y": 7,
 "facing": 2,
 "sight": 3,
 "cap": "#F9A825",
@@ -11683,8 +12665,8 @@
 "id": 125,
 "name": "Gym Trainer Abe",
 "kind": "trainer",
-"x": 9,
-"y": 9,
+"x": 10,
+"y": 12,
 "facing": 3,
 "sight": 3,
 "cap": "#455A64",
@@ -11750,7 +12732,52 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": [
+{
+"x": 2,
+"y": 3,
+"tx": 12,
+"ty": 7
+},
+{
+"x": 7,
+"y": 4,
+"tx": 2,
+"ty": 3
+},
+{
+"x": 12,
+"y": 3,
+"tx": 2,
+"ty": 7
+},
+{
+"x": 2,
+"y": 7,
+"tx": 12,
+"ty": 3
+},
+{
+"x": 12,
+"y": 7,
+"tx": 2,
+"ty": 3
+},
+{
+"x": 7,
+"y": 8,
+"tx": 7,
+"ty": 11
+},
+{
+"x": 7,
+"y": 11,
+"tx": 7,
+"ty": 8
+}
+]
 },
 {
 "id": "gym10",
@@ -11894,7 +12921,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "league",
@@ -12007,7 +13036,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_pebble_0",
@@ -12086,7 +13117,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town1_0",
@@ -12189,7 +13222,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town1_1",
@@ -12291,7 +13326,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town1_2",
@@ -12369,7 +13406,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town2_0",
@@ -12448,7 +13487,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town2_1",
@@ -12550,7 +13591,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town2_2",
@@ -12629,7 +13672,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town2_3",
@@ -12731,7 +13776,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town3_0",
@@ -12810,7 +13857,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town3_1",
@@ -12888,7 +13937,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town3_2",
@@ -12967,7 +14018,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town4_0",
@@ -13070,7 +14123,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_0",
@@ -13149,7 +14204,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town6_0",
@@ -13251,7 +14308,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town6_1",
@@ -13329,7 +14388,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town6_2",
@@ -13432,7 +14493,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town6_3",
@@ -13534,7 +14597,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town7_0",
@@ -13636,7 +14701,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town7_1",
@@ -13738,7 +14805,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town7_2",
@@ -13840,7 +14909,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town8_0",
@@ -13942,7 +15013,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town8_1",
@@ -14020,7 +15093,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town8_2",
@@ -14122,7 +15197,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town9_0",
@@ -14200,7 +15277,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town9_1",
@@ -14301,7 +15380,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town9_2",
@@ -14403,7 +15484,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town10_0",
@@ -14506,7 +15589,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_0",
@@ -14584,7 +15669,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_1",
@@ -14685,7 +15772,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_2",
@@ -14763,7 +15852,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "eventide_hideout",
@@ -15036,7 +16127,9 @@
 ],
 "signs": [],
 "grass": [],
-"story": true
+"story": true,
+"hidden": [],
+"pads": []
 },
 {
 "id": "tower_1f",
@@ -15206,7 +16299,9 @@
 ],
 "signs": [],
 "grass": [],
-"story": true
+"story": true,
+"hidden": [],
+"pads": []
 },
 {
 "id": "tower_2f",
@@ -15344,7 +16439,9 @@
 ],
 "signs": [],
 "grass": [],
-"story": true
+"story": true,
+"hidden": [],
+"pads": []
 },
 {
 "id": "spire_1f",
@@ -15541,7 +16638,9 @@
 ],
 "signs": [],
 "grass": [],
-"story": true
+"story": true,
+"hidden": [],
+"pads": []
 },
 {
 "id": "spire_summit",
@@ -15722,7 +16821,9 @@
 ],
 "signs": [],
 "grass": [],
-"story": true
+"story": true,
+"hidden": [],
+"pads": []
 },
 {
 "id": "route13",
@@ -15743,7 +16844,7 @@
 "T..F.T....,,,,,______..=....~~......T.........TT..=T",
 "T...TTTT.,,,,,.........=,,,T~~TTTTTTTTTTTTTT.TTT..=T",
 "T...TTTT,,,,,=,.......,=,,,,~~TTTTTTTTTTTTTT.TTT..=T",
-"T...TTTT,,,,,=,______,,,,,,,~~TTTTTTTTTTTTT...TT..=T",
+"T...TT..,,,,,=,______,,,,,,,~~TTTTTTTTTTTTT...TT..=T",
 "T...TTTT,,,,,========,,,,,,,~~,TTTTTTTTTTTT...TT..==",
 "T..FTTTT.,,,,,.......,,,,,,,~~,TTTTTTTTTTTT...TT...T",
 "T...TTTT..,,,........,,,,,.,~~,TTTTTTTTTTTTTTTTT...T",
@@ -15913,6 +17014,49 @@
 "item": "super_orb",
 "count": 1,
 "y": 5
+},
+{
+"id": 8010,
+"name": "Small Tree",
+"kind": "cut",
+"x": 7,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8011,
+"name": "Item",
+"kind": "pickup",
+"x": 6,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "star_chip",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -16003,7 +17147,22 @@
 "min": 14,
 "max": 19
 }
-]
+],
+"hidden": [
+{
+"x": 22,
+"y": 19,
+"item": "dusk_orb",
+"count": 1
+},
+{
+"x": 37,
+"y": 13,
+"item": "sea_pearl",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "cave_glimmer",
@@ -16022,17 +17181,17 @@
 "TTTTTTTTTTTTTT%%%%%%%%TTTTTTTTTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTT%%%%%%%%%TTTTTTTTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTT%%%%%%%%%%%%%%TTTTT%TTT%TTTTT",
-"TTTTTTTTTTTTTTTT%%%%%%%TTTTT%TTTTT%TTT%TTTTT",
+"TTTTTTTTTTTTTTTT%%%%%%%TTTTT%..TTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTTTT%%%%%TTTTTT%TTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%TT%%%TTTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T%~~~%TTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T~~~~~TTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T%~~~%TTT",
 "TTTTTTTTTTTTTTTT%%%%TTTTTTT%%%TTTT%TT%%%TTTT",
-"TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%TTT%TTTTTTTTT",
+"TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%TTT%..TTTTTTT",
 "TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%%%%%TTTTTTTTT",
-"TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%TT%%TTTTTTTTT",
-"TTTTTTTTTTTTTTTT%%%TTTTTTTT%%%TTT%%TTTTTTTTT",
+"TTTTTTTTTTTTTTT%%%%%...TTT%%%%%TT%%TTTTTTTTT",
+"TTTTTTTTTTTTTTTT%%%TT.TTTTT%%%TTT%%TTTTTTTTT",
 "TTTTTTTTTTTTTTTTT%TTTTTTTTTTTTTTT%%TTTTTTTTT",
 "TTTTTTTTTTsTTTTTT%TTTTTTTTTTTTTTT.%TTTTTTTTT",
 "TTTTTTTTT...%%%%%%TTTTTTTTTTTTTT...TTTTTTTTT",
@@ -16183,6 +17342,135 @@
 "item": "revive",
 "count": 1,
 "y": 17
+},
+{
+"id": 8014,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 29,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8015,
+"name": "Item",
+"kind": "pickup",
+"x": 30,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_orb",
+"count": 1,
+"ground": true
+},
+{
+"id": 8016,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 35,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8017,
+"name": "Item",
+"kind": "pickup",
+"x": 36,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "claw_fossil",
+"count": 1,
+"ground": true
+},
+{
+"id": 8026,
+"name": "Boulder",
+"kind": "boulder",
+"x": 20,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8027,
+"name": "Item",
+"kind": "pickup",
+"x": 21,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "star_chip",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -16274,7 +17562,28 @@
 "min": 11,
 "max": 16
 }
-]
+],
+"hidden": [
+{
+"x": 13,
+"y": 1,
+"item": "skull_fossil",
+"count": 1
+},
+{
+"x": 15,
+"y": 7,
+"item": "spiral_fossil",
+"count": 1
+},
+{
+"x": 17,
+"y": 3,
+"item": "wing_fossil",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "lake_mirror",
@@ -16456,7 +17765,7 @@
 "y": 11
 },
 {
-"id": 9522,
+"id": 9510,
 "name": "Lumivale",
 "kind": "legend",
 "x": 24,
@@ -16581,7 +17890,22 @@
 "min": 26,
 "max": 32
 }
-]
+],
+"hidden": [
+{
+"x": 42,
+"y": 14,
+"item": "max_repel",
+"count": 1
+},
+{
+"x": 2,
+"y": 14,
+"item": "ultra_orb",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "cave_ember",
@@ -16603,7 +17927,7 @@
 "TTTTTTTTTTTT%TTTTT%T%%%%%TTTTTT%%%%%%%TT",
 "TTTTTTTTTTTT%TTTTT%TT%%%TTTTTTTTTT%TTTTT",
 "TTTTTTTTTTTT%TTTTT%%%%%%%%TTTTTTTT%TTTTT",
-"TTTTTTTTTTTT%TTTTT%%%%%%%%%TTTTTTT%TTTTT",
+"TTTTTTTTTTTT%TTT..%%%%%%%%%TTTTTTT%TTTTT",
 "TTTTTTTTTTTT%TTTTT%%%%%%%%%TTTTTTT%TTTTT",
 "TTTTTT%%%%%T%TTTTT%%%%%%%%%TTTTTTT%TTTTT",
 "TTTTT%%%%%%%%TTT%%%%%%%%%%TTTTTTTT%TTTTT",
@@ -16612,9 +17936,9 @@
 "TTTTTT%%%%%TTTT%%%%%%%%%%%%%%%%%%%%TTTTT",
 "TTTTTTTTTTTTTTTT%%%%%%%%%%%%%TTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTT%%%T%%%TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
@@ -16789,7 +18113,7 @@
 "y": 18
 },
 {
-"id": 9518,
+"id": 9506,
 "name": "Terragon",
 "kind": "legend",
 "x": 27,
@@ -16821,6 +18145,92 @@
 "setFlag": "terragon_done",
 "showBadges": 7,
 "time": ""
+},
+{
+"id": 8018,
+"name": "Cracked Rock",
+"kind": "rock",
+"x": 17,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8019,
+"name": "Item",
+"kind": "pickup",
+"x": 16,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "cover_fossil",
+"count": 1,
+"ground": true
+},
+{
+"id": 8028,
+"name": "Boulder",
+"kind": "boulder",
+"x": 23,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8029,
+"name": "Item",
+"kind": "pickup",
+"x": 24,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "",
+"hair": "",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "root_fossil",
+"count": 1,
+"ground": true
 }
 ],
 "signs": [
@@ -16912,7 +18322,28 @@
 "min": 41,
 "max": 47
 }
-]
+],
+"hidden": [
+{
+"x": 25,
+"y": 18,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"x": 15,
+"y": 9,
+"item": "gold_nugget",
+"count": 1
+},
+{
+"x": 18,
+"y": 16,
+"item": "hyper_potion",
+"count": 1
+}
+],
+"pads": []
 },
 {
 "id": "school_town2",
@@ -17067,7 +18498,9 @@
 "text": "BLACKBOARD: Held items! Give one to a MonCub from the Satchel and it works by itself in battle."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "daycare_town2",
@@ -17182,7 +18615,9 @@
 "text": "NOTICE: Eggs hatch faster the more you walk. Carry up to six at once!"
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "tutor_town6",
@@ -17315,7 +18750,9 @@
 "text": "LESSON BOARD: 2500 Coins per move. A MonCub knows 4 moves at most, so it may have to forget one."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "museum_town7",
@@ -17416,7 +18853,7 @@
 "y": 3
 },
 {
-"id": 9523,
+"id": 9511,
 "name": "Legend Hunter Iris",
 "kind": "talker",
 "x": 11,
@@ -17449,6 +18886,29 @@
 "setFlag": "",
 "showBadges": 0,
 "time": ""
+},
+{
+"id": 8038,
+"name": "Dr. Flint",
+"kind": "fossil",
+"x": 5,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#9A9A9A",
+"lines": [
+"I'm Dr. Flint. I bring ancient MonCubs back from their fossils!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -17483,7 +18943,9 @@
 "text": "EXHIBIT: Feathers shed by a MonCub that flew over Frostpeak. They never melt."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "dept_town5_1f",
@@ -17624,7 +19086,9 @@
 "text": "1F: Orbs, Medicine, Battle & field items.   2F: Stones, Learning Machines, Held items."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "dept_town5_2f",
@@ -17751,7 +19215,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "dept_town11_1f",
@@ -17892,7 +19358,9 @@
 "text": "1F: Orbs, Medicine, Battle & field items.   2F: Stones, Learning Machines, Held items."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "dept_town11_2f",
@@ -18019,7 +19487,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town3_3",
@@ -18096,7 +19566,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town3_4",
@@ -18173,7 +19645,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town4_1",
@@ -18250,7 +19724,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town4_2",
@@ -18327,7 +19803,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_1",
@@ -18404,7 +19882,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_2",
@@ -18458,7 +19938,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_3",
@@ -18512,7 +19994,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_4",
@@ -18566,7 +20050,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town5_5",
@@ -18643,7 +20129,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town6_4",
@@ -18720,7 +20208,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town7_3",
@@ -18774,7 +20264,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town9_3",
@@ -18828,7 +20320,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town10_1",
@@ -18905,7 +20399,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town10_2",
@@ -18982,7 +20478,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town10_3",
@@ -19036,7 +20534,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_3",
@@ -19113,7 +20613,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_4",
@@ -19167,7 +20669,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "house_town11_5",
@@ -19244,7 +20748,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_pebble",
@@ -19376,7 +20882,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town1",
@@ -19485,7 +20993,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town2",
@@ -19594,7 +21104,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town3",
@@ -19703,7 +21215,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town4",
@@ -19812,7 +21326,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town5",
@@ -19944,7 +21460,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town6",
@@ -20053,7 +21571,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town7",
@@ -20162,7 +21682,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town8",
@@ -20271,7 +21793,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town9",
@@ -20380,7 +21904,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town10",
@@ -20512,7 +22038,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "center_town11",
@@ -20621,7 +22149,9 @@
 "text": "MonCub Storage System. Your extra MonCubs are kept safe here."
 }
 ],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_pebble",
@@ -20747,7 +22277,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town1",
@@ -20873,7 +22405,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town2",
@@ -20999,7 +22533,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town3",
@@ -21102,7 +22638,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town4",
@@ -21228,7 +22766,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town5",
@@ -21354,7 +22894,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town6",
@@ -21480,7 +23022,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town7",
@@ -21606,7 +23150,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town8",
@@ -21709,7 +23255,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town9",
@@ -21812,7 +23360,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town10",
@@ -21938,7 +23488,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "mart_town11",
@@ -22064,7 +23616,9 @@
 }
 ],
 "signs": [],
-"grass": []
+"grass": [],
+"hidden": [],
+"pads": []
 },
 {
 "id": "elite1",
@@ -22174,7 +23728,9 @@
 "showBadges": 0,
 "time": ""
 }
-]
+],
+"hidden": [],
+"pads": []
 },
 {
 "id": "elite2",
@@ -22284,7 +23840,9 @@
 "showBadges": 0,
 "time": ""
 }
-]
+],
+"hidden": [],
+"pads": []
 },
 {
 "id": "elite3",
@@ -22394,7 +23952,9 @@
 "showBadges": 0,
 "time": ""
 }
-]
+],
+"hidden": [],
+"pads": []
 },
 {
 "id": "elite4",
@@ -22508,7 +24068,9 @@
 "showBadges": 0,
 "time": ""
 }
-]
+],
+"hidden": [],
+"pads": []
 },
 {
 "id": "league_champion",
@@ -22583,7 +24145,9 @@
 "wooooooooooooow",
 "wooooooooooooow",
 "wwwwwwwwwwwwwww"
-]
+],
+"hidden": [],
+"pads": []
 }
 ]
 }

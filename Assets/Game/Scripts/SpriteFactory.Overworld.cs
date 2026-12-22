@@ -156,6 +156,9 @@ namespace MonsterGame
                 case 'x': Floor(cv, ox, oy, col, r); Stairs(cv, ox, oy); break;
                 case 'g': Floor(cv, ox, oy, col, r); Crate(cv, ox, oy); break;
                 case 'n': InWall(cv, rows, col, r, ox, oy); Cage(cv, ox, oy, col, f); break;
+                case '$': IceFloor(cv, ox, oy, col, r); break;                        // Gym ice: you slide until something stops you
+                case '&': Floor(cv, ox, oy, col, r); WarpPad(cv, ox, oy, f); break;   // a warp pad
+                case '+': Floor(cv, ox, oy, col, r); FloorSwitch(cv, ox, oy); break;  // steps on it to flip the gates
 
                 case '#': Cliff(cv, rows, col, r, ox, oy, rng); break;
                 case 'P': ForestFloor(cv, ox, oy, rng); Pine(cv, ox, oy, false); break;

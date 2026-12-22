@@ -169,7 +169,7 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + this.save.party.length + "/6    Coins " + this.save.coins, this.small);
     GUI.Label(new Rect(r.x + 10, r.y + 26, r.width - 20, 24), "MonDex: " + this.save.caughtIds.length + " caught / " + this.save.seenIds.length + " seen", this.small);
     this.BadgeRow(r.x + 10, r.y + 54, 16);
-    if (this.mode === Mode.World && !document.body.classList.contains("touch")) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   N map</size>", this.small);
+    if (this.mode === Mode.World && !document.body.classList.contains("touch")) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   N map   R bike</size>", this.small);
     if (this.banner && Time.time < this.bannerUntil) { const b = new Rect(vw / 2 - 170, 14, 340, 40); this.Panel(b); GUI.Label(b, "<b>" + this.banner + "</b>", this.labelCenter); }
     if (this.mode === Mode.World && this.toast && Time.time < this.toastUntil) {
       const t = new Rect(vw / 2 - 330, 420, 660, 70);

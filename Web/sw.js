@@ -7,7 +7,7 @@ const FILES = [
   "data/moncubs.json", "data/maps.json", "data/items.json", "data/people.json",
   "js/engine.js", "js/NetRandom.js", "js/GameData.js", "js/WorldData.js", "js/Items.js", "js/SpriteFactory.js", "js/SpriteFactory.Overworld.js",
   "js/ChipMusic.js", "js/GameManager.js", "js/GameManager.UI.js", "js/GameManager.Audio.js", "js/GameManager.Fx.js", "js/GameManager.Battle.js",
-  "js/GameManager.Extras.js", "js/GameManager.DayCare.js", "js/GameManager.Intro.js", "js/GameManager.Opening.js", "js/GameManager.Scene.js", "js/GameManager.Details.js", "js/GameManager.Screens.js", "js/SpriteFactory.Battle.js", "js/SpriteFactory.RegionMap.js",
+  "js/GameManager.Extras.js", "js/GameManager.DayCare.js", "js/GameManager.Intro.js", "js/GameManager.Opening.js", "js/GameManager.Scene.js", "js/GameManager.Details.js", "js/GameManager.Field.js", "js/SpriteFactory.Field.js", "js/GameManager.Screens.js", "js/SpriteFactory.Battle.js", "js/SpriteFactory.RegionMap.js",
 ];
 
 self.addEventListener("install", (e) => {

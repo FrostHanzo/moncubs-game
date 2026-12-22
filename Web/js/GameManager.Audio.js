@@ -50,6 +50,7 @@ Object.assign(GameManager.prototype, {
     const m = World.Cur;
     if (!m) return this.curTrack;
     if (this.save.surfing && m.kind === "outdoor") return "surf";
+    if (this.save.biking && (m.kind === "outdoor" || m.id.startsWith("cave"))) return "bike";
     const th = m.theme || "";
     if (th === "hideout" || th === "spire" || m.id.startsWith("tower")) return "eventide";
     if (th === "cave") return "cave";

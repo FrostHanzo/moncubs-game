@@ -41,6 +41,7 @@ export const Items = {
     Med("max_potion", "Max Potion", "Fully restores HP.", 2500, 9999, 5);
     Med("full_restore", "Full Restore", "Fully restores HP and cures everything.", 3000, 9999, 7);
     byId.get("full_restore").Cure = "all";
+    Med("elixir", "Elixir", "Restores the PP of all of a MonCub's moves.", 1500, 0, 4);
     Med("spring_water", "Spring Water", "Fresh water. Restores 50 HP.", 200, 50, 99);
     Med("fizzy_pop", "Fizzy Pop", "A bubbly drink. Restores 60 HP.", 300, 60, 99);
     Med("sunny_lemonade", "Sunny Lemonade", "A sweet drink. Restores 80 HP.", 350, 80, 99);
@@ -59,6 +60,8 @@ export const Items = {
     add({ Id: "escape_rope", Name: "Escape Rope", Desc: "Takes you back to the last Rest Center you visited.", Kind: ItemKind.Field, Price: 550, MinBadges: 0 });
     // ---- key items ----
     add({ Id: "sky_whistle", Name: "Sky Whistle", Desc: "Calls a big bird MonCub to fly you to any town you've visited. Use it outdoors, or pick a town on the Town Map.", Kind: ItemKind.Key, MinBadges: 99 });
+    add({ Id: "bike", Name: "Bike", Desc: "A folding Bike. Press R (or use it here) to ride outdoors and in caves. Much faster than running!", Kind: ItemKind.Key, MinBadges: 99 });
+    add({ Id: "seek_lens", Name: "Seek Lens", Desc: "A lens that glints when an item is hidden nearby. Use it, then press A on the spot it points to.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "fishing_rod", Name: "Fishing Rod", Desc: "An old rod. Face water and press F to fish for MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "better_rod", Name: "Better Rod", Desc: "A sturdier rod that hooks more kinds of MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "expert_rod", Name: "Expert Rod", Desc: "The best rod there is. Hooks strong, rare MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });
@@ -75,7 +78,7 @@ export const Items = {
   // Like Black/White's Poke Marts: the main counter has the same supplies everywhere, unlocked by badges;
   // the second counter sells this town's specialties.
   StandardStock: { catch_orb: 0, potion: 0, super_orb: 1, super_potion: 1, venom_rinse: 1, zap_ease: 1, wake_mist: 1, burn_salve: 1, thaw_wrap: 1, repel: 1,
-    escape_rope: 2, hyper_potion: 3, revive: 3, super_repel: 3, ultra_orb: 5, cure_spray: 5, max_repel: 5, max_potion: 7, full_restore: 8 },
+    escape_rope: 2, hyper_potion: 3, revive: 3, super_repel: 3, elixir: 4, ultra_orb: 5, cure_spray: 5, max_repel: 5, max_potion: 7, full_restore: 8 },
   MartStock(mapId, badges, counter) {
     const list = [], std = this.StandardStock;
     // Department Store floors: one kind of goods per counter, whatever's unlocked by your badges

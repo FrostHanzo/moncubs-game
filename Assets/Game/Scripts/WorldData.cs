@@ -52,11 +52,19 @@ namespace MonsterGame
         public NpcData[] npcs;
         public SignData[] signs;
         public GrassData[] grass;
+        public HiddenData[] hidden;   // items buried out of sight
+        public PadData[] pads;        // warp pads: step on one, appear at tx,ty
 
         [NonSerialized] public int W, H;
         [NonSerialized] public Dictionary<char, Zone> Zones;          // tall grass by tile
         [NonSerialized] public Dictionary<string, Zone> WaterZones;   // "surf", "rod1", "rod2", "rod3"
     }
+
+    [Serializable]
+    public class HiddenData { public int x, y, count; public string item; }
+
+    [Serializable]
+    public class PadData { public int x, y, tx, ty; }
 
     [Serializable]
     class MapsFile
@@ -164,7 +172,7 @@ namespace MonsterGame
             switch (c)
             {
                 case '.': case ',': case ';': case ':': case '"': case '=': case 'S': case 'B': case 'F':
-                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': case 'x': case '%': case '^': return true;
+                case 'H': case 'm': case 'G': case 'o': case 'E': case 'J': case 'D': case 'u': case 'x': case '%': case '^': case '$': case '&': case '+': return true;
                 default: return false;
             }
         }

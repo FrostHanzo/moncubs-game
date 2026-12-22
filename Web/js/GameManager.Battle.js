@@ -146,7 +146,8 @@ Object.assign(GameManager.prototype, {
   },
   StartTrainerBattle(n) {
     this.InitBattle();
-    this.enemyTeam = n.D.team.map((s) => Creature.Create(this.RivalSpecies(s.id), s.level));   // the rival's partner depends on yours
+    this.enemyTeam = n.D.team.map((s) => Creature.Create(this.RivalSpecies(s.id), this.rematchBattle ? this.RematchLevel(s.level) : s.level));   // the rival's partner depends on yours
+    this.rematchBattle = false;
     if (this.enemyTeam.length === 0) return;
     this.enemyIdx = 0; this.trainer = n;
     this.BeginBattle(); this.encounterMethod = "trainer";
@@ -168,6 +169,7 @@ Object.assign(GameManager.prototype, {
     this.enemyIntro = this.trainer ? -1.2 : 0;   // a trainer stands on the platform first, then throws
     this.playerIntro = -1; this.playerHeld = true;   // you're on screen until "Go, ...!"
     this.faintE = 0; this.faintP = 0; this.fx = null;
+    this.battleWeather = this.AreaWeather();
     this.ResetFoeBoosts();
     this.aimOn = this.mistOn = this.flinchP = this.flinchE = false;
     this.menu = Menu.Main; this.forcedSwap = false;
@@ -183,6 +185,7 @@ Object.assign(GameManager.prototype, {
     yield this.Say(first);
     this.playerHeld = false; this.playerIntro = -0.35;
     yield this.Say("Go, " + this.Active.Name + "!");
+    if (this.battleWeather) yield this.Say(this.battleWeather === "rain" ? "Rain is falling." : this.battleWeather === "sun" ? "The sunlight is harsh." : "Hail is falling.");
     yield this.EntryAbility(false);   // once both are out, like Intimidate
     yield this.EntryAbility(true);
     this.EndTurn();
@@ -231,6 +234,16 @@ Object.assign(GameManager.prototype, {
       yield this.Say(who + " used its Calming Herb to return its stats to normal!");
     }
   },
+  // ---- weather in battle (from the area: rain in marshes, harsh sun in volcanic places, hail in the snow) ----
+  AreaWeather() {
+    if (!World.Cur || World.Cur.kind !== "outdoor") return "";
+    return { marsh: "rain", volcanic: "sun", snow: "hail" }[World.Cur.theme] || "";
+  },
+  WeatherPower(t) {
+    if (this.battleWeather === "rain") return t === ElementType.Water ? 1.5 : t === ElementType.Fire ? 0.5 : 1;
+    if (this.battleWeather === "sun") return t === ElementType.Fire ? 1.5 : t === ElementType.Water ? 0.5 : 1;
+    return 1;
+  },
   // ---- abilities in battle ----
   *HitAbilities(atk, def, playerSide) {
     if (!atk.Fainted && atk.status === "") {
@@ -255,7 +268,9 @@ Object.assign(GameManager.prototype, {
   // ---------------- turns ----------------
   *UseMove(move) {
     this.busy = true; this.menu = Menu.Main;
-    const me = this.Active, foe = this.Enemy, foeMove = FoeMove(foe, me);
+    const me = this.Active, foe = this.Enemy;
+    if (move !== "Struggle") me.UsePP(move);
+    const foeMove = FoeMove(foe, me);
     this.flinchP = this.flinchE = false;
     const pp = Dex.Moves.get(move).Priority, ep = Dex.Moves.get(foeMove).Priority;
     let meFirst;
@@ -295,6 +310,10 @@ Object.assign(GameManager.prototype, {
       const player = side === 0, c = player ? this.Active : this.Enemy;
       if (!c || c.Fainted) continue;
       const who = this.SideName(player);
+      if (this.battleWeather === "hail" && !(c.Species.Type === ElementType.Ice || (c.Species.HasType2 && c.Species.Type2 === ElementType.Ice))) {
+        c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is buffeted by the hail!");
+        if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); continue; }
+      }
       if (c.status === "brn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is hurt by its burn!"); }
       else if (c.status === "psn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 8))); this.Shake(player); yield this.Say(who + " is hurt by poison!"); }
       if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); continue; }
@@ -393,7 +412,7 @@ Object.assign(GameManager.prototype, {
       let d = def.Def * Stage(this.GetStage(!playerSide, "def"));
       if (def.held === "growth_vest" && def.CanEvolveAtAll) d *= 1.5;
       const baseDmg = (((2 * atk.level) / 5 + 2) * mv.Power * a) / Math.max(1, d) / 50 + 2;
-      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult);
+      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult) * this.WeatherPower(mv.Type);
       if (held) {
         if (held.Boost === tn) mod *= 1.2;
         if (held.Gem === tn) { mod *= 1.5; atk.held = ""; held = null; notes.push("The " + tn + " Gem strengthened " + an + "'s power!"); }
@@ -407,6 +426,7 @@ Object.assign(GameManager.prototype, {
       let dmg = Math.max(1, Mathf.RoundToInt(baseDmg * mod));
       if (dmg >= def.hp) {
         if (def.Ability === "sturdy" && def.hp === def.MaxHp && def.hp > 1) { dmg = def.hp - 1; notes.push(dn + " endured the hit with Sturdy!"); }
+        else if (!playerSide && (def.friendship ?? 70) >= 220 && def.hp > 1 && Random.value < 0.1) { dmg = def.hp - 1; notes.push(def.Name + " hung on so you wouldn't feel sad!"); }
         else if (def.held === "grit_ribbon" && def.hp === def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.push(dn + " held on using its Grit Ribbon!"); }
         else if (def.held === "tough_headband" && Random.value < 0.1) { dmg = def.hp - 1; notes.push(dn + " hung on using its Tough Headband!"); }
       }
@@ -442,7 +462,7 @@ Object.assign(GameManager.prototype, {
       let before = this.StatsOf(this.Active);
       for (const msg of this.Active.GainXp(g)) {
         this.dispPlayerHp = this.Active.hp; yield this.Say(msg);
-        if (msg.includes(" grew to level ")) { yield this.ShowStatBox(before, this.Active); before = this.StatsOf(this.Active); }
+        if (msg.includes(" grew to level ")) { this.Active.AddFriendship(2); yield this.ShowStatBox(before, this.Active); before = this.StatsOf(this.Active); }
       }
       // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
       if (this.Active.level > lvBefore && this.Active.CanEvolve) yield this.Evolve(this.Active);
@@ -514,6 +534,7 @@ Object.assign(GameManager.prototype, {
   },
   *PlayerFainted() {
     this.ResetBoosts();
+    if (this.Active) this.Active.AddFriendship(-2);
     if (this.save.party.some((c) => !c.Fainted)) { this.forcedSwap = true; this.menu = Menu.Swap; this.busy = false; this.battleText = "Choose your next MonCub!"; return; }
     const lost = Math.trunc(this.save.coins / 10);
     this.save.coins -= lost;
@@ -615,6 +636,7 @@ Object.assign(GameManager.prototype, {
     const no = (msg) => ({ ok: false, msg }), yes = (msg) => ({ ok: true, msg });
     switch (it.Kind) {
       case ItemKind.Medicine: case ItemKind.Berry: {
+        if (it.Id === "elixir") { if (c.AllPPFull()) return no(c.Name + "'s moves already have full PP."); c.RestorePP(); return yes(c.Name + "'s PP was restored!"); }
         if (c.Fainted) return no(c.Name + " has fainted. Use a Revive instead.");
         const cures = !!it.Cure && c.status !== "" && (it.Cure === "all" || it.Cure === c.status), heals = it.Heal !== 0 && c.hp < c.MaxHp;
         if (!cures && !heals) return no(it.Heal !== 0 ? c.Name + "'s HP is already full." : c.status === "" ? c.Name + " is perfectly healthy." : "That won't help " + c.Name + " right now.");
@@ -761,7 +783,10 @@ Object.assign(GameManager.prototype, {
     this.Panel(mb);
     const bwid = 168, bh = 50, x1 = mb.x + 6, x2 = mb.x + 181, y1 = mb.y + 6, y2 = mb.y + 59;
     if (this.menu === Menu.Main) {
-      if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", this.button)) this.menu = Menu.Fight;
+      if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", this.button)) {
+        if (me.NoPPLeft()) { this.battleText = me.Name + " has no moves left!"; StartCoroutine(this.UseMove("Struggle")); }   // like the games: Struggle
+        else this.menu = Menu.Fight;
+      }
       if (GUI.Button(new Rect(x2, y1, bwid, bh), "<b>Satchel</b>", this.button)) { this.OpenBag(true); this.menu = Menu.Bag; }
       if (GUI.Button(new Rect(x1, y2, bwid, bh), "<b>Team</b>", this.button)) this.menu = Menu.Swap;
       if (GUI.Button(new Rect(x2, y2, bwid, bh), "<b>Run</b>", this.button)) StartCoroutine(this.TryRun());
@@ -771,8 +796,12 @@ Object.assign(GameManager.prototype, {
         const mv = Dex.Moves.get(moves[i]), eff = Dex.Effectiveness(mv.Type, foe.Species);
         let hint = eff === 0 ? " · <color=#999999>no effect</color>" : eff > 1 ? " · <color=#7CFF7C>strong!</color>" : eff < 1 ? " · <color=#FF9A9A>weak</color>" : "";
         if (mv.IsStatus) hint = "";
-        const txt = "<b>" + mv.Name + "</b>\n<size=12>" + TN(mv.Type).toUpperCase() + " · " + (mv.IsStatus ? "status" : String(mv.Power)) + hint + "</size>";
+        const ppNow = me.PP(moves[i]), ppMax = Creature.MaxPP(moves[i]);
+        const ppTag = ppNow === 0 ? " · <color=#FF6E6E>PP 0/" + ppMax + "</color>" : ppNow * 4 <= ppMax ? " · <color=#FFB74D>PP " + ppNow + "/" + ppMax + "</color>" : " · PP " + ppNow + "/" + ppMax;
+        const txt = "<b>" + mv.Name + "</b>\n<size=12>" + TN(mv.Type).toUpperCase() + " · " + (mv.IsStatus ? "status" : String(mv.Power)) + hint + ppTag + "</size>";
+        GUI.enabled = ppNow > 0;
         if (GUI.Button(slots[i], txt, this.button)) StartCoroutine(this.UseMove(moves[i]));
+        GUI.enabled = true;
       }
       if (GUI.Button(new Rect(mb.x + mb.width - 70, mb.y - 34, 70, 30), "Back", this.button)) this.menu = Menu.Main;
     } else if (this.menu === Menu.Swap) {
@@ -945,6 +974,8 @@ Object.assign(GameManager.prototype, {
         break;
       case ItemKind.Key:
         if (it.Id === "surfboard") this.bagMsg = "Just walk into water to start surfing!";
+        else if (it.Id === "bike") { this.CloseBag(); this.ToggleBike(); }
+        else if (it.Id === "seek_lens") { this.CloseBag(); this.UseSeekLens(); }
         else if (it.Id === "sky_whistle") { if (!this.CanFlyFromHere()) this.bagMsg = "You can only fly from outdoors."; else { this.CloseBag(); this.OpenMap(false); } }
         else { this.CloseBag(); this.TryFish(it.Id); }
         break;

@@ -13,7 +13,8 @@ export const Mode = { Opening: "Opening", Nickname: "Nickname", Ending: "Ending"
   Party: "Party", Dex: "Dex", Bag: "Bag", Shop: "Shop", Menu: "Menu", Map: "Map" };
 
 const EncounterChance = 0.12;
-const WalkSpeed = 4, RunSpeed = 8, SurfSpeed = 5.5, TurnDelay = 0.066;
+const WalkSpeed = 4, RunSpeed = 8, SurfSpeed = 5.5, TurnDelay = 0.066, BikeSpeed = 11;
+const IsFieldKind = (k) => k === "cut" || k === "rock" || k === "boulder" || k === "gateA" || k === "gateB";   // see GameManager.Field.js
 export const OverlayOrder = 5000;
 const Dirs = [Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right];
 const WebSaveKey = "moncubs_save";
@@ -132,6 +133,7 @@ export class GameManager {
   // ---------------- maps ----------------
   BuildMapVisuals(mapId) {
     World.Cur = World.Maps.get(mapId);
+    this.FieldReset();
     this.mapFrames = [];
     for (let f = 0; f < SpriteFactory.MapFrames; f++) this.mapFrames.push(SpriteFactory.ToSprite(SpriteFactory.BuildMap(World.Rows, f, World.Cur.theme), Vector2.zero));
     this.mapFrame = 0;
@@ -178,6 +180,7 @@ export class GameManager {
     if (d.hideFlag && this.save.HasFlag(d.hideFlag)) return false;
     if (this.BadgeCount < (d.showBadges | 0)) return false;
     if (this.TimeOk && !this.TimeOk(d)) return false;   // some legendaries only by day or at night
+    if (!this.FieldNpcActive(d)) return false;   // cleared trees and rocks, switch gates
     return true;
   }
   SetFlag(f) { if (!f || this.save.flags.includes(f)) return; this.save.flags.push(f); this.storyChanged = true; this.Save(); }
@@ -188,11 +191,12 @@ export class GameManager {
     this.npcs = [];
     for (const d of World.Npcs) {
       if (!this.NpcActive(d)) continue;
-      const rt = { D: d, Pos: new Vector2Int(d.x, d.y), Facing: d.facing, IdleT: Random.RangeF(2, 6), Sprites: null };
+      const rt = { D: d, Pos: this.NpcStart(d), Facing: d.facing, IdleT: Random.RangeF(2, 6), Sprites: null };
       const go = new GameObject("NPC " + d.name);
       rt.Sr = go.AddComponent(SpriteRenderer); rt.Sr.sortingOrder = 9;
       rt.T = go.transform; rt.T.position = TileCenter(rt.Pos);
       if (d.kind === "pickup") rt.Sr.sprite = this.itemBallSprite;
+      else if (IsFieldKind(d.kind)) rt.Sr.sprite = this.FieldSprite(d.kind);   // a small tree, cracked rock, boulder or gate
       else if (d.kind === "seal") { rt.Sr.sprite = null; rt.Sprites = null; }   // the League's sealed stairs: invisible, but in the way until you win
       else if (d.kind === "legend" && d.team && d.team.length) {
         rt.Sr.sprite = SpriteFactory.ToSprite(this.Front(d.team[0].id), new Vector2(0.5, 0.12));
@@ -292,13 +296,13 @@ export class GameManager {
     for (let i = this.heldOrder.length - 1; i >= 0; i--) if (!DirHeld(kb, Dirs.findIndex((d) => d.eq(this.heldOrder[i])))) this.heldOrder.splice(i, 1);
     return this.heldOrder.length ? this.heldOrder[this.heldOrder.length - 1] : Vector2Int.zero;
   }
-  Running(kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !this.save.surfing; }
+  Running(kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !this.save.surfing && !this.save.biking && !this.sliding; }
 
   UpdateWorld(kb) {
     if (this.moving) {
       const newest = this.HeldDir(kb);
-      if (!this.hopping && !newest.eq(Vector2Int.zero) && newest.eq(this.prevPos.sub(this.pos))) this.ReverseStep();
-      let speed = this.save.surfing ? SurfSpeed : this.Running(kb) ? RunSpeed : WalkSpeed;
+      if (!this.hopping && !this.sliding && !newest.eq(Vector2Int.zero) && newest.eq(this.prevPos.sub(this.pos))) this.ReverseStep();
+      let speed = this.sliding ? RunSpeed : this.save.surfing ? SurfSpeed : this.save.biking ? BikeSpeed : this.Running(kb) ? RunSpeed : WalkSpeed;
       if (this.hopping) speed = WalkSpeed * 0.75;   // a hop over a ledge covers two tiles in one smooth arc
       this.moveT += Time.deltaTime * speed;
       if (this.moveT < 1) {
@@ -307,7 +311,7 @@ export class GameManager {
         // Gen 5 rhythm: step (body dips) for the first half of each tile, standing for the second, feet alternating;
         // running uses wide strides with the head leaning forward, then rolls through the walking step
         const step = this.steps % 2 === 0 ? 1 : 2;
-        this.SetPlayerSprite(this.Running(kb) && !this.hopping ? (this.moveT < 0.6 ? step + 2 : step) : (this.moveT < 0.5 ? step : 0));
+        this.SetPlayerSprite(this.sliding || this.save.biking ? 0 : this.Running(kb) && !this.hopping ? (this.moveT < 0.6 ? step + 2 : step) : (this.moveT < 0.5 ? step : 0));
         return;
       }
       let carry = this.moveT - 1;
@@ -333,6 +337,7 @@ export class GameManager {
     if (kb.nKey.wasPressedThisFrame) { this.OpenMap(false); return; }
     if (kb.bKey.wasPressedThisFrame) { this.fromMenu = false; this.OpenBag(false); return; }
     if (kb.fKey.wasPressedThisFrame) { this.TryFish(null); return; }
+    if (kb.rKey.wasPressedThisFrame) { this.ToggleBike(); return; }
     if (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame) { this.Interact(); return; }
     const dir = this.HeldDir(kb);
     if (dir.eq(Vector2Int.zero)) { this.turnLock = 0; if (this.bumpT > 0) { this.bumpT = 0; this.SetPlayerSprite(0); } return; }
@@ -372,6 +377,7 @@ export class GameManager {
         return true;
       }
     }
+    if (!this.CanStand(target)) this.TryPushBoulder(target, dir);   // Strength: the boulder rolls on a tile
     if (!this.CanStand(target)) {
       this.bumpT += Time.deltaTime;
       const ph = Math.floor(this.bumpT * 4) % 4;
@@ -381,7 +387,7 @@ export class GameManager {
     }
     this.bumpT = 0;
     const water = World.TileAt(target.x, target.y) === "~";
-    if (water !== this.save.surfing) { this.save.surfing = water; if (water) this.Toast("You hopped on your Surfboard!", 2); this.UpdateBoard(); }
+    if (water !== this.save.surfing) { this.save.surfing = water; if (water && this.save.biking) { this.save.biking = false; this.UpdateBike(); } if (water) this.Toast("You hopped on your Surfboard!", 2); this.UpdateBoard(); }
     this.moveFrom = TileCenter(this.pos); this.moveTo = TileCenter(target);
     this.prevPos = this.pos; this.pos = target;
     this.moveT = Math.min(carry, 0.5); this.moving = true;
@@ -424,7 +430,7 @@ export class GameManager {
     for (const n of this.npcs) if (n.Pos.eq(p)) return false;
     return true;
   }
-  SetPlayerSprite(frame) { const f = this.facing === 3 ? 2 : this.facing; this.playerSr.sprite = this.playerSprites[f * 5 + frame]; this.playerSr.flipX = this.facing === 3; }
+  SetPlayerSprite(frame) { const f = this.facing === 3 ? 2 : this.facing; this.playerSr.sprite = this.playerSprites[f * 5 + frame]; this.playerSr.flipX = this.facing === 3; this.UpdateBike(); }
 
   UpdateGrassOver() {
     const c = World.TileAt(this.pos.x, this.pos.y), tall = SpriteFactory.IsTallGrass(c);
@@ -439,7 +445,9 @@ export class GameManager {
     if (this.DaycareStep()) return;   // an Egg hatched
     const c = World.TileAt(this.pos.x, this.pos.y);
     if (SpriteFactory.IsTallGrass(c)) this.Rustle(TileCenter(this.pos));
+    if (++this.save.friendSteps >= 128) { this.save.friendSteps = 0; for (const pm of this.save.party) pm.AddFriendship(1); }   // walking together makes your team fonder of you
     if (this.save.repelSteps > 0) { this.save.repelSteps--; if (this.save.repelSteps === 0) this.RepelWoreOff(); }
+    if (this.FieldArrive(c)) return;   // a warp pad, or sliding on along the ice
     const warp = World.WarpAt(this.pos.x, this.pos.y);
     if (warp && this.save.party.length === 0 && warp.to.startsWith("route")) {
       this.pos = this.prevPos; this.player.position = TileCenter(this.pos);
@@ -485,6 +493,7 @@ export class GameManager {
       }
     }
     if (this.TryTalkToFollower && this.TryTalkToFollower(front)) return;
+    if (this.TryHiddenItem(front) || this.TryHiddenItem(this.pos)) return;   // something buried out of sight
     if (World.TileAt(front.x, front.y) === "q") { this.OpenStarterChoice(); return; }
     if (World.TileAt(front.x, front.y) === "p") { this.OpenPC(); return; }   // the Rest Center PC
     const sign = World.SignAt(front.x, front.y);
@@ -493,9 +502,10 @@ export class GameManager {
 
   TalkTo(n) {
     const d = n.D;
+    if (this.FieldTalk(n)) return;
     switch (d.kind) {
       case "trainer": case "leader": case "champion":
-        if (this.save.defeated.includes(d.id)) this.ShowDialog(d.name, [d.after], null);
+        if (this.save.defeated.includes(d.id)) { if (!this.TryOfferRematch(n)) this.ShowDialog(d.name, [d.after], null); }
         else this.ShowDialog(d.name, d.lines, () => this.StartTrainerBattle(n));
         break;
       case "gift":

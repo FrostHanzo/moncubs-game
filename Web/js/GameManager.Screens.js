@@ -1,6 +1,6 @@
 // Port of GameManager.Screens.cs (Summary screen, Rest Center PC) and Fly from GameManager.Map.cs.
 import { Mathf, Color, Rect, GUI, GUIStyle, TextAnchor, Vector2Int, StartCoroutine } from "./engine.js";
-import { Dex, TypeName } from "./GameData.js";
+import { Dex, Creature, TypeName } from "./GameData.js";
 import { World } from "./WorldData.js";
 import { SpriteFactory } from "./SpriteFactory.RegionMap.js";
 import { GameManager, Mode, ItemName } from "./GameManager.js";
@@ -36,6 +36,7 @@ Object.assign(GameManager.prototype, {
     this.Fill(new Rect(left.x + 16, left.y + 410, 298, 8), new Color(0.2, 0.2, 0.25, 1));
     this.Fill(new Rect(left.x + 16, left.y + 410, 298 * Mathf.Clamp01(c.xp / c.XpToNext), 8), new Color(0.35, 0.65, 1, 1));
     if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(left.x + 16, left.y + 426, 300, 22), "Evolves at Lv " + c.Species.EvolveLevel, this.small);
+    GUI.Label(new Rect(left.x + 16, left.y + 444, 300, 22), "Friendship: <color=#FF80AB>" + "♥".repeat(c.Hearts) + "</color><color=#555555>" + "♥".repeat(5 - c.Hearts) + "</color>", this.small);
     GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "<size=12>" + (this.sumIdx + 1) + " / " + L.length + "    ← → to switch</size>", this.small);
 
     const right = new Rect(x0 + 345, 20, 555, 500);
@@ -63,7 +64,7 @@ Object.assign(GameManager.prototype, {
       this.Fill(new Rect(right.x + 16, y + 2, 84, 20), Dex.TypeColor(mv.Type));
       GUI.Label(new Rect(right.x + 16, y, 84, 24), "<size=12><b>" + TypeName(mv.Type) + "</b></size>", mid);
       GUI.Label(new Rect(right.x + 110, y, 200, 24), mv.Name, this.label);
-      GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  ·  Acc " + mv.Accuracy + "</size>", this.small);
+      GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  ·  Acc " + mv.Accuracy + "  ·  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", this.small);
       if (mv.EffectText) GUI.Label(new Rect(right.x + 110, y + 22, 420, 20), "<size=11>" + mv.EffectText + "</size>", this.small);
       y += 46;
     }

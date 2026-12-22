@@ -65,6 +65,7 @@ export const Dex = {
     if (!ta) { Debug.LogError("moncubs.json is missing"); return; }
     const file = JSON.parse(ta.text);
     for (const m of file.moves) this.Moves.set(m.name, new MoveData(m.name, parseType(m.type), m.power | 0, m.accuracy | 0, m.effect, m.chance | 0, m.amount | 0));
+    this.Moves.set("Struggle", new MoveData("Struggle", ElementType.Normal, 50, 100, "recoil", 25, 0));   // when no PP is left
     for (const j of file.species) {
       const s = new SpeciesData();
       Object.assign(s, {
@@ -158,7 +159,7 @@ export class Creature {
   constructor() {
     this.speciesId = 0; this.level = 1; this.xp = 0; this.hp = 0; this.following = false;
     this.moves = []; this.status = ""; this.sleepTurns = 0; this.held = "";
-    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false; this.gender = 0;
+    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false; this.gender = 0; this.friendship = 70; this.ppFor = []; this.ppLeft = [];
   }
   static get ShinyOdds() { return 4096; }
   // Like Pokemon: legendaries have no gender, first partners are usually male (7 in 8), everyone else is 50/50.
@@ -216,7 +217,17 @@ export class Creature {
     c.hp = c.MaxHp; c.moves = c.LevelMoves();
     return c;
   }
-  Heal() { this.hp = this.MaxHp; this.status = ""; this.sleepTurns = 0; }
+  Heal() { this.hp = this.MaxHp; this.status = ""; this.sleepTurns = 0; this.RestorePP(); }
+  // PP: each move can be used a set number of times until the MonCub rests
+  static MaxPP(move) { const m = Dex.Moves.get(move); if (!m) return 10; if (m.IsStatus) return 20; return m.Power >= 110 ? 5 : m.Power >= 90 ? 10 : m.Power >= 70 ? 15 : m.Power >= 50 ? 25 : 35; }
+  PP(move) { if (!this.ppFor) return Creature.MaxPP(move); const i = this.ppFor.indexOf(move); return i < 0 ? Creature.MaxPP(move) : this.ppLeft[i]; }
+  UsePP(move) { if (!this.ppFor) { this.ppFor = []; this.ppLeft = []; } let i = this.ppFor.indexOf(move); if (i < 0) { this.ppFor.push(move); this.ppLeft.push(Creature.MaxPP(move)); i = this.ppFor.length - 1; } this.ppLeft[i] = Math.max(0, this.ppLeft[i] - 1); }
+  RestorePP() { this.ppFor = []; this.ppLeft = []; }
+  AllPPFull() { return this.KnownMoves().every((m) => this.PP(m) >= Creature.MaxPP(m)); }
+  NoPPLeft() { return this.KnownMoves().every((m) => this.PP(m) <= 0); }
+  // friendship (Gen 2+): grows as you walk and level up together
+  get Hearts() { const f = this.friendship ?? 70; return f >= 220 ? 5 : f >= 170 ? 4 : f >= 120 ? 3 : f >= 70 ? 2 : f >= 30 ? 1 : 0; }
+  AddFriendship(n) { this.friendship = Mathf.Clamp((this.friendship ?? 70) + n, 0, 255); }
   Evolve() { const oldMax = this.MaxHp; this.speciesId = this.Species.EvolvesTo; this.hp = Math.max(1, this.hp + this.MaxHp - oldMax); }
 
   LevelMoves() {
@@ -277,9 +288,9 @@ export class SaveData {
     this.textSpeed = 1; this.boxColor = 0; this.boxBorder = 0; this.textStyle = 0; this.battleAnims = 0; this.volumeDown = 0;
     this.mapId = ""; this.x = 0; this.y = 0; this.facing = 0; this.orbs = 0; this.caught = 0; this.coins = 0;
     this.badges = []; this.visited = []; this.champion = false; this.bag = [];
-    this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.whistle = 0;
+    this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.biking = false; this.rematchDay = 0; this.rematched = []; this.whistle = 0;
     this.party = []; this.box = []; this.seenIds = []; this.caughtIds = []; this.defeated = []; this.flags = []; this.mapVersion = 0;
-    this.starter = -1; this.roamHp = 0; this.hallOfFame = [];
+    this.starter = -1; this.roamHp = 0; this.hallOfFame = []; this.friendSteps = 0;
     this.playerGender = 0; this.daycare = []; this.daycareFrom = []; this.daycareSteps = 0; this.daycareEgg = false; this.eggs = [];
   }
   static fromJson(json) {
@@ -293,8 +304,11 @@ export class SaveData {
   HasFlag(f) { return !f || (!!this.flags && this.flags.includes(f)); }
 
   FixUp() {
-    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame"]) if (!this[k]) this[k] = [];
+    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame", "rematched"]) if (!this[k]) this[k] = [];
     if (this.starter === undefined) this.starter = -1;
+    if (!this.friendSteps) this.friendSteps = 0;
+    if (!this.rematchDay) this.rematchDay = 0;
+    if (this.biking === undefined) this.biking = false;
     if (this.badges.length >= 5 && this.Count("sky_whistle") === 0) this.AddItem("sky_whistle", 1);   // Fly came with the 5th badge
     if (this.champion && !this.flags.includes("champion")) this.flags.push("champion");
     while (this.daycareFrom.length < this.daycare.length) this.daycareFrom.push(this.daycare[this.daycareFrom.length].level);

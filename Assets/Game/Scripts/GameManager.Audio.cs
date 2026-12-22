@@ -101,6 +101,7 @@ namespace MonsterGame
             var m = World.Cur;
             if (m == null) return curTrack;
             if (save.surfing && m.kind == "outdoor") return "surf";
+            if (save.biking && (m.kind == "outdoor" || m.id.StartsWith("cave"))) return "bike";
             string th = m.theme ?? "";
             if (th == "hideout" || th == "spire" || m.id.StartsWith("tower")) return "eventide";
             if (th == "cave") return "cave";

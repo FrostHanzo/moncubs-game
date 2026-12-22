@@ -603,6 +603,7 @@ namespace MonsterGame
                 case "eventide": s.Style = Style.Evil; s.Bpm = 112; s.Scale = HarmMinor; s.MelodyDuty = 0.25f; break;
                 case "cave": s.Style = Style.Cave; s.Bpm = 84; s.Scale = Minor; break;
                 case "surf": s.Style = Style.Surf; s.Bpm = 112; s.Swing = true; break;
+                case "bike": s.Style = Style.Route; s.Bpm = 164; s.Key = 9; s.Scale = Major; s.MelodyDuty = 0.25f; break;   // riding the Bike: fast and breezy
                 case "lab": s.Style = Style.Lab; s.Bpm = 112; break;
                 case "center": s.Style = Style.Lab; s.Bpm = 100; s.Scale = Major; s.MelodyDuty = 0.25f; break;
                 case "mart": s.Style = Style.Lab; s.Bpm = 120; s.Scale = Lydian; s.MelodyDuty = 0.5f; s.Swing = true; break;   // a bouncy shop tune

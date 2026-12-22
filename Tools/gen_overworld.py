@@ -32,7 +32,7 @@ import sys
 sys.path.insert(0, HERE)
 from gen_houses import TEMPLATES, SPOTS, NAMES, TIPS, FLAVOUR   # noqa: E402
 
-WALK = set('.,;:"=SBFHmGoEJDux%^')
+WALK = set('.,;:"=SBFHmGoEJDux%^$&+')
 GRASSY = set(',;:"')
 MAP_VERSION = 6
 

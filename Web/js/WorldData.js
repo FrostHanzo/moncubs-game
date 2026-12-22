@@ -61,7 +61,7 @@ export const World = {
     return this.Cur.rows[this.H - 1 - y][x];
   },
 
-  Walkable(c) { return ".,;:\"=SBFHmGoEJDux%^".includes(c); },
+  Walkable(c) { return ".,;:\"=SBFHmGoEJDux%^$&+".includes(c); },
 
   SignAt(x, y) { for (const s of this.Cur.signs) if (s.x === x && s.y === y) return s; return null; },
   WarpAt(x, y) { for (const w of this.Cur.warps) if (w.x === x && w.y === y) return w; return null; },

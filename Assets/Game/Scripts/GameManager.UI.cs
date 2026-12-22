@@ -239,7 +239,7 @@ namespace MonsterGame
             if (save.repelSteps > 0) GUI.Label(new Rect(r.x + 170, r.y + 52, 120, 22), "<size=12>Repel: " + save.repelSteps + "</size>", small);
 
             if (mode == Mode.World)
-                GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex</size>", small);
+                GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   R bike</size>", small);
 
             if (!string.IsNullOrEmpty(banner) && Time.time < bannerUntil)
             {
@@ -359,7 +359,11 @@ namespace MonsterGame
 
             if (menu == Menu.Main)
             {
-                if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", button)) menu = Menu.Fight;
+                if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", button))
+                {
+                    if (me.NoPPLeft()) { battleText = me.Name + " has no moves left!"; StartCoroutine(UseMove("Struggle")); }   // like the games: Struggle
+                    else menu = Menu.Fight;
+                }
                 if (GUI.Button(new Rect(x2, y1, bwid, bh), "<b>Satchel</b>", button)) { OpenBag(true); menu = Menu.Bag; }
                 if (GUI.Button(new Rect(x1, y2, bwid, bh), "<b>Team</b>", button)) menu = Menu.Swap;
                 if (GUI.Button(new Rect(x2, y2, bwid, bh), "<b>Run</b>", button)) StartCoroutine(TryRun());
@@ -374,9 +378,13 @@ namespace MonsterGame
                     float eff = Dex.Effectiveness(mv.Type, foe.Species);
                     string hint = eff == 0 ? " · <color=#999999>no effect</color>" : eff > 1 ? " · <color=#7CFF7C>strong!</color>" : eff < 1 ? " · <color=#FF9A9A>weak</color>" : "";
                     if (mv.IsStatus) hint = "";
-                    string txt = "<b>" + mv.Name + "</b>\n<size=12>" + mv.Type.ToString().ToUpper() + " · " + (mv.IsStatus ? "status" : mv.Power.ToString()) + hint + "</size>";
+                    int ppNow = me.PP(moves[i]), ppMax = Creature.MaxPP(moves[i]);
+                    string ppTag = ppNow == 0 ? " · <color=#FF6E6E>PP 0/" + ppMax + "</color>" : ppNow * 4 <= ppMax ? " · <color=#FFB74D>PP " + ppNow + "/" + ppMax + "</color>" : " · PP " + ppNow + "/" + ppMax;
+                    string txt = "<b>" + mv.Name + "</b>\n<size=12>" + mv.Type.ToString().ToUpper() + " · " + (mv.IsStatus ? "status" : mv.Power.ToString()) + hint + ppTag + "</size>";
                     string pick = moves[i];
+                    GUI.enabled = ppNow > 0;
                     if (GUI.Button(slots[i], txt, button)) StartCoroutine(UseMove(pick));
+                    GUI.enabled = true;
                 }
                 if (GUI.Button(new Rect(mb.x + mb.width - 70, mb.y - 34, 70, 30), "Back", button)) menu = Menu.Main;
             }
@@ -681,6 +689,8 @@ namespace MonsterGame
                     break;
                 case ItemKind.Key:
                     if (it.Id == "surfboard") bagMsg = "Just walk into water to start surfing!";
+                    else if (it.Id == "bike") { CloseBag(); ToggleBike(); }
+                    else if (it.Id == "seek_lens") { CloseBag(); UseSeekLens(); }
                     else if (it.Id == "sky_whistle") { if (!CanFlyFromHere) bagMsg = "You can only fly from outdoors."; else { CloseBag(); OpenMap(false); } }
                     else { CloseBag(); TryFish(it.Id); }
                     break;

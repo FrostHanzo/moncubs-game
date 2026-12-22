@@ -114,6 +114,19 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Gap batch 2: PP, weather, friendship, field moves, hidden items, Bike, fossils, rematches, Gym puzzles (Unity + web)
+- **PP**: every move has PP (5–35 by power). Move buttons show it; at 0 the move is greyed out. With nothing left, Fight uses **Struggle** (hurts you too). Resting at a Rest Center refills PP; the new **Elixir** (Marts, 4+ badges) refills one MonCub.
+- **Battle weather**: rain in the marsh, harsh sun in volcanic areas, hail in the snow. Rain boosts Water and weakens Fire, sun the opposite, hail hurts everyone but Ice types each turn.
+- **Friendship**: hearts on the Summary screen. Walking together and levelling up raise it; fainting lowers it. Very close MonCubs sometimes hang on with 1 HP.
+- **Field moves**: small trees (Cut, 2 badges), cracked rocks (Rock Smash, 3) and boulders (Strength, 4) guard 18 side pockets with treasure and fossils. You need a MonCub of a fitting type. They grow back when you leave, like the games. (`Tools/gen_field.py`)
+- **Hidden items**: 58 items buried out of sight on routes and in caves. Press A on the spot. The **Seek Lens** (from Treasure Hunter Gale on Route 3) points the way.
+- **Bike**: Cyclist Bea in Meadowbrook gives you one. Press R (or use it from the Satchel) to ride outdoors and in caves, with its own music.
+- **Fossils**: Dr. Flint in the Stonereach Museum brings fossils back to life as ancient Rock MonCubs (Lv 20).
+- **Rematches**: with 3+ badges, trainers you've beaten offer a rematch once a day, with teams that keep up with yours.
+- **Gym puzzles**: Frostpeak Gym is an ice floor you slide across; Mistvale Gym has warp pads; Sparkton Gym has floor switches that flip red and blue gates.
+- New files: `GameManager.Field.cs/.js`, `SpriteFactory.Field.cs/.js`, `Tools/gen_field.py` (run after gen_league.py).
+- Not done yet: **double battles** (a big change to the battle screen; left for its own update).
+
 ### 2026-12-21 — Gap batch 1: PC Storage, Natures, Abilities, Summary screen, Elite Four, Fly (Unity + web)
 - **PC Storage System**: face the PC in any Rest Center and press A. Deposit, Withdraw, Swap and Summary between your team and the boxes (24 per page).
 - **Natures** (9, original names: Reckless, Stubborn, Gentle, Steady, Timid, Hasty, Easygoing, Curious, Cheerful): one stat +10%, another -10%, integer maths so both versions agree. Every MonCub gets one; old saves too.

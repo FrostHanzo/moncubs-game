@@ -40,6 +40,7 @@ namespace MonsterGame
             Fill(new Rect(left.x + 16, left.y + 410, 298, 8), new Color(0.2f, 0.2f, 0.25f));
             Fill(new Rect(left.x + 16, left.y + 410, 298 * Mathf.Clamp01(c.xp / (float)c.XpToNext), 8), new Color(0.35f, 0.65f, 1f));
             if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(left.x + 16, left.y + 426, 300, 22), "Evolves at Lv " + c.Species.EvolveLevel, small);
+            GUI.Label(new Rect(left.x + 16, left.y + 444, 300, 22), "Friendship: <color=#FF80AB>" + new string('\u2665', c.Hearts) + "</color><color=#555555>" + new string('\u2665', 5 - c.Hearts) + "</color>", small);
             GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "<size=12>" + (sumIdx + 1) + " / " + sumList.Count + "    \u2190 \u2192 to switch</size>", small);
 
             // right: nature, ability, stats, moves
@@ -71,7 +72,7 @@ namespace MonsterGame
                 Fill(new Rect(right.x + 16, y + 2, 84, 20), Dex.TypeColor(mv.Type));
                 GUI.Label(new Rect(right.x + 16, y, 84, 24), "<size=12><b>" + mv.Type + "</b></size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
                 GUI.Label(new Rect(right.x + 110, y, 200, 24), mv.Name, label);
-                GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  \u00b7  Acc " + mv.Accuracy + "</size>", small);
+                GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  \u00b7  Acc " + mv.Accuracy + "  \u00b7  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", small);
                 if (!string.IsNullOrEmpty(mv.EffectText)) GUI.Label(new Rect(right.x + 110, y + 22, 420, 20), "<size=11>" + mv.EffectText + "</size>", small);
                 y += 46;
             }
