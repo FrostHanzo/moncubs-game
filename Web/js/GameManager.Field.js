@@ -40,6 +40,7 @@ Object.assign(GameManager.prototype, {
     this.FieldState();
     this.clearedHere.clear(); this.movedHere.clear();
     this.switchOn = this.strengthOn = this.sliding = false;
+    this.SafariLeftCheck();
     if (this.save && this.save.biking && !this.CanBikeHere()) this.save.biking = false;
     this.UpdateBike();
   },
@@ -75,7 +76,7 @@ Object.assign(GameManager.prototype, {
         return true;
       case "fossil": this.FossilTalk(n); return true;
     }
-    return false;
+    return this.ActivityTalk(n);   // trades, berries, the Safari Zone, the Tower, Showcases
   },
 
   FieldMove(n, move, badges, types, desc) {
@@ -120,6 +121,7 @@ Object.assign(GameManager.prototype, {
   // ---------------- stepping on things ----------------
   // true: something took over (a warp pad, or you keep sliding on ice)
   FieldArrive(c) {
+    if (this.SafariStep()) return true;   // time's up in the Safari Zone
     if (c === "&" && World.Cur.pads) {
       for (const p of World.Cur.pads)
         if (p.x === this.pos.x && p.y === this.pos.y) { StartCoroutine(this.PadWarp(new Vector2Int(p.tx, p.ty))); return true; }

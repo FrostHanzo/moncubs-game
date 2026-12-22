@@ -41,6 +41,7 @@ namespace MonsterGame
             Fill(new Rect(left.x + 16, left.y + 410, 298 * Mathf.Clamp01(c.xp / (float)c.XpToNext), 8), new Color(0.35f, 0.65f, 1f));
             if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(left.x + 16, left.y + 426, 300, 22), "Evolves at Lv " + c.Species.EvolveLevel, small);
             GUI.Label(new Rect(left.x + 16, left.y + 444, 300, 22), "Friendship: <color=#FF80AB>" + new string('\u2665', c.Hearts) + "</color><color=#555555>" + new string('\u2665', 5 - c.Hearts) + "</color>", small);
+            if (c.ribbons != null && c.ribbons.Count > 0) GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "Ribbons: <color=#FFD54F>" + c.ribbons.Count + "</color> (" + string.Join(", ", c.ribbons.ToArray()) + ")", small);
             GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "<size=12>" + (sumIdx + 1) + " / " + sumList.Count + "    \u2190 \u2192 to switch</size>", small);
 
             // right: nature, ability, stats, moves

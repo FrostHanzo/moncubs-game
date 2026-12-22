@@ -35,6 +35,7 @@ namespace MonsterGame
         {
             clearedHere.Clear(); movedHere.Clear();
             switchOn = strengthOn = sliding = false;
+            SafariLeftCheck();
             if (save != null && save.biking && !CanBikeHere()) save.biking = false;
             UpdateBike();
         }
@@ -85,7 +86,7 @@ namespace MonsterGame
                     return true;
                 case "fossil": FossilTalk(n); return true;
             }
-            return false;
+            return ActivityTalk(n);   // trades, berries, the Safari Zone, the Tower, Showcases
         }
 
         void FieldMove(NpcRt n, string move, int badges, ElementType[] types, string desc)
@@ -145,6 +146,7 @@ namespace MonsterGame
         // true: something took over (a warp pad, or you keep sliding on ice)
         bool FieldArrive(char c)
         {
+            if (SafariStep()) return true;   // time's up in the Safari Zone
             if (c == '&' && World.Cur.pads != null)
             {
                 foreach (var p in World.Cur.pads)

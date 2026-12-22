@@ -38,6 +38,26 @@ namespace MonsterGame
                     cv.Set(5, 11, H("#E6E2DC"));
                     cv.Line(10, 3, 13, 6, H("#55524E"));
                     break;
+                case "soil0": case "soil1": case "soil2": case "soil3": case "soil4":
+                {
+                    // soft soil, then a sprout, a young plant, a flowering plant and a plant full of berries
+                    int st = kind[4] - '0';
+                    cv.Ellipse(8, 4, 7f, 3.6f, H("#4A3020"));
+                    cv.Ellipse(8, 4.5f, 6.2f, 2.8f, H("#7A5236"));
+                    cv.Set(5, 5, H("#9A7050")); cv.Set(10, 4, H("#9A7050")); cv.Set(7, 3, H("#5E3C26"));
+                    Color32 leaf = H("#4CAF50"), leafL = H("#8BD66E");
+                    if (st >= 1) { cv.Rect(8, 5, 8, 7, leaf); cv.Set(7, 7, leafL); cv.Set(9, 8, leafL); }
+                    if (st >= 2) { cv.Rect(8, 5, 8, 11, leaf); cv.Ellipse(6, 9, 2f, 1.2f, leaf); cv.Ellipse(10.5f, 10, 2f, 1.2f, leaf); cv.Set(6, 9, leafL); }
+                    if (st == 3) { cv.Ellipse(8, 12.5f, 2f, 2f, H("#F48FB1")); cv.Set(8, 12, H("#FFF59D")); }
+                    if (st == 4)
+                    {
+                        cv.Ellipse(8, 12, 4.5f, 3f, leaf);
+                        Color32 b = H("#3F7EDC");
+                        cv.Ellipse(5.5f, 11, 1.4f, 1.4f, b); cv.Ellipse(10, 13, 1.4f, 1.4f, b); cv.Ellipse(8.5f, 9.5f, 1.4f, 1.4f, b);
+                        cv.Set(5, 12, H("#FFFFFF")); cv.Set(10, 14, H("#FFFFFF"));
+                    }
+                    break;
+                }
                 case "gateA":
                 case "gateB":   // a coloured energy barrier in the Electric Gym
                 {

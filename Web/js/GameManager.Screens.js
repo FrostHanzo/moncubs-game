@@ -37,6 +37,7 @@ Object.assign(GameManager.prototype, {
     this.Fill(new Rect(left.x + 16, left.y + 410, 298 * Mathf.Clamp01(c.xp / c.XpToNext), 8), new Color(0.35, 0.65, 1, 1));
     if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(left.x + 16, left.y + 426, 300, 22), "Evolves at Lv " + c.Species.EvolveLevel, this.small);
     GUI.Label(new Rect(left.x + 16, left.y + 444, 300, 22), "Friendship: <color=#FF80AB>" + "♥".repeat(c.Hearts) + "</color><color=#555555>" + "♥".repeat(5 - c.Hearts) + "</color>", this.small);
+    if (c.ribbons && c.ribbons.length) GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "Ribbons: <color=#FFD54F>" + c.ribbons.length + "</color> (" + c.ribbons.join(", ") + ")", this.small);
     GUI.Label(new Rect(left.x + 16, left.y + 462, 300, 22), "<size=12>" + (this.sumIdx + 1) + " / " + L.length + "    ← → to switch</size>", this.small);
 
     const right = new Rect(x0 + 345, 20, 555, 500);

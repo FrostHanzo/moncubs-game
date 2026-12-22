@@ -37,6 +37,24 @@ Object.assign(SpriteFactory, {
         cv.Set(5, 11, H("#E6E2DC"));
         cv.Line(10, 3, 13, 6, H("#55524E"));
         break;
+      case "soil0": case "soil1": case "soil2": case "soil3": case "soil4": {
+        // soft soil, then a sprout, a young plant, a flowering plant and a plant full of berries
+        const st = kind.charCodeAt(4) - 48;
+        cv.Ellipse(8, 4, 7, 3.6, H("#4A3020"));
+        cv.Ellipse(8, 4.5, 6.2, 2.8, H("#7A5236"));
+        cv.Set(5, 5, H("#9A7050")); cv.Set(10, 4, H("#9A7050")); cv.Set(7, 3, H("#5E3C26"));
+        const leaf = H("#4CAF50"), leafL = H("#8BD66E");
+        if (st >= 1) { cv.Rect(8, 5, 8, 7, leaf); cv.Set(7, 7, leafL); cv.Set(9, 8, leafL); }
+        if (st >= 2) { cv.Rect(8, 5, 8, 11, leaf); cv.Ellipse(6, 9, 2, 1.2, leaf); cv.Ellipse(10.5, 10, 2, 1.2, leaf); cv.Set(6, 9, leafL); }
+        if (st === 3) { cv.Ellipse(8, 12.5, 2, 2, H("#F48FB1")); cv.Set(8, 12, H("#FFF59D")); }
+        if (st === 4) {
+          cv.Ellipse(8, 12, 4.5, 3, leaf);
+          const b = H("#3F7EDC");
+          cv.Ellipse(5.5, 11, 1.4, 1.4, b); cv.Ellipse(10, 13, 1.4, 1.4, b); cv.Ellipse(8.5, 9.5, 1.4, 1.4, b);
+          cv.Set(5, 12, H("#FFFFFF")); cv.Set(10, 14, H("#FFFFFF"));
+        }
+        break;
+      }
       case "gateA":
       case "gateB": {
         const c = kind === "gateA" ? H("#E2504A") : H("#3F7EDC"), l = Lt(c, 0.45);

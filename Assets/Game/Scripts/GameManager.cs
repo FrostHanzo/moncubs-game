@@ -368,6 +368,11 @@ namespace MonsterGame
                     rt.Sr.sprite = itemBallSprite;
                     rt.Sprites = null;
                 }
+                else if (d.kind == "soil")
+                {
+                    rt.Sr.sprite = SoilSprite(d.id);   // soft soil, maybe with a berry growing
+                    rt.Sprites = null;
+                }
                 else if (IsFieldKind(d.kind))
                 {
                     rt.Sr.sprite = FieldSprite(d.kind);   // a small tree, cracked rock, boulder or gate

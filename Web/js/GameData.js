@@ -159,7 +159,7 @@ export class Creature {
   constructor() {
     this.speciesId = 0; this.level = 1; this.xp = 0; this.hp = 0; this.following = false;
     this.moves = []; this.status = ""; this.sleepTurns = 0; this.held = "";
-    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false; this.gender = 0; this.friendship = 70; this.ppFor = []; this.ppLeft = [];
+    this.evHp = 0; this.evAtk = 0; this.evDef = 0; this.evSpd = 0; this.shiny = false; this.gender = 0; this.friendship = 70; this.ribbons = []; this.ppFor = []; this.ppLeft = [];
   }
   static get ShinyOdds() { return 4096; }
   // Like Pokemon: legendaries have no gender, first partners are usually male (7 in 8), everyone else is 50/50.
@@ -288,7 +288,7 @@ export class SaveData {
     this.textSpeed = 1; this.boxColor = 0; this.boxBorder = 0; this.textStyle = 0; this.battleAnims = 0; this.volumeDown = 0;
     this.mapId = ""; this.x = 0; this.y = 0; this.facing = 0; this.orbs = 0; this.caught = 0; this.coins = 0;
     this.badges = []; this.visited = []; this.champion = false; this.bag = [];
-    this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.biking = false; this.rematchDay = 0; this.rematched = []; this.whistle = 0;
+    this.healMap = ""; this.healX = 0; this.healY = 0; this.repelSteps = 0; this.surfing = false; this.biking = false; this.rematchDay = 0; this.rematched = []; this.safariSteps = 0; this.safariX = 0; this.safariY = 0; this.safariMap = ""; this.towerBest = 0; this.berryPlots = []; this.contestRanks = []; this.whistle = 0;
     this.party = []; this.box = []; this.seenIds = []; this.caughtIds = []; this.defeated = []; this.flags = []; this.mapVersion = 0;
     this.starter = -1; this.roamHp = 0; this.hallOfFame = []; this.friendSteps = 0;
     this.playerGender = 0; this.daycare = []; this.daycareFrom = []; this.daycareSteps = 0; this.daycareEgg = false; this.eggs = [];
@@ -304,10 +304,11 @@ export class SaveData {
   HasFlag(f) { return !f || (!!this.flags && this.flags.includes(f)); }
 
   FixUp() {
-    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame", "rematched"]) if (!this[k]) this[k] = [];
+    for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame", "rematched", "berryPlots", "contestRanks"]) if (!this[k]) this[k] = [];
     if (this.starter === undefined) this.starter = -1;
     if (!this.friendSteps) this.friendSteps = 0;
     if (!this.rematchDay) this.rematchDay = 0;
+    for (const k of ["safariSteps", "safariX", "safariY", "towerBest"]) if (!this[k]) this[k] = 0;
     if (this.biking === undefined) this.biking = false;
     if (this.badges.length >= 5 && this.Count("sky_whistle") === 0) this.AddItem("sky_whistle", 1);   // Fly came with the 5th badge
     if (this.champion && !this.flags.includes("champion")) this.flags.push("champion");

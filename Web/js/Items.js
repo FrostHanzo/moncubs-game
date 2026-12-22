@@ -33,6 +33,7 @@ export const Items = {
     Orb("nest_orb", "Nest Orb", "Works best on low-level MonCubs.", 1000, 1, 2, "#7CB342", "#F0E2B6", "leaf");
     Orb("timer_orb", "Timer Orb", "Gets better the longer the battle lasts.", 1000, 1, 5, "#FF8F1F", "#FFE0BF", "ticks");
     Orb("repeat_orb", "Repeat Orb", "Works best on MonCubs you've caught before.", 1000, 1, 5, "#E0408A", "#FFD0E6", "ring2");
+    Orb("safari_orb", "Safari Orb", "A special orb for the Safari Zone. It only works in there.", 0, 1.5, 99, "#6E8B3D", "#D8E8A0", "");
     Orb("heal_orb", "Heal Orb", "A gentle pink orb that fully heals the MonCub it catches.", 300, 1, 0, "#FF8FB8", "#FFFFFF", "cross");
     // ---- medicine ----
     Med("potion", "Potion", "Restores 20 HP.", 300, 20, 0);

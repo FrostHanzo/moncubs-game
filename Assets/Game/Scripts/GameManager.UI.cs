@@ -357,7 +357,15 @@ namespace MonsterGame
             Panel(mb);
             float bwid = 168, bh = 50, x1 = mb.x + 6, x2 = mb.x + 181, y1 = mb.y + 6, y2 = mb.y + 59;
 
-            if (menu == Menu.Main)
+            if (menu == Menu.Main && InSafari && trainer == null)
+            {
+                // the Safari Zone: no fighting, just orbs, bait and mud
+                if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Safari Orb</b> <size=12>x" + save.Count("safari_orb") + "</size>", button)) StartCoroutine(ThrowOrb("safari_orb"));
+                if (GUI.Button(new Rect(x2, y1, bwid, bh), "<b>Bait</b>", button)) StartCoroutine(SafariBait(false));
+                if (GUI.Button(new Rect(x1, y2, bwid, bh), "<b>Mud</b>", button)) StartCoroutine(SafariBait(true));
+                if (GUI.Button(new Rect(x2, y2, bwid, bh), "<b>Run</b>", button)) StartCoroutine(TryRun());
+            }
+            else if (menu == Menu.Main)
             {
                 if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", button))
                 {

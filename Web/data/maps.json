@@ -1900,6 +1900,144 @@
 "needBadges": 0,
 "item": "bike",
 "count": 1
+},
+{
+"id": 8500,
+"name": "Trader Opal",
+"kind": "trade",
+"x": 22,
+"y": 11,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#8064A2",
+"hair": "#3A2A1A",
+"lines": [
+"I'm looking for a Nettlepip. Do you have one?",
+"I'll trade you my Fernling for it!"
+],
+"defeat": "",
+"after": "My Nettlepip and I are getting along great. Thanks again!",
+"team": [
+{
+"id": 69,
+"level": 10
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Pebbles",
+"count": 141
+},
+{
+"id": 8504,
+"name": "Gardener Fern",
+"kind": "gift",
+"x": 21,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "#E8D28A",
+"shirt": "#6A9A3A",
+"hair": "#7A4A2A",
+"lines": [
+"Hello! I look after the soft soil patches here.",
+"Plant a berry in one, come back in about an hour, and you'll pick more than you planted!",
+"Here, take these to get started."
+],
+"defeat": "",
+"after": "Any berry will grow in soft soil. Try the ones you find, too!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "bluebud_berry",
+"count": 5
+},
+{
+"id": 8505,
+"name": "Soft Soil",
+"kind": "soil",
+"x": 24,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A7FC0",
+"hair": "#3A2A1A",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8506,
+"name": "Soft Soil",
+"kind": "soil",
+"x": 25,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A7FC0",
+"hair": "#3A2A1A",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8507,
+"name": "Soft Soil",
+"kind": "soil",
+"x": 25,
+"y": 11,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A7FC0",
+"hair": "#3A2A1A",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8508,
+"name": "Soft Soil",
+"kind": "soil",
+"x": 26,
+"y": 12,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#5A7FC0",
+"hair": "#3A2A1A",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -2788,6 +2926,35 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 8501,
+"name": "Trader Bram",
+"kind": "trade",
+"x": 20,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#C0504D",
+"hair": "#3A2A1A",
+"lines": [
+"I'm looking for a Blighttot. Do you have one?",
+"I'll trade you my Kindlebit for it!"
+],
+"defeat": "",
+"after": "My Blighttot and I are getting along great. Thanks again!",
+"team": [
+{
+"id": 38,
+"level": 22
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Sizzle",
+"count": 127
 }
 ],
 "signs": [
@@ -3537,6 +3704,58 @@
 "needBadges": 0,
 "item": "expert_rod",
 "count": 1
+},
+{
+"id": 8502,
+"name": "Trader Wren",
+"kind": "trade",
+"x": 25,
+"y": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#9BBB59",
+"hair": "#3A2A1A",
+"lines": [
+"I'm looking for a Splashbud. Do you have one?",
+"I'll trade you my Acornbit for it!"
+],
+"defeat": "",
+"after": "My Splashbud and I are getting along great. Thanks again!",
+"team": [
+{
+"id": 67,
+"level": 30
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Captain",
+"count": 57
+},
+{
+"id": 8512,
+"name": "Showcase Host Lyra",
+"kind": "contest",
+"x": 22,
+"y": 11,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E06CA0",
+"hair": "#F2C14E",
+"lines": [
+"Welcome to the MonCub Showcase! Show off your MonCub's moves to the judges!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -4188,6 +4407,35 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 8503,
+"name": "Trader Juno",
+"kind": "trade",
+"x": 20,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4F81BD",
+"hair": "#3A2A1A",
+"lines": [
+"I'm looking for a Nettlepip. Do you have one?",
+"I'll trade you my Pyrebud for it!"
+],
+"defeat": "",
+"after": "My Nettlepip and I are getting along great. Thanks again!",
+"team": [
+{
+"id": 40,
+"level": 38
+}
+],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "Frosty",
+"count": 141
 }
 ],
 "signs": [
@@ -4582,6 +4830,30 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 8509,
+"name": "Warden Moss",
+"kind": "safari",
+"x": 19,
+"y": 13,
+"facing": 0,
+"sight": 0,
+"cap": "#C9A14A",
+"shirt": "#6E8B3D",
+"hair": "#4A3020",
+"lines": [
+"Welcome to the Safari Zone! Rare MonCubs roam our marsh park.",
+"For 500 Coins you get 30 Safari Orbs and 500 steps."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -5290,6 +5562,31 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 8511,
+"name": "Tower Host Vale",
+"kind": "tower",
+"x": 25,
+"y": 17,
+"facing": 0,
+"sight": 0,
+"cap": "#D4AF37",
+"shirt": "#2E3A59",
+"hair": "#1A1A1A",
+"lines": [
+"Welcome to the Battle Tower, Champion!",
+"Win battle after battle against the toughest trainers. Every 7 wins earns a prize."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "champion"
 }
 ],
 "signs": [
@@ -24148,6 +24445,111 @@
 ],
 "hidden": [],
 "pads": []
+},
+{
+"id": "safari",
+"name": "Safari Zone",
+"theme": "marsh",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT....................................TT",
+"TT......................T.............TT",
+"TT............,.T.....................TT",
+"TT..T........,,,...........T..........TT",
+"TT....,.....,,,,,.......,.............TT",
+"TT..,,,,,.~~~~~,,.....,,,,,...........TT",
+"TT.,,,,,,~~~~~~~,,....,,,,,...........TT",
+"TT.,,,,,~~~~~~~~~....,,,,,,,..........TT",
+"TT,,,,,,,~~~~~~~,.....,,,,,...........TT",
+"TT.,,,,,,,~~~~~,......,,,,,...........TT",
+"TT.,,,,,,,....,.........,..........T..TT",
+"TT..,,,,,...........T.................TT",
+"TT....,..........,....................TT",
+"TT.......T.....,,,,,.............T....TT",
+"TT............,,,,,,,.......T.,.......TT",
+"TT..T...T.....,,,,,,,..T..~~~~~~~,....TT",
+"TT...,.......,,,,,,,,,...~~~~~~~~~,,..TT",
+"TT.,,,,,......,,,,,,,,,,~~~~~~~~~~~,..TT",
+"TT,,,,,,,.....,,,,,,,,,,,~~~~~~~~~,,,.TT",
+"TT.,,,,,.....,,,,,,,,,,,,,~~~~~~~,,,..TT",
+"TT...,........,,,,,,,,,,,,,,,,,,,,,,..TT",
+"TT.............,,,,,,,,,,..,,,,,,,....TT",
+"TT.TT..........T..=====....,,,,,,,....TT",
+"TT................=====.....,,,,,.....TT",
+"TT................=====.....,,,,,.....TT",
+"TT................=====......,,,......TT",
+"TTTTTTTTTTTTTTTTTTTTETTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 20,
+"y": 1,
+"to": "town9",
+"tx": 19,
+"ty": 12,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 8510,
+"name": "Ranger Pip",
+"kind": "safari_exit",
+"x": 21,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#C9A14A",
+"shirt": "#6E8B3D",
+"hair": "#3A2A1A",
+"lines": [
+"Want to leave the Safari Zone now?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 18,
+"y": 3,
+"text": "SAFARI ZONE: Tall grass is home to rare MonCubs. Toss Bait to calm them, or Mud to make them easier to catch!"
+}
+],
+"hidden": [],
+"pads": [],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [],
+"species": [
+183,
+222,
+259,
+112,
+172,
+271,
+245,
+38,
+34,
+169,
+234,
+104
+],
+"min": 24,
+"max": 34
+}
+]
 }
 ]
 }

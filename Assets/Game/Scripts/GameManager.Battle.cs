@@ -133,6 +133,7 @@ namespace MonsterGame
             playerIntro = -1f; playerHeld = true;          // you're on screen until "Go, ...!"
             faintE = 0; faintP = 0; fx = null;
             battleWeather = AreaWeather();
+            safariCatch = safariFlee = 1f;
             ResetFoeBoosts();
             aimOn = mistOn = flinchP = flinchE = false;
             menu = Menu.Main;
@@ -725,7 +726,9 @@ namespace MonsterGame
                     yield return Say("Aurora gave you a Prime Orb. It never fails!");
                 }
             }
+            bool tower = towerRun && trainer == towerFoe;
             EndBattle();
+            if (tower) TowerNext();   // the Battle Tower: on to the next opponent
         }
 
         static ItemData GymLM(string theme)
@@ -781,6 +784,7 @@ namespace MonsterGame
                 battleText = "Choose your next MonCub!";
                 yield break;
             }
+            if (towerRun) { yield return TowerLost(); yield break; }   // the Battle Tower costs nothing to lose
             int lost = save.coins / 10;
             save.coins -= lost;
             yield return Say("You have no MonCubs left that can fight!");
@@ -840,6 +844,7 @@ namespace MonsterGame
             menu = Menu.Main;
             var it = Items.Get(orbId);
             if (trainer != null) { yield return Say("You can't catch another trainer's MonCub!"); EndTurn(); yield break; }
+            if (orbId == "safari_orb" && !InSafari) { yield return Say("Safari Orbs only work in the Safari Zone!"); EndTurn(); yield break; }
             if (!save.TakeItem(orbId)) { yield return Say("You don't have any " + it.Name + "s!"); EndTurn(); yield break; }
 
             var foe = Enemy;
@@ -848,7 +853,7 @@ namespace MonsterGame
 
             float hpFactor = 1f - 0.7f * foe.hp / (float)foe.MaxHp;
             float statusBonus = foe.status == "slp" || foe.status == "frz" ? 2f : foe.status != "" ? 1.5f : 1f;
-            float chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6f * OrbMultiplier(it, foe) * statusBonus + 0.05f);
+            float chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6f * OrbMultiplier(it, foe) * statusBonus * (InSafari ? safariCatch : 1f) + 0.05f);
             bool caught = orbId == "prime_orb" || Random.value < chance;
             int wobbles = caught ? 3 : Random.Range(0, 3);
 
@@ -900,6 +905,7 @@ namespace MonsterGame
             yield return CatchStep(CatchPhase.Burst, 0.55f);
             catchPhase = CatchPhase.None;
             yield return Say(wobbles == 0 ? "Oh no! The MonCub broke free!" : wobbles == 1 ? "Aww! It appeared to be caught!" : wobbles == 2 ? "Aargh! Almost had it!" : "Shoot! It was so close, too!");
+            if (InSafari) { yield return SafariFoeAct(); yield break; }
             yield return FoeTurn();
         }
 

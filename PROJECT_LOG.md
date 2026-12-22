@@ -114,6 +114,14 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Gap batch 3: trades, berries, Safari Zone, Battle Tower, Showcases (Unity + web)
+- **In-game trades**: four traders (Meadowbrook, Emberfall, Harborlight, Frostpeak) swap a nicknamed MonCub for one you can catch nearby. (Stands in for online trading.)
+- **Berry planting**: Gardener Fern in Meadowbrook gives you 5 Bluebud Berries. Plant any berry in her 4 soft soil patches; it sprouts, grows, blooms and is ripe in about an hour (real time). Pick 2–4 berries.
+- **Safari Zone**: Warden Moss in Mistvale. 500 Coins buys 30 Safari Orbs and 500 steps in a big marsh park with 12 rarer MonCubs (Lv 24–34). No fighting: throw Safari Orbs, Bait (calms it, harder to catch) or Mud (easier to catch, more likely to run). Ranger Pip inside takes you back.
+- **Battle Tower** (after the League): Tower Host Vale in Summit City. Battle after battle against random teams of three at Lv 50+ (they keep up with your strongest), healed in between. Every 7 wins pays Coins (and a Prime Orb the first time). Losing costs nothing; your best streak is saved.
+- **MonCub Showcases** (contests): Showcase Host Lyra in Harborlight. Five categories (Cool, Beauty, Cute, Clever, Tough), four ranks each. Pick a move for each of 3 rounds; moves that suit the category, strong moves and a close friendship score best. Repeating a move bores the judges. Winners get ribbons (on the Summary screen).
+- New files: `GameManager.Activities.cs/.js`, `Tools/gen_extras.py` (run after gen_field.py). New map: `safari` (129 maps).
+
 ### 2026-12-21 — Gap batch 2: PP, weather, friendship, field moves, hidden items, Bike, fossils, rematches, Gym puzzles (Unity + web)
 - **PP**: every move has PP (5–35 by power). Move buttons show it; at 0 the move is greyed out. With nothing left, Fight uses **Struggle** (hurts you too). Resting at a Rest Center refills PP; the new **Elixir** (Marts, 4+ badges) refills one MonCub.
 - **Battle weather**: rain in the marsh, harsh sun in volcanic areas, hail in the snow. Rain boosts Water and weakens Fire, sun the opposite, hail hurts everyone but Ice types each turn.

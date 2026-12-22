@@ -170,6 +170,7 @@ Object.assign(GameManager.prototype, {
     this.playerIntro = -1; this.playerHeld = true;   // you're on screen until "Go, ...!"
     this.faintE = 0; this.faintP = 0; this.fx = null;
     this.battleWeather = this.AreaWeather();
+    this.safariCatch = this.safariFlee = 1;
     this.ResetFoeBoosts();
     this.aimOn = this.mistOn = this.flinchP = this.flinchE = false;
     this.menu = Menu.Main; this.forcedSwap = false;
@@ -516,7 +517,9 @@ Object.assign(GameManager.prototype, {
         yield this.Say("Aurora gave you a Prime Orb. It never fails!");
       }
     }
+    const tower = this.towerRun && this.trainer === this.towerFoe;
     this.EndBattle();
+    if (tower) this.TowerNext();   // the Battle Tower: on to the next opponent
   },
   *Evolve(c) {
     this.evoFrom = c.speciesId; this.evoTo = c.Species.EvolvesTo;
@@ -536,6 +539,7 @@ Object.assign(GameManager.prototype, {
     this.ResetBoosts();
     if (this.Active) this.Active.AddFriendship(-2);
     if (this.save.party.some((c) => !c.Fainted)) { this.forcedSwap = true; this.menu = Menu.Swap; this.busy = false; this.battleText = "Choose your next MonCub!"; return; }
+    if (this.towerRun) { yield this.TowerLost(); return; }   // the Battle Tower costs nothing to lose
     const lost = Math.trunc(this.save.coins / 10);
     this.save.coins -= lost;
     yield this.Say("You have no MonCubs left that can fight!");
@@ -579,13 +583,14 @@ Object.assign(GameManager.prototype, {
     this.busy = true; this.menu = Menu.Main;
     const it = Items.Get(orbId);
     if (this.trainer) { yield this.Say("You can't catch another trainer's MonCub!"); this.EndTurn(); return; }
+    if (orbId === "safari_orb" && !this.InSafari) { yield this.Say("Safari Orbs only work in the Safari Zone!"); this.EndTurn(); return; }
     if (!this.save.TakeItem(orbId)) { yield this.Say("You don't have any " + it.Name + "s!"); this.EndTurn(); return; }
     const foe = this.Enemy;
     this.thrownOrb = orbId;
     this.battleText = "You threw a " + it.Name + "!";
     const hpFactor = 1 - (0.7 * foe.hp) / foe.MaxHp;
     const statusBonus = foe.status === "slp" || foe.status === "frz" ? 2 : foe.status !== "" ? 1.5 : 1;
-    const chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6 * this.OrbMultiplier(it, foe) * statusBonus + 0.05);
+    const chance = Mathf.Clamp01(foe.Species.CatchRate * hpFactor * 1.6 * this.OrbMultiplier(it, foe) * statusBonus * (this.InSafari ? this.safariCatch : 1) + 0.05);
     const caught = orbId === "prime_orb" || Random.value < chance, wobbles = caught ? 3 : Random.Range(0, 3);
     this.Sfx("throw"); yield this.CatchStep(CatchPhase.Throw, 0.65);
     this.Sfx("pop"); yield this.CatchStep(CatchPhase.Absorb, 0.7);
@@ -612,6 +617,7 @@ Object.assign(GameManager.prototype, {
     this.Sfx("break"); yield this.CatchStep(CatchPhase.Burst, 0.55);
     this.catchPhase = CatchPhase.None;
     yield this.Say(["Oh no! The MonCub broke free!", "Aww! It appeared to be caught!", "Aargh! Almost had it!", "Shoot! It was so close, too!"][wobbles]);
+    if (this.InSafari) { yield this.SafariFoeAct(); return; }
     yield this.FoeTurn();
   },
   *UseBattleItem(id, target) {
@@ -782,7 +788,13 @@ Object.assign(GameManager.prototype, {
     const mb = new Rect(ox + 590, 410, 355, 115);
     this.Panel(mb);
     const bwid = 168, bh = 50, x1 = mb.x + 6, x2 = mb.x + 181, y1 = mb.y + 6, y2 = mb.y + 59;
-    if (this.menu === Menu.Main) {
+    if (this.menu === Menu.Main && this.InSafari && !this.trainer) {
+      // the Safari Zone: no fighting, just orbs, bait and mud
+      if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Safari Orb</b> <size=12>x" + this.save.Count("safari_orb") + "</size>", this.button)) StartCoroutine(this.ThrowOrb("safari_orb"));
+      if (GUI.Button(new Rect(x2, y1, bwid, bh), "<b>Bait</b>", this.button)) StartCoroutine(this.SafariBait(false));
+      if (GUI.Button(new Rect(x1, y2, bwid, bh), "<b>Mud</b>", this.button)) StartCoroutine(this.SafariBait(true));
+      if (GUI.Button(new Rect(x2, y2, bwid, bh), "<b>Run</b>", this.button)) StartCoroutine(this.TryRun());
+    } else if (this.menu === Menu.Main) {
       if (GUI.Button(new Rect(x1, y1, bwid, bh), "<b>Fight</b>", this.button)) {
         if (me.NoPPLeft()) { this.battleText = me.Name + " has no moves left!"; StartCoroutine(this.UseMove("Struggle")); }   // like the games: Struggle
         else this.menu = Menu.Fight;

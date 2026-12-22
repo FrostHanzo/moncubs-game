@@ -196,6 +196,7 @@ export class GameManager {
       rt.Sr = go.AddComponent(SpriteRenderer); rt.Sr.sortingOrder = 9;
       rt.T = go.transform; rt.T.position = TileCenter(rt.Pos);
       if (d.kind === "pickup") rt.Sr.sprite = this.itemBallSprite;
+      else if (d.kind === "soil") rt.Sr.sprite = this.SoilSprite(d.id);   // soft soil, maybe with a berry growing
       else if (IsFieldKind(d.kind)) rt.Sr.sprite = this.FieldSprite(d.kind);   // a small tree, cracked rock, boulder or gate
       else if (d.kind === "seal") { rt.Sr.sprite = null; rt.Sprites = null; }   // the League's sealed stairs: invisible, but in the way until you win
       else if (d.kind === "legend" && d.team && d.team.length) {

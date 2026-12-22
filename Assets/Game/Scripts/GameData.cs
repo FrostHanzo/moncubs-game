@@ -299,6 +299,7 @@ namespace MonsterGame
         public string GenderTag { get { return gender == 1 ? " <color=#64B5F6>♂</color>" : gender == 2 ? " <color=#F48FB1>♀</color>" : ""; } }
 
         public SpeciesData Species { get { return Dex.Species[speciesId]; } }
+        public List<string> ribbons = new List<string>();   // won at MonCub Showcases
         public string nickname;                            // given after a catch (null: none)
         public string Name { get { return string.IsNullOrEmpty(nickname) ? Species.Name : nickname; } }
         int Bonus(int ev) { return ev * level / 400; }
@@ -555,6 +556,10 @@ namespace MonsterGame
         public bool surfing, biking;
         public int rematchDay;
         public List<int> rematched = new List<int>();   // trainers already rematched today
+        public int safariSteps, safariX, safariY, towerBest;
+        public string safariMap = "";
+        public List<string> berryPlots = new List<string>();     // "soilId|berryId|unix time planted"
+        public List<string> contestRanks = new List<string>();   // "Cool:2" = Normal and Super won
         public int whistle;                             // 1 Black Whistle (fewer wild MonCubs), 2 White Whistle (more)
         public List<Creature> party = new List<Creature>();
         public List<Creature> box = new List<Creature>();
@@ -580,6 +585,10 @@ namespace MonsterGame
             if (daycare == null) daycare = new List<Creature>();
             if (hallOfFame == null) hallOfFame = new List<string>();
             if (rematched == null) rematched = new List<int>();
+            if (berryPlots == null) berryPlots = new List<string>();
+            if (contestRanks == null) contestRanks = new List<string>();
+            foreach (var c in party) if (c.ribbons == null) c.ribbons = new List<string>();
+            foreach (var c in box) if (c.ribbons == null) c.ribbons = new List<string>();
             if (badges != null && badges.Count >= 5 && Count("sky_whistle") == 0) AddItem("sky_whistle", 1);   // Fly came with the 5th badge
             if (champion && !flags.Contains("champion")) flags.Add("champion");
             if (daycareFrom == null) daycareFrom = new List<int>();
