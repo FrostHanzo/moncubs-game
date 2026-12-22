@@ -3735,7 +3735,7 @@
 "count": 57
 },
 {
-"id": 8512,
+"id": 8513,
 "name": "Showcase Host Lyra",
 "kind": "contest",
 "x": 22,
@@ -4548,10 +4548,10 @@
 "TT....................................TT",
 "TT....................................TT",
 "TT...............~~~~~~~..............TT",
-"TT..............~~~~~~~~~...F.........TT",
-"TT.............~~~~~~~~~~~............TT",
-"TT..............~~~~~~~~~.............TT",
-"TT.....T.T.......~~~~~~~.............FTT",
+"TT..............~~~~~~~~~...LLLLLLL...TT",
+"TT.............~~~~~~~~~~~..LLLLLLL...TT",
+"TT..............~~~~~~~~~...lllJlll...TT",
+"TT.....T.T.......~~~~~~~...s.........FTT",
 "TT....................F.........FT....TT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
@@ -4628,6 +4628,14 @@
 "y": 19,
 "to": "mart_town9",
 "tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 31,
+"y": 4,
+"to": "safari_gate",
+"tx": 5,
 "ty": 2,
 "face": 1
 }
@@ -4830,30 +4838,6 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
-},
-{
-"id": 8509,
-"name": "Warden Moss",
-"kind": "safari",
-"x": 19,
-"y": 13,
-"facing": 0,
-"sight": 0,
-"cap": "#C9A14A",
-"shirt": "#6E8B3D",
-"hair": "#4A3020",
-"lines": [
-"Welcome to the Safari Zone! Rare MonCubs roam our marsh park.",
-"For 500 Coins you get 30 Safari Orbs and 500 steps."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
 }
 ],
 "signs": [
@@ -4861,6 +4845,12 @@
 "x": 4,
 "y": 12,
 "text": "MISTVALE - Home of brave trainers."
+},
+{
+"x": 27,
+"y": 3,
+"safari": true,
+"text": "SAFARI ZONE GATE: Catch rare MonCubs in the Mistvale marsh park! Pay at the counter inside."
 }
 ],
 "grass": [
@@ -5564,7 +5554,7 @@
 "story": true
 },
 {
-"id": 8511,
+"id": 8512,
 "name": "Tower Host Vale",
 "kind": "tower",
 "x": 25,
@@ -24447,6 +24437,95 @@
 "pads": []
 },
 {
+"id": "safari_gate",
+"name": "Safari Zone Gate",
+"theme": "lab",
+"kind": "interior",
+"rows": [
+"wwwwwwwwwww",
+"wwwwwEwwwww",
+"wUoooooooUw",
+"wooooooooow",
+"wvvvoooooow",
+"wooooooooow",
+"weeooooooUw",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town9",
+"tx": 31,
+"ty": 3,
+"face": 0
+},
+{
+"x": 5,
+"y": 7,
+"to": "safari",
+"tx": 20,
+"ty": 2,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 8509,
+"name": "Warden Moss",
+"kind": "safari",
+"x": 2,
+"y": 5,
+"facing": 0,
+"sight": 0,
+"cap": "#C9A14A",
+"shirt": "#6E8B3D",
+"hair": "#4A3020",
+"lines": [
+"Welcome to the Safari Zone! Rare MonCubs roam our marsh park.",
+"For 500 Coins you get 30 Safari Orbs and 500 steps."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 8510,
+"name": "Ranger Tess",
+"kind": "talker",
+"x": 8,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "#C9A14A",
+"shirt": "#6E8B3D",
+"hair": "#C07040",
+"lines": [
+"Bait makes a MonCub calm, so it stays longer. Mud makes it easier to catch, but it might run!",
+"Watch your steps, too. When they run out, the game is over."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
 "id": "safari",
 "name": "Safari Zone",
 "theme": "marsh",
@@ -24487,15 +24566,15 @@
 {
 "x": 20,
 "y": 1,
-"to": "town9",
-"tx": 19,
-"ty": 12,
+"to": "safari_gate",
+"tx": 5,
+"ty": 6,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 8510,
+"id": 8511,
 "name": "Ranger Pip",
 "kind": "safari_exit",
 "x": 21,

@@ -2,7 +2,7 @@
 
 - In-game trades ("trade": count = the species they want, team[0] = what they give, item = its nickname)
 - Berry planting: soft soil patches ("soil") and Gardener Fern in Meadowbrook, who hands out berries
-- The Safari Zone: Warden Moss in Mistvale ("safari") sends you into a big marsh park ("safari" map) with
+- The Safari Zone: a gate building in Mistvale ("safari_gate", like Gen 4's Great Marsh). Warden Moss at its counter ("safari") lets you into a big marsh park ("safari" map) with
   30 Safari Orbs and 500 steps; Ranger Pip inside ("safari_exit") takes you back
 - The Battle Tower: Tower Host Vale in Summit City ("tower", after you become Champion)
 - MonCub Showcases (contests): Showcase Host Lyra in Harborlight ("contest")
@@ -94,16 +94,50 @@ for i in range(4):
     npc(mb, 'soil', x, r, 'Soft Soil')
 
 # ---------------- Safari Zone ----------------
+# Like the Great Marsh in Gen 4: a big gate building in town. Pay at the counter inside, then walk out
+# through the doorway at the back into the park. The park's exit mat brings you back into the gate.
+d['maps'] = [m for m in d['maps'] if m['id'] != 'safari_gate']
 mv = M['town9']
-wx, wr = spot(mv)
-# where you come back to: the free tile below the Warden
-back = None
-for dx, dr in ((0, 1), (1, 0), (-1, 0), (0, -1)):
-    x, r = wx + dx, wr + dr
-    if mv['rows'][r][x] in WALK and (x, r) not in occupied(mv): back = (x, r); break
-npc(mv, 'safari', wx, wr, 'Warden Moss', shirt='#6E8B3D', cap='#C9A14A', hair='#4A3020',
-    lines=["Welcome to the Safari Zone! Rare MonCubs roam our marsh park.", "For 500 Coins you get 30 Safari Orbs and 500 steps."])
+mv['warps'] = [w for w in mv['warps'] if w['to'] != 'safari_gate']
+mv['signs'] = [s for s in mv['signs'] if not s.get('safari')]
+BX, BR, BW = 28, 20, 7          # building: columns 28-34, roof rows 20-21, wall row 22 (top-down rows)
+for r in range(BR, BR + 3):
+    for c in range(BX, BX + BW):
+        assert mv['rows'][r][c] in '.F', ('town9 spot taken', c, r, mv['rows'][r][c])
+for c in range(BX - 1, BX + BW + 1):
+    assert mv['rows'][BR + 3][c] in '.F', ('town9 front taken', c)
+door = BX + BW // 2
+def setc(m, x, r, ch):
+    row = m['rows'][r]; m['rows'][r] = row[:x] + ch + row[x + 1:]
+for r in (BR, BR + 1):
+    for c in range(BX, BX + BW): setc(mv, c, r, 'L')
+for c in range(BX, BX + BW): setc(mv, c, BR + 2, 'J' if c == door else 'l')
+setc(mv, BX - 1, BR + 3, 's')
+mv['signs'].append({'x': BX - 1, 'y': H(mv) - 1 - (BR + 3), 'safari': True,
+                    'text': "SAFARI ZONE GATE: Catch rare MonCubs in the Mistvale marsh park! Pay at the counter inside."})
+GW, GH = 11, 9
+gate_rows = ["wwwwwwwwwww",
+             "wwwwwEwwwww",     # the doorway out to the park
+             "wUoooooooUw",
+             "wooooooooow",
+             "wvvvoooooow",     # the counter, Warden Moss behind it
+             "wooooooooow",
+             "weeoooooooU",
+             "wUoooEoooUw",
+             "wwwwwwwwwww"]
+gate_rows[6] = "weeooooooUw"
 SW, SH = 40, 30
+gate = {'id': 'safari_gate', 'name': 'Safari Zone Gate', 'theme': 'lab', 'kind': 'interior', 'rows': gate_rows,
+        'warps': [{'x': 5, 'y': 1, 'to': 'town9', 'tx': door, 'ty': H(mv) - 1 - (BR + 3), 'face': 0},
+                  {'x': 5, 'y': 7, 'to': 'safari', 'tx': SW // 2, 'ty': 2, 'face': 1}],
+        'npcs': [], 'signs': [], 'grass': [], 'hidden': [], 'pads': []}
+d['maps'].append(gate); M['safari_gate'] = gate
+mv['warps'].append({'x': door, 'y': H(mv) - 1 - (BR + 2), 'to': 'safari_gate', 'tx': 5, 'ty': 2, 'face': 1})
+npc(gate, 'safari', 2, 3, 'Warden Moss', shirt='#6E8B3D', cap='#C9A14A', hair='#4A3020',
+    lines=["Welcome to the Safari Zone! Rare MonCubs roam our marsh park.", "For 500 Coins you get 30 Safari Orbs and 500 steps."])
+npc(gate, 'talker', 8, 5, 'Ranger Tess', shirt='#6E8B3D', cap='#C9A14A', hair='#C07040',
+    lines=["Bait makes a MonCub calm, so it stays longer. Mud makes it easier to catch, but it might run!",
+           "Watch your steps, too. When they run out, the game is over."])
 srng = random.Random(11)
 g = [['T'] * SW for _ in range(SH)]
 for r in range(2, SH - 2):
@@ -124,7 +158,7 @@ rows = [''.join(r) for r in g]
 safari_sp = [s['id'] for s in SP if s['stage'] == 1 and not s['legendary'] and s['rarity'] >= 2 and s['id'] not in evo_from]
 srng.shuffle(safari_sp)
 safari = {'id': 'safari', 'name': 'Safari Zone', 'theme': 'marsh', 'kind': 'outdoor', 'rows': rows,
-          'warps': [{'x': SW // 2, 'y': 1, 'to': 'town9', 'tx': back[0], 'ty': H(mv) - 1 - back[1], 'face': 0}],
+          'warps': [{'x': SW // 2, 'y': 1, 'to': 'safari_gate', 'tx': 5, 'ty': 6, 'face': 0}],
           'npcs': [], 'signs': [], 'hidden': [], 'pads': [],
           'grass': [{'tile': ',', 'method': 'grass', 'types': [], 'species': safari_sp[:12], 'min': 24, 'max': 34}]}
 d['maps'].append(safari); M['safari'] = safari

@@ -114,6 +114,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Safari Zone gate building, like Gen 4's Great Marsh (Unity + web)
+- Mistvale now has a big green-roofed **Safari Zone Gate** in the south of town, with a sign by the door.
+- Inside: Warden Moss at the counter takes the 500 Coins, then you walk out through the doorway at the back into the park. Without paying, the Warden stops you at the doorway. Ranger Tess gives tips.
+- The park's exit mat brings you back into the gate and asks first: "Leave the Safari Zone? Your Safari Game will end."
+- When time or orbs run out, you're sent back to the gate's counter. 130 maps; every map is reachable on foot now.
+
 ### 2026-12-21 — Gap batch 3: trades, berries, Safari Zone, Battle Tower, Showcases (Unity + web)
 - **In-game trades**: four traders (Meadowbrook, Emberfall, Harborlight, Frostpeak) swap a nicknamed MonCub for one you can catch nearby. (Stands in for online trading.)
 - **Berry planting**: Gardener Fern in Meadowbrook gives you 5 Bluebud Berries. Plant any berry in her 4 soft soil patches; it sprouts, grows, blooms and is ripe in about an hour (real time). Pick 2–4 berries.

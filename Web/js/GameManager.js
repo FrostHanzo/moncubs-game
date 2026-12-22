@@ -457,6 +457,7 @@ export class GameManager {
       this.ShowDialog("Grandma Rose", ["Wait, dear! It's dangerous to go out without a MonCub!", "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town."], null);
       return;
     }
+    if (warp && this.SafariWarpCheck(warp)) return;   // the Safari Zone gate's doorways
     if (warp && warp.edge) {
       // the edge of a town or route: walk straight on into the next area, like Gen 3-5
       this.LoadMap(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face);

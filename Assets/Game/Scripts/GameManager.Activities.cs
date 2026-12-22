@@ -141,11 +141,10 @@ namespace MonsterGame
                 save.safariMap = World.Cur.id; save.safariX = pos.x; save.safariY = pos.y;
                 save.safariSteps = SafariSteps;
                 save.AddItem("safari_orb", SafariOrbs);
-                var m = World.Maps["safari"];
-                var w = m.warps[0];
+                Save();
                 ShowDialog(n.D.name, new[] { "Here are your 30 Safari Orbs. You can't use your own MonCubs to battle in there:",
-                    "throw Bait to calm a MonCub, or Mud to make it easier to catch. Good luck!" },
-                    () => StartCoroutine(Travel("safari", new Vector2Int(w.x, w.y + 2), 1)));
+                    "throw Bait to calm a MonCub, or Mud to make it easier to catch.",
+                    "Go through the doorway at the back when you're ready. Good luck!" }, null);
             }, null);
         }
 
@@ -176,10 +175,31 @@ namespace MonsterGame
             save.safariSteps = 0;
         }
 
-        // left the park some other way (the gate mat): the game ends quietly
+        // the gate's doorways, like Gen 4's Great Marsh: no going in without paying, and the park's exit asks first
+        bool SafariWarpCheck(WarpData warp)
+        {
+            if (warp.to == "safari" && save.safariSteps <= 0)
+            {
+                pos = prevPos; player.position = TileCenter(pos);
+                facing = 0; SetPlayerSprite(0); PlaceFollower();
+                ShowDialog("Warden Moss", new[] { "Hold on! Please pay at the counter before you go into the Safari Zone." }, null);
+                return true;
+            }
+            if (warp.to == "safari_gate" && InSafari)
+            {
+                var back = prevPos;
+                ShowYesNo("", new[] { "Leave the Safari Zone? Your Safari Game will end." },
+                    () => { ClearSafari(); StartCoroutine(Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); },
+                    () => { pos = back; player.position = TileCenter(pos); facing = 1; SetPlayerSprite(0); PlaceFollower(); });
+                return true;
+            }
+            return false;
+        }
+
+        // left the park some other way: the game ends quietly
         void SafariLeftCheck()
         {
-            if (save != null && save.safariSteps > 0 && World.Cur != null && World.Cur.id != "safari") ClearSafari();
+            if (save != null && save.safariSteps > 0 && World.Cur != null && World.Cur.id != "safari" && World.Cur.id != "safari_gate") ClearSafari();
         }
 
         IEnumerator SafariBait(bool mud)

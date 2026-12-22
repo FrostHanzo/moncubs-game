@@ -855,6 +855,7 @@ namespace MonsterGame
                     "Go see Dr. Hazel at the MonCub Lab first. It's the green-roofed building in the north of town." }, null);
                 return;
             }
+            if (warp != null && SafariWarpCheck(warp)) return;   // the Safari Zone gate's doorways
             if (warp != null && warp.edge != 0)
             {
                 // the edge of a town or route: walk straight on into the next area, like Gen 3-5

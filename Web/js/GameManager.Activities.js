@@ -7,7 +7,7 @@ import { World } from "./WorldData.js";
 import { Items, ItemKind } from "./Items.js";
 import { SpriteFactory } from "./SpriteFactory.js";
 import "./SpriteFactory.Field.js";
-import { GameManager, ItemName } from "./GameManager.js";
+import { GameManager, ItemName, TileCenter } from "./GameManager.js";
 import { Menu } from "./GameManager.Battle.js";
 
 const BerryMinutes = 60;
@@ -126,10 +126,10 @@ Object.assign(GameManager.prototype, {
       this.save.safariMap = World.Cur.id; this.save.safariX = this.pos.x; this.save.safariY = this.pos.y;
       this.save.safariSteps = SafariSteps;
       this.save.AddItem("safari_orb", SafariOrbs);
-      const w = World.Maps.get("safari").warps[0];
+      this.Save();
       this.ShowDialog(n.D.name, ["Here are your 30 Safari Orbs. You can't use your own MonCubs to battle in there:",
-        "throw Bait to calm a MonCub, or Mud to make it easier to catch. Good luck!"],
-        () => StartCoroutine(this.Travel("safari", new Vector2Int(w.x, w.y + 2), 1)));
+        "throw Bait to calm a MonCub, or Mud to make it easier to catch.",
+        "Go through the doorway at the back when you're ready. Good luck!"], null);
     }, null);
   },
 
@@ -155,9 +155,27 @@ Object.assign(GameManager.prototype, {
     this.save.safariSteps = 0;
   },
 
-  // left the park some other way (the gate mat): the game ends quietly
+  // the gate's doorways, like Gen 4's Great Marsh: no going in without paying, and the park's exit asks first
+  SafariWarpCheck(warp) {
+    if (warp.to === "safari" && this.save.safariSteps <= 0) {
+      this.pos = this.prevPos; this.player.position = TileCenter(this.pos);
+      this.facing = 0; this.SetPlayerSprite(0); if (this.PlaceFollower) this.PlaceFollower();
+      this.ShowDialog("Warden Moss", ["Hold on! Please pay at the counter before you go into the Safari Zone."], null);
+      return true;
+    }
+    if (warp.to === "safari_gate" && this.InSafari) {
+      const back = this.prevPos;
+      this.ShowYesNo("", ["Leave the Safari Zone? Your Safari Game will end."],
+        () => { this.ClearSafari(); StartCoroutine(this.Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); },
+        () => { this.pos = back; this.player.position = TileCenter(this.pos); this.facing = 1; this.SetPlayerSprite(0); if (this.PlaceFollower) this.PlaceFollower(); });
+      return true;
+    }
+    return false;
+  },
+
+  // left the park some other way: the game ends quietly
   SafariLeftCheck() {
-    if (this.save && this.save.safariSteps > 0 && World.Cur && World.Cur.id !== "safari") this.ClearSafari();
+    if (this.save && this.save.safariSteps > 0 && World.Cur && World.Cur.id !== "safari" && World.Cur.id !== "safari_gate") this.ClearSafari();
   },
 
   *SafariBait(mud) {
