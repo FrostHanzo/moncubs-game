@@ -17,65 +17,41 @@ namespace MonsterGame
             public Vector2 Label;           // where it sits for the cursor
         }
 
-        // The journey in order. Coordinates are map pixels from the top-left.
-        public static readonly List<RegionSpot> RegionSpots = BuildSpots();
+        // The journey in order, from maps.json (Tools/gen_overworld.py). Coordinates are map pixels from the top-left.
+        static List<RegionSpot> spots;
+        public static List<RegionSpot> RegionSpots { get { if (spots == null || spots.Count == 0) BuildSpots(); return spots; } }
+        static Vector2 leaguePos;
+        public static Vector2 LeaguePos { get { if (spots == null || spots.Count == 0) BuildSpots(); return leaguePos; } }
+        static Dictionary<string, Vector2> landmarks;
+        public static Dictionary<string, Vector2> RegionLandmarks { get { if (spots == null || spots.Count == 0) BuildSpots(); return landmarks; } }
+        static readonly HashSet<string> waterSpots = new HashSet<string>();
 
-        static List<RegionSpot> BuildSpots()
+        static void BuildSpots()
         {
-            var towns = new Dictionary<string, Vector2>
+            spots = new List<RegionSpot>();
+            landmarks = new Dictionary<string, Vector2>();
+            var reg = World.Region;
+            if (reg == null || reg.spots == null) return;
+            foreach (var d in reg.spots)
             {
-                { "pebble", new Vector2(24, 128) }, { "town1", new Vector2(56, 96) }, { "town2", new Vector2(100, 110) },
-                { "town3", new Vector2(146, 126) }, { "town4", new Vector2(190, 108) }, { "town5", new Vector2(240, 118) },
-                { "town6", new Vector2(276, 82) }, { "town7", new Vector2(232, 70) }, { "town8", new Vector2(186, 54) },
-                { "town9", new Vector2(136, 66) }, { "town10", new Vector2(86, 48) }, { "town11", new Vector2(160, 22) },
-            };
-            System.Func<float, float, Vector2> V = (x, y) => new Vector2(x, y);
-            var routes = new List<KeyValuePair<string, Vector2[]>>
-            {
-                new KeyValuePair<string, Vector2[]>("route1", new[] { towns["pebble"], V(24, 104) }),
-                new KeyValuePair<string, Vector2[]>("route2", new[] { V(24, 104), V(38, 96), towns["town1"] }),
-                new KeyValuePair<string, Vector2[]>("route3", new[] { towns["town1"], V(78, 96), V(78, 110), towns["town2"] }),
-                new KeyValuePair<string, Vector2[]>("route4", new[] { towns["town2"], V(122, 110), V(122, 126), towns["town3"] }),
-                new KeyValuePair<string, Vector2[]>("route5", new[] { towns["town3"], V(168, 126), V(168, 108), towns["town4"] }),
-                new KeyValuePair<string, Vector2[]>("route6", new[] { towns["town4"], V(214, 108), V(214, 118), towns["town5"] }),
-                new KeyValuePair<string, Vector2[]>("route7", new[] { towns["town5"], V(276, 118), towns["town6"] }),
-                new KeyValuePair<string, Vector2[]>("route8", new[] { towns["town6"], V(276, 70), towns["town7"] }),
-                new KeyValuePair<string, Vector2[]>("route9", new[] { towns["town7"], V(210, 70), V(210, 54), towns["town8"] }),
-                new KeyValuePair<string, Vector2[]>("route10", new[] { towns["town8"], V(162, 54), V(162, 66), towns["town9"] }),
-                new KeyValuePair<string, Vector2[]>("route11", new[] { towns["town9"], V(110, 66), V(110, 48), towns["town10"] }),
-                new KeyValuePair<string, Vector2[]>("route12", new[] { towns["town10"], V(86, 22), towns["town11"] }),
-            };
-            // side areas: Route 13 loops above Meadowbrook; caves and the lake sit beside their routes
-            routes.Add(new KeyValuePair<string, Vector2[]>("route13", new[] { towns["town2"], V(100, 94), V(122, 94), V(122, 110) }));
-            var places = new Dictionary<string, Vector2> { { "cave_glimmer", V(68, 86) }, { "lake_mirror", V(256, 104) }, { "cave_ember", V(104, 78) } };
-            string[] order = { "pebble", "route1", "route2", "town1", "route3", "cave_glimmer", "town2", "route13", "route4", "town3", "route5", "town4", "route6", "town5",
-                               "route7", "lake_mirror", "town6", "route8", "town7", "route9", "town8", "route10", "town9", "route11", "cave_ember", "town10", "route12", "town11" };
-            var list = new List<RegionSpot>();
-            foreach (var id in order)
-            {
-                if (towns.ContainsKey(id)) { list.Add(new RegionSpot { Id = id, IsTown = true, Path = new[] { towns[id] }, Label = towns[id] }); continue; }
-                if (places.ContainsKey(id)) { list.Add(new RegionSpot { Id = id, IsTown = false, Path = new[] { places[id] }, Label = places[id] }); continue; }
-                var p = routes.Find(k => k.Key == id).Value;
+                var p = new Vector2[d.path.Length / 2];
+                for (int i = 0; i < p.Length; i++) p[i] = new Vector2(d.path[i * 2], d.path[i * 2 + 1]);
+                if (d.water) waterSpots.Add(d.id);
+                if (p.Length == 1) { spots.Add(new RegionSpot { Id = d.id, IsTown = d.town, Path = p, Label = p[0] }); continue; }
                 // the cursor sits halfway along the road
                 float total = 0; for (int i = 1; i < p.Length; i++) total += Vector2.Distance(p[i - 1], p[i]);
                 float half = total / 2f; Vector2 mid = p[0];
                 for (int i = 1; i < p.Length; i++)
                 {
-                    float d = Vector2.Distance(p[i - 1], p[i]);
-                    if (half <= d) { mid = Vector2.Lerp(p[i - 1], p[i], half / d); break; }
-                    half -= d;
+                    float dd = Vector2.Distance(p[i - 1], p[i]);
+                    if (half <= dd) { mid = Vector2.Lerp(p[i - 1], p[i], half / dd); break; }
+                    half -= dd;
                 }
-                list.Add(new RegionSpot { Id = id, IsTown = false, Path = p, Label = mid });
+                spots.Add(new RegionSpot { Id = d.id, IsTown = false, Path = p, Label = mid });
             }
-            return list;
+            leaguePos = reg.league != null && reg.league.Length == 2 ? new Vector2(reg.league[0], reg.league[1]) : new Vector2(150, 10);
+            if (reg.landmarks != null) foreach (var l in reg.landmarks) landmarks[l.id] = new Vector2(l.x, l.y);
         }
-
-        public static readonly Vector2 LeaguePos = new Vector2(196, 14);
-        // special places, shown as little marks beside their town
-        public static readonly Dictionary<string, Vector2> RegionLandmarks = new Dictionary<string, Vector2>
-        {
-            { "eventide_hideout", new Vector2(198, 100) }, { "tower_1f", new Vector2(248, 110) }, { "spire_1f", new Vector2(76, 40) },
-        };
 
         static float Hash2(int x, int y) { unchecked { int h = x * 374761393 + y * 668265263; h = (h ^ (h >> 13)) * 1274126177; return ((h ^ (h >> 16)) & 0xFFFF) / 65535f; } }
         static float Noise(float x, float y)
@@ -111,6 +87,7 @@ namespace MonsterGame
             foreach (var s in RegionSpots)
             {
                 string th; themes.TryGetValue(s.Id, out th); th = th ?? "meadow";
+                if (waterSpots.Contains(s.Id)) continue;    // sea routes cross open water
                 if (s.IsTown)
                 {
                     // a small ring around each town so its own landscape shows around it
@@ -168,7 +145,25 @@ namespace MonsterGame
             // roads
             Color32 road = H("#F4E2B0"), roadEdge = H("#9A7A4A");
             foreach (var s in RegionSpots)
-                if (!s.IsTown)
+                if (!s.IsTown && waterSpots.Contains(s.Id))
+                {
+                    // a sea lane: white dots over the water; the Skyline Bridge: a grey span
+                    bool bridge = s.Id == "route18";
+                    for (int i = 1; i < s.Path.Length; i++)
+                    {
+                        var a = s.Path[i - 1]; var b = s.Path[i];
+                        int steps = Mathf.CeilToInt(Vector2.Distance(a, b) * 2);
+                        for (int k = 0; k <= steps; k++)
+                        {
+                            var p = Vector2.Lerp(a, b, k / (float)steps);
+                            int px = Mathf.RoundToInt(p.x), py = RegionH - 1 - Mathf.RoundToInt(p.y);
+                            if (bridge) { cv.Rect(px - 1, py - 1, px + 1, py + 1, H("#5E6670")); cv.Set(px, py, H("#C8CED6")); }
+                            else if (k % 4 < 2) cv.Rect(px, py, px + 1, py + 1, H("#E8F4FF"));
+                        }
+                    }
+                }
+            foreach (var s in RegionSpots)
+                if (!s.IsTown && !waterSpots.Contains(s.Id))
                     for (int pass = 0; pass < 2; pass++)
                         for (int i = 1; i < s.Path.Length; i++)
                         {
@@ -187,7 +182,8 @@ namespace MonsterGame
             // the path up to the League
             for (int k = 0; k <= 40; k++)
             {
-                var p = Vector2.Lerp(new Vector2(160, 22), LeaguePos, k / 40f);
+                var summit = RegionSpots.Find(z => z.Id == "town11");
+                var p = Vector2.Lerp(summit != null ? summit.Path[0] : LeaguePos, LeaguePos, k / 40f);
                 cv.Rect(Mathf.RoundToInt(p.x) - 1, RegionH - 1 - Mathf.RoundToInt(p.y) - 1, Mathf.RoundToInt(p.x) + 1, RegionH - 1 - Mathf.RoundToInt(p.y) + 1, road);
             }
             // towns: little blocks with a red roof; the League is a big tower

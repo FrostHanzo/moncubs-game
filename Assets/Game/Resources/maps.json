@@ -2,7 +2,7 @@
 "start": "pebble",
 "startX": 6,
 "startY": 4,
-"mapVersion": 6,
+"mapVersion": 7,
 "badges": [
 "Leaf Badge",
 "Tide Badge",
@@ -366,9 +366,9 @@
 "count": 1
 },
 {
-"x": 12,
-"y": 7,
-"item": "ultra_orb",
+"x": 5,
+"y": 16,
+"item": "dusk_orb",
 "count": 1
 }
 ],
@@ -533,7 +533,7 @@
 "y": 35,
 "to": "route2",
 "tx": 1,
-"ty": 19,
+"ty": 26,
 "face": 2,
 "edge": 1
 }
@@ -1098,7 +1098,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "elixir",
+"item": "ultra_orb",
 "count": 1,
 "ground": true
 }
@@ -1285,15 +1285,15 @@
 ],
 "hidden": [
 {
-"x": 1,
-"y": 24,
-"item": "dusk_orb",
+"x": 31,
+"y": 4,
+"item": "repel",
 "count": 1
 },
 {
-"x": 33,
-"y": 19,
-"item": "level_treat",
+"x": 31,
+"y": 18,
+"item": "hyper_potion",
 "count": 1
 }
 ],
@@ -1305,55 +1305,64 @@
 "theme": "forest",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT......F......................F......TT",
-"TT..................YYYYYYY...........TT",
-"TT...........F......YYYYYYYT..........TT",
-"TT...CCXCC...MMMMM..YYYYYYY...RRRRR...TT",
-"TT...CCCCC...MMMMM.TYYYYYYY...RRRRR...TT",
-"TT...QQHQQ...NNmNN..yyyGyyy...WWDWW...TT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT......F...=..................F......TT",
+"TT..........=........YYYYYYY..........TT",
+"TT..........=F.......YYYYYYY..........TT",
+"TT...CCXCC..=.MMMMM..YYYYYYY..........TT",
+"TT...CCCCC..=.MMMMMT.YYYYYYY...F......TT",
+"TT...QQHQQ..=.NNmNN..yyyGyyy..........TT",
 "TT.==================================.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
 "TT.=..................T.............=.TT",
-"TT.=.RRRRR..RRRRR......T...F........=.TT",
-"TT.=sRRRRR..RRRRR...........T.......=.TT",
-"TT.=sWWDWW..WWDWW...................=.TT",
-"========================================",
-"TT....................................TT",
-"TT....................................TT",
-"TT...............~~~~~~~........T.....TT",
-"TT.............F~~~~~~~~~.............TT",
-"TT.............~~~~~~~~~~~............TT",
-"TT..............~~~~~~~~~.............TT",
-"TT...............~~~~~~~..............TT",
-"TT....................................TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT.=.RRRRR..RRRRR.....RRRRRF........=.TT",
+"TT.=sRRRRR..RRRRR.....RRRRR.T.......=.TT",
+"TT.=sWWDWW..WWDWW.....WWDWW.........=.TT",
+"TT.=====================================",
+"TT..................=.................TT",
+"TT..................=.................TT",
+"TT...............~~~=~~~........T.....TT",
+"TT.............F~~~~=~~~~.............TT",
+"TT.............~~~~~=~~~~~............TT",
+"TT..............~~~~=~~~~.............TT",
+"TT...............~~~=~~~.......F......TT",
+"TT..................=.................TT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 20,
 "to": "route2",
-"tx": 54,
-"ty": 17,
-"face": 3,
+"tx": 43,
+"ty": 38,
+"face": 0,
 "edge": 1,
-"y": 10
+"y": 0
 },
 {
 "x": 39,
 "to": "route3",
 "tx": 1,
-"ty": 17,
+"ty": 22,
 "face": 2,
 "edge": 1,
 "y": 10
 },
 {
-"x": 23,
+"x": 12,
+"to": "route15",
+"tx": 23,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 26
+},
+{
+"x": 24,
 "to": "gym1",
 "tx": 7,
 "ty": 2,
@@ -1361,16 +1370,8 @@
 "y": 19
 },
 {
-"x": 32,
-"to": "house_town1_0",
-"tx": 5,
-"ty": 2,
-"face": 1,
-"y": 19
-},
-{
 "x": 7,
-"to": "house_town1_1",
+"to": "house_town1_0",
 "tx": 5,
 "ty": 2,
 "face": 1,
@@ -1378,6 +1379,14 @@
 },
 {
 "x": 14,
+"to": "house_town1_1",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 11
+},
+{
+"x": 24,
 "to": "house_town1_2",
 "tx": 5,
 "ty": 2,
@@ -1393,7 +1402,7 @@
 "face": 1
 },
 {
-"x": 15,
+"x": 16,
 "y": 19,
 "to": "mart_town1",
 "tx": 6,
@@ -1431,7 +1440,7 @@
 "name": "Sailor",
 "kind": "talker",
 "x": 31,
-"y": 22,
+"y": 21,
 "facing": 3,
 "sight": 0,
 "cap": "#1565C0",
@@ -1523,6 +1532,30 @@
 "setFlag": "",
 "showBadges": 0,
 "story": true
+},
+{
+"id": 6038,
+"name": "Guard",
+"kind": "gate",
+"x": 12,
+"facing": 0,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"The marsh river to the north is wild and fast. Only trainers with 7 badges may surf it."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 7,
+"item": "",
+"count": 0,
+"y": 25
 }
 ],
 "signs": [
@@ -1595,15 +1628,15 @@
 ],
 "hidden": [
 {
-"x": 24,
-"y": 24,
-"item": "hyper_potion",
+"x": 4,
+"y": 13,
+"item": "level_treat",
 "count": 1
 },
 {
-"x": 23,
-"y": 14,
-"item": "star_chip",
+"x": 27,
+"y": 12,
+"item": "sapphire_shard",
 "count": 1
 }
 ],
@@ -1615,16 +1648,16 @@
 "theme": "meadow",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTT",
-"TT.............F....=................F....TT",
-"TT..................=..................T..TT",
-"TT..F...............=TRRRRRRR..RRRRRR.....TT",
-"TT...CCXCC...MMMMM..=.RRRRRRR..RRRRRR.....TT",
-"TT...CCCCC...MMMMM..=.RRRRRRR..RRRRRR.....TT",
-"TT...QQHQQ...NNmNN..=.WWWDWWW..WWWDWWs....TT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TT.............F......=..............F....TT",
+"TT....................=................T..TT",
+"TT..F................T=.RRRRRRR..RRRRRR...TT",
+"TT...CCXCC...MMMMM....=.RRRRRRR..RRRRRR...TT",
+"TT...CCCCC...MMMMM....=.RRRRRRR..RRRRRR...TT",
+"TT...QQHQQ...NNmNN....=.WWWDWWW..WWWDWWs..TT",
 "TT.======================================.TT",
-"TT.=........................s...........=.TT",
+"TT.=..........................s.........=.TT",
 "TT.=....................................=.TT",
 "TT.=....F...............................=.TT",
 "TT.=....F........F..RRRRRR..............=.TT",
@@ -1639,43 +1672,52 @@
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.........TT",
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.........TT",
 "TT......F..~~~~~..~~~~~~ffff.ffff.........TT",
-"TT................~~~~~~~~~..............FTT",
-"TT.................~~~~~~~................TT",
-"TT.F................~~~~~.................TT",
-"TT...F..............................F...F.TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT................~~~~=~~~~..............FTT",
+"TT.................~~~=~~~................TT",
+"TT.F................~~=~~.................TT",
+"TT...F................=.............F...F.TT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
 "x": 0,
 "to": "route3",
-"tx": 58,
-"ty": 19,
+"tx": 60,
+"ty": 10,
 "face": 3,
 "edge": 1,
 "y": 13
 },
 {
-"x": 43,
+"x": 22,
 "to": "route4",
+"tx": 39,
+"ty": 42,
+"face": 0,
+"edge": 1,
+"y": 0
+},
+{
+"x": 22,
+"to": "route13",
+"tx": 8,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 29
+},
+{
+"x": 43,
+"to": "route14",
 "tx": 1,
-"ty": 15,
+"ty": 19,
 "face": 2,
 "edge": 1,
 "y": 13
 },
 {
-"x": 20,
-"to": "route13",
-"tx": 1,
-"ty": 15,
-"face": 2,
-"edge": 1,
-"y": 29
-},
-{
-"x": 25,
+"x": 27,
 "to": "school_town2",
 "tx": 6,
 "ty": 2,
@@ -1683,7 +1725,7 @@
 "y": 22
 },
 {
-"x": 34,
+"x": 36,
 "to": "daycare_town2",
 "tx": 6,
 "ty": 2,
@@ -1877,6 +1919,30 @@
 "count": 3
 },
 {
+"id": 6036,
+"name": "Guard",
+"kind": "gate",
+"x": 42,
+"facing": 3,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"Route 14 is closed while the bridge to Sparkton is repaired. Come back with 4 badges!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 4,
+"item": "",
+"count": 0,
+"y": 13
+},
+{
 "id": 8036,
 "name": "Cyclist Bea",
 "kind": "gift",
@@ -2047,12 +2113,12 @@
 "text": "MEADOWBROOK - Where the wind smells of adventure."
 },
 {
-"x": 28,
+"x": 30,
 "y": 20,
 "text": "TRAINER SCHOOL - Learn the basics of battle!"
 },
 {
-"x": 37,
+"x": 39,
 "y": 22,
 "text": "MONCUB DAY CARE - We raise your MonCubs for you!"
 }
@@ -2116,14 +2182,14 @@
 ],
 "hidden": [
 {
-"x": 23,
-"y": 2,
-"item": "ruby_shard",
+"x": 16,
+"y": 6,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 25,
-"y": 10,
+"x": 39,
+"y": 25,
 "item": "revive",
 "count": 1
 }
@@ -2171,8 +2237,8 @@
 {
 "x": 0,
 "to": "route4",
-"tx": 56,
-"ty": 19,
+"tx": 48,
+"ty": 11,
 "face": 3,
 "edge": 1,
 "y": 13
@@ -2181,7 +2247,7 @@
 "x": 43,
 "to": "route5",
 "tx": 1,
-"ty": 5,
+"ty": 11,
 "face": 2,
 "edge": 1,
 "y": 13
@@ -2642,15 +2708,15 @@
 ],
 "hidden": [
 {
-"x": 21,
-"y": 27,
-"item": "revive",
+"x": 18,
+"y": 9,
+"item": "max_potion",
 "count": 1
 },
 {
-"x": 24,
-"y": 2,
-"item": "ultra_orb",
+"x": 18,
+"y": 25,
+"item": "max_repel",
 "count": 1
 }
 ],
@@ -2662,31 +2728,31 @@
 "theme": "volcanic",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT..........F.........................TT",
-"TT..................YYYYYYY...........TT",
-"TT............F.....YYYYYYY...........TT",
-"TT...CCXCC..MMMMM..TYYYYYYY.FRRRRR....TT",
-"TT...CCCCC..MMMMM...YYYYYYY..RRRRR....TT",
-"TT...QQHQQ..NNmNN...yyyGyyy..WWDWW....TT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TT..................=.................TT",
+"TT..................=.YYYYYYY.........TT",
+"TT..................=.YYYYYYY.........TT",
+"TT...CCXCC..MMMMM..T=.YYYYYYY.F.......TT",
+"TT...CCCCC..MMMMM...=.YYYYYYY.........TT",
+"TT...QQHQQ..NNmNN...=.yyyGyyy.........TT",
 "TT.==================================.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
-"TT.=..........................F.....=.TT",
+"TT.=................................=.TT",
 "TT.=....F...........................=.TT",
-"TT.=.RRRRR..RRRRR..RRRRR............=.TT",
-"TT.=sRRRRR..RRRRR..RRRRR............=.TT",
-"TT.=sWWDWW..WWDWW..WWDWW............=.TT",
-"========================================",
+"TT.=.RRRRR..RRRRR..RRRRR..RRRRR.....=.TT",
+"TT.=sRRRRR..RRRRR..RRRRR..RRRRR.....=.TT",
+"TT.=sWWDWW..WWDWW..WWDWW..WWDWW.....=.TT",
+"=====================================.TT",
 "TT....................................TT",
 "TT...F...............F................TT",
 "TT...............~~~~~~~..............TT",
 "TT..............~~~~~~~~~.............TT",
 "TT.............~~~~~~~~~~~........T...TT",
 "TT..............~~~~~~~~~..F..........TT",
-"TT...............~~~~~~~......F.......TT",
-"TT................TF..................TT",
+"TT...............~~~~~~~..............TT",
+"TT................T...................TT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
@@ -2694,23 +2760,23 @@
 {
 "x": 0,
 "to": "route5",
-"tx": 60,
-"ty": 7,
+"tx": 62,
+"ty": 18,
 "face": 3,
 "edge": 1,
 "y": 10
 },
 {
-"x": 39,
+"x": 20,
 "to": "route6",
-"tx": 1,
-"ty": 20,
-"face": 2,
+"tx": 6,
+"ty": 1,
+"face": 1,
 "edge": 1,
-"y": 10
+"y": 26
 },
 {
-"x": 23,
+"x": 25,
 "to": "gym4",
 "tx": 7,
 "ty": 2,
@@ -2718,15 +2784,15 @@
 "y": 19
 },
 {
-"x": 31,
+"x": 7,
 "to": "eventide_hideout",
 "tx": 10,
 "ty": 2,
 "face": 1,
-"y": 19
+"y": 11
 },
 {
-"x": 7,
+"x": 14,
 "to": "house_town4_0",
 "tx": 5,
 "ty": 2,
@@ -2734,7 +2800,7 @@
 "y": 11
 },
 {
-"x": 14,
+"x": 21,
 "to": "house_town4_1",
 "tx": 5,
 "ty": 2,
@@ -2742,7 +2808,7 @@
 "y": 11
 },
 {
-"x": 21,
+"x": 28,
 "to": "house_town4_2",
 "tx": 5,
 "ty": 2,
@@ -2771,9 +2837,9 @@
 "id": 218,
 "name": "Guard",
 "kind": "gate",
-"x": 38,
-"y": 10,
-"facing": 3,
+"x": 20,
+"y": 25,
+"facing": 0,
 "sight": 0,
 "cap": "#37474F",
 "shirt": "#546E7A",
@@ -2795,9 +2861,9 @@
 "id": 9018,
 "name": "Eventide Grunt",
 "kind": "trainer",
-"x": 38,
-"y": 10,
-"facing": 3,
+"x": 20,
+"y": 25,
+"facing": 0,
 "sight": 0,
 "cap": "#1B1530",
 "shirt": "#3D2E6B",
@@ -2969,13 +3035,13 @@
 {
 "x": 17,
 "y": 2,
-"item": "max_repel",
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 20,
+"x": 23,
 "y": 24,
-"item": "sea_pearl",
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -2987,14 +3053,14 @@
 "theme": "city",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT.................F......F...T............T......TT",
-"TT.......F..................YYYYYYY..LLLLLLL......TT",
-"TT..........................YYYYYYY..LLLLLLL......TT",
-"TT...CCXCC..MMMMM..T....T...YYYYYYY..LLLLLLL......TT",
-"TT...CCCCC..MMMMM...........YYYYYYY..LLLLLLL......TT",
-"TT...QQHQQ..NNmNN...........yyyGyyy..lllJlll......TT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT.................F......=...T............T......TT",
+"TT.......F................=.YYYYYYY..LLLLLLL......TT",
+"TT........................=.YYYYYYY..LLLLLLL......TT",
+"TT...CCXCC..MMMMM..T....T.=.YYYYYYY..LLLLLLL......TT",
+"TT...CCCCC..MMMMM.........=.YYYYYYY..LLLLLLL......TT",
+"TT...QQHQQ..NNmNN.........=.yyyGyyy..lllJlll......TT",
 "TT.==============================================.TT",
 "TT.=......................=................s....=.TT",
 "TT.=......................=..........T..........=.TT",
@@ -3003,7 +3069,7 @@
 "TT.=.RRRRR..RRRRR...RRRRR.=RRRRR..RRRRRR........=.TT",
 "TT.=sRRRRR..RRRRR...RRRRR.=RRRRR..RRRRRR........=.TT",
 "TT.=sWWDWW..WWDWW...WWDWW.=WWDWW..WWWDWW........=.TT",
-"====================================================",
+"=================================================.TT",
 "TT.=......................=.....................=.TT",
 "TT.=......................=...................T.=.TT",
 "TT.=...................F..=.....................=.TT",
@@ -3012,34 +3078,43 @@
 "TT.=.RRRRR..TRRRRR........=.....................=.TT",
 "TT.=.WWDWW...WWDWW........=.....................=.TT",
 "TT.==============================================.TT",
-"TT................................................TT",
-"TT........T...............................FF......TT",
-"TT.......F.............~~~~~~~...........T........TT",
-"TT...................~~~~~~~~~~~..................TT",
-"TT.......T...........~~~~~~~~~~~..................TT",
-"TT...................~~~~~~~~~~~...F............F.TT",
-"TT...................~~~~~~~~~~~.....F............TT",
-"TT...F............F....~~~~~~~....................TT",
-"TTT............................F................F.TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT........................=.......................TT",
+"TT........T...............=...............FF......TT",
+"TT.......F.............~~~=~~~...........T........TT",
+"TT...................~~~~~=~~~~~..................TT",
+"TT.......T...........~~~~~=~~~~~..................TT",
+"TT...................~~~~~=~~~~~...F............F.TT",
+"TT...................~~~~~=~~~~~.....F............TT",
+"TT...F............F....~~~=~~~....................TT",
+"TTT.......................=....F................F.TT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 26,
 "to": "route6",
-"tx": 58,
-"ty": 19,
-"face": 3,
+"tx": 21,
+"ty": 56,
+"face": 0,
 "edge": 1,
-"y": 19
+"y": 0
 },
 {
-"x": 51,
+"x": 26,
 "to": "route7",
-"tx": 1,
-"ty": 14,
-"face": 2,
+"tx": 26,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 35
+},
+{
+"x": 0,
+"to": "route14",
+"tx": 64,
+"ty": 17,
+"face": 3,
 "edge": 1,
 "y": 19
 },
@@ -3137,9 +3212,9 @@
 "id": 219,
 "name": "Guard",
 "kind": "gate",
-"x": 50,
-"y": 19,
-"facing": 3,
+"x": 26,
+"y": 34,
+"facing": 0,
 "sight": 0,
 "cap": "#37474F",
 "shirt": "#546E7A",
@@ -3161,9 +3236,9 @@
 "id": 9026,
 "name": "Eventide Grunt",
 "kind": "trainer",
-"x": 50,
-"y": 19,
-"facing": 3,
+"x": 26,
+"y": 34,
+"facing": 0,
 "sight": 0,
 "cap": "#1B1530",
 "shirt": "#3D2E6B",
@@ -3296,9 +3371,9 @@
 "id": 9502,
 "name": "Rival Rook",
 "kind": "trainer",
-"x": 4,
-"y": 19,
-"facing": 3,
+"x": 26,
+"y": 4,
+"facing": 0,
 "sight": 3,
 "cap": "#2E7D32",
 "shirt": "#FB8C00",
@@ -3410,15 +3485,15 @@
 ],
 "hidden": [
 {
-"x": 29,
-"y": 33,
-"item": "ruby_shard",
-"count": 1
-},
-{
 "x": 42,
 "y": 33,
 "item": "gold_nugget",
+"count": 1
+},
+{
+"x": 29,
+"y": 33,
+"item": "hyper_potion",
 "count": 1
 }
 ],
@@ -3430,14 +3505,14 @@
 "theme": "beach",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT..........F..........................F..TT",
-"TT........T...............................TT",
-"TT.F...............RRRRRR...............T.TT",
-"TT...CCXCC..MMMMM..RRRRRR..RRRRR..........TT",
-"TT...CCCCC..MMMMM..RRRRRR..RRRRR..........TT",
-"TT...QQHQQ..NNmNN..WWWDWWs.WWDWW.........TTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TT....F.....F.........=................F..TT",
+"TT........T...........=...................TT",
+"TT....................=.RRRRRR..........T.TT",
+"TT...CCXCC..MMMMM.....=.RRRRRR..RRRRR.....TT",
+"TT...CCCCC..MMMMM.....=.RRRRRR..RRRRR.....TT",
+"TT...QQHQQ..NNmNN.....=.WWWDWWs.WWDWW....TTT",
 "TT.======================================.TT",
 "TT.=....................................=.TT",
 "TT.=....................................=.TT",
@@ -3449,39 +3524,57 @@
 "============================================",
 "TT........................................TT",
 "TT.............F..................F....F..TT",
-"TT........TF.T.T....~~~~~.T....T...T......TT",
+"TT........T..T.T....~~~~~.T....T...T......TT",
 "TT.........~~~~~...~~~~~fffffffff.........TT",
 "TT......T.~~~~~~~~~~~~~~fFFFFFFFfF........TT",
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.........TT",
 "TT.....T...~~~~~..~~~~~~ffff.ffff.........TT",
-"TT................~~~~~~~~~...............TT",
-"TT.........F.......~~~~~~~................TT",
-"TT..................~~~~~.................TT",
-"TT.T................................T.....TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT................~~~~=~~~~...............TT",
+"TT.........F.......~~~=~~~................TT",
+"TT..................~~=~~.................TT",
+"TT.T..................=.............T.....TT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 22,
 "to": "route7",
-"tx": 60,
-"ty": 22,
-"face": 3,
+"tx": 19,
+"ty": 58,
+"face": 0,
 "edge": 1,
-"y": 13
+"y": 0
+},
+{
+"x": 22,
+"to": "route8",
+"tx": 23,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 29
 },
 {
 "x": 43,
-"to": "route8",
+"to": "route17",
 "tx": 1,
-"ty": 19,
+"ty": 23,
 "face": 2,
 "edge": 1,
 "y": 13
 },
 {
-"x": 22,
+"x": 0,
+"to": "route18",
+"tx": 68,
+"ty": 17,
+"face": 3,
+"edge": 1,
+"y": 13
+},
+{
+"x": 27,
 "to": "tutor_town6",
 "tx": 6,
 "ty": 2,
@@ -3489,7 +3582,7 @@
 "y": 22
 },
 {
-"x": 29,
+"x": 34,
 "to": "house_town6_0",
 "tx": 5,
 "ty": 2,
@@ -3706,6 +3799,30 @@
 "count": 1
 },
 {
+"id": 6037,
+"name": "Guard",
+"kind": "gate",
+"x": 1,
+"facing": 2,
+"sight": 0,
+"cap": "#37474F",
+"shirt": "#546E7A",
+"hair": "#212121",
+"lines": [
+"Sorry, you can't go this way yet.",
+"The Skyline Bridge is only open to trainers with 6 badges. The sea winds are fierce up there!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 6,
+"item": "",
+"count": 0,
+"y": 13
+},
+{
 "id": 8502,
 "name": "Trader Wren",
 "kind": "trade",
@@ -3765,7 +3882,7 @@
 "text": "HARBORLIGHT - Home of brave trainers."
 },
 {
-"x": 25,
+"x": 30,
 "y": 22,
 "text": "MOVE TUTOR HOUSE - Teach your MonCubs powerful moves!"
 }
@@ -3833,15 +3950,15 @@
 ],
 "hidden": [
 {
-"x": 25,
-"y": 10,
-"item": "ruby_shard",
-"count": 1
-},
-{
 "x": 10,
 "y": 9,
 "item": "super_orb",
+"count": 1
+},
+{
+"x": 2,
+"y": 2,
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -3886,20 +4003,20 @@
 ],
 "warps": [
 {
-"x": 0,
+"x": 43,
 "to": "route8",
-"tx": 58,
-"ty": 9,
-"face": 3,
+"tx": 1,
+"ty": 15,
+"face": 2,
 "edge": 1,
 "y": 13
 },
 {
-"x": 43,
+"x": 0,
 "to": "route9",
-"tx": 1,
-"ty": 10,
-"face": 2,
+"tx": 62,
+"ty": 17,
+"face": 3,
 "edge": 1,
 "y": 13
 },
@@ -3973,9 +4090,9 @@
 "id": 220,
 "name": "Guard",
 "kind": "gate",
-"x": 42,
+"x": 1,
 "y": 13,
-"facing": 3,
+"facing": 2,
 "sight": 0,
 "cap": "#37474F",
 "shirt": "#546E7A",
@@ -4168,13 +4285,13 @@
 {
 "x": 10,
 "y": 9,
-"item": "revive",
+"item": "super_orb",
 "count": 1
 },
 {
 "x": 26,
 "y": 10,
-"item": "gold_nugget",
+"item": "repel",
 "count": 1
 }
 ],
@@ -4202,36 +4319,36 @@
 "TT.=.RRRRR..RRRRR.F......F.F........=.TT",
 "TT.=sRRRRR..RRRRR...................=.TT",
 "TT.=sWWDWW..WWDWW...................=.TT",
-"========================================",
-"TT....................................TT",
-"TT...................F................TT",
-"TT...............~~~~~~~..........T...TT",
-"TT..............~~~~~~~~~F.......T....TT",
-"TT...........F.~~~~~~~~~~~............TT",
-"TT..............~~~~~~~~~.............TT",
-"TT............F..~~~~~~~..............TT",
-"TT....................................TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT.=====================================",
+"TT..................=.................TT",
+"TT..................=F................TT",
+"TT...............~~~=~~~..........T...TT",
+"TT..............~~~~=~~~~F.......T....TT",
+"TT...........F.~~~~~=~~~~~............TT",
+"TT..............~~~~=~~~~.............TT",
+"TT............F..~~~=~~~..............TT",
+"TT..................=.................TT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 39,
 "to": "route9",
-"tx": 60,
-"ty": 10,
-"face": 3,
+"tx": 1,
+"ty": 24,
+"face": 2,
 "edge": 1,
 "y": 10
 },
 {
-"x": 39,
+"x": 20,
 "to": "route10",
-"tx": 1,
-"ty": 8,
-"face": 2,
+"tx": 13,
+"ty": 58,
+"face": 0,
 "edge": 1,
-"y": 10
+"y": 0
 },
 {
 "x": 24,
@@ -4287,9 +4404,9 @@
 "id": 221,
 "name": "Guard",
 "kind": "gate",
-"x": 38,
-"y": 10,
-"facing": 3,
+"x": 20,
+"y": 1,
+"facing": 1,
 "sight": 0,
 "cap": "#37474F",
 "shirt": "#546E7A",
@@ -4508,15 +4625,15 @@
 ],
 "hidden": [
 {
-"x": 16,
-"y": 3,
-"item": "max_repel",
+"x": 27,
+"y": 24,
+"item": "repel",
 "count": 1
 },
 {
-"x": 21,
-"y": 2,
-"item": "revive",
+"x": 37,
+"y": 24,
+"item": "max_potion",
 "count": 1
 }
 ],
@@ -4528,55 +4645,64 @@
 "theme": "marsh",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT.................T..................TT",
-"TT..................YYYYYYY...........TT",
-"TT.................FYYYYYYY.T.........TT",
-"TT...CCXCC...MMMMM..YYYYYYY..RRRRR....TT",
-"TT...CCCCC...MMMMM..YYYYYYY..RRRRR....TT",
-"TT...QQHQQ...NNmNN..yyyGyyy..WWDWW....TT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TT..................=.................TT",
+"TT..................=.YYYYYYY.........TT",
+"TT.................F=.YYYYYYY.........TT",
+"TT...CCXCC...MMMMM..=.YYYYYYY.T.......TT",
+"TT...CCCCC...MMMMM..=.YYYYYYY.........TT",
+"TT...QQHQQ...NNmNN..=.yyyGyyy.........TT",
 "TT.==================================.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
 "TT.=................................=.TT",
-"TT.=.RRRRR...RRRRR..RRRRR...........=.TT",
-"TT.=sRRRRR...RRRRR..RRRRR........T..=.TT",
-"TT.=sWWDWW...WWDWW..WWDWW...........=.TT",
-"========================================",
-"TT....................................TT",
-"TT....................................TT",
-"TT...............~~~~~~~..............TT",
-"TT..............~~~~~~~~~...LLLLLLL...TT",
-"TT.............~~~~~~~~~~~..LLLLLLL...TT",
-"TT..............~~~~~~~~~...lllJlll...TT",
-"TT.....T.T.......~~~~~~~...s.........FTT",
-"TT....................F.........FT....TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TT.=.RRRRR....RRRRR...RRRRR..RRRRR..=.TT",
+"TT.=sRRRRR....RRRRR..FRRRRR..RRRRR..=.TT",
+"TT.=sWWDWW....WWDWW...WWDWW..WWDWW..=.TT",
+"TT.=====================================",
+"TT..........=.........................TT",
+"TT.F........=.........................TT",
+"TT..........=....~~~~~~~..............TT",
+"TT...F......=...~~~~~~~~~..LLLLLLL....TT",
+"TT..........=..~~~~~~~~~~~.LLLLLLL....TT",
+"TT..........=...~~~~~~~~~..lllJlll....TT",
+"TT.....T....=....~~~~~~~..s..........FTT",
+"TT..........=.........F.........F.....TT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
-"to": "route10",
-"tx": 62,
-"ty": 23,
-"face": 3,
-"edge": 1,
-"y": 10
-},
-{
 "x": 39,
-"to": "route11",
+"to": "route16",
 "tx": 1,
-"ty": 10,
+"ty": 6,
 "face": 2,
 "edge": 1,
 "y": 10
 },
 {
-"x": 23,
+"x": 20,
+"to": "route11",
+"tx": 8,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 26
+},
+{
+"x": 12,
+"to": "route15",
+"tx": 11,
+"ty": 54,
+"face": 0,
+"edge": 1,
+"y": 0
+},
+{
+"x": 25,
 "to": "gym9",
 "tx": 7,
 "ty": 2,
@@ -4584,15 +4710,15 @@
 "y": 19
 },
 {
-"x": 31,
+"x": 7,
 "to": "house_town9_0",
 "tx": 5,
 "ty": 2,
 "face": 1,
-"y": 19
+"y": 11
 },
 {
-"x": 7,
+"x": 16,
 "to": "house_town9_1",
 "tx": 5,
 "ty": 2,
@@ -4600,7 +4726,7 @@
 "y": 11
 },
 {
-"x": 15,
+"x": 24,
 "to": "house_town9_2",
 "tx": 5,
 "ty": 2,
@@ -4608,7 +4734,7 @@
 "y": 11
 },
 {
-"x": 22,
+"x": 31,
 "to": "house_town9_3",
 "tx": 5,
 "ty": 2,
@@ -4632,7 +4758,7 @@
 "face": 1
 },
 {
-"x": 31,
+"x": 30,
 "y": 4,
 "to": "safari_gate",
 "tx": 5,
@@ -4645,9 +4771,9 @@
 "id": 222,
 "name": "Guard",
 "kind": "gate",
-"x": 38,
-"y": 10,
-"facing": 3,
+"x": 20,
+"y": 25,
+"facing": 0,
 "sight": 0,
 "cap": "#37474F",
 "shirt": "#546E7A",
@@ -4847,7 +4973,7 @@
 "text": "MISTVALE - Home of brave trainers."
 },
 {
-"x": 27,
+"x": 26,
 "y": 3,
 "safari": true,
 "text": "SAFARI ZONE GATE: Catch rare MonCubs in the Mistvale marsh park! Pay at the counter inside."
@@ -4916,15 +5042,15 @@
 ],
 "hidden": [
 {
-"x": 20,
-"y": 24,
-"item": "repel",
+"x": 18,
+"y": 2,
+"item": "hyper_potion",
 "count": 1
 },
 {
-"x": 27,
-"y": 22,
-"item": "star_chip",
+"x": 7,
+"y": 2,
+"item": "sapphire_shard",
 "count": 1
 }
 ],
@@ -4952,7 +5078,7 @@
 "TT.=.RRRRR.FRRRRR..RRRRRR..RRRRR........=.TT",
 "TT.=sRRRRR..RRRRR..RRRRRR..RRRRR..T.....=.TT",
 "TT.=sWWDWW..WWDWW..WWWDWW..WWDWW........=.TT",
-"============================================",
+"TT.=========================================",
 "TT........................................TT",
 "TT..............F.........................TT",
 "TT..........T.TT....~T~~~T.T.........TFT..TT",
@@ -4960,28 +5086,28 @@
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.........TT",
 "TT........~~~~~~~~~~~~~~fFFFFFFFf.....F...TT",
 "TT.........~~~~~..~~~~~~ffff.ffff.........TT",
-"TTF.........F.....~~~~~~~~~...............TT",
-"TT........T........~~~~~~~..F.............TT",
-"TT.......T..........~~~~~........F........TT",
-"TT.....F.......T....F.....................TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTF.........F.....~~~~=~~~~...............TT",
+"TT........T........~~~=~~~..F.............TT",
+"TT.......T..........~~=~~........F........TT",
+"TT.....F.......T....F.=...................TT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 22,
 "to": "route11",
-"tx": 60,
-"ty": 16,
-"face": 3,
+"tx": 15,
+"ty": 58,
+"face": 0,
 "edge": 1,
-"y": 13
+"y": 0
 },
 {
 "x": 43,
 "to": "route12",
 "tx": 1,
-"ty": 13,
+"ty": 19,
 "face": 2,
 "edge": 1,
 "y": 13
@@ -5283,15 +5409,15 @@
 ],
 "hidden": [
 {
-"x": 13,
+"x": 26,
 "y": 10,
-"item": "hyper_potion",
+"item": "repel",
 "count": 1
 },
 {
-"x": 26,
+"x": 13,
 "y": 10,
-"item": "level_treat",
+"item": "revive",
 "count": 1
 }
 ],
@@ -5319,7 +5445,7 @@
 "TT.=.RRRRR..RRRRR..RRRRRR.=.RRRRR...RRRRR.......=.TT",
 "TT.=sRRRRR..RRRRR..RRRRRR.=.RRRRR...RRRRR.......=.TT",
 "TT.=sWWDWW..WWDWW..WWWDWW.=.WWDWW...WWDWW.......=.TT",
-"====================================================",
+"=================================================.TT",
 "TT.=......................=.....................=.TT",
 "TT.=......................=..FF.................=.TT",
 "TT.=......................=.....................=.TT",
@@ -5345,7 +5471,7 @@
 "x": 0,
 "to": "route12",
 "tx": 64,
-"ty": 5,
+"ty": 24,
 "face": 3,
 "edge": 1,
 "y": 19
@@ -5652,13 +5778,13 @@
 {
 "x": 37,
 "y": 33,
-"item": "revive",
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 49,
-"y": 30,
-"item": "dusk_orb",
+"x": 2,
+"y": 33,
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -5670,34 +5796,57 @@
 "theme": "meadow",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTT.............~~....TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTT.............~~....TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTT............T~~....TTTTTTTTTTTTTTTTTTTTT",
-"T..........,,,,,,,,,,........~~..T.TTTTTTTTTTTTTTTTTTTTT",
-"T.s.....,,,,,,,,,,,,,,,......~~...TTTTTTTTTTTTTTTTT....T",
-"===================,,,,,TTTTT~~....TTTTTTTTTTTTTTTT....T",
-"T.......,,,,,,,,,,=,,,,,.TTTT~~....TTTTTTTTTTTTTTTT....T",
-"T..........,,,,,,,=,,,,,..TTT~~....TTTTTTTTTTTTTTTT...==",
-"TTTTTTTTTTTT..,,,,=,,,,..TTTT~~____................F..=T",
-"TTTTTTTTTTTTT...,,=,,...TTTTT~~.......................=T",
-"TTTTTTTTTTTTTTTT..=..TTTTTTTT~~.......................=T",
-"TTTTTTTTTTTTTTTT,.=..TTTTTTTT~~,=======================T",
-"TTTTTTTTTTTTTTTT,.=..TTTTTTTT~~,=,.._______............T",
-"TTTTTTTTTTTTTTTT,.=..TTTTTT.T~~,=,,~~~SSS~~~...........T",
-"TTTTTTTTTTTTTTTT..=.....TTT.T~~,=,..~~~~~~~............T",
-"TTTTTTTTTTTTTTTF..=.......,,,~~,=..TTT~~~TTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTT..F.=..........~~.=...TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTT....===========BB==.....TTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTT...............~~.,......TTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTT...T..........~~,,,,.....TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTT.......T....~~,,,,.....TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTT...TTT....~~,,,,.....TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTT..FTTTT...~~.,......TTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT..~~.......TTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~...............T..=..TTTT",
+"TTTTTTTTTTTTTTTTTTTTT..~~.,................=.FTTTT",
+"TTTTTTTTTTTTTTTTTTTTT..~~,,,,........,,,...=..TTTT",
+"TTTTTTTTTTTTTTTTTTTTT..~~,,,,===============..TTTT",
+"TTTTTTTTTTTTTTTTTTTTT..~~,,,,......,,,,,,,.=..TTTT",
+"TTTTTTTTTTTTTTTTTTTTT..~~.,.._______,,,,,..=..TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~.=..........,,,T..=..TTTT",
+"TTTTTTTT...TTTTTTTTTTTT~~.=...T.......TTT..=..TTTT",
+"TTTTTTTT,,,TTTTTTTTTTTT~~.=...TTTTTTTTTTT.....TTTT",
+"T.......,,,,,TTTTTTTTTT~~.=...TTTTTTTTTTT.....TTTT",
+"T.......,,,,,T,,,,,,,TT~~.=...TTTTTTTTTTT.....TTTT",
+"T.s........,,,,,,~~~~~,~~.=.....TTTTTTTTT.....TTTT",
+"==========....,~~~~~~~~~~.=.....TTTTTTTTT.....TTTT",
+"T........=.....~~~SSS~~~~.=.....TTTTTTTTT.....TTTT",
+"T........======~~~~~===BB==...TTTTTTTTTTT.....TTTT",
+"T........=._______~~~~.~~.....TTTTTTTTTTT.....TTTT",
+"TTTTTT...=.......,.....~~.....TTTTTTTTTTT.....TTTT",
+"TTTTTT...=.............~~.....TTTTTTTTTTT.....TTTT",
+"TTTT.....=...........TT~~....TTTTTTTTTTTT..T..TTTT",
+"TTT......=......TTTTTTT~~....TTTTTTTTTTTT.....TTTT",
+"TT.......=.......TTTTTT~~,,,.TTTTTTTTTTTT.....TTTT",
+"TT......,=,,,,,..TTTTTT~~,,,,TTTTTTTTTTTT.....TTTT",
+"TT....,,,,,,,,,,,TTTTTT~~,,,,TTTTTTTTTTTT.....TTTT",
+"TTT...,,,,,,,,,,TTTTTTT~~___,TTTTTTTTTTTT.....TTTT",
+"TTTT..,,,,,,,,,TTTTTTTT~~,,,.TTTTTTTTTTTT.....TTTT",
+"TTTTTTTT,,,TTTTTTTTTTTT~~....TTTTTTTTTTTT.....TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~....TTTTTTTTTTTT.....TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~....TTTTTTTTTTTT...F.TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~....TTTTTTTTTTTT,....TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~....TTTTTTTTTTTT,,,..TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~..T.TTTTTTTTTTTT,,,,.TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~..T.TTTTTTT.TTTT,,,,.TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~....TTTTTTT.TTTT,,,,.TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~..............,,,,,..TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~................,....TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~.....................TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~...F......T..........TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~.....................TTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
+{
+"x": 43,
+"to": "town1",
+"tx": 20,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 39
+},
 {
 "x": 0,
 "to": "route1",
@@ -5705,16 +5854,7 @@
 "ty": 35,
 "face": 3,
 "edge": 1,
-"y": 19
-},
-{
-"x": 55,
-"to": "town1",
-"tx": 1,
-"ty": 10,
-"face": 2,
-"edge": 1,
-"y": 17
+"y": 26
 }
 ],
 "npcs": [
@@ -5722,9 +5862,9 @@
 "id": 132,
 "name": "Fisher Quinn",
 "kind": "trainer",
-"x": 16,
-"y": 8,
-"facing": 2,
+"x": 11,
+"y": 22,
+"facing": 3,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -5750,9 +5890,9 @@
 "id": 133,
 "name": "Hiker Pia",
 "kind": "trainer",
-"x": 16,
-"y": 15,
-"facing": 2,
+"x": 9,
+"y": 16,
+"facing": 1,
 "sight": 3,
 "cap": "",
 "shirt": "#F48FB1",
@@ -5778,8 +5918,8 @@
 "id": 134,
 "name": "Bug Fan Sage",
 "kind": "trainer",
-"x": 22,
-"y": 9,
+"x": 14,
+"y": 26,
 "facing": 0,
 "sight": 3,
 "cap": "#4A148C",
@@ -5806,9 +5946,9 @@
 "id": 135,
 "name": "Black Belt Ruby",
 "kind": "trainer",
-"x": 14,
-"y": 21,
-"facing": 0,
+"x": 41,
+"y": 33,
+"facing": 1,
 "sight": 3,
 "cap": "#33691E",
 "shirt": "#689F38",
@@ -5834,8 +5974,8 @@
 "id": 9001,
 "name": "Eventide Grunt",
 "kind": "trainer",
-"x": 30,
-"y": 7,
+"x": 27,
+"y": 24,
 "facing": 0,
 "sight": 4,
 "cap": "#1B1530",
@@ -5873,8 +6013,8 @@
 "id": 9002,
 "name": "Scared Kid",
 "kind": "talker",
-"x": 28,
-"y": 6,
+"x": 25,
+"y": 23,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -5902,8 +6042,8 @@
 "id": 9003,
 "name": "Scared Kid",
 "kind": "talker",
-"x": 28,
-"y": 6,
+"x": 25,
+"y": 23,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -5931,8 +6071,8 @@
 "id": 9004,
 "name": "Ranger Cass",
 "kind": "talker",
-"x": 33,
-"y": 7,
+"x": 30,
+"y": 25,
 "facing": 0,
 "sight": 0,
 "cap": "#1565C0",
@@ -5961,8 +6101,8 @@
 "id": 136,
 "name": "item",
 "kind": "pickup",
-"x": 20,
-"y": 3,
+"x": 9,
+"y": 30,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -5982,8 +6122,8 @@
 "id": 137,
 "name": "item",
 "kind": "pickup",
-"x": 32,
-"y": 14,
+"x": 26,
+"y": 35,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6003,8 +6143,8 @@
 "id": 138,
 "name": "item",
 "kind": "pickup",
-"x": 32,
-"y": 3,
+"x": 43,
+"y": 27,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6024,8 +6164,8 @@
 "id": 5009,
 "name": "Item",
 "kind": "pickup",
-"x": 37,
-"y": 7,
+"x": 28,
+"y": 12,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6046,7 +6186,7 @@
 "id": 5010,
 "name": "Item",
 "kind": "pickup",
-"x": 45,
+"x": 41,
 "y": 10,
 "facing": 0,
 "sight": 0,
@@ -6069,7 +6209,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 25,
-"y": 3,
+"y": 4,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6090,8 +6230,8 @@
 "id": 5012,
 "name": "Item",
 "kind": "pickup",
-"x": 31,
-"y": 10,
+"x": 28,
+"y": 16,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6112,8 +6252,8 @@
 "id": 5013,
 "name": "Item",
 "kind": "pickup",
-"x": 21,
-"y": 10,
+"x": 16,
+"y": 16,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6134,8 +6274,8 @@
 "id": 5014,
 "name": "Item",
 "kind": "pickup",
-"x": 7,
-"y": 21,
+"x": 8,
+"y": 31,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6156,8 +6296,8 @@
 "id": 8000,
 "name": "Small Tree",
 "kind": "cut",
-"x": 27,
-"y": 10,
+"x": 36,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6177,8 +6317,8 @@
 "id": 8001,
 "name": "Item",
 "kind": "pickup",
-"x": 27,
-"y": 11,
+"x": 36,
+"y": 7,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6199,7 +6339,7 @@
 "signs": [
 {
 "x": 2,
-"y": 20,
+"y": 27,
 "text": "ROUTE 2.  West: Route 1   East: Willowmere"
 }
 ],
@@ -6283,15 +6423,15 @@
 ],
 "hidden": [
 {
-"x": 43,
-"y": 10,
-"item": "super_potion",
+"x": 35,
+"y": 1,
+"item": "hyper_potion",
 "count": 1
 },
 {
-"x": 25,
-"y": 17,
-"item": "sapphire_shard",
+"x": 20,
+"y": 20,
+"item": "super_orb",
 "count": 1
 }
 ],
@@ -6303,47 +6443,38 @@
 "theme": "forest",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTT#^#TTTTTTTTTTTTTTTTTTTTT~~TTTT#^#TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~TTT,,=,...TTTTTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~T,,,,=,,.....TTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~.,,,,=,,,....TTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~.,,,,=,,,....TTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTTTT~~..,,,=____...TTTTTTTT",
-"TTTTTTTTTTTTT.=.TTTTTTTTTTTT~~~~~TTTT~~T..,,=,.............T",
-"T.F...........=.TTTT.TTTTTT~~~~~~~TTT~~TTT..==.............T",
-"T..........,,.=.TTTT.TTTTTT~~SSS~~...~~.....================",
-"T.........,,,,=,,,,,,.,,,,,~~~~~~~___~~.....==.............T",
-"==========,,,,=,,,,,,,,,,,,,~~~~~,,,,~~.....==.............T",
-"T........============================BB=======....TTTTTTTTTT",
-"T........=.,,,=,,,,,,,,,,,,,,,.,,,...~~.....=...T.TTTTTTTTTT",
-"T........,....=....,,,,,,,,,,,.......~~.....=....TTTTTTTTTTT",
-"T......,,,,,....TTTT.TTTTTTT,,,....T.~~..........TTTTTTTTTTT",
-"T......,,,,,...TTTTT.TTTTTTTT,..,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T....._____,...TTTTTTTTTTTTTT.,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T........,.....TTTTTTTTTTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T...TT.......TTTTTTTTTTTTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T..FTTTTTTTTTTTTTTTTTTTTTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTTTTTTTT.,,,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTTTTTTTT...,,TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T.............,,,,,,,,,...........TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T..............,,,,,,,............TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T................,,,F.............TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T.................................TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"T.................................TTT~~TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT#^#TTTTTTTTTTTTTTTTTTT~~TTTTTTTT#^#TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT.=.TTTTTTTTTTTTTTTTTTT~~TTTTTTTT.=.TTTTTTTTTTTTTT",
+"T.F......T....=....TTTTTTTTTTTTTTTT~~TTTTTTTT.=.TTTTTTTTTTTTTT",
+"T.............=....TTTTTTTTTTTTTTT,~~TTTTTTTT.=.TTTTTTTTTTTTTT",
+"T.s...........=.....TTTTTTTTTTTTTT.~~TTTTTTTT.=.TTTTTTTTTTTTTT",
+"===============,.....TTTTTTTTTTTTT.~~TTTTTTTT.=.TTTTTTTTTTTTTT",
+"T............,=,,,...TTTTTT........~~.........=..TTTTTTTTTTTTT",
+"T............,=,,,.T...............~~.........=..TTTTTTTTTTTTT",
+"T............,=,,,.................~~.........=..TTTTTTTTTTTTT",
+"TTTT.TTTTT....=,===================BB==========..TTTTTTTTTTTTT",
+"TTTT.TTTTTT...=............_______.~~........==..TTTTTTTTTTTTT",
+"TTTTTTTTTTTTT.=....................~~........==..TTTTTTTTTTTTT",
+"TTTTTTTTTTTTT.=....TTTTTTTT........~~........==..TTTTTTTTTTTTT",
+"TTTTTTTTTTTTT.=....TTTTTTTTTTTTTTTT~~TTT.....==....TTTTTTTTTTT",
+"TTTTTTTTTTTTT......TTTTTTTTTTTTTTTT~~TT......~~~~~..TTTTTTTTTT",
+"TTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTT~~TT....~~~~_____,........T",
+"TTTTTTTTTTTTT..T..TTTTTTTTTTTTTTTTT~~TT....~~~SSS~~~,,,......T",
+"TTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTT~~TT....~~~~~==============",
+"TTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTT~~TT......~~~~~,,,,,,,,...T",
+"TTTTTTTTTTT.......TTTTTTTTTTTTTTTTT~~TTT....,,,,,,,,,,,,,,,..T",
+"TTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTT~~TTTTT.,,,,,,TTTTTTTTTTTTT",
+"TTTTTTTTTTTTT.....TTTTTTTTTTTTTTTTT~~TTTTTT,,,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT............T.........~~..,,,,,,,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT......................~~,,,,,,,,,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT......................~~,,,,,,,,,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT......................~~,,,,,,,,,..TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT......................~~..,,,,,....TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
-{
-"x": 59,
-"to": "town2",
-"tx": 1,
-"ty": 13,
-"face": 2,
-"edge": 1,
-"y": 19
-},
 {
 "x": 0,
 "to": "town1",
@@ -6351,7 +6482,16 @@
 "ty": 10,
 "face": 3,
 "edge": 1,
-"y": 17
+"y": 22
+},
+{
+"x": 61,
+"to": "town2",
+"tx": 1,
+"ty": 13,
+"face": 2,
+"edge": 1,
+"y": 10
 },
 {
 "x": 14,
@@ -6362,7 +6502,7 @@
 "y": 27
 },
 {
-"x": 44,
+"x": 46,
 "to": "cave_glimmer",
 "tx": 33,
 "ty": 1,
@@ -6375,9 +6515,9 @@
 "id": 139,
 "name": "Bug Fan Cleo",
 "kind": "trainer",
-"x": 32,
-"y": 14,
-"facing": 1,
+"x": 48,
+"y": 19,
+"facing": 3,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -6407,9 +6547,9 @@
 "id": 140,
 "name": "Ace Trainer Yara",
 "kind": "trainer",
-"x": 12,
-"y": 14,
-"facing": 2,
+"x": 16,
+"y": 17,
+"facing": 3,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -6435,9 +6575,9 @@
 "id": 141,
 "name": "Bug Fan Uma",
 "kind": "trainer",
-"x": 46,
-"y": 26,
-"facing": 3,
+"x": 38,
+"y": 16,
+"facing": 1,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -6463,8 +6603,8 @@
 "id": 142,
 "name": "Scientist Iris",
 "kind": "trainer",
-"x": 24,
-"y": 18,
+"x": 22,
+"y": 20,
 "facing": 0,
 "sight": 3,
 "cap": "#F9A825",
@@ -6491,8 +6631,8 @@
 "id": 143,
 "name": "item",
 "kind": "pickup",
-"x": 49,
-"y": 23,
+"x": 44,
+"y": 13,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6512,8 +6652,8 @@
 "id": 144,
 "name": "item",
 "kind": "pickup",
-"x": 9,
-"y": 18,
+"x": 34,
+"y": 23,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6533,8 +6673,8 @@
 "id": 145,
 "name": "item",
 "kind": "pickup",
-"x": 50,
-"y": 24,
+"x": 17,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6554,8 +6694,8 @@
 "id": 146,
 "name": "item",
 "kind": "pickup",
-"x": 30,
-"y": 19,
+"x": 47,
+"y": 11,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6577,7 +6717,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 2,
-"y": 20,
+"y": 25,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6598,8 +6738,8 @@
 "id": 5018,
 "name": "Item",
 "kind": "pickup",
-"x": 44,
-"y": 13,
+"x": 45,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6621,7 +6761,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 2,
-"y": 15,
+"y": 19,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6642,8 +6782,8 @@
 "id": 5020,
 "name": "Item",
 "kind": "pickup",
-"x": 16,
-"y": 18,
+"x": 17,
+"y": 19,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6664,8 +6804,8 @@
 "id": 5021,
 "name": "Item",
 "kind": "pickup",
-"x": 9,
-"y": 5,
+"x": 13,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6708,8 +6848,8 @@
 "id": 8002,
 "name": "Small Tree",
 "kind": "cut",
-"x": 20,
-"y": 19,
+"x": 4,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6729,8 +6869,8 @@
 "id": 8003,
 "name": "Item",
 "kind": "pickup",
-"x": 20,
-"y": 20,
+"x": 4,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6743,7 +6883,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "ruby_shard",
+"item": "super_orb",
 "count": 1,
 "ground": true
 },
@@ -6751,8 +6891,8 @@
 "id": 8004,
 "name": "Small Tree",
 "kind": "cut",
-"x": 20,
-"y": 13,
+"x": 12,
+"y": 8,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6772,8 +6912,8 @@
 "id": 8005,
 "name": "Item",
 "kind": "pickup",
-"x": 20,
-"y": 12,
+"x": 11,
+"y": 8,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -6786,7 +6926,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "sea_pearl",
+"item": "ruby_shard",
 "count": 1,
 "ground": true
 },
@@ -6794,8 +6934,8 @@
 "id": 8037,
 "name": "Treasure Hunter Gale",
 "kind": "gift",
-"x": 30,
-"y": 12,
+"x": 31,
+"y": 16,
 "facing": 0,
 "sight": 0,
 "cap": "#7A5A2E",
@@ -6816,7 +6956,13 @@
 "count": 1
 }
 ],
-"signs": [],
+"signs": [
+{
+"x": 2,
+"y": 23,
+"text": "ROUTE 3.  West: Willowmere   East: Meadowbrook"
+}
+],
 "grass": [
 {
 "tile": ",",
@@ -6901,15 +7047,15 @@
 ],
 "hidden": [
 {
-"x": 49,
-"y": 15,
-"item": "dusk_orb",
+"x": 19,
+"y": 23,
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 36,
-"y": 13,
-"item": "dusk_orb",
+"x": 37,
+"y": 21,
+"item": "ruby_shard",
 "count": 1
 }
 ],
@@ -6921,62 +7067,69 @@
 "theme": "beach",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTT.......TTTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTT.......,,TTTTTTTTTTTTTTTTT.=.TTTTTTTTTTTT",
-"TTTTTTTTTTTTTTT...,,,...,,,,TTTTTTTTTTTTTTT.=.TTTTTTTTTTTT",
-"TTTTTTTTTTTTTTT.,,,,,=,,,,,,TTTTTTTTTTTTTTT.=.TTTTTTTTTTTT",
-"TTTTTTTTTTTTTTT.,,,,,=,.,,,,TTTTTTTTTTTTTTT.=.TTTTTTTT...T",
-"TTTTTTTTTTTTTTTTT,,,,=,.,,TTTTTTTTTTTTTTTTT.=.TTTTTTTT...T",
-"TTTTTTTTTTTTTTTTTT,,,=...TTTTTTTTTTTTTTTTTT.=.TTTTTTTT..==",
-"TTTTTTTTTTTTTTTTTT...=...TTTTTTTTTTTTTTTTTT.=.TTTTTTTT..=T",
-"T.T..........TTTTT...=...TTTTTTTTTTTTTTTTTT.=.TTTTTTTT..=T",
-"T........,...........=.,..TTTTTTTTTTTTTTTTT.=.TTTTTTTT..=T",
-"=======,,,,,.........=,,,,.TTTTTTTTTTTTTTTT.=.TTTTTTTT..=T",
-"T......,,,,,==========,,,,,.TTTTTTTTTTTTTTT.=.T...TTTT..=T",
-"T......,,,,,.______.,=,,,,,.........,,,,,,,.=...........=T",
-"TTTTT...=,..........,=,,,,,........______...............=T",
-"TTTTTT..=....TTTTT...====================================T",
-"TTTTT...=...TTTTTT.....,.................................T",
-"TTTTT..,=,...TTTTT...............................,..T....T",
-"TTT.,,,,=,,,,.TTTT..........TTTTTTTTTTTTTTTTTTT,,,TTTTTTTT",
-"TTT,,,,,=,,,,,TTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT.,,,,,,,,,,,.TTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TT.,~~,~~,~,,,~~~~~...~~T~~T~TT~T~~T~~~~~~T~~T~TT~~T~~~TTT",
-"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
-"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~~~T",
-"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~~~T",
-"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...=...TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...=s..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...=...TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT................=...TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT....,..........,,=,,,TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT....,,,,,......,,,,=,,,TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT....,,,,,===========,,,TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT....,,,,,......,,,,=,,,TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT..=.,..........,,,,,,TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT....=..................TTTTTTT",
+"T.T.....................=......TTTTTTTTTTTTTTTTTTT",
+"T.......................=.T....TTTTTTTTTTTTTTTTTTT",
+"T.......................=.......TTTTTTTTTTTTTTTTTT",
+"T..........,,,........,,=,,,,..TTTTTTTTTTTTTTTTTTT",
+"T..T.....,,,,,,,.....,,,=,,,,,.TTTTTTTTTTTT.....TT",
+"T.....TTTTTTTTTTTT...,,,=,,,,,.TTTTTT..F.........T",
+"T.....TTTTTTTTTTTT...,,,=,,,,,.................T.T",
+"T...F.TTTTTTTTTTTT....,,=,,,,....................T",
+"T.....TTTTTTTTTTTTT.F...======================...T",
+"T.....TTTTTTTTTTTTTTT............,,,,,,,=........T",
+"T.....TTTTTTTTTTTTTTTT..........,,,,,,,,=........T",
+"T.....TTTTTTTTTTTTTTTTTT.....TTTTTT,,,,,=........T",
+"T..............................,,,,,,,,,=.......TT",
+"T..........T...................,,,,,,,,,=.......TT",
+"T..........._____..........._______,,,,,=......TTT",
+"T....T..........................,,,,,,,.=......TTT",
+"T..........T............................=.......TT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.....=.......TT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....=........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......=........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......=........T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.F....==========",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.............T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.....T......T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..........T.T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T~~T~T~~T~~~TT~~~T~~TT~T~TTT~~~~T~~T~~~TT~~TT~TT~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 57,
+"x": 39,
+"to": "town2",
+"tx": 22,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 43
+},
+{
+"x": 49,
 "to": "town3",
 "tx": 1,
 "ty": 13,
 "face": 2,
 "edge": 1,
-"y": 19
-},
-{
-"x": 0,
-"to": "town2",
-"tx": 42,
-"ty": 13,
-"face": 3,
-"edge": 1,
-"y": 15
-},
-{
-"x": 44,
-"to": "route13",
-"tx": 50,
-"ty": 9,
-"face": 3,
-"edge": 1,
-"y": 27
+"y": 11
 }
 ],
 "npcs": [
@@ -6984,9 +7137,9 @@
 "id": 147,
 "name": "Skier Max",
 "kind": "trainer",
-"x": 24,
-"y": 13,
-"facing": 0,
+"x": 29,
+"y": 34,
+"facing": 1,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -7017,8 +7170,8 @@
 "name": "Camper Hal",
 "kind": "trainer",
 "x": 37,
-"y": 9,
-"facing": 1,
+"y": 37,
+"facing": 2,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -7048,9 +7201,9 @@
 "id": 149,
 "name": "Ace Trainer Dot",
 "kind": "trainer",
-"x": 6,
-"y": 10,
-"facing": 2,
+"x": 41,
+"y": 9,
+"facing": 1,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -7080,9 +7233,9 @@
 "id": 150,
 "name": "Scientist Ezra",
 "kind": "trainer",
-"x": 23,
-"y": 20,
-"facing": 3,
+"x": 36,
+"y": 26,
+"facing": 0,
 "sight": 3,
 "cap": "#4A148C",
 "shirt": "#7E57C2",
@@ -7112,8 +7265,8 @@
 "id": 151,
 "name": "item",
 "kind": "pickup",
-"x": 23,
-"y": 15,
+"x": 41,
+"y": 36,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7133,7 +7286,7 @@
 "id": 152,
 "name": "item",
 "kind": "pickup",
-"x": 8,
+"x": 46,
 "y": 15,
 "facing": 0,
 "sight": 0,
@@ -7154,8 +7307,8 @@
 "id": 153,
 "name": "item",
 "kind": "pickup",
-"x": 8,
-"y": 13,
+"x": 46,
+"y": 20,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7175,8 +7328,8 @@
 "id": 154,
 "name": "item",
 "kind": "pickup",
-"x": 40,
-"y": 3,
+"x": 34,
+"y": 11,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7190,15 +7343,14 @@
 "badge": -1,
 "needBadges": 0,
 "item": "full_restore",
-"count": 1,
-"surfOnly": true
+"count": 1
 },
 {
 "id": 5023,
 "name": "Item",
 "kind": "pickup",
-"x": 32,
-"y": 12,
+"x": 28,
+"y": 19,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7219,8 +7371,8 @@
 "id": 5024,
 "name": "Item",
 "kind": "pickup",
-"x": 41,
-"y": 12,
+"x": 35,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7241,8 +7393,8 @@
 "id": 5025,
 "name": "Item",
 "kind": "pickup",
-"x": 18,
-"y": 25,
+"x": 20,
+"y": 37,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7263,8 +7415,8 @@
 "id": 5026,
 "name": "Item",
 "kind": "pickup",
-"x": 54,
-"y": 21,
+"x": 42,
+"y": 41,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7285,8 +7437,8 @@
 "id": 5027,
 "name": "Item",
 "kind": "pickup",
-"x": 43,
-"y": 22,
+"x": 32,
+"y": 34,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7307,8 +7459,8 @@
 "id": 5028,
 "name": "Item",
 "kind": "pickup",
-"x": 12,
-"y": 11,
+"x": 10,
+"y": 16,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7326,7 +7478,13 @@
 "ground": true
 }
 ],
-"signs": [],
+"signs": [
+{
+"x": 40,
+"y": 41,
+"text": "ROUTE 4.  West: Meadowbrook   East: Coralport"
+}
+],
 "grass": [
 {
 "tile": ",",
@@ -7411,15 +7569,15 @@
 ],
 "hidden": [
 {
-"x": 14,
-"y": 6,
-"item": "max_potion",
+"x": 31,
+"y": 30,
+"item": "ultra_orb",
 "count": 1
 },
 {
-"x": 26,
-"y": 15,
-"item": "super_potion",
+"x": 1,
+"y": 32,
+"item": "max_repel",
 "count": 1
 }
 ],
@@ -7431,47 +7589,38 @@
 "theme": "marsh",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"T..........................~~..........TTTTTTTTTTTTTTTTTTTTTTT",
-"T..........................~~..........TTTTTTTTTTTTTTTTTTTTTTT",
-"T..........................~~.F...~~~~~~~TTTTTTTTTTTTTTTTTTTTT",
-"T..........................~~....~~~SSS~~~TTTTTTTTTTTTTTTTTTTT",
-"T........____.=............~~.....~~~~~~~TTTTTTTTTTTTTTTTTTTTT",
-"T...TTT.......=.......TTTTT~~TTTTT.....TTTTTTTTTTTTTTTTTTTTTTT",
-"T...TTT...,,,,=.......TTTTT~~TTTTT,....TTTTTTTTTTTTTTTTTTTTTTT",
-"T...TTTT,,,,,,=,,,...TTTTTT~~TTTTT,,,,,....TTTTTTTTTTTTTTTTTTT",
-"T...TTTTTT,,,,=,,,.TTTTTTTT~~TTTT,,,,,,.T...TTTTTTTTTTTTTTTTTT",
-"T...TTTTTTT,,,=,,,TTTTTTTTT~~TTT,,,,,,,......TTTTTTTTTTTTTTTTT",
-"T...TTTTTTT,,,=...TTTTTTTTT~~TTT,,,.,,,,,....TTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=...TTTTTTTTT~~TTT....,,,,,....TTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=...TTTTTTTTT~~TTT_______,,....TTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=......TTTTTT~~TTT......,......TTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=......TTTTTT~~TTTT.....=.....TTTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=............~~.........=....TTTTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=.._______...~~.......,.=....TTTTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=............~~.....,,,,,....TTTTTTTTTTTTTTTTTTT",
-"T.T.TTTTTTT...=============BB=====,,,,,.....TTTTTTTTTTTTTTTTTT",
-"T...TTTTTTT...=.........,,,~~,,,,,,,,,,......TTTTTTTTTTTTT...T",
-"T...TTTTTTT...=........,,,,~~,,,,,,,,.=......................T",
-"T.............=.........,,,~~,,,,,,...=.......,,,,,,,.......==",
-"T.............=..TTTTTTTTTT~~TTTT.....=======================T",
-"===============..TTTTTTTTTT~~TTTTTTT.........,,,,,,,,,.......T",
-"T................TTTTTTTTTT~~TTTTTTT.........,,,,,,,,,.......T",
-"T................TTTTTTTTTT~~TTTTTTTTTTT.....TTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTT...........TT...TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTT.........~~~.T.........TTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTT....F..~~~~~~~.....,.............T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTT......~=~SSS~~~..,,,,,,,,,,,.....T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTT.......==========,,,,,===========T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TTTTT..,,,..=.~~~.....,,,,,,,,,,,,,..=T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~TT.,TTT,,,,,=,.........,,,,,,,,,,,...=T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~T..,TTTTT,,,=,....T.....,,,,TTTTTTT..=T",
+"TTTTTTTTTTTTTTTTTTTTTTT~~T..,TTTTTT,,=,.TTTTTTTTTTTTTT........=T",
+"TTTTTTTTTTTTTTTTTTTTTT.~~....TTTTTT..=..TTTTTTTTTTTTTT.=========",
+"TTTTTTTTTT....,,,,,...T~~............=..TTTTTTTTTTTTTT.........T",
+"TTTTTTTT.....,,,,,,,...~~............=..TTTTTTTTTTTTTTTTTTTT...T",
+"TTTTTT.....,,,,,=======BB=============..TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT.....,,,,______..~~...............TTTTTTTTTTTTTTTTTTTTTTTT",
+"T..........,,,,,,,,....~~..........____.TTTTTTTTTTTTTTTTTTTTTTTT",
+"T.s........______..TTT.~~....TTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"==============...TTTTTT~~TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"T...............TTTTTTT~~TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"T...............TTTTTTT~~TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.....TTTTTTT~~TTTTTTTTTT,....TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.....TTTTTTT~~TTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.....TTTTTTT~~TTTTTTTTTT.T...TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT............~~...............TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT............~~T..............TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT...F....T...~~...............TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT..........F.~~...............TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT............~~...............TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
-{
-"x": 61,
-"to": "town4",
-"tx": 1,
-"ty": 10,
-"face": 2,
-"edge": 1,
-"y": 7
-},
 {
 "x": 0,
 "to": "town3",
@@ -7479,7 +7628,16 @@
 "ty": 13,
 "face": 3,
 "edge": 1,
-"y": 5
+"y": 11
+},
+{
+"x": 63,
+"to": "town4",
+"tx": 1,
+"ty": 10,
+"face": 2,
+"edge": 1,
+"y": 18
 }
 ],
 "npcs": [
@@ -7487,9 +7645,9 @@
 "id": 155,
 "name": "Painter Gemma",
 "kind": "trainer",
-"x": 49,
-"y": 4,
-"facing": 1,
+"x": 39,
+"y": 15,
+"facing": 3,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -7519,9 +7677,9 @@
 "id": 156,
 "name": "Black Belt Owen",
 "kind": "trainer",
-"x": 24,
-"y": 12,
-"facing": 0,
+"x": 51,
+"y": 23,
+"facing": 2,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -7551,9 +7709,9 @@
 "id": 157,
 "name": "Swimmer Lily",
 "kind": "trainer",
-"x": 55,
-"y": 8,
-"facing": 0,
+"x": 38,
+"y": 21,
+"facing": 1,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -7583,9 +7741,9 @@
 "id": 158,
 "name": "Biker Jack",
 "kind": "trainer",
-"x": 38,
-"y": 5,
-"facing": 1,
+"x": 7,
+"y": 13,
+"facing": 0,
 "sight": 3,
 "cap": "#33691E",
 "shirt": "#689F38",
@@ -7615,8 +7773,8 @@
 "id": 159,
 "name": "item",
 "kind": "pickup",
-"x": 19,
-"y": 14,
+"x": 46,
+"y": 26,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7636,8 +7794,8 @@
 "id": 160,
 "name": "item",
 "kind": "pickup",
-"x": 13,
-"y": 18,
+"x": 37,
+"y": 26,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7657,8 +7815,8 @@
 "id": 161,
 "name": "item",
 "kind": "pickup",
-"x": 54,
-"y": 8,
+"x": 27,
+"y": 20,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7678,8 +7836,8 @@
 "id": 162,
 "name": "item",
 "kind": "pickup",
-"x": 37,
-"y": 25,
+"x": 40,
+"y": 24,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7701,7 +7859,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 22,
-"y": 13,
+"y": 12,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7722,8 +7880,8 @@
 "id": 5030,
 "name": "Item",
 "kind": "pickup",
-"x": 47,
-"y": 7,
+"x": 39,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7744,8 +7902,8 @@
 "id": 5031,
 "name": "Item",
 "kind": "pickup",
-"x": 41,
-"y": 21,
+"x": 43,
+"y": 22,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7766,8 +7924,8 @@
 "id": 5032,
 "name": "Item",
 "kind": "pickup",
-"x": 3,
-"y": 18,
+"x": 6,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7788,8 +7946,8 @@
 "id": 5033,
 "name": "Item",
 "kind": "pickup",
-"x": 59,
-"y": 9,
+"x": 61,
+"y": 16,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7810,8 +7968,8 @@
 "id": 5034,
 "name": "Item",
 "kind": "pickup",
-"x": 53,
-"y": 4,
+"x": 55,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -7829,7 +7987,13 @@
 "ground": true
 }
 ],
-"signs": [],
+"signs": [
+{
+"x": 2,
+"y": 12,
+"text": "ROUTE 5.  West: Coralport   East: Emberfall"
+}
+],
 "grass": [
 {
 "tile": ",",
@@ -7914,15 +8078,15 @@
 ],
 "hidden": [
 {
-"x": 33,
-"y": 6,
-"item": "max_potion",
+"x": 42,
+"y": 26,
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 20,
-"y": 21,
-"item": "max_potion",
+"x": 25,
+"y": 5,
+"item": "elixir",
 "count": 1
 }
 ],
@@ -7934,53 +8098,83 @@
 "theme": "volcanic",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT#T#TTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTT#T#T#........TTTTTTTTTTTTTTT#TTTTT",
-"T##TT#T###TT#TTTTT#TTTTT#................#TTTTTTTTTTT..TTTTT",
-"T......T,,,,,,,............r....r............TTTTTTT...TT##T",
-"T......,,,,,,,.............F.................TTTTTTT.......T",
-"T.s....,,,,,,,..............===============.TTTTTTTTT.T....T",
-"=============================.............=..T#TT#TTT.#....T",
-"T.......,,,,,...............=.............=...............==",
-"T...........................=,,,,,........=..T............=T",
-"T.................T........,=,,,TT,,____..=,,,............=T",
-"T...T...TTTTTTTTTTTTTTTTT..,=,,,TT,,.....,=================T",
-"T...T...TTTTTTTTTTTTTTTTT..,=,,,TT,,....,,=,,,,,,..........T",
-"T...T...TTTTTTTTTTTTTTTTT...=,,,TT,,,...,,=,,,_______......T",
-"T...TTTTTTTTTTTTTTTTTTTT#...=,,,#T,,,,..,,=,,,,,,..........T",
-"T...TTTTTTTTTTTTTTTTTTTT....,,,,,T,,,,...,=,,,,,TTTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTT...,,,,,,,,,,,,....,,,,~~~TTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTT...,,,,,,,,,,,...,,,,,~~~~~TTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTT...,,,,,.........,,,,,~~~~TTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTTT...T,....T......,,,,,...TTTTTTTTTTTT",
-"T...TTTTTTTTTTTTTTTTTTTTT.......TT...T....,....TTTTTTTTTTTTT",
-"T...#TTTTTT##TTTTTT#TTTTT#TT#TTT##....T.r.....TTTTTTTTTTTTTT",
-"T................,,,,,................,TT,,.TTTTTTTTTTTTTTTT",
-"T....r....T...T.,,,,,,,.F...........,,,TTTTTTTTTTTTTTTTTTTTT",
-"T...............,,,,,,,....r.......,,,,TTTTTTTTTTTTTTTTTTTTT",
-"T...............,,,,,,,.............,,,TTTTTTTTTTTTTTTTTTTTT",
-"T................,,,,,................,..TTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTT",
+"T.....,,,,,..........========..TTT",
+"T....,,,,,,,.........=......=..TTT",
+"T....,,,,,,,.........=......=.rTTT",
+"T....,TTTTTTTTTTTTTT.=.TTT..=..TTT",
+"T.....TTTTTTTTTTTTTT.=.TTT..=..TTT",
+"T.....TTTTTTTTTTTTTT.=#TTT..=..TTT",
+"T.....TTTTTTTTTTTTTT.=...#..=..TTT",
+"T.....TTTTTTTTTTTTTT.=......=..TTT",
+"T.....TTTTTTTTTTTTTT........=...TT",
+"T..T..TTTTTTTTTTTTTTTTT.....=.FT.T",
+"T.....TTTTTTTTTTTTTTT.......=....T",
+"T.....TTTTTTTTTTTTTTT.......=....T",
+"T.....TTTTTTTTTTTTTTT.......=..F.T",
+"T.....TTTTTTTTTTTTTTTTT.T...=....T",
+"T.....TTTTTTTTTTTTTTTTTTT...=...TT",
+"T.....TTTTTTTTTTTTTTTTTTT,,.=...TT",
+"T.......TTTTTTTTTTTTT#TTT,,,=...TT",
+"T...,,TTTTTTTTTTT#TT,,,#T,,,=...TT",
+"T..,,,TTTT##T,....#T,,,,,,,,=...TT",
+"T.,,,,,,,,,,,,,.....,,,,,,,,=...TT",
+"T..,,,,,,,,,,,r,.....,,,,,,,=...TT",
+"T...,,,,,,,,,,,,,,.______,,.=...TT",
+"T......======,,,,,===========...TT",
+"T......=.....,,______...........TT",
+"T......=.T.,,,,,................TT",
+"TTT....=.,,,,,,,,,..............TT",
+"TTT....=.,,,T,,,,,TTTTTTTTTTTTTTTT",
+"TTT....=.,,,TTTTTTTTTTTTTTTTTTTTTT",
+"TTT....=...,TTTTTTTTTTTTTTTTTTTTTT",
+"TTT....=...,TTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.,,=,,,#TTTTTTTTTTTTTTTTTTTTTT",
+"TTT.,,,=,,,,TTTTTTTTTTTTTTTTTTTTTT",
+"TT.,,,,=,,,,,TTTTTTTTTTTTTTTTTTTTT",
+"TT..,,,=,,,,,~~~TTTTTTTTTTTTTTTTTT",
+"TT...,,=,,,,~~~~TTTTTTTTTTTTTTTTTT",
+"TTT....=.~~~~~~~TTTTTTTTTTTTTTTTTT",
+"TTTT...=...TTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTT..=..T###TTTTTTTTTTTTTTTTTTTT",
+"TTTTT..=......TTTTTTTTTTTTTTTTTTTT",
+"TTT#TT.=.,,,,,..TTTTTTTTTTTTTTTTTT",
+"TTT....=,,,,,,,,..TTTTTTTTTTTTTTTT",
+"TTT...,=,,,,,,,,,.TTTTTTTTTTTTTTTT",
+"TTT...==,,,,,,,,,.TTTTTTTTTTTTTTTT",
+"TTT...=,,,,,,,,,,.TTTTTTTTTTTTTTTT",
+"TTT...=,,,,,,,,,..TTTTTTTTTTTTTTTT",
+"TTTT..=..,,,,,..TTTTTTTTTTTTTTTTTT",
+"TTTT..=.......TTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=s.TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 59,
-"to": "town5",
-"tx": 1,
-"ty": 19,
-"face": 2,
+"x": 6,
+"to": "town4",
+"tx": 20,
+"ty": 25,
+"face": 0,
 "edge": 1,
-"y": 19
+"y": 0
 },
 {
-"x": 0,
-"to": "town4",
-"tx": 38,
-"ty": 10,
-"face": 3,
+"x": 21,
+"to": "town5",
+"tx": 26,
+"ty": 1,
+"face": 1,
 "edge": 1,
-"y": 20
+"y": 57
 }
 ],
 "npcs": [
@@ -7988,9 +8182,9 @@
 "id": 163,
 "name": "Biker Zed",
 "kind": "trainer",
-"x": 44,
-"y": 12,
-"facing": 3,
+"x": 26,
+"y": 36,
+"facing": 0,
 "sight": 3,
 "cap": "",
 "shirt": "#EF5350",
@@ -8020,9 +8214,9 @@
 "id": 164,
 "name": "Birdkeeper Jude",
 "kind": "trainer",
-"x": 39,
-"y": 19,
-"facing": 1,
+"x": 5,
+"y": 24,
+"facing": 2,
 "sight": 3,
 "cap": "#795548",
 "shirt": "#A1887F",
@@ -8052,8 +8246,8 @@
 "id": 165,
 "name": "Biker Milo",
 "kind": "trainer",
-"x": 30,
-"y": 15,
+"x": 8,
+"y": 4,
 "facing": 3,
 "sight": 3,
 "cap": "#795548",
@@ -8084,9 +8278,9 @@
 "id": 166,
 "name": "Camper Otto",
 "kind": "trainer",
-"x": 48,
-"y": 18,
-"facing": 0,
+"x": 13,
+"y": 34,
+"facing": 3,
 "sight": 3,
 "cap": "#4A148C",
 "shirt": "#7E57C2",
@@ -8116,8 +8310,8 @@
 "id": 167,
 "name": "item",
 "kind": "pickup",
-"x": 6,
-"y": 15,
+"x": 24,
+"y": 47,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8137,8 +8331,8 @@
 "id": 168,
 "name": "item",
 "kind": "pickup",
-"x": 32,
-"y": 24,
+"x": 21,
+"y": 38,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8158,8 +8352,8 @@
 "id": 169,
 "name": "item",
 "kind": "pickup",
-"x": 53,
-"y": 23,
+"x": 23,
+"y": 49,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8179,8 +8373,8 @@
 "id": 5035,
 "name": "Item",
 "kind": "pickup",
-"x": 44,
-"y": 17,
+"x": 25,
+"y": 36,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8201,8 +8395,8 @@
 "id": 5036,
 "name": "Item",
 "kind": "pickup",
-"x": 23,
-"y": 5,
+"x": 13,
+"y": 12,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8223,8 +8417,8 @@
 "id": 5037,
 "name": "Item",
 "kind": "pickup",
-"x": 13,
-"y": 5,
+"x": 6,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8245,8 +8439,8 @@
 "id": 5038,
 "name": "Item",
 "kind": "pickup",
-"x": 14,
-"y": 22,
+"x": 5,
+"y": 45,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8267,8 +8461,8 @@
 "id": 5039,
 "name": "Item",
 "kind": "pickup",
-"x": 39,
-"y": 6,
+"x": 17,
+"y": 12,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8289,8 +8483,8 @@
 "id": 5040,
 "name": "Item",
 "kind": "pickup",
-"x": 7,
-"y": 4,
+"x": 4,
+"y": 9,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8311,8 +8505,8 @@
 "id": 8022,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 39,
-"y": 1,
+"x": 6,
+"y": 40,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8332,8 +8526,8 @@
 "id": 8023,
 "name": "Item",
 "kind": "pickup",
-"x": 40,
-"y": 1,
+"x": 7,
+"y": 40,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8346,15 +8540,15 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "dome_shell_fossil",
+"item": "claw_fossil",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 2,
-"y": 21,
+"x": 7,
+"y": 2,
 "text": "ROUTE 6.  West: Emberfall   East: Sparkton"
 }
 ],
@@ -8384,14 +8578,14 @@
 ],
 "hidden": [
 {
-"x": 47,
-"y": 8,
-"item": "super_potion",
+"x": 31,
+"y": 48,
+"item": "hyper_potion",
 "count": 1
 },
 {
-"x": 17,
-"y": 17,
+"x": 10,
+"y": 20,
 "item": "repel",
 "count": 1
 }
@@ -8404,64 +8598,94 @@
 "theme": "meadow",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTT.......TTTT~~~TT.=....T~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT............~~~~~..=.....~~...............T......T",
-"TTTTTTTTTT..,....,.....~~SSS~~.=.....~~......................T",
-"TTTTTTTTTT,,______,,....~~~~~..=.....~~......................T",
-"TTTTTTTTTT,,,,,,,,,,=================BB======================T",
-"TTTTTTTTTT,,,,,,,,,,......=....=.....~~.....................==",
-"TTTTTTTTTT..,..=.,........=....=.....~~......................T",
-"TTTTTTTTTTTT...=..........=....=.....~~...........,,,,,......T",
-"TTTTTTTTTTTT...=.....TT...=....=.TTTT~~TTTTTTTTTTTTTTTTTT....T",
-"TTTTTTTTTTTT...=....TTT...=....=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T..............=....TTT...=....=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T..............=....TTT...=....=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T.s............=....TTT...=....=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"================....TTT...=....=.TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T..............=....TTT...=..F...TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T..............=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"T..............=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT...=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT...=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT...=....TTT...=......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT...=....T....____....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT....=....TF..,,,,,......TT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT....=........,,,,,....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTT.....=.....T..,,,,,....TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT...............,......TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT........F.............TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT.....................TTTT~~TTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTT...=====...TTTTTTTTT",
+"TTTTTTTTTTTTTTTT...=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTF..=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTT...=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.=...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.....=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.....=..T..TTTTTTT",
+"TTTTTTTTTTTTTTTTT,.....=......TTTTTT",
+"TTTTTTTTTTTTTTTT,,,....=.......TTTTT",
+"TTTTTTTTTTTTTTTTT,,....=......TTTTTT",
+"TTTTTTTTTTTTTTTTTT,....=.....TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT...=...TTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTT....=....TTTTTTTT",
+"TTTTTTTTTTTTTTTTTT.....=.....TTTTTTT",
+"TTTTTTTTTTTTTTTTTTT....=....TTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT...=...TTTTTTTTT",
+"TTTTTTTTTT.............=......TTTTTT",
+"T~~~~~~~~~~~~~~~~~~~~~~B~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~B~~~~~~~~~~~T",
+"T..........,,===========,,,,,...TTTT",
+"T..........,,=,,,,......,,,,,...TTTT",
+"T..........,,=,,,,.......,,,.T.TTTTT",
+"T.....TTTT...=,,.......,,,,,,,TTTTTT",
+"T.....TTTT...=...TTTTTTTTT,TT.TTTTTT",
+"T.....TTTT...=...TTTTTTTTTTTT.TTTTTT",
+"T.....TTTT..,=,..TTTTTTTTTTTTTTTTTTT",
+"T.....TTTT.,,=,,.TTTTTTTTTTTTTTTTTTT",
+"T..F..TTTT,,,=,,,TTTTTTTTTTTTTTTTTTT",
+"T.........,,,=,,,,.TTTTTTTTTTTTTTTTT",
+"=========.,,,=,,,,,,TTTTTTTTTTTTTTTT",
+"T=.........,,=,,,,,,TTTTTTTTTTTTTTTT",
+"T=============,,,,,,.TTTTTTTTTTTTTTT",
+"T............=,,,,,,TTTTTTTTTTTTTTTT",
+"T.....T......=,,,,,,TTTTTTTTTTTTTTTT",
+"T.....TT.....=.,,,.TTTTTTTTTTTTTTTTT",
+"T.....TTTT...=...TTTTTTTTTTTTTTTTTTT",
+"T.....TTTT...=...TTTTTTTTTTTTTTTTTTT",
+"T.....TTTT...=...TTTTTTTTTTTTTTTTTTT",
+"T.....TTTT...=...TTTTTTTTTTTTTTTTTTT",
+"T..T..TTTT.,,=,,........TTTTTTTTTTTT",
+"T.........,,,=,,,..,.........TTTTTTT",
+"T.......~~~,,=,,,,,,,,______.TTTTTTT",
+"T.....~~~~~~~====,,,,,=====..TTTTTTT",
+"T....~~~SSS~~____,______..=..TTTTTTT",
+"T.....~~~~~~~......,......=.FTTTTTTT",
+"TTTTTTTT~~~...............=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=s.TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTT"
 ],
 "warps": [
 {
-"x": 61,
-"to": "town6",
-"tx": 1,
-"ty": 13,
-"face": 2,
-"edge": 1,
-"y": 22
-},
-{
-"x": 0,
+"x": 26,
 "to": "town5",
-"tx": 50,
-"ty": 19,
-"face": 3,
+"tx": 26,
+"ty": 34,
+"face": 0,
 "edge": 1,
-"y": 14
+"y": 0
 },
 {
-"x": 31,
-"to": "lake_mirror",
+"x": 19,
+"to": "town6",
 "tx": 22,
 "ty": 1,
 "face": 1,
 "edge": 1,
-"y": 29
+"y": 59
+},
+{
+"x": 0,
+"to": "lake_mirror",
+"tx": 42,
+"ty": 14,
+"face": 3,
+"edge": 1,
+"y": 26
 }
 ],
 "npcs": [
@@ -8469,9 +8693,9 @@
 "id": 170,
 "name": "Picnicker Nova",
 "kind": "trainer",
-"x": 15,
-"y": 3,
-"facing": 1,
+"x": 11,
+"y": 18,
+"facing": 2,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -8501,9 +8725,9 @@
 "id": 171,
 "name": "Ranger Finn",
 "kind": "trainer",
-"x": 24,
-"y": 11,
-"facing": 2,
+"x": 15,
+"y": 14,
+"facing": 3,
 "sight": 3,
 "cap": "#795548",
 "shirt": "#A1887F",
@@ -8533,9 +8757,9 @@
 "id": 172,
 "name": "Birdkeeper Ivy",
 "kind": "trainer",
-"x": 22,
-"y": 25,
-"facing": 0,
+"x": 24,
+"y": 5,
+"facing": 2,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -8565,9 +8789,9 @@
 "id": 173,
 "name": "Mystic Leo",
 "kind": "trainer",
-"x": 13,
-"y": 16,
-"facing": 0,
+"x": 11,
+"y": 33,
+"facing": 2,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -8597,8 +8821,8 @@
 "id": 174,
 "name": "item",
 "kind": "pickup",
-"x": 34,
-"y": 26,
+"x": 24,
+"y": 36,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8618,8 +8842,8 @@
 "id": 175,
 "name": "item",
 "kind": "pickup",
-"x": 14,
-"y": 7,
+"x": 9,
+"y": 36,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8639,8 +8863,8 @@
 "id": 176,
 "name": "item",
 "kind": "pickup",
-"x": 10,
-"y": 4,
+"x": 21,
+"y": 13,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8660,8 +8884,8 @@
 "id": 5043,
 "name": "Item",
 "kind": "pickup",
-"x": 30,
-"y": 18,
+"x": 18,
+"y": 39,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8682,8 +8906,8 @@
 "id": 5044,
 "name": "Item",
 "kind": "pickup",
-"x": 25,
-"y": 22,
+"x": 16,
+"y": 47,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8704,8 +8928,8 @@
 "id": 5045,
 "name": "Item",
 "kind": "pickup",
-"x": 32,
-"y": 7,
+"x": 25,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8726,8 +8950,8 @@
 "id": 5046,
 "name": "Item",
 "kind": "pickup",
-"x": 36,
-"y": 26,
+"x": 21,
+"y": 53,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8748,8 +8972,8 @@
 "id": 5047,
 "name": "Item",
 "kind": "pickup",
-"x": 18,
-"y": 9,
+"x": 10,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8770,8 +8994,8 @@
 "id": 5048,
 "name": "Item",
 "kind": "pickup",
-"x": 10,
-"y": 25,
+"x": 2,
+"y": 36,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8792,8 +9016,8 @@
 "id": 8006,
 "name": "Small Tree",
 "kind": "cut",
-"x": 33,
-"y": 6,
+"x": 29,
+"y": 32,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8813,8 +9037,8 @@
 "id": 8007,
 "name": "Item",
 "kind": "pickup",
-"x": 34,
-"y": 6,
+"x": 29,
+"y": 31,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -8827,15 +9051,15 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "super_potion",
+"item": "max_repel",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 2,
-"y": 15,
+"x": 27,
+"y": 2,
 "text": "ROUTE 7.  West: Sparkton   East: Harborlight"
 }
 ],
@@ -8920,14 +9144,14 @@
 "hidden": [
 {
 "x": 29,
-"y": 26,
-"item": "max_repel",
+"y": 39,
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 23,
-"y": 26,
-"item": "super_potion",
+"x": 18,
+"y": 42,
+"item": "dusk_orb",
 "count": 1
 }
 ],
@@ -8939,57 +9163,73 @@
 "theme": "mountain",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT#T~~##TTT##T#T#T#T##TTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~................TTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~.____..,.........#TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT.....~~.....,,,,,........TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.T...==BB=====,,,,,=.......TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT#T.T...=.~~.....,,,,,=.......TTTTTTTT",
-"TTTTTT#TTTTT#TTTTT##T.....T...=.~~.T.....,..=......TTTTTTTTT",
-"T.............................=.~~.....F....=.....TTTTTTTTTT",
-"T.s..........._____...........=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"===============================.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"T.................._____......=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"T.............................=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTT.TTTTTTTT.....T...=.~~TTTTTTTTT.=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTT..TTTTTTTTTTTTT...=.~~TTTTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTT.TTTTTTTTTTTTTT..,=,~~#TTTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.,,,,=,~~,,TTTTTT..=..TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTT#,,,,,,,~~,,TTTTTT..=..TTT##T#T#T#TT",
-"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,,,~~~~~TTTTT..=...r.T........T",
-"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,~~~~~~~~~TTT..=..............T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.,,,,~~~SSS~~~TTT..================",
-"TTTTTTTTTTTTTTTTTTTTTTTTT....,~~~~~~~~~TTT.....,,,,,,,,,,,.T",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT...F.~~~~~TTTTT.....,,,,,,,,,,,,T",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....~~#TTTTTTT,,,,,TTT,,,TTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT.T..~~...T,,,,,,,,,TTT,,,TTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....~~....,,,,,,,,,TTT,,,TTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....~~....,,,,,,,,,TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....~~..r...,,,,,,,TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT....~~.............TTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT................TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT................TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TT.T................TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T............F......TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT................TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTT.TT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTT.TT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT....FTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.r...TTTTTT_____TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..r..TTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..T..TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTr....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT.....TTTTTT....rTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T##T.....TTTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.........TTTTT...F.TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.........TTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.........TTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"=========.TTTTT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....=...#T#TT....FTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....,......TT.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T..T,,,,,.....T.....TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...,,,,,.....T,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...,,,,,.....,,,,,,TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....,.....,.,,~~~~~T.~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTT...=...,,,,,~~~~~~~.=~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT..====,,,,~===SS~~~=~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT......_____~~=~~~~.=~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTT........,...~=~~~..=~#TTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTT........=.....=~..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT....T..=.....=~....TTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT......=....s=~....#TTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTT.....=======~.r.r.TTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 59,
-"to": "town7",
-"tx": 1,
-"ty": 13,
-"face": 2,
+"x": 23,
+"to": "town6",
+"tx": 22,
+"ty": 28,
+"face": 0,
 "edge": 1,
-"y": 9
+"y": 0
 },
 {
 "x": 0,
-"to": "town6",
+"to": "town7",
 "tx": 42,
 "ty": 13,
 "face": 3,
 "edge": 1,
-"y": 19
+"y": 15
 }
 ],
 "npcs": [
@@ -8997,8 +9237,8 @@
 "id": 177,
 "name": "Camper Zoe",
 "kind": "trainer",
-"x": 27,
-"y": 17,
+"x": 8,
+"y": 5,
 "facing": 1,
 "sight": 3,
 "cap": "#455A64",
@@ -9029,9 +9269,9 @@
 "id": 178,
 "name": "Biker Nell",
 "kind": "trainer",
-"x": 9,
-"y": 17,
-"facing": 1,
+"x": 6,
+"y": 16,
+"facing": 0,
 "sight": 3,
 "cap": "",
 "shirt": "#EF5350",
@@ -9061,9 +9301,9 @@
 "id": 179,
 "name": "Swimmer Kai",
 "kind": "trainer",
-"x": 17,
-"y": 17,
-"facing": 1,
+"x": 15,
+"y": 4,
+"facing": 2,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -9093,9 +9333,9 @@
 "id": 180,
 "name": "Black Belt Rosa",
 "kind": "trainer",
-"x": 44,
-"y": 8,
-"facing": 1,
+"x": 21,
+"y": 5,
+"facing": 2,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -9125,8 +9365,8 @@
 "id": 181,
 "name": "item",
 "kind": "pickup",
-"x": 29,
-"y": 15,
+"x": 6,
+"y": 9,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9146,8 +9386,8 @@
 "id": 182,
 "name": "item",
 "kind": "pickup",
-"x": 30,
-"y": 26,
+"x": 6,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9167,8 +9407,8 @@
 "id": 183,
 "name": "item",
 "kind": "pickup",
-"x": 51,
-"y": 5,
+"x": 17,
+"y": 12,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9188,8 +9428,8 @@
 "id": 5049,
 "name": "Item",
 "kind": "pickup",
-"x": 27,
-"y": 27,
+"x": 19,
+"y": 42,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9210,8 +9450,8 @@
 "id": 5050,
 "name": "Item",
 "kind": "pickup",
-"x": 14,
-"y": 17,
+"x": 15,
+"y": 22,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9232,8 +9472,8 @@
 "id": 5051,
 "name": "Item",
 "kind": "pickup",
-"x": 31,
-"y": 15,
+"x": 19,
+"y": 22,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9254,8 +9494,8 @@
 "id": 5052,
 "name": "Item",
 "kind": "pickup",
-"x": 3,
-"y": 21,
+"x": 4,
+"y": 45,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9276,8 +9516,8 @@
 "id": 5053,
 "name": "Item",
 "kind": "pickup",
-"x": 31,
-"y": 3,
+"x": 22,
+"y": 5,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9298,8 +9538,8 @@
 "id": 5054,
 "name": "Item",
 "kind": "pickup",
-"x": 28,
-"y": 18,
+"x": 19,
+"y": 27,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9320,8 +9560,8 @@
 "id": 9505,
 "name": "Stormcrown",
 "kind": "legend",
-"x": 35,
-"y": 27,
+"x": 18,
+"y": 46,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9354,8 +9594,8 @@
 "id": 8020,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 25,
-"y": 23,
+"x": 12,
+"y": 41,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9375,8 +9615,8 @@
 "id": 8021,
 "name": "Item",
 "kind": "pickup",
-"x": 25,
-"y": 24,
+"x": 12,
+"y": 40,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9389,7 +9629,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "elixir",
+"item": "max_repel",
 "count": 1,
 "ground": true
 },
@@ -9397,8 +9637,8 @@
 "id": 8030,
 "name": "Boulder",
 "kind": "boulder",
-"x": 12,
-"y": 16,
+"x": 3,
+"y": 43,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9418,8 +9658,8 @@
 "id": 8031,
 "name": "Item",
 "kind": "pickup",
-"x": 13,
-"y": 15,
+"x": 2,
+"y": 44,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9432,20 +9672,20 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "sail_fossil",
+"item": "root_fossil",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 2,
-"y": 20,
+"x": 22,
+"y": 2,
 "text": "ROUTE 8.  West: Harborlight   East: Stonereach"
 },
 {
-"x": 37,
-"y": 27,
+"x": 16,
+"y": 46,
 "text": "ANCIENT STONE: \"The crown of storms rests on the highest peak while the sun is up.\"",
 "legend": true
 }
@@ -9535,15 +9775,15 @@
 ],
 "hidden": [
 {
-"x": 49,
-"y": 11,
-"item": "max_potion",
+"x": 22,
+"y": 9,
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 36,
-"y": 5,
-"item": "dusk_orb",
+"x": 9,
+"y": 18,
+"item": "sapphire_shard",
 "count": 1
 }
 ],
@@ -9555,55 +9795,57 @@
 "theme": "snow",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT................,,,TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT....T.........,,,,,TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT........,,,...,,,,,TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT.....,,,,,,,,,,,,,,TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT....,,,,,,,,,,,.,,,TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT.~~~~~TTTTT,,,,,..TTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT~~~~~~~,,,,,,_____..T~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT~~SSS~~,,,,,,,,,,...F~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT~~==========,,,,,....~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTT..~=~~~......,,_____.F~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTT....=...........,.=...T~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTT...=...TT........=..TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT..=..TTT...TTTF.=..TT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT..=..TTT........=....~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT..=..TTTTT......,....~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT..=..TTTTT....,,,,,..~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"T.....F.=...TTT.....,,,,,..~~.......,,,,,,,..................T",
-"T.s.....=..,,,TT....,,,,,..~~......,,,,,,,,,.................T",
-"=========,,,,,,T,,,...,====BB=================================",
-"T......,=,,,,,,TT,,,.......~~___......,,,....................T",
-"T.......=,,,,,,,TTTT.......~~.......F........................T",
-"TT.........,,,,TTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
-"TT.............TTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTT...TTTTTTT",
-"TTT...........TTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTT...TTTTTTT",
-"TTTTT.......TTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTT...TTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTT,,......~~TTTTT.........TTTTTTTTTTTTT",
+"TTTTT.T.TTTT........,,,,,,,,,,,,...~~..T...........TTTTTTTTTTTTT",
+"TTTTT...TT....,,,...,,,,,,,,,,,,,,.~~...............TTTTTTTTTTTT",
+"TTTTT...T..,,,,,=============,,,,,=BB==========.....TTTTTTTTTTTT",
+"T.........,,,,,,=,,,,.,,,,,,,,,,,,.~~.____....=.....TTTTTTTTTTTT",
+"T........,,,,,,,=,,,,,.........,...~~.........=....TTTTTT...TTTT",
+"=================,,,,,.TTTT........~~TTTTT....=....TTTTTT...TTTT",
+"T..........,,,,,,,,,,TTTTTTT.......~~TTTTTT...=...TTTTTTT...TTTT",
+"T.............,,,,,TTTTTTTTTT.....T~~TTTTTTT..=..TTTTTTTTT.TTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,,,..T~~TTTTTTT..=..TTTTTTTTT.TTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,,,,.T~~TTTTTTT..=..TT.....TT.TTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,,,,.T~~TTTTTTT..=................T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,,,,.T~~TTTTTTT..=....____........T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,,,..T~~TTTTTTTT.==================",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTT...................T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.F...T~~TTTTTTT...........F.......T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTT.....TTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTTT,....T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTT~~~~~..T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTT~~~~~~~.T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.....................,,,,~~SSS~~.T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.......................,,~~~~~~~.T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T......F...................~~~~~..T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.................................T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T.................................T~~TTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 61,
-"to": "town8",
+"x": 63,
+"to": "town7",
 "tx": 1,
-"ty": 10,
+"ty": 13,
 "face": 2,
 "edge": 1,
-"y": 10
+"y": 17
 },
 {
 "x": 0,
-"to": "town7",
-"tx": 42,
-"ty": 13,
+"to": "town8",
+"tx": 38,
+"ty": 10,
 "face": 3,
 "edge": 1,
-"y": 10
+"y": 24
 }
 ],
 "npcs": [
@@ -9611,9 +9853,9 @@
 "id": 184,
 "name": "Camper Wren",
 "kind": "trainer",
-"x": 6,
-"y": 9,
-"facing": 2,
+"x": 12,
+"y": 22,
+"facing": 1,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -9643,9 +9885,9 @@
 "id": 185,
 "name": "Camper Remy",
 "kind": "trainer",
-"x": 17,
-"y": 18,
-"facing": 1,
+"x": 47,
+"y": 27,
+"facing": 3,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -9675,8 +9917,8 @@
 "id": 186,
 "name": "Scientist Cal",
 "kind": "trainer",
-"x": 49,
-"y": 12,
+"x": 21,
+"y": 29,
 "facing": 0,
 "sight": 3,
 "cap": "#455A64",
@@ -9707,8 +9949,8 @@
 "id": 187,
 "name": "Ace Trainer Eli",
 "kind": "trainer",
-"x": 53,
-"y": 8,
+"x": 55,
+"y": 15,
 "facing": 1,
 "sight": 3,
 "cap": "#455A64",
@@ -9739,8 +9981,8 @@
 "id": 9030,
 "name": "Eventide Grunt",
 "kind": "trainer",
-"x": 24,
-"y": 10,
+"x": 25,
+"y": 27,
 "facing": 0,
 "sight": 4,
 "cap": "#1B1530",
@@ -9776,8 +10018,8 @@
 "id": 9031,
 "name": "Eventide Grunt",
 "kind": "trainer",
-"x": 39,
-"y": 10,
+"x": 40,
+"y": 27,
 "facing": 0,
 "sight": 4,
 "cap": "#1B1530",
@@ -9813,8 +10055,8 @@
 "id": 188,
 "name": "item",
 "kind": "pickup",
-"x": 23,
-"y": 15,
+"x": 6,
+"y": 28,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9834,8 +10076,8 @@
 "id": 189,
 "name": "item",
 "kind": "pickup",
-"x": 15,
-"y": 16,
+"x": 58,
+"y": 24,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9855,8 +10097,8 @@
 "id": 190,
 "name": "item",
 "kind": "pickup",
-"x": 53,
-"y": 5,
+"x": 59,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9876,8 +10118,8 @@
 "id": 191,
 "name": "item",
 "kind": "pickup",
-"x": 9,
-"y": 21,
+"x": 29,
+"y": 5,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9898,8 +10140,8 @@
 "id": 5055,
 "name": "Item",
 "kind": "pickup",
-"x": 59,
-"y": 12,
+"x": 61,
+"y": 19,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9920,8 +10162,8 @@
 "id": 5056,
 "name": "Item",
 "kind": "pickup",
-"x": 45,
-"y": 8,
+"x": 47,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9942,8 +10184,8 @@
 "id": 5057,
 "name": "Item",
 "kind": "pickup",
-"x": 24,
-"y": 26,
+"x": 37,
+"y": 28,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9965,7 +10207,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 12,
-"y": 24,
+"y": 25,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -9986,8 +10228,8 @@
 "id": 5059,
 "name": "Item",
 "kind": "pickup",
-"x": 54,
-"y": 4,
+"x": 57,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10008,8 +10250,8 @@
 "id": 5060,
 "name": "Item",
 "kind": "pickup",
-"x": 24,
-"y": 27,
+"x": 27,
+"y": 28,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10030,8 +10272,8 @@
 "id": 9507,
 "name": "Glaciel",
 "kind": "legend",
-"x": 7,
-"y": 28,
+"x": 33,
+"y": 3,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10063,13 +10305,8 @@
 ],
 "signs": [
 {
-"x": 2,
-"y": 11,
-"text": "ROUTE 9.  West: Stonereach   East: Frostpeak"
-},
-{
-"x": 9,
-"y": 28,
+"x": 33,
+"y": 1,
 "text": "ANCIENT STONE: \"When the stars come out over the snow, the frozen one wanders here.\"",
 "legend": true
 }
@@ -10158,15 +10395,15 @@
 ],
 "hidden": [
 {
-"x": 6,
-"y": 23,
-"item": "potion",
+"x": 5,
+"y": 29,
+"item": "elixir",
 "count": 1
 },
 {
-"x": 4,
-"y": 18,
-"item": "ruby_shard",
+"x": 12,
+"y": 29,
+"item": "level_treat",
 "count": 1
 }
 ],
@@ -10178,57 +10415,85 @@
 "theme": "forest",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT................................................TTTTTTTTTT",
-"TTTTTT................................................TTTTTTTTTT",
-"TTTTTT.T..............................................TTTTTTTTTT",
-"TTTTTT..................................F......~~~....TTTTTTTTTT",
-"TTTTTT..._____.................____...........~~~~~...TTTTTTTTTT",
-"TTTTTT............T..............,..,,,......~~SSS~~..TTTTTT...T",
-"TTTTTT.........................,,,,,,,,,......_______.TTTTTT...T",
-"TTTTTT..=======================,,,,,================..TTTTTT..==",
-"TTTTT...=......................,,,,,,,,,...........=..TTTTTT..=T",
-"TTTT....=......................,,,,,,,,............=..TTTTTT..=T",
-"TTTT....=....TTTTTTTTTTTTTTTTT.,,,,,,,TTTTTTTT.....=.....TTT..=T",
-"TTTT....=....TTTTTTTTTTTTTTTTTT,,,,,TTTTTTTTT......=......TT..=T",
-"TTT.....=.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT....F..=.......T..=T",
-"TTT.....=..,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......=.......T..=T",
-"TTT.,,,.=,,,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.......=.......T..=T",
-"TTTT,,,,=,,,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT......=......TT..=T",
-"TTTTTT,,=,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.....=......TT..=T",
-"TTTTTT,,=,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..=..........=T",
-"TTTTTT,,=,,TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..=..........=T",
-"TTTTTT,,=,.TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..=..........=T",
-"T...,,,.=..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..============T",
-"T.......=..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..............T",
-"=========..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT..............T",
-"T.......,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.........TTTT",
-"T.....,,,,,..TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT...,,TTTTTT",
-"TTT...,,,,,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
-"TTTT..,,,,,.FTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTT",
-"TTTT....,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTT.....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=s..TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTT.....=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTT.....=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTT.....=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTT...=...TTTTTTTTTTTTTTTTTTT",
+"TTTTT...TT...=...........T.TTTTTTTTT",
+"TTTTT........=...........F.........T",
+"TTTTT........=.....................T",
+"TTTTTTTT..==============...........T",
+"TTTTTTTT..=........_____..T........T",
+"TTTTTTTT..=........................T",
+"TTTTTTTT..=................TTT.....T",
+"TTTTTTTT..=..TTTTTTTTTTTTTTTTT...T.T",
+"TTTTTTTT..=..TTTTTTTTTTTTTTTTT.....T",
+"T~~~~~~~~~B~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~B~~~~~~~~~~~~~~~~~~~~~~~~T",
+"TTTTTTTT..=,,TTTTTTTTTTTTTTTTT,,...T",
+"TTTTTTTT..=~~~TTTTTTTTTTTTTTTT,,,..T",
+"TTTTTT...~=~~~~~TTTTTTTTTTTTTT,,...T",
+"TTTTT....~=SSS~~TTTTTTTTTTTTTT,....T",
+"TTTT.....~~~~~~~.TTTTTTTTTTTTT.....T",
+"TTT.....,,,~~~....TTTTTTTTTTTT,....T",
+"TTTF....,,,,,.....TTTTTTTTTTTT,,,..T",
+"TTT.....,,_______.TTTTTTTTTTTT,,,..T",
+"TTTT......,......TTTTTTTTTTTTT,,,..T",
+"TTTTT.....=.....TTTTTTTTTTTTTT,....T",
+"TTTTTTT...=...TTTTTTTTTTTTTTTT,,,..T",
+"TTTTTTT...=...TTTTTTTTTTTTTTTT,,,,,T",
+"TTTTTTT.,,=,,,TTTTTTTTTTTTTTTT,,,,,T",
+"TTTTTTT,,,=,,,TTTTTTTTTTTTTTTT,,,,,T",
+"TTTTTTT,,,=,,,TTTTTTTTTTTTTTTT,,,..T",
+"TTTTTTT,,,=,,,TTTTTTTTTTTTTTTT.....T",
+"TT......,,=,,,TTTTTTTTTTTTTTTTF....T",
+"T.........=...TTTTTTTTTTTTTTTT.....T",
+"T...,.....=.........F..............T",
+"T.,,,,,...=........................T",
+"T.,,,,,====............,,,,,,......T",
+"T.,,,,,.=............,,,,,,,,,,,...T",
+"T...,...=.T..........,,,,,,,,,,,...T",
+"T.......=....TTTTTTTTTTTTTTTTTTTTTTT",
+"TT......=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTT...=...TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTT.....=.....TTTTTTTTTTTTTTTTTTTTTT",
+"TTT.....=.....TTTTTTTTTTTTTTTTTTTTTT",
+"T.......=.....TTTTTTTTTTTTTTTTTTTTTT",
+"TTTTT...=...TTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 63,
-"to": "town9",
-"tx": 1,
-"ty": 10,
-"face": 2,
+"x": 13,
+"to": "town8",
+"tx": 20,
+"ty": 1,
+"face": 1,
 "edge": 1,
-"y": 23
+"y": 59
 },
 {
-"x": 0,
-"to": "town8",
-"tx": 38,
-"ty": 10,
-"face": 3,
+"x": 8,
+"to": "town12",
+"tx": 20,
+"ty": 25,
+"face": 0,
 "edge": 1,
-"y": 8
+"y": 0
 }
 ],
 "npcs": [
@@ -10236,8 +10501,8 @@
 "id": 192,
 "name": "Ranger Nina",
 "kind": "trainer",
-"x": 6,
-"y": 6,
+"x": 18,
+"y": 42,
 "facing": 1,
 "sight": 3,
 "cap": "",
@@ -10272,8 +10537,8 @@
 "id": 193,
 "name": "Hiker Bea",
 "kind": "trainer",
-"x": 49,
-"y": 13,
+"x": 11,
+"y": 50,
 "facing": 2,
 "sight": 3,
 "cap": "#F9A825",
@@ -10308,9 +10573,9 @@
 "id": 194,
 "name": "Fisher Fay",
 "kind": "trainer",
-"x": 10,
-"y": 19,
-"facing": 3,
+"x": 6,
+"y": 16,
+"facing": 2,
 "sight": 3,
 "cap": "#1565C0",
 "shirt": "#64B5F6",
@@ -10344,9 +10609,9 @@
 "id": 195,
 "name": "Mystic Dex",
 "kind": "trainer",
-"x": 20,
-"y": 21,
-"facing": 1,
+"x": 15,
+"y": 55,
+"facing": 3,
 "sight": 3,
 "cap": "#455A64",
 "shirt": "#90A4AE",
@@ -10376,8 +10641,8 @@
 "id": 196,
 "name": "item",
 "kind": "pickup",
-"x": 7,
-"y": 15,
+"x": 9,
+"y": 53,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10397,8 +10662,8 @@
 "id": 197,
 "name": "item",
 "kind": "pickup",
-"x": 52,
-"y": 15,
+"x": 6,
+"y": 46,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10418,8 +10683,8 @@
 "id": 198,
 "name": "item",
 "kind": "pickup",
-"x": 8,
-"y": 24,
+"x": 14,
+"y": 31,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10439,8 +10704,8 @@
 "id": 199,
 "name": "item",
 "kind": "pickup",
-"x": 48,
-"y": 25,
+"x": 12,
+"y": 33,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10461,8 +10726,8 @@
 "id": 5061,
 "name": "Item",
 "kind": "pickup",
-"x": 55,
-"y": 13,
+"x": 31,
+"y": 25,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10484,7 +10749,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 2,
-"y": 9,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10505,8 +10770,8 @@
 "id": 5063,
 "name": "Item",
 "kind": "pickup",
-"x": 20,
-"y": 28,
+"x": 11,
+"y": 53,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10527,8 +10792,8 @@
 "id": 5064,
 "name": "Item",
 "kind": "pickup",
-"x": 13,
-"y": 24,
+"x": 7,
+"y": 45,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10549,8 +10814,8 @@
 "id": 5065,
 "name": "Item",
 "kind": "pickup",
-"x": 60,
-"y": 25,
+"x": 32,
+"y": 46,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10571,8 +10836,8 @@
 "id": 5066,
 "name": "Item",
 "kind": "pickup",
-"x": 6,
-"y": 23,
+"x": 5,
+"y": 45,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10593,8 +10858,8 @@
 "id": 8008,
 "name": "Small Tree",
 "kind": "cut",
-"x": 55,
-"y": 5,
+"x": 2,
+"y": 3,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10614,8 +10879,8 @@
 "id": 8009,
 "name": "Item",
 "kind": "pickup",
-"x": 55,
-"y": 4,
+"x": 1,
+"y": 3,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10628,12 +10893,18 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "star_chip",
+"item": "max_potion",
 "count": 1,
 "ground": true
 }
 ],
-"signs": [],
+"signs": [
+{
+"x": 14,
+"y": 57,
+"text": "ROUTE 10.  West: Frostpeak   East: Mistvale"
+}
+],
 "grass": [
 {
 "tile": ",",
@@ -10718,15 +10989,15 @@
 ],
 "hidden": [
 {
-"x": 13,
-"y": 5,
-"item": "max_repel",
+"x": 16,
+"y": 32,
+"item": "super_orb",
 "count": 1
 },
 {
-"x": 58,
-"y": 18,
-"item": "max_repel",
+"x": 26,
+"y": 47,
+"item": "repel",
 "count": 1
 }
 ],
@@ -10738,63 +11009,93 @@
 "theme": "volcanic",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT#TTT#TTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTT#TT##TTTTTT.....##T#TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT.......r......,.,,,,,,,TTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT............,,,,,,,,,,,,.TTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT..==========,,,,,===,,,,.#TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT..=.........,,,,,,,=,,,,.,TT##TTTTT##TT#TT",
-"TTTTTTTTTTTTTTTTTTTT..=...........,.,,,=,,,...,,,,,,,........T",
-"TTTTTTTTTTTTTTTTTTTT..=..TTTTTTT......,=,.......,,,..........T",
-"TTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT...=.....................T",
-"TTTTTTTTT#T#TTTTTTTT..=..TTTTTTTTTTT...=======================",
-"TTTTTTTTT...TTTTT#....=...TTTTTTTTTT.........................T",
-"TTTTTTTTT,,,TTTTT.=.._____..TTTTTTTT.........r...............T",
-"TTT#....,,,,TTT...=.,,,,,...TTTTTTTT.......F..............F..T",
-"T...r..,,,,,,,,,..=.,,,,,...TTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
-"T.s.....,,,,,,,...=.,,,,,...TTTTTTT.T.....TTTTTTTTTTTTTTTTTTTT",
-"======================,T....TTTTTT........TTTTTTTTTTTTTTTTTTTT",
-"T.................=.......TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
-"T.................=..r...TTTTTTTTTTTT.TT..TTTTTTTTTTTTTTTTTTTT",
-"TTTT.....TTT.TT...=......TTTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT.TTTT.=._____T#TTTTT#TT#T.....TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT.TTTT.=...,.....r............TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT...TTT.=.,,,,,,......~~~~~~~...TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT...TTT.=.,,,,,,,....~~~~~~~~~.rTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT...TTT#^#,,,,,,...r..~~~~~~~...TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTT..,...................TTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT..=..TTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT,,=..TTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT,,=,,TTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTT,,=,,TTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTT#,,=,,#TTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT#,,,=,,,##TTTTTTTTTTTTTTT",
+"TTTTTTTTT#,,,,,=,,...#TTTTTTTTTTTTTT",
+"TTTTTTTTT,,,,,,=....,,TTTTTTTTTTTTTT",
+"TTTTTTTTT,,,,,.=...,,,TTTTTTTTTTTTTT",
+"TTTTTT#T#......=...,,,TTTTTTTTTTTTTT",
+"TTTTTT.........=...,,TTTTTTTTTTTTTTT",
+"TTT#..T........=...TTT##T##TTTTT#TTT",
+"TTT.rr.._____..=......,,,..........T",
+"TTT.....,,,,,..=...................T",
+"TTT.....,,,,,=====.........T.......T",
+"TTT...r.,,,,,....=.................T",
+"TTT.......,.....~=~~~~~............T",
+"TTTT...____.....~=~~~~~TTTTTTT.....T",
+"TTTTTT..........~=~~~~~TTTTTTT.....T",
+"TTTTTTTTTTTTTTT..=..TTTTTTTTTT.....T",
+"TTTTTTTTTTTTTTT..=..TTTTTTTTTTF....T",
+"TTTTTTTTTTTTTTT..=.rTTTTTTTTTT.....T",
+"TTTTTTTTTTTTTT#,,=,,#TTTTTTTTT.....T",
+"TTTTTTTTTTTTT#,,,=,,,#TTTTTTTT.....T",
+"TTTTTTTTTTTTT,,,,=,,,,TTTTTTTT.....T",
+"TTTTTTTTTTTT,,,,,=,,,,,TTTTTTT.....T",
+"TTTTTTTTTTT..,,,,,,,,,..TTTTTT.....T",
+"TTTTTTTTTT.....,,,,,.....TTTTT.....T",
+"TTTTTTTTTT.....,,,,,.....TTTTT.....T",
+"TTTTTTTTTT.....,,,,,.F...TTTTT.....T",
+"TTTTTTTTTTT,,....,...r..TTTTTT...F.T",
+"TTTTTTTTTTTT,,,,.=.....TTTTTTT.....T",
+"TTTTTTTTTTTTTTT,,=..TTTTTTTTTT.....T",
+"TTTTTTTTTTTTTTT,,=..TTTTTTTTTT.....T",
+"TT#............,,=.....TTTTTTT.....T",
+"TT^.===============.T.TTTTTTTT.....T",
+"TT#............,,=..TTTTTTTTTT...F.T",
+"TTTTTTTTTTTTTTT,,=..TTTTTTTTTT.....T",
+"TTTTTTTT#TTTTTT,,=..TTTTTTTTTT.....T",
+"TT.....T..,T#TT,,=..##TT###TTT.....T",
+"Tr..........,,,..=.................T",
+"T................=..r...r..........T",
+"T.T.==============.,,,______.......T",
+"T.......=...,,,,,,,,,,,,,,,,.......T",
+"T.......=..,,,,,,,,,,,,,,,,,.......T",
+"TT......=.,TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=.rTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTT#T#TTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..T#T...TTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=........TTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=.rTTT...TTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=s.TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 61,
-"to": "town10",
-"tx": 1,
-"ty": 13,
-"face": 2,
-"edge": 1,
-"y": 16
-},
-{
-"x": 0,
+"x": 8,
 "to": "town9",
-"tx": 38,
-"ty": 10,
-"face": 3,
+"tx": 20,
+"ty": 25,
+"face": 0,
 "edge": 1,
-"y": 10
+"y": 0
 },
 {
-"x": 18,
+"x": 15,
+"to": "town10",
+"tx": 22,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 59
+},
+{
+"x": 2,
 "to": "cave_ember",
-"tx": 12,
-"ty": 26,
-"face": 0,
-"y": 2
+"tx": 38,
+"ty": 13,
+"face": 3,
+"y": 23
 }
 ],
 "npcs": [
@@ -10802,8 +11103,8 @@
 "id": 200,
 "name": "Biker Gus",
 "kind": "trainer",
-"x": 20,
-"y": 8,
+"x": 17,
+"y": 14,
 "facing": 1,
 "sight": 3,
 "cap": "",
@@ -10838,9 +11139,9 @@
 "id": 201,
 "name": "Mystic Ava",
 "kind": "trainer",
-"x": 55,
-"y": 18,
-"facing": 0,
+"x": 15,
+"y": 21,
+"facing": 1,
 "sight": 3,
 "cap": "#4A148C",
 "shirt": "#7E57C2",
@@ -10874,9 +11175,9 @@
 "id": 202,
 "name": "Scientist Luna",
 "kind": "trainer",
-"x": 41,
-"y": 19,
-"facing": 3,
+"x": 7,
+"y": 14,
+"facing": 1,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -10910,9 +11211,9 @@
 "id": 203,
 "name": "Mystic Kira",
 "kind": "trainer",
-"x": 48,
-"y": 14,
-"facing": 1,
+"x": 13,
+"y": 46,
+"facing": 0,
 "sight": 3,
 "cap": "#E65100",
 "shirt": "#FFCC80",
@@ -10946,8 +11247,8 @@
 "id": 204,
 "name": "item",
 "kind": "pickup",
-"x": 12,
-"y": 3,
+"x": 11,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10967,8 +11268,8 @@
 "id": 205,
 "name": "item",
 "kind": "pickup",
-"x": 10,
-"y": 14,
+"x": 15,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -10988,8 +11289,8 @@
 "id": 206,
 "name": "item",
 "kind": "pickup",
-"x": 21,
-"y": 20,
+"x": 11,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11009,8 +11310,8 @@
 "id": 5067,
 "name": "Item",
 "kind": "pickup",
-"x": 56,
-"y": 13,
+"x": 32,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11031,8 +11332,8 @@
 "id": 5068,
 "name": "Item",
 "kind": "pickup",
-"x": 41,
-"y": 4,
+"x": 28,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11053,8 +11354,8 @@
 "id": 5069,
 "name": "Item",
 "kind": "pickup",
-"x": 10,
-"y": 15,
+"x": 6,
+"y": 44,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11075,8 +11376,8 @@
 "id": 5070,
 "name": "Item",
 "kind": "pickup",
-"x": 37,
-"y": 9,
+"x": 19,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11097,8 +11398,8 @@
 "id": 5071,
 "name": "Item",
 "kind": "pickup",
-"x": 44,
-"y": 22,
+"x": 27,
+"y": 46,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11119,8 +11420,8 @@
 "id": 5072,
 "name": "Item",
 "kind": "pickup",
-"x": 20,
-"y": 20,
+"x": 11,
+"y": 41,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11141,8 +11442,8 @@
 "id": 8032,
 "name": "Boulder",
 "kind": "boulder",
-"x": 36,
-"y": 10,
+"x": 20,
+"y": 24,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11162,8 +11463,8 @@
 "id": 8033,
 "name": "Item",
 "kind": "pickup",
-"x": 35,
-"y": 11,
+"x": 21,
+"y": 23,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11176,15 +11477,15 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "shield_fossil",
+"item": "sail_fossil",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 2,
-"y": 11,
+"x": 9,
+"y": 2,
 "text": "ROUTE 11.  West: Mistvale   East: Drakespire"
 }
 ],
@@ -11214,15 +11515,15 @@
 ],
 "hidden": [
 {
-"x": 4,
-"y": 13,
-"item": "sapphire_shard",
+"x": 6,
+"y": 48,
+"item": "potion",
 "count": 1
 },
 {
-"x": 38,
-"y": 1,
-"item": "dusk_orb",
+"x": 10,
+"y": 11,
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -11235,50 +11536,41 @@
 "kind": "outdoor",
 "rows": [
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTT#TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.....#TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT#...T,....TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT...,,,,,...TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT...,,______TTTTTTTTTTT##T#TTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT...,,,,,...TTTTTTTTTT.......TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT....,.T..TTTTTTTTT#.........TTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT..........rTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT...____....TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..TTTTTTTTTTT.....=.....TTTTTTTTTTTTTT",
-"TTTTTTT...TTTTTTTTTTTTTTT..=....TTTTTTTTTT....=....TTTTTTTTTTTTTTT",
-"TTTTTTT...#T#TTTTTTTT#TTT..=..TTTTTTTTTTTTT...=..TTTTTTTTTTTTTTTTT",
-"T##T#TT.,,,,,,T##TTT.......=..#TTTTTTTTTTTT...=...TTTTTTTTTTTTTTTT",
-"T...T.,,,,,,,,,,,..........=...TTTTTTTTTTTT...=.T.TTTTTTTTTTTTTTTT",
-"T.s...,,,,,,,,,,,..........=....TTTTTTTTTTT...=...TTTTTTTTTTTTTTTT",
-"============================....TTTTTTT##TT...=...TTTTTTTTTTTTTTTT",
-"T.......,,,,,,,............=....TT#T....,TT,,,=...T#TTTTTTTTTTTTTT",
-"T..........................=.r.TT#....,,,,,,,,=,,...#T#TTTTTTTTTTT",
-"TTTTTTT.......TTTTTT.......=...,,,,,..,,,,,,,,=,,.T....#TTT###T#TT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..=..,,,,,,,,,,,,,,,,=,,................T",
-"TTTTTTTTTTTTTTTTTTTTTTTTTr.=========,,,,,======..................T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.....,,,,,,~~~,,.....===================T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT......,,,,~~~~~............._____......=T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT.........~~SSS~~....r..................==",
-"TTTTTTTTTTTTTTTTTTTTTTTTT..........~~~~~...........T....TTTTTT...T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT...........~~~...r.........T......TTT...T",
-"TTTTTTTTTTTTTTTTTTTTTTTTT....................T...TTTT.T.T.TTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTT........................TTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTT#####...........TTT....~~..............r.........T",
+"TTTTTTTTTTT.........................,,,~~F.........,.T...........T",
+"TTTTTTTTTTT.......................,,,,,~~........,,,,,...........T",
+"TTTTTTTTT....==========================BB========,,,,,===========T",
+"TTTTTTTTT....,........____........,,,,=~~........,,,,,____......=T",
+"TTTTTTTT...,,,,,r...................,,=~~T..F.....r,............=T",
+"TTTTTTTT...,,,,,...TT............r.,,,=~~...T..T........r.....F.=T",
+"TTTTTTTT..r,,,,,...TTTTT.....TT...,,,,=~~T..F.TTT.,,,.TT........=T",
+"TTTTTTTTT.T..,....TTTTTT.....TT...,,,,=~~r.,,,TTT,,,,,TT.=========",
+"TTTTTTTTTr...=....TTTTTT.....TT...,,,,,~~.,,,,TTT,,,,,TT.........T",
+"T#TTTT#TTT#..=..TTTTTTTT.....TTT...,,,,~~,,,,TTTT,,,,,TTTTTTTT...T",
+"T............=..TTTTTTTT.....TTTTT.....~~.,TTTTTT,,,,,TTTTTTT....T",
+"T.s..........=..TTTTTTTT.....TTTTTTTTTT~~TTTTTTTT,,,,,TTTTTTTTTTTT",
+"==============..TTTTTTTT..T..TTTTTTTTTT~~TTTTTTTT.,,,,TTTTTTTTTTTT",
+"T...............TTTTTTTT...,,TTTTTTTTTT~~TTTTTTTT..,,,TTTTTTTTTTTT",
+"T...............TTTTTTTT..,,,TTTTTTTTTT~~TTTTTTTTr..,,TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.,,,,TTTTTTTTTT~~TTTTTTTT....,TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT.T.,,,,TTTTTTTTTT~~TTTTTTTT....TTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTT....,,,,TTTTTTTTTT~~TTTTTTTTT....TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT..,,,TTTTTTTTTT~~TTTTTT~~~~~~~~~TTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT...,,TTTTTTTTTT~~TTTTTT~~~SSS~~~TTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTT~~TTTTTT~~~~~~~~~TTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTT~~TTTTTTTT...,,TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTT~~TTTTTTTT...,,TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....TTTTTTTTTT~~TTTTTTTT.....TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....TTT.TTTTTT~~TTTTTTTT.....TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT.....T#T.TT#TT#~~#T#TT#TT.T...TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,,,,,,,...~~...........r.TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,,,,,,....~~.............TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,,....TT..~~.............TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,,.........~~.T...........TTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTT,,,,,..........~~.............TTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
-{
-"x": 65,
-"to": "town11",
-"tx": 1,
-"ty": 19,
-"face": 2,
-"edge": 1,
-"y": 5
-},
 {
 "x": 0,
 "to": "town10",
@@ -11286,7 +11578,16 @@
 "ty": 13,
 "face": 3,
 "edge": 1,
-"y": 13
+"y": 19
+},
+{
+"x": 65,
+"to": "town11",
+"tx": 1,
+"ty": 19,
+"face": 2,
+"edge": 1,
+"y": 24
 }
 ],
 "npcs": [
@@ -11294,9 +11595,9 @@
 "id": 207,
 "name": "Biker Abe",
 "kind": "trainer",
-"x": 44,
-"y": 12,
-"facing": 2,
+"x": 58,
+"y": 26,
+"facing": 0,
 "sight": 3,
 "cap": "",
 "shirt": "#EF5350",
@@ -11330,9 +11631,9 @@
 "id": 208,
 "name": "Biker Theo",
 "kind": "trainer",
-"x": 29,
-"y": 12,
-"facing": 3,
+"x": 6,
+"y": 21,
+"facing": 0,
 "sight": 3,
 "cap": "",
 "shirt": "#EF5350",
@@ -11366,8 +11667,8 @@
 "id": 209,
 "name": "Swimmer Ben",
 "kind": "trainer",
-"x": 12,
-"y": 11,
+"x": 38,
+"y": 23,
 "facing": 1,
 "sight": 3,
 "cap": "#E65100",
@@ -11402,9 +11703,9 @@
 "id": 210,
 "name": "Fisher Vic",
 "kind": "trainer",
-"x": 25,
-"y": 15,
-"facing": 2,
+"x": 13,
+"y": 18,
+"facing": 1,
 "sight": 3,
 "cap": "#4A148C",
 "shirt": "#7E57C2",
@@ -11438,9 +11739,9 @@
 "id": 211,
 "name": "Swimmer Mia",
 "kind": "trainer",
-"x": 48,
-"y": 20,
-"facing": 3,
+"x": 45,
+"y": 27,
+"facing": 1,
 "sight": 3,
 "cap": "#1565C0",
 "shirt": "#64B5F6",
@@ -11474,8 +11775,8 @@
 "id": 212,
 "name": "Explorer Tess",
 "kind": "trainer",
-"x": 22,
-"y": 11,
+"x": 21,
+"y": 27,
 "facing": 1,
 "sight": 3,
 "cap": "",
@@ -11510,8 +11811,8 @@
 "id": 213,
 "name": "item",
 "kind": "pickup",
-"x": 54,
-"y": 3,
+"x": 13,
+"y": 30,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11531,8 +11832,8 @@
 "id": 214,
 "name": "item",
 "kind": "pickup",
-"x": 8,
-"y": 17,
+"x": 27,
+"y": 25,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11552,8 +11853,8 @@
 "id": 215,
 "name": "item",
 "kind": "pickup",
-"x": 26,
-"y": 9,
+"x": 33,
+"y": 30,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11574,7 +11875,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 38,
-"y": 10,
+"y": 5,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11595,8 +11896,8 @@
 "id": 5074,
 "name": "Item",
 "kind": "pickup",
-"x": 43,
-"y": 25,
+"x": 41,
+"y": 26,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11618,7 +11919,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 43,
-"y": 16,
+"y": 22,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11662,7 +11963,7 @@
 "name": "Item",
 "kind": "pickup",
 "x": 4,
-"y": 14,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11683,8 +11984,8 @@
 "id": 5078,
 "name": "Item",
 "kind": "pickup",
-"x": 58,
-"y": 9,
+"x": 53,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11706,7 +12007,7 @@
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 60,
-"y": 5,
+"y": 24,
 "facing": 2,
 "sight": 4,
 "cap": "#2E7D32",
@@ -11760,8 +12061,8 @@
 "id": 9509,
 "name": "Solarmane",
 "kind": "legend",
-"x": 31,
-"y": 27,
+"x": 38,
+"y": 2,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11794,8 +12095,8 @@
 "id": 8024,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 30,
-"y": 18,
+"x": 32,
+"y": 6,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11815,8 +12116,8 @@
 "id": 8025,
 "name": "Item",
 "kind": "pickup",
-"x": 31,
-"y": 18,
+"x": 32,
+"y": 7,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11829,7 +12130,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "hyper_potion",
+"item": "cover_fossil",
 "count": 1,
 "ground": true
 },
@@ -11837,8 +12138,8 @@
 "id": 8034,
 "name": "Boulder",
 "kind": "boulder",
-"x": 56,
-"y": 3,
+"x": 23,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11858,8 +12159,8 @@
 "id": 8035,
 "name": "Item",
 "kind": "pickup",
-"x": 57,
-"y": 2,
+"x": 22,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -11872,7 +12173,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "sea_pearl",
+"item": "star_chip",
 "count": 1,
 "ground": true
 }
@@ -11880,12 +12181,12 @@
 "signs": [
 {
 "x": 2,
-"y": 14,
+"y": 20,
 "text": "ROUTE 12.  West: Drakespire   East: Summit City"
 },
 {
-"x": 29,
-"y": 27,
+"x": 36,
+"y": 2,
 "text": "SUNRISE SHRINE: \"When the night has been calmed, the sun's own MonCub returns to greet the day.\"",
 "legend": true
 }
@@ -11977,15 +12278,15 @@
 ],
 "hidden": [
 {
-"x": 53,
-"y": 2,
-"item": "gold_nugget",
+"x": 9,
+"y": 24,
+"item": "revive",
 "count": 1
 },
 {
-"x": 20,
-"y": 10,
-"item": "star_chip",
+"x": 61,
+"y": 21,
+"item": "max_repel",
 "count": 1
 }
 ],
@@ -12020,7 +12321,7 @@
 "x": 7,
 "y": 1,
 "to": "town1",
-"tx": 23,
+"tx": 24,
 "ty": 18,
 "face": 0
 }
@@ -12300,7 +12601,7 @@
 "x": 7,
 "y": 1,
 "to": "town4",
-"tx": 23,
+"tx": 25,
 "ty": 18,
 "face": 0
 }
@@ -12910,7 +13211,7 @@
 "x": 7,
 "y": 1,
 "to": "town9",
-"tx": 23,
+"tx": 25,
 "ty": 18,
 "face": 0
 }
@@ -13429,8 +13730,8 @@
 "x": 5,
 "y": 1,
 "to": "town1",
-"tx": 32,
-"ty": 18,
+"tx": 7,
+"ty": 10,
 "face": 0
 }
 ],
@@ -13534,7 +13835,7 @@
 "x": 5,
 "y": 1,
 "to": "town1",
-"tx": 7,
+"tx": 14,
 "ty": 10,
 "face": 0
 }
@@ -13638,7 +13939,7 @@
 "x": 5,
 "y": 1,
 "to": "town1",
-"tx": 14,
+"tx": 24,
 "ty": 10,
 "face": 0
 }
@@ -14330,7 +14631,7 @@
 "x": 5,
 "y": 1,
 "to": "town4",
-"tx": 7,
+"tx": 14,
 "ty": 10,
 "face": 0
 }
@@ -14516,7 +14817,7 @@
 "x": 5,
 "y": 1,
 "to": "town6",
-"tx": 29,
+"tx": 34,
 "ty": 21,
 "face": 0
 }
@@ -15509,8 +15810,8 @@
 "x": 5,
 "y": 1,
 "to": "town9",
-"tx": 31,
-"ty": 18,
+"tx": 7,
+"ty": 10,
 "face": 0
 }
 ],
@@ -15589,7 +15890,7 @@
 "x": 5,
 "y": 1,
 "to": "town9",
-"tx": 7,
+"tx": 16,
 "ty": 10,
 "face": 0
 }
@@ -15692,7 +15993,7 @@
 "x": 5,
 "y": 1,
 "to": "town9",
-"tx": 15,
+"tx": 24,
 "ty": 10,
 "face": 0
 }
@@ -16165,8 +16466,8 @@
 "x": 10,
 "y": 1,
 "to": "town4",
-"tx": 31,
-"ty": 18,
+"tx": 7,
+"ty": 10,
 "face": 0
 }
 ],
@@ -17113,54 +17414,575 @@
 "pads": []
 },
 {
+"id": "town12",
+"name": "Thistle Hollow",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTT",
+"TTF..............F.F=...............F.TT",
+"TT......T...........=.................TT",
+"TT..................=.................TT",
+"TT...CCXCC..MMMMM...=.RRRRR..RRRRR....TT",
+"TTT..CCCCC..MMMMM...=.RRRRR..RRRRR....TT",
+"TT...QQHQQ..NNmNN...=.WWDWW..WWDWW....TT",
+"TT.==================================.TT",
+"TT.=................................=.TT",
+"TT.=................................=.TT",
+"TT.=..........................F.....=.TT",
+"TT.=........RRRRRR..................=.TT",
+"TT.=.RRRRR..RRRRRR..................=.TT",
+"TT.=.RRRRR..RRRRRR..................=.TT",
+"TT.=sWWDWW..WWWDWW..................=.TT",
+"========================================",
+"TT....................................TT",
+"TT.......F............................TT",
+"TT....F..........~~~~~~~.........T.T..TT",
+"TT..............~~~~~~~~~.............TT",
+"TT......T......~~~~~~~~~~~........F...TT",
+"TT..............~~~~~~~~~.............TT",
+"TT....F..F.......~~~~~~~..............TT",
+"TT........F.T............F....T.......TT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 20,
+"to": "route10",
+"tx": 8,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 26
+},
+{
+"x": 0,
+"to": "route16",
+"tx": 60,
+"ty": 17,
+"face": 3,
+"edge": 1,
+"y": 10
+},
+{
+"x": 39,
+"to": "route18",
+"tx": 1,
+"ty": 14,
+"face": 2,
+"edge": 1,
+"y": 10
+},
+{
+"x": 24,
+"to": "house_town12_0",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 19
+},
+{
+"x": 31,
+"to": "house_town12_1",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 19
+},
+{
+"x": 7,
+"to": "house_town12_2",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 11
+},
+{
+"x": 15,
+"to": "house_town12_3",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 11
+},
+{
+"x": 7,
+"y": 19,
+"to": "center_town12",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 14,
+"y": 19,
+"to": "mart_town12",
+"tx": 6,
+"ty": 2,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 6029,
+"name": "Old Miller",
+"kind": "talker",
+"x": 29,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"Welcome to Thistle Hollow! We grind flour here, and we've done it the same way for 200 years."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 12
+},
+{
+"id": 6030,
+"name": "Bridge Keeper",
+"kind": "talker",
+"x": 27,
+"facing": 3,
+"sight": 0,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"The Skyline Bridge runs east from here over the sea, all the way to Harborlight.",
+"On a clear day you can see Driftwood Isle from the top!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 8
+},
+{
+"id": 6031,
+"name": "Hiker",
+"kind": "talker",
+"x": 9,
+"facing": 2,
+"sight": 0,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Frostpeak is up the hill to the north. Mistvale is west, through the marsh."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 17
+},
+{
+"id": 6032,
+"name": "Herbalist Maple",
+"kind": "gift",
+"x": 14,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You look tired. Take these, they're good for your MonCubs."
+],
+"defeat": "",
+"after": "Herbs from the hollow. Use them well!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "full_heal",
+"count": 3,
+"y": 9
+}
+],
+"signs": [],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+142,
+52
+],
+"min": 31,
+"max": 34
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+143,
+242,
+63
+],
+"min": 34,
+"max": 38
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Ghost"
+],
+"species": [
+238,
+229,
+236,
+226
+],
+"min": 38,
+"max": 43
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Ghost"
+],
+"species": [
+231,
+233,
+137,
+50
+],
+"min": 35,
+"max": 40
+}
+],
+"hidden": [
+{
+"x": 25,
+"y": 6,
+"item": "ultra_orb",
+"count": 1
+},
+{
+"x": 20,
+"y": 2,
+"item": "potion",
+"count": 1
+}
+],
+"pads": []
+},
+{
+"id": "town13",
+"name": "Driftwood Isle",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+"~~SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS~~",
+"~~S..........T.......................S~~",
+"~~S..T...............................S~~",
+"~~S..CCXCC..MMMMM..RRRRR..RRRRR......S~~",
+"~~S..CCCCC..MMMMM..RRRRRT.RRRRR......S~~",
+"~~F..QQHQQ..NNmNN..WWDWW..WWDWW......S~~",
+"~~S==================================S~~",
+"~~S=................................=S~~",
+"~~S=................................=S~~",
+"~~S=................................=S~~",
+"~~S=................................=S~~",
+"~~S=.RRRRR..........................=S~~",
+"~~S=.RRRRR.T...F.T..................=S~~",
+"~~S=sWWDWW..........................=S~~",
+"=====================================S~~",
+"~~S..................................S~~",
+"~~S........F....T............T.......S~~",
+"~~S.T............~~~~~~~.............S~~",
+"~~S.............~~~~~~~~~....F.......S~~",
+"~~S............~~~~~~~~~~~...........S~~",
+"~~S.............~~~~~~~~~............S~~",
+"~~S..............~~~~~~~.F..........TS~~",
+"~~SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS~~",
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+"~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+],
+"warps": [
+{
+"x": 0,
+"to": "route17",
+"tx": 58,
+"ty": 25,
+"face": 3,
+"edge": 1,
+"y": 10
+},
+{
+"x": 21,
+"to": "house_town13_0",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 19
+},
+{
+"x": 28,
+"to": "house_town13_1",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 19
+},
+{
+"x": 7,
+"to": "house_town13_2",
+"tx": 5,
+"ty": 2,
+"face": 1,
+"y": 11
+},
+{
+"x": 7,
+"y": 19,
+"to": "center_town13",
+"tx": 6,
+"ty": 2,
+"face": 1
+},
+{
+"x": 14,
+"y": 19,
+"to": "mart_town13",
+"tx": 6,
+"ty": 2,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 6033,
+"name": "Island Elder",
+"kind": "talker",
+"x": 30,
+"facing": 1,
+"sight": 0,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Driftwood Isle... Long ago, a great MonCub of the sea rested on this beach.",
+"They say it still roams the waters of the region, never staying in one place."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 11
+},
+{
+"id": 6034,
+"name": "Beachcomber",
+"kind": "gift",
+"x": 7,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"The tide brings all kinds of treasure. I found this today, but you can have it!"
+],
+"defeat": "",
+"after": "Come back after the next tide!",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 3,
+"y": 5
+},
+{
+"id": 6035,
+"name": "Surfer Kai Jr.",
+"kind": "talker",
+"x": 11,
+"facing": 2,
+"sight": 0,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"My dad's the Surf Coach in Coralport. I surfed here all by myself!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 19
+}
+],
+"signs": [],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+136,
+62
+],
+"min": 23,
+"max": 26
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+58,
+10,
+60
+],
+"min": 26,
+"max": 31
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+32,
+263,
+167,
+175
+],
+"min": 31,
+"max": 36
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+303,
+82,
+194,
+295
+],
+"min": 27,
+"max": 33
+}
+],
+"hidden": [
+{
+"x": 16,
+"y": 7,
+"item": "potion",
+"count": 1
+},
+{
+"x": 6,
+"y": 22,
+"item": "elixir",
+"count": 1
+}
+],
+"pads": []
+},
+{
 "id": "route13",
 "name": "Route 13",
 "theme": "meadow",
 "kind": "outdoor",
 "rows": [
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTT..~~TTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTT..~~TTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT......~~......T.........TTTTTT",
-"TTTTTTTTTTTTTTTTTTTTT.T.....~~.....................T",
-"T...T............T~~~~~~~...~~.....................T",
-"T............,....~~SSS=====BB=====================T",
-"===========,,,,,..~~~~~=~...~~....................=T",
-"T.s........,,,,,.......=....~~....................=T",
-"T..F.T....,,,,,______..=....~~......T.........TT..=T",
-"T...TTTT.,,,,,.........=,,,T~~TTTTTTTTTTTTTT.TTT..=T",
-"T...TTTT,,,,,=,.......,=,,,,~~TTTTTTTTTTTTTT.TTT..=T",
-"T...TT..,,,,,=,______,,,,,,,~~TTTTTTTTTTTTT...TT..=T",
-"T...TTTT,,,,,========,,,,,,,~~,TTTTTTTTTTTT...TT..==",
-"T..FTTTT.,,,,,.......,,,,,,,~~,TTTTTTTTTTTT...TT...T",
-"T...TTTT..,,,........,,,,,.,~~,TTTTTTTTTTTTTTTTT...T",
-"T...TTTTTT._______.....,.,,,~~TTTTTTTTTTTTTTTTTTTTTT",
-"T........F..............,,,,~~TTTTTTTTTTTTTTTTTTTTTT",
-"T.................TTT..,,,TT~~TTTTTTTTTTTTTTTTTTTTTT",
-"T.................TTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT",
-"T.................TTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT",
-"T.................TTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTT~~TTTT.....................TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT....F..............TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT...................TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT........T..........TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT...................TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT____.TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTTT.....TTTTTTTTT.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~TTTTT,,.....TTTT...T.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~T,,,,,,,......TT...T.....TTTTTT",
+"TTTTTTTTTTTTTTTTTTT~~T,,,,,,,,..........T.....TTTTTT",
+"TTTTTTT...TTTTTTTTT~~T,,,,,,~=......,.........TTTTTT",
+"TTTTTTT.=.TT.....,,~~,,,,~~~~=~~..,,,,,....=..TTTTTT",
+"TTTTTTT.=.TT.....,,~~,,,,~~SS=====_____=====..TTTTTT",
+"TTTTTTT.=.T....,.,,~~,,,,~~~~=~~..,,,,,....=...TTTTT",
+"TTTTTTT.=....,,,,,=BB=========...._____....=.....TTT",
+"TTTTTTT.=....,,,,,.~~......................=.....TTT",
+"TTTTTT..=....,,,,,.~~.......F...TTTTTT.....=.....TTT",
+"TTTTT...=.s....,...~~..F..TTTTTTTTTTTTTT...=...TTTTT",
+"TTTTT...========...~~TTTTTTTTTTTTTTTTTTTT..=..TTTTTT",
+"TTTTTTTT=TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTT"
 ],
 "warps": [
 {
-"x": 0,
+"x": 8,
 "to": "town2",
-"tx": 20,
+"tx": 22,
 "ty": 28,
 "face": 0,
 "edge": 1,
-"y": 15
+"y": 0
 },
 {
-"x": 51,
-"to": "route4",
-"tx": 44,
-"ty": 26,
+"x": 43,
+"to": "route14",
+"tx": 59,
+"ty": 28,
 "face": 0,
 "edge": 1,
-"y": 9
+"y": 0
 }
 ],
 "npcs": [
@@ -17168,7 +17990,7 @@
 "id": 6001,
 "name": "Birdkeeper Grandpa",
 "kind": "trainer",
-"x": 27,
+"x": 33,
 "facing": 3,
 "sight": 3,
 "cap": "#E65100",
@@ -17194,13 +18016,13 @@
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 15
+"y": 6
 },
 {
 "id": 6002,
 "name": "Camper Cook",
 "kind": "trainer",
-"x": 4,
+"x": 18,
 "facing": 0,
 "sight": 3,
 "cap": "#455A64",
@@ -17232,7 +18054,7 @@
 "id": 6003,
 "name": "Camper Little Girl",
 "kind": "trainer",
-"x": 13,
+"x": 41,
 "facing": 1,
 "sight": 3,
 "cap": "",
@@ -17261,10 +18083,10 @@
 "y": 4
 },
 {
-"id": 6020,
+"id": 6055,
 "name": "item",
 "kind": "pickup",
-"x": 27,
+"x": 38,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17277,12 +18099,12 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "super_orb",
+"item": "level_treat",
 "count": 1,
-"y": 20
+"y": 11
 },
 {
-"id": 6021,
+"id": 6056,
 "name": "item",
 "kind": "pickup",
 "x": 23,
@@ -17298,16 +18120,16 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "super_orb",
+"item": "level_treat",
 "count": 1,
-"y": 5
+"y": 10
 },
 {
 "id": 8010,
 "name": "Small Tree",
 "kind": "cut",
-"x": 7,
-"y": 10,
+"x": 26,
+"y": 24,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17327,8 +18149,8 @@
 "id": 8011,
 "name": "Item",
 "kind": "pickup",
-"x": 6,
-"y": 10,
+"x": 25,
+"y": 24,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17341,15 +18163,15 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "star_chip",
+"item": "sapphire_shard",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 2,
-"y": 14,
+"x": 10,
+"y": 2,
 "text": "ROUTE 13.  A quiet trail above Meadowbrook."
 }
 ],
@@ -17437,15 +18259,1465 @@
 ],
 "hidden": [
 {
-"x": 22,
-"y": 19,
-"item": "dusk_orb",
+"x": 32,
+"y": 12,
+"item": "potion",
 "count": 1
 },
 {
-"x": 37,
+"x": 46,
+"y": 6,
+"item": "sapphire_shard",
+"count": 1
+}
+],
+"pads": []
+},
+{
+"id": "route14",
+"name": "Route 14",
+"theme": "meadow",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT=TTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~TTTTTTTTTTTTTTTTTTTT.=.TTTTT",
+"TTTT...TT.........TTTTTTTTTTTTTTTTT.~~....TTTTTTTTTTTTTTTTs=.TTTTT",
+"TTTT...T.....,.....TTTTTTTTTTTTTT...~~......TTTTTTTTTTTTTT.=.TTTTT",
+"TTTT.......,,,,,.T..TTTTTTTTTTTT,...~~......,,,,,,,,,......=.TTTTT",
+"TTTTT.T....,,,,,....TTTTTTTTTTTT,...~~======================.TTTTT",
+"TTTTT.T_______,,....TTTT..,,,TTT,...~~=.......,,,,,........=.TTTTT",
+"T............,.............,,,,,....~~=.....TTTTTTTTTTTTTT.=.TTTTT",
+"T............=............,.........~~=...TTTTTTTTTTTTTTTT.=.TTTTT",
+"T............=..........,,,,,.......~~=~..TTTTTTTTTTTTTTTT.......T",
+"========================,,,,,=======BB=~~~~TTTTTTTTTTTTTTTTTT....T",
+"T.......................,,,,,.......~~=SS~~TTTTTTTTTTTTT.........T",
+"T..............._____.....,.........~~=~~~~TTTTTTTTTTTTT.=========",
+"T...................................~~=~...,,TTTTTTTTTTT........=T",
+"TTTTTTTTTTT.....TTTTTTTT.F...TTTTTT.~~=..,,,,TTTTTTTTTTTTTTTT...=T",
+"TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTT..~~=.,,,,,TTTTTTTTTTTTTTTT...=T",
+"TTTTTTTTTTT.,,,,TTTTTTTTTTTTTTTTT...~~=..,,,TTTTTTTTTTTTTTTTT...=T",
+"TTTTTTTTTTT,,,,,TTTTTTTTTTTTTTTT....~~=.,,,,,TTTTTTTTTTTTTTTT,,.=T",
+"TTTTTTTTTTT,,,,,TTTTTTTTTTTTTTTT....~~=.,,,,,,,,,.......,,,,,,,.=T",
+"TTTTTTTTTTT,,,,,TTTTTTTTTTTTTTTT....~~=.,,,,,,,,,......,,,,,,,,,=T",
+"TTTTTTTTTTT.,,,,TTTTTTTTTTTTTTTTT...~~=..,,,,,,,........,,,,,,,,=T",
+"TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTT..~~===========================T",
+"TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTT.~~.....................,,,...T",
+"TTTTTTTTTTT.....TTTTTTTTTTTTTTTTTTT.~~.......F.............T.....T",
+"TTTTTTTTTTT.........................~~...........................T",
+"TTTTTTTTTTT................F........~~T..TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.........................~~...TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.........................~~...TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTT.........................~~...TTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 59,
+"to": "route13",
+"tx": 43,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 29
+},
+{
+"x": 0,
+"to": "town2",
+"tx": 42,
+"ty": 13,
+"face": 3,
+"edge": 1,
+"y": 19
+},
+{
+"x": 65,
+"to": "town5",
+"tx": 1,
+"ty": 19,
+"face": 2,
+"edge": 1,
+"y": 17
+}
+],
+"npcs": [
+{
+"id": 6004,
+"name": "Camper Grandpa",
+"kind": "trainer",
+"x": 32,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 68,
+"level": 24
+},
+{
+"id": 170,
+"level": 25
+}
+],
+"reward": 875,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 21
+},
+{
+"id": 6005,
+"name": "Camper Grandma",
+"kind": "trainer",
+"x": 21,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"Our eyes met! Let's battle!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 88,
+"level": 24
+},
+{
+"id": 21,
+"level": 25
+}
+],
+"reward": 875,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 3
+},
+{
+"id": 6006,
+"name": "Picnicker Little Girl",
+"kind": "trainer",
+"x": 49,
+"facing": 3,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 263,
+"level": 21
+},
+{
+"id": 68,
+"level": 22
+}
+],
+"reward": 770,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 7
+},
+{
+"id": 6007,
+"name": "Camper Bookworm",
+"kind": "trainer",
+"x": 33,
+"facing": 0,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 14,
+"level": 20
+},
+{
+"id": 88,
+"level": 21
+}
+],
+"reward": 735,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 13
+},
+{
+"id": 6015,
+"name": "item",
+"kind": "pickup",
+"x": 39,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "super_potion",
+"count": 1,
+"y": 18
+},
+{
+"id": 6016,
+"name": "item",
+"kind": "pickup",
+"x": 5,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_repel",
+"count": 1,
+"y": 26
+},
+{
+"id": 6017,
+"name": "item",
+"kind": "pickup",
+"x": 40,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"y": 18
+}
+],
+"signs": [
+{
+"x": 58,
+"y": 27,
+"text": "ROUTE 14.  West: Meadowbrook.  East: Sparkton."
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Normal",
+"Electric",
+"Grass",
+"Flying"
+],
+"species": [
+27,
+167,
+85,
+35,
+90,
+24,
+73
+],
+"min": 20,
+"max": 24
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+242,
+62
+],
+"min": 17,
+"max": 20
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+55,
+10,
+136
+],
+"min": 20,
+"max": 24
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+170,
+295,
+161,
+52
+],
+"min": 24,
+"max": 29
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+173,
+170,
+19,
+50
+],
+"min": 21,
+"max": 26
+}
+],
+"hidden": [
+{
+"x": 35,
+"y": 27,
+"item": "sapphire_shard",
+"count": 1
+},
+{
+"x": 35,
+"y": 6,
+"item": "dusk_orb",
+"count": 1
+}
+],
+"pads": []
+},
+{
+"id": "route15",
+"name": "Route 15",
+"theme": "marsh",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTTT",
+"T..~~~~~~~.=.~~~~~~~~~~~~~~~~~..TT",
+"T...~~~~~~.=.~~~~~~~~~~~~~~~~~..TT",
+"T...~~~~~~.=.~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~.=.~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~.=.~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~...~~~~~~~~~~~~~~~~~...T",
+"TT..~~~~~...~~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~.,,,.~~~~~~~~~~~~~~~~~~.TT",
+"TT..~~~~~...~~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"TT.~~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"TT.~~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"T..~~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"T..~~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"T...~~~~~~~~~~~~~~~~~~~~~~~~~~...T",
+"T...~~~~~~~~~~~~~~~~~~~~~~~~~~...T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT.~~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT.~~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"T..~~~~~~~~~~~~~~~~~~~~~~~.~~~~..T",
+"T..~~~~~~~~~~~~~~~~~~~~~~...~~~..T",
+"T..~~~~~~~~~~~~~~~~~~~~~.,,,.~~.TT",
+"T..~~~~~~~~~~~~~~~~~~~~~~...~~~.TT",
+"T..~~~~~~~~~~~~~~~~~~~~~~~.~~~...T",
+"T..~~~~~~~~~~~~~~~~~~~~~~~~~~~...T",
+"T..~~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"T...~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"T...~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~~..T",
+"TT..~~~~~~~~~~~.....~~~~~~~~~~~.TT",
+"TT..~~~~~~~~~~~.,,,.~~~~~~~~~~~.TT",
+"TT.~~~~~~~~~~~~.....~~~~~~~~~~..TT",
+"TT.~~~~~~~~.~~~~~~~~~~~~~~~~~~..TT",
+"T..~~~~~~.....~~~~~~~~~~~~~~~~..TT",
+"T...~~~~~.,,,.~~~~~~~~~~~~~~~~..TT",
+"T...~~~~~.....~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~~.~~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~..TT",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~...T",
+"TT..~~~~~~~~~~~~~~~~~~~~~~~~~~...T",
+"TT..~~~~~~~~~~~~~~~~~.~~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~~...~~~~~~~~..T",
+"TT..~~~~~~~~~~~~~~~.,,,.~~~~~~~.TT",
+"TT.~~~~~~~~~~~~~~~~~...~~~~~~~~.TT",
+"TT.~~~~~~~~~~~~~~~~~~.~~~~~~~~..TT",
+"T..~~~~~~~~~~~~~~~~~~~...~~~~~..TT",
+"T..~~~~~~~~~~~~~~~~~~~.=.~~~~~..TT",
+"T..~~~~~~~~~~~~~~~~~~~.=.~~~~~...T",
+"T..~~~~~~~~~~~~~~~~~~~.=.~~~~~...T",
+"T..~~~~~~~~~~~~~~~~~~~.=.~~~~~~..T",
+"T...~~~~~~~~~~~~~~~~~~.=.~~~~~~..T",
+"TTTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTT"
+],
+"warps": [
+{
+"x": 23,
+"to": "town1",
+"tx": 12,
+"ty": 25,
+"face": 0,
+"edge": 1,
+"y": 0
+},
+{
+"x": 11,
+"to": "town9",
+"tx": 12,
+"ty": 1,
+"face": 1,
+"edge": 1,
+"y": 55
+}
+],
+"npcs": [
+{
+"id": 6008,
+"name": "Swimmer Grandpa",
+"kind": "trainer",
+"x": 22,
+"facing": 2,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"I've been training in this spot for days!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 143,
+"level": 40
+},
+{
+"id": 129,
+"level": 41
+}
+],
+"reward": 1435,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 3
+},
+{
+"id": 6018,
+"name": "item",
+"kind": "pickup",
+"x": 26,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "revive",
+"count": 1,
+"surfOnly": true,
+"y": 31
+},
+{
+"id": 6019,
+"name": "item",
+"kind": "pickup",
+"x": 21,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true,
+"y": 9
+}
+],
+"signs": [],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Poison",
+"Water",
+"Dragon",
+"Grass"
+],
+"species": [
+18,
+71,
+68,
+80,
+66,
+129,
+134
+],
+"min": 38,
+"max": 42
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+11,
+143
+],
+"min": 35,
+"max": 38
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+56,
+53,
+137
+],
+"min": 38,
+"max": 42
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Poison",
+"Dragon"
+],
+"species": [
+132,
+140,
+249,
+252
+],
+"min": 42,
+"max": 47
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Poison",
+"Dragon"
+],
+"species": [
+80,
+140,
+132,
+244
+],
+"min": 39,
+"max": 44
+}
+],
+"hidden": [
+{
+"x": 12,
+"y": 47,
+"item": "potion",
+"count": 1
+},
+{
+"x": 24,
+"y": 6,
+"item": "sapphire_shard",
+"count": 1
+}
+],
+"pads": []
+},
+{
+"id": "route16",
+"name": "Route 16",
+"theme": "marsh",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T................................T~~TTTTTTTTTTTTTTTTTTTTTTTTTT",
+"T................................T~~TTTTT,,.......TTTTTTTTTTTT",
+"T................................T~~TTTT,,,.....,,,TTTTTTTTTTT",
+"T................,,,,,,,.........T~~TTT,,,,..,..,,,,TTTTTTTTTT",
+"T..............,,,,,,,,,,,.......T~~TT,,,,.,,,,,,,,,,TTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT...,,T~~TT,,,,.,,,,_____,TTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT..,,,T~~TT,,,,,,,,,,,,,,,TTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT...,,T~~TTT,,,...,......TTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTT,,,..=.....TTTTTTTTTTT",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTT,,,,=.F.............T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT.....T~~TTTTTTT,,=...............T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT..,,,T~~TTTTTTT,,=================",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT.,,,,T~~TTTTTTT..=...............T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT,,,,,T~~TTTTTTT..=.............s.T",
+"T...TTTTTTTTTTTTTTTTTTTTTTTT.,,,,T~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T...TTTTTTTTTTT.TTTTTTTTTTTT..,,,T~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T...TTTTTT...,,,.....TTTTTTT.....T~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T...TTTTT..,,,,,,,....TTTTTT.....T~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T...TTTT..,,,,,,,,,....TTTTT......~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T.T........,,,,=,,.....TTTTT......~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T............,,=.......TTTTT......~~TTTTTTT..=..TTTTTTTTTTTTTT",
+"T......____....=...........~~~....~~TTTTTTT..=.,TTTTTTTTTTTTTT",
+"================...F.....~~~~~~~..~~.........=,,TTTTTTTTTTTTTT",
+"T..............=.........~~SSS~~,.~~........,=,,TTTTTTTTTTTTTT",
+"T..............=============~~~~,=BB==========,,TTTTTTTTTTTTTT",
+"T..........................~~~,,,.~~........,,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTT................T.,...~~.........,,,TTTTTTTTTTTTTT",
+"TTTTTTTTTTTT......................~~TTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 61,
+"to": "town12",
+"tx": 1,
+"ty": 10,
+"face": 2,
+"edge": 1,
+"y": 17
+},
+{
+"x": 0,
+"to": "town9",
+"tx": 38,
+"ty": 10,
+"face": 3,
+"edge": 1,
+"y": 6
+}
+],
+"npcs": [
+{
+"id": 6009,
+"name": "Ranger Cook",
+"kind": "trainer",
+"x": 33,
+"facing": 3,
+"sight": 3,
+"cap": "#1565C0",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 132,
+"level": 35
+},
+{
+"id": 74,
+"level": 36
+}
+],
+"reward": 1260,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 8
+},
+{
+"id": 6010,
+"name": "Camper Cook",
+"kind": "trainer",
+"x": 20,
+"facing": 3,
+"sight": 3,
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"Our eyes met! Let's battle!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 137,
+"level": 36
+},
+{
+"id": 231,
+"level": 37
+}
+],
+"reward": 1295,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 27
+},
+{
+"id": 6011,
+"name": "Hex Maniac Young Boy",
+"kind": "trainer",
+"x": 47,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Our eyes met! Let's battle!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 68,
+"level": 34
+},
+{
+"id": 233,
+"level": 35
+}
+],
+"reward": 1225,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 12
+},
+{
+"id": 6012,
+"name": "Ranger Bookworm",
+"kind": "trainer",
+"x": 8,
+"facing": 3,
+"sight": 3,
+"cap": "#33691E",
+"shirt": "#689F38",
+"hair": "#3E2723",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 60,
+"level": 37
+},
+{
+"id": 226,
+"level": 38
+}
+],
+"reward": 1330,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 10
+},
+{
+"id": 6020,
+"name": "item",
+"kind": "pickup",
+"x": 21,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"y": 9
+},
+{
+"id": 6021,
+"name": "item",
+"kind": "pickup",
+"x": 32,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "hyper_potion",
+"count": 1,
+"y": 9
+},
+{
+"id": 6022,
+"name": "item",
+"kind": "pickup",
+"x": 28,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_repel",
+"count": 1,
+"y": 5
+}
+],
+"signs": [
+{
+"x": 59,
+"y": 15,
+"text": "ROUTE 16.  West: Mistvale.  East: Thistle Hollow."
+}
+],
+"grass": [
+{
+"tile": ",",
+"method": "grass",
+"types": [
+"Poison",
+"Water",
+"Ghost",
+"Grass"
+],
+"species": [
+233,
+236,
+226,
+74,
+231,
+238,
+77
+],
+"min": 34,
+"max": 38
+},
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+142,
+52
+],
+"min": 31,
+"max": 34
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+143,
+242,
+63
+],
+"min": 34,
+"max": 38
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Ghost"
+],
+"species": [
+238,
+229,
+236,
+226
+],
+"min": 38,
+"max": 43
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Ghost"
+],
+"species": [
+231,
+233,
+137,
+50
+],
+"min": 35,
+"max": 40
+}
+],
+"hidden": [
+{
+"x": 26,
+"y": 7,
+"item": "super_orb",
+"count": 1
+},
+{
+"x": 15,
 "y": 13,
-"item": "sea_pearl",
+"item": "potion",
+"count": 1
+}
+],
+"pads": []
+},
+{
+"id": "route17",
+"name": "Route 17",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTSTTTTTTTTSSSSSSSSSTTSSSSSSSTTTTTTTTTSSSSTTTTTSSSSSSST",
+"TSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSST",
+"TSSSS~SSSSSSSS~~~~~~~~~SS~~~~~~~SSSSSSSSS~~~~SSSSS~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSSST",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~S======",
+"TSSSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSSST",
+"======S~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"TSSSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~SSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~SSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~S~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~SSSSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~SSSSS~~~~S~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~S~~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~SSSSS~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~SSSSS~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~S~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~T",
+"TSSSSSS~~~~~~~~~SSSSS~~~~SSSSSSSSS~~~~~~SSS~~~~~~~~~SSSSSSST",
+"TSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSST",
+"TTTTTSSSSSSSSSTTTTTSSSSTTTTTTTTTSSSSSSTTTSSSSSSSSSTTTTTTTTST",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"to": "town6",
+"tx": 42,
+"ty": 13,
+"face": 3,
+"edge": 1,
+"y": 23
+},
+{
+"x": 59,
+"to": "town13",
+"tx": 1,
+"ty": 10,
+"face": 2,
+"edge": 1,
+"y": 25
+}
+],
+"npcs": [
+{
+"id": 6023,
+"name": "item",
+"kind": "pickup",
+"x": 24,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_repel",
+"count": 1,
+"surfOnly": true,
+"y": 7
+},
+{
+"id": 6024,
+"name": "item",
+"kind": "pickup",
+"x": 30,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true,
+"y": 6
+}
+],
+"signs": [],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+136,
+62
+],
+"min": 23,
+"max": 26
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+58,
+10,
+60
+],
+"min": 26,
+"max": 31
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+32,
+263,
+167,
+175
+],
+"min": 31,
+"max": 36
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Flying"
+],
+"species": [
+303,
+82,
+194,
+295
+],
+"min": 27,
+"max": 33
+}
+],
+"hidden": [],
+"pads": []
+},
+{
+"id": "route18",
+"name": "Skyline Bridge",
+"theme": "beach",
+"kind": "outdoor",
+"rows": [
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TSSTTTTSTTTTTTTTSSSSSSSSSTTSSSSSSSTTTTTTTTTSSSSTTTTTSSSSSSSSSTTTTTSSTT",
+"TSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSTT",
+"TSSSS~SSSSSSSS~~~~~~~~~SS~~~~~~~SSSSSSSSS~~~~SSSSS~~~~~~~~~SSSSSS~SSTT",
+"TTSS~~~~~~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSTT",
+"TTSS~~~~~~~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSTT",
+"TTSS~~~~~~~~SSSSSBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB~~~~~~S~~~~~~SSST",
+"TTSS~~~~~~~~~~~~~BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB~~~~SSSSS~~~~SSST",
+"TTSS~SSSSS~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~BB~~~~SSSSS~~~~~SST",
+"TTSS~SSSSS~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSSS~~SSSSS~~~~~SST",
+"TTSS~SSSSS~~~~~~~BB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~S....S~~~~S~~~~~~~STT",
+"TTS~~~~~~~~~~SSS~BB~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~S....S~~~~~~~~SSSSSST",
+"TTS~~~~~~~~~SSSSSSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~S....SBBBBBBBBB======",
+"TSS~~~~~~~~~~SSS.s..S~~~~~~~~~~~~~~~~~~~~~~~~~~~~S....SBBBBBBBBBBBBBBT",
+"TSSSSSS~~~~~~~~S....S~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSSSSSSS~~~~~~~SSTT",
+"======BBBBBBBBBS....S~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSSSS~~~~~~~~SSST",
+"TBBBBBBBBBBBBBBS....S~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SSS~~~~~~~~~SSST",
+"TTSS~~~SSS~~~~~SSSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TTSS~~SSSSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TTSS~~~SSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TTS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TTS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~SST",
+"TSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~STT",
+"TSS~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~STT",
+"TSS~~SSSSSS~~~~~~~~~SSSSS~~~~SSSSSSSSS~~~~~~SSS~~~~~~~~~SSSSSSSS~SSSTT",
+"TSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSTT",
+"TSSTTTTTTSSSSSSSSSTTTTTSSSSTTTTTTTTTSSSSSSTTTSSSSSSSSSTTTTTTTTSTTTSSTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+],
+"warps": [
+{
+"x": 0,
+"to": "town12",
+"tx": 38,
+"ty": 10,
+"face": 3,
+"edge": 1,
+"y": 14
+},
+{
+"x": 69,
+"to": "town6",
+"tx": 1,
+"ty": 13,
+"face": 2,
+"edge": 1,
+"y": 17
+}
+],
+"npcs": [
+{
+"id": 6013,
+"name": "Birdkeeper Cook",
+"kind": "trainer",
+"x": 16,
+"facing": 3,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 242,
+"level": 36
+},
+{
+"id": 63,
+"level": 37
+}
+],
+"reward": 1295,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 16
+},
+{
+"id": 6014,
+"name": "Sailor Grandma",
+"kind": "trainer",
+"x": 51,
+"facing": 0,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"Our eyes met! Let's battle!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 264,
+"level": 33
+},
+{
+"id": 137,
+"level": 34
+}
+],
+"reward": 1190,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 18
+},
+{
+"id": 6025,
+"name": "item",
+"kind": "pickup",
+"x": 17,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true,
+"y": 15
+},
+{
+"id": 6026,
+"name": "item",
+"kind": "pickup",
+"x": 51,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "max_repel",
+"count": 1,
+"surfOnly": true,
+"y": 19
+},
+{
+"id": 6027,
+"name": "item",
+"kind": "pickup",
+"x": 14,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "ultra_orb",
+"count": 1,
+"surfOnly": true,
+"y": 24
+},
+{
+"id": 6028,
+"name": "item",
+"kind": "pickup",
+"x": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFFFFF",
+"lines": [],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "level_treat",
+"count": 1,
+"surfOnly": true,
+"y": 11
+}
+],
+"signs": [
+{
+"x": 17,
+"y": 16,
+"text": "SKYLINE BRIDGE.  West: Thistle Hollow.  East: Harborlight."
+}
+],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+55,
+19
+],
+"min": 30,
+"max": 33
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+53,
+11,
+56
+],
+"min": 33,
+"max": 37
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water",
+"Flying",
+"Ice"
+],
+"species": [
+168,
+171,
+105,
+108
+],
+"min": 37,
+"max": 42
+},
+{
+"tile": "~",
+"method": "surf",
+"types": [
+"Water",
+"Flying",
+"Ice"
+],
+"species": [
+83,
+296,
+165,
+33
+],
+"min": 34,
+"max": 39
+}
+],
+"hidden": [
+{
+"x": 18,
+"y": 16,
+"item": "level_treat",
+"count": 1
+},
+{
+"x": 50,
+"y": 18,
+"item": "ultra_orb",
 "count": 1
 }
 ],
@@ -17463,22 +19735,22 @@
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT%%%%%%%TTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT%%%%%%%%%TTTTT",
 "TTTTTTTTTTTTTTTT%%%TTTTTTTTTTTT%%%%%%%%TTTTT",
-"TTTTTTTTTTTTTTT%%%%%TTTTTTTTTTTTT%%%TT%TTTTT",
-"TTTTTTTTTTTTTT%%%%%%%TTTTTTTTTTTTT%TTT%TTTTT",
-"TTTTTTTTTTTTTT%%%%%%%%TTTTTTTTTTTT%TTT%TTTTT",
+"TTTTTTTTTTTTTTT%%%%%TTTTTTTTTTT.T%%%TT%TTTTT",
+"TTTTTTTTTTTT.T%%%%%%%TTTTTTTTTT.TT%TTT%TTTTT",
+"TTTTTTTTTTT...%%%%%%%%TTTTTTTTTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTT%%%%%%%%%TTTTTTTTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTT%%%%%%%%%%%%%%TTTTT%TTT%TTTTT",
-"TTTTTTTTTTTTTTTT%%%%%%%TTTTT%..TTT%TTT%TTTTT",
+"TTTTTTTTTTTTTTTT%%%%%%%TTTTT%TTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTTTT%%%%%TTTTTT%TTTTT%TTT%TTTTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%TT%%%TTTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T%~~~%TTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T~~~~~TTT",
 "TTTTTTTTTTTTTTTTT%T%TTTTTTTT%TTTTT%T%~~~%TTT",
 "TTTTTTTTTTTTTTTT%%%%TTTTTTT%%%TTTT%TT%%%TTTT",
-"TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%TTT%..TTTTTTT",
+"TTTTTTTTTTTTTTT%%%%%TTTT..%%%%%TTT%TTTTTTTTT",
 "TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%%%%%TTTTTTTTT",
-"TTTTTTTTTTTTTTT%%%%%...TTT%%%%%TT%%TTTTTTTTT",
-"TTTTTTTTTTTTTTTT%%%TT.TTTTT%%%TTT%%TTTTTTTTT",
+"TTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%TT%%TTTTTTTTT",
+"TTTTTTTTTTTTTTTT%%%TTTTTTTT%%%TTT%%TTTTTTTTT",
 "TTTTTTTTTTTTTTTTT%TTTTTTTTTTTTTTT%%TTTTTTTTT",
 "TTTTTTTTTTsTTTTTT%TTTTTTTTTTTTTTT.%TTTTTTTTT",
 "TTTTTTTTT...%%%%%%TTTTTTTTTTTTTT...TTTTTTTTT",
@@ -17496,7 +19768,7 @@
 {
 "x": 33,
 "to": "route3",
-"tx": 44,
+"tx": 46,
 "ty": 26,
 "face": 0,
 "y": 0
@@ -17504,27 +19776,59 @@
 ],
 "npcs": [
 {
-"id": 6004,
-"name": "Hiker Collector",
+"id": 6039,
+"name": "Explorer Little Girl",
 "kind": "trainer",
-"x": 18,
+"x": 21,
 "facing": 0,
 "sight": 3,
 "cap": "",
-"shirt": "#EF5350",
-"hair": "#212121",
+"shirt": "#26A69A",
+"hair": "#FFB300",
 "lines": [
-"Our eyes met! Let's battle!"
+"I've been training in this spot for days!"
 ],
 "defeat": "You're tough!",
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 271,
+"id": 222,
+"level": 13
+},
+{
+"id": 150,
+"level": 14
+}
+],
+"reward": 490,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 17
+},
+{
+"id": 6040,
+"name": "Explorer Bookworm",
+"kind": "trainer",
+"x": 34,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#EF5350",
+"hair": "#212121",
+"lines": [
+"I've been training in this spot for days!"
+],
+"defeat": "I'll train harder.",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 208,
 "level": 14
 },
 {
-"id": 196,
+"id": 277,
 "level": 15
 }
 ],
@@ -17533,42 +19837,10 @@
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 20
+"y": 5
 },
 {
-"id": 6005,
-"name": "Explorer Student",
-"kind": "trainer",
-"x": 34,
-"facing": 0,
-"sight": 3,
-"cap": "#F9A825",
-"shirt": "#FFF176",
-"hair": "#5D4037",
-"lines": [
-"I've been training in this spot for days!"
-],
-"defeat": "What a battle!",
-"after": "There are rare MonCubs around here, you know.",
-"team": [
-{
-"id": 150,
-"level": 11
-},
-{
-"id": 283,
-"level": 12
-}
-],
-"reward": 420,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0,
-"y": 13
-},
-{
-"id": 6011,
+"id": 6046,
 "name": "item",
 "kind": "pickup",
 "x": 34,
@@ -17589,7 +19861,7 @@
 "y": 21
 },
 {
-"id": 6012,
+"id": 6047,
 "name": "item",
 "kind": "pickup",
 "x": 19,
@@ -17610,7 +19882,7 @@
 "y": 15
 },
 {
-"id": 6013,
+"id": 6048,
 "name": "item",
 "kind": "pickup",
 "x": 17,
@@ -17634,8 +19906,8 @@
 "id": 8014,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 29,
-"y": 14,
+"x": 25,
+"y": 7,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17655,8 +19927,8 @@
 "id": 8015,
 "name": "Item",
 "kind": "pickup",
-"x": 30,
-"y": 14,
+"x": 24,
+"y": 7,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17669,7 +19941,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "super_orb",
+"item": "ruby_shard",
 "count": 1,
 "ground": true
 },
@@ -17677,8 +19949,8 @@
 "id": 8016,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 35,
-"y": 7,
+"x": 31,
+"y": 19,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17698,8 +19970,8 @@
 "id": 8017,
 "name": "Item",
 "kind": "pickup",
-"x": 36,
-"y": 7,
+"x": 31,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17712,7 +19984,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "claw_fossil",
+"item": "dusk_orb",
 "count": 1,
 "ground": true
 },
@@ -17720,8 +19992,8 @@
 "id": 8026,
 "name": "Boulder",
 "kind": "boulder",
-"x": 20,
-"y": 5,
+"x": 13,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17741,8 +20013,8 @@
 "id": 8027,
 "name": "Item",
 "kind": "pickup",
-"x": 21,
-"y": 4,
+"x": 12,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -17755,7 +20027,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "star_chip",
+"item": "sea_pearl",
 "count": 1,
 "ground": true
 }
@@ -17852,21 +20124,21 @@
 ],
 "hidden": [
 {
-"x": 13,
-"y": 1,
+"x": 37,
+"y": 12,
+"item": "hyper_potion",
+"count": 1
+},
+{
+"x": 30,
+"y": 21,
+"item": "shield_fossil",
+"count": 1
+},
+{
+"x": 34,
+"y": 8,
 "item": "skull_fossil",
-"count": 1
-},
-{
-"x": 15,
-"y": 7,
-"item": "spiral_fossil",
-"count": 1
-},
-{
-"x": 17,
-"y": 3,
-"item": "wing_fossil",
 "count": 1
 }
 ],
@@ -17893,7 +20165,7 @@
 "TTT....~~~~~SSSS~~~~~~~~~~~~~SSS~~~~~~....TT",
 "TTT....~~~~~SSSS~~~~~~~~~~~~~~~~~~~~~~....TT",
 "TTT...~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~...TT",
-"TT.....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..T..T",
+"TT.....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~..T.==",
 "TTT....~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....TT",
 "TTT...T~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~....TT",
 "TTT.....~~~~~~~~~~~~~SSS~~~~~~~~~~~~~.....TT",
@@ -17902,35 +20174,67 @@
 "TTTTT......~~~~~~~~~~~~~~~~~~~~~~~,,...FTTTT",
 "TTTTTT,,.....~~~~~~~~~~~~~~~~~~~.......TTTTT",
 "TTTTTTT,........~~~~~~~~~~~~~.........TTTTTT",
-"TTTTTTTT..F...........=...........,,,TTTTTTT",
-"TTTTTTTTTT...........,=,,,.......,,TTTTTTTTT",
-"TTTTTTTTTTTT........,,=,,,,......TTTTTTTTTTT",
-"TTTTTTTTTTTTTTT......,=,,,....TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTT=TTTTTTTTTTTTTTTTTTTTT"
+"TTTTTTTT..F.......................,,,TTTTTTT",
+"TTTTTTTTTT...........,.,,,.......,,TTTTTTTTT",
+"TTTTTTTTTTTT........,,.,,,,......TTTTTTTTTTT",
+"TTTTTTTTTTTTTTT......,.,,,....TTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 22,
+"x": 43,
 "to": "route7",
-"tx": 31,
-"ty": 28,
-"face": 0,
+"tx": 1,
+"ty": 26,
+"face": 2,
 "edge": 1,
-"y": 0
+"y": 14
 }
 ],
 "npcs": [
 {
-"id": 6006,
-"name": "Swimmer Student",
+"id": 6041,
+"name": "Fisher Bookworm",
 "kind": "trainer",
-"x": 14,
-"facing": 3,
+"x": 36,
+"facing": 1,
 "sight": 3,
-"cap": "#1565C0",
-"shirt": "#64B5F6",
-"hair": "#3E2723",
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "You're tough!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 164,
+"level": 25
+},
+{
+"id": 170,
+"level": 26
+}
+],
+"reward": 910,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 9
+},
+{
+"id": 6042,
+"name": "Fisher Student",
+"kind": "trainer",
+"x": 41,
+"facing": 1,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
 "lines": [
 "You came all the way out here? Then battle me!"
 ],
@@ -17938,55 +20242,23 @@
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 10,
-"level": 25
-},
-{
-"id": 295,
-"level": 26
-}
-],
-"reward": 910,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0,
-"y": 3
-},
-{
-"id": 6007,
-"name": "Fisher Little Girl",
-"kind": "trainer",
-"x": 3,
-"facing": 0,
-"sight": 3,
-"cap": "",
-"shirt": "#F48FB1",
-"hair": "#6D4C41",
-"lines": [
-"I've been training in this spot for days!"
-],
-"defeat": "What a battle!",
-"after": "There are rare MonCubs around here, you know.",
-"team": [
-{
-"id": 173,
-"level": 25
-},
-{
 "id": 142,
-"level": 26
+"level": 24
+},
+{
+"id": 19,
+"level": 25
 }
 ],
-"reward": 910,
+"reward": 875,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 10
+"y": 17
 },
 {
-"id": 6017,
+"id": 6052,
 "name": "item",
 "kind": "pickup",
 "x": 13,
@@ -18008,7 +20280,7 @@
 "y": 17
 },
 {
-"id": 6018,
+"id": 6053,
 "name": "item",
 "kind": "pickup",
 "x": 29,
@@ -18030,7 +20302,7 @@
 "y": 18
 },
 {
-"id": 6019,
+"id": 6054,
 "name": "item",
 "kind": "pickup",
 "x": 22,
@@ -18055,8 +20327,8 @@
 "id": 9510,
 "name": "Lumivale",
 "kind": "legend",
-"x": 24,
-"y": 25,
+"x": 6,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18088,8 +20360,8 @@
 ],
 "signs": [
 {
-"x": 26,
-"y": 25,
+"x": 4,
+"y": 17,
 "text": "LAKESIDE STONE: \"On clear nights the lake shines like amethyst, and the one who dreams beneath it wakes for the Champion.\"",
 "legend": true
 }
@@ -18180,15 +20452,15 @@
 ],
 "hidden": [
 {
-"x": 42,
-"y": 14,
-"item": "max_repel",
+"x": 22,
+"y": 1,
+"item": "dusk_orb",
 "count": 1
 },
 {
-"x": 2,
-"y": 14,
-"item": "ultra_orb",
+"x": 22,
+"y": 27,
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -18200,116 +20472,84 @@
 "theme": "cave",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTT..=..TTTTTTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTT...%%%%%TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT.TTTTT%TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT%TTTTT%TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT%TTTTT%TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT%TTTTT%TTTTTTTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT%TTTTT%TT%%%TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTT%TTTTT%T%%%%%TTTTTT%%%%%%%TT",
-"TTTTTTTTTTTT%TTTTT%T%%%%%TTTTT%%%~~~%%%T",
-"TTTTTTTTTTTT%TTTTT%%%%%%%%TTTT%%~~~~~%%T",
-"TTTTTTTTTTTT%TTTTT%T%%%%%TTTTT%%%~~~%%%T",
-"TTTTTTTTTTTT%TTTTT%T%%%%%TTTTTT%%%%%%%TT",
-"TTTTTTTTTTTT%TTTTT%TT%%%TTTTTTTTTT%TTTTT",
-"TTTTTTTTTTTT%TTTTT%%%%%%%%TTTTTTTT%TTTTT",
-"TTTTTTTTTTTT%TTT..%%%%%%%%%TTTTTTT%TTTTT",
-"TTTTTTTTTTTT%TTTTT%%%%%%%%%TTTTTTT%TTTTT",
-"TTTTTT%%%%%T%TTTTT%%%%%%%%%TTTTTTT%TTTTT",
-"TTTTT%%%%%%%%TTT%%%%%%%%%%TTTTTTTT%TTTTT",
-"TTTT%%%%%%%%%TT%%%%%%%%%%%TTTTTTTT%TTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTT%%%TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%%%TT",
+"TTTTTTTTTTTTTTTTTTTT%%%%%TTTTT%%%~~~%%%T",
+"TTTTTTTTTTTTTTTTTTT%%%%%%%TT.T%%~~~~~%%T",
+"TTTTTTTTTTTTTTTTTTTT%%%%%TT...%%%~~~%%%T",
+"TTTTTTTTTTTTTTTTTTTT%%%%%TTTTTT%%%%%%%%T",
+"TTTTTTTTTTTTTTTTTTTTT%%%TTTTTTTT.T%TTT%.",
+"TTTTTTTTTTTTTTTTTTT%%%%%%%TTTTTT.T%TTT..",
+"TTTTTTTTTTTTTTTTTT%%%%%%%%%TTTTTTT%TTs.=",
+"TTTTTTTTTTTTTTTTTT%%%%%%%%%TTTTTTT%TTT..",
+"TTTTTT%%%%%TTTTTTT%%%%%%%%%TTTTTTT%TTTT.",
+"TTTTT%%%%%%%TTTT%%%%%%%%%%TTTTTTTT%TTTTT",
+"TTTT%%%%%%%%%%%%%%%%%%%%%%TTTTTTTT%TTTTT",
 "TTTTT%%%%%%%TTT%%%r%%%%%%%%%%TTTTT%TTTTT",
 "TTTTTT%%%%%TTTT%%%%%%%%%%%%%%%%%%%%TTTTT",
 "TTTTTTTTTTTTTTTT%%%%%%%%%%%%%TTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTT%%%T%%%TTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT..TTTTTTTTTTTTTTT",
-"TTTTTTTTTTTTTTTTTTTTTTT.TTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
 "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 12,
+"x": 39,
 "to": "route11",
-"tx": 18,
-"ty": 3,
-"face": 1,
-"y": 27
+"tx": 3,
+"ty": 23,
+"face": 2,
+"y": 13
 }
 ],
 "npcs": [
 {
-"id": 6008,
+"id": 6043,
 "name": "Hiker Fisherman",
 "kind": "trainer",
-"x": 12,
+"x": 18,
 "facing": 1,
 "sight": 3,
-"cap": "#455A64",
-"shirt": "#90A4AE",
-"hair": "#212121",
+"cap": "",
+"shirt": "#F48FB1",
+"hair": "#6D4C41",
 "lines": [
-"You came all the way out here? Then battle me!"
-],
-"defeat": "I'll train harder.",
-"after": "There are rare MonCubs around here, you know.",
-"team": [
-{
-"id": 242,
-"level": 43
-},
-{
-"id": 48,
-"level": 44
-}
-],
-"reward": 1540,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0,
-"y": 16
-},
-{
-"id": 6009,
-"name": "Explorer Cook",
-"kind": "trainer",
-"x": 9,
-"facing": 1,
-"sight": 3,
-"cap": "#33691E",
-"shirt": "#689F38",
-"hair": "#3E2723",
-"lines": [
-"You came all the way out here? Then battle me!"
+"I've been training in this spot for days!"
 ],
 "defeat": "You're tough!",
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 210,
-"level": 44
+"id": 39,
+"level": 42
 },
 {
-"id": 146,
-"level": 45
+"id": 46,
+"level": 43
 }
 ],
-"reward": 1575,
+"reward": 1505,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 7
+"y": 12
 },
 {
-"id": 6010,
-"name": "Hiker Little Girl",
+"id": 6044,
+"name": "Hiker Gentleman",
 "kind": "trainer",
-"x": 34,
-"facing": 3,
+"x": 6,
+"facing": 2,
 "sight": 3,
 "cap": "",
 "shirt": "#26A69A",
@@ -18321,11 +20561,43 @@
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 146,
+"id": 216,
+"level": 42
+},
+{
+"id": 37,
+"level": 43
+}
+],
+"reward": 1505,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"y": 11
+},
+{
+"id": 6045,
+"name": "Hiker Gentleman",
+"kind": "trainer",
+"x": 25,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#26A69A",
+"hair": "#FFB300",
+"lines": [
+"You came all the way out here? Then battle me!"
+],
+"defeat": "What a battle!",
+"after": "There are rare MonCubs around here, you know.",
+"team": [
+{
+"id": 46,
 "level": 45
 },
 {
-"id": 244,
+"id": 149,
 "level": 46
 }
 ],
@@ -18334,10 +20606,10 @@
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 12
+"y": 10
 },
 {
-"id": 6014,
+"id": 6049,
 "name": "item",
 "kind": "pickup",
 "x": 24,
@@ -18358,7 +20630,7 @@
 "y": 7
 },
 {
-"id": 6015,
+"id": 6050,
 "name": "item",
 "kind": "pickup",
 "x": 20,
@@ -18379,7 +20651,7 @@
 "y": 7
 },
 {
-"id": 6016,
+"id": 6051,
 "name": "item",
 "kind": "pickup",
 "x": 22,
@@ -18403,8 +20675,8 @@
 "id": 9506,
 "name": "Terragon",
 "kind": "legend",
-"x": 27,
-"y": 6,
+"x": 7,
+"y": 7,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18437,8 +20709,8 @@
 "id": 8018,
 "name": "Cracked Rock",
 "kind": "rock",
-"x": 17,
-"y": 13,
+"x": 32,
+"y": 15,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18458,8 +20730,8 @@
 "id": 8019,
 "name": "Item",
 "kind": "pickup",
-"x": 16,
-"y": 13,
+"x": 32,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18472,7 +20744,7 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "cover_fossil",
+"item": "gold_nugget",
 "count": 1,
 "ground": true
 },
@@ -18480,8 +20752,8 @@
 "id": 8028,
 "name": "Boulder",
 "kind": "boulder",
-"x": 23,
-"y": 4,
+"x": 29,
+"y": 17,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18501,8 +20773,8 @@
 "id": 8029,
 "name": "Item",
 "kind": "pickup",
-"x": 24,
-"y": 3,
+"x": 28,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -18515,15 +20787,20 @@
 "reward": 0,
 "badge": -1,
 "needBadges": 0,
-"item": "root_fossil",
+"item": "jaw_fossil",
 "count": 1,
 "ground": true
 }
 ],
 "signs": [
 {
-"x": 25,
-"y": 6,
+"x": 37,
+"y": 13,
+"text": "EMBER CAVERN.  Only strong trainers should go deeper."
+},
+{
+"x": 9,
+"y": 7,
 "text": "ANCIENT STONE: \"Deepest of all, where the fire sleeps, the earth keeps its guardian.\"",
 "legend": true
 }
@@ -18612,21 +20889,21 @@
 ],
 "hidden": [
 {
+"x": 19,
+"y": 18,
+"item": "ruby_shard",
+"count": 1
+},
+{
+"x": 4,
+"y": 9,
+"item": "repel",
+"count": 1
+},
+{
 "x": 25,
 "y": 18,
-"item": "hyper_potion",
-"count": 1
-},
-{
-"x": 15,
-"y": 9,
-"item": "gold_nugget",
-"count": 1
-},
-{
-"x": 18,
-"y": 16,
-"item": "hyper_potion",
+"item": "potion",
 "count": 1
 }
 ],
@@ -18654,14 +20931,14 @@
 "x": 6,
 "y": 1,
 "to": "town2",
-"tx": 25,
+"tx": 27,
 "ty": 21,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6022,
+"id": 6057,
 "name": "Teacher Elm",
 "kind": "talker",
 "x": 6,
@@ -18686,7 +20963,7 @@
 "y": 7
 },
 {
-"id": 6023,
+"id": 6058,
 "name": "Student Pip",
 "kind": "trainer",
 "x": 1,
@@ -18702,11 +20979,11 @@
 "after": "Water beats Fire, Fire beats Grass... I've got it now.",
 "team": [
 {
-"id": 34,
+"id": 5,
 "level": 9
 },
 {
-"id": 67,
+"id": 72,
 "level": 10
 }
 ],
@@ -18718,7 +20995,7 @@
 "y": 5
 },
 {
-"id": 6024,
+"id": 6059,
 "name": "Student Rue",
 "kind": "trainer",
 "x": 11,
@@ -18734,11 +21011,11 @@
 "after": "Ghost moves can't hit Normal MonCubs. Neat, right?",
 "team": [
 {
-"id": 299,
+"id": 241,
 "level": 10
 },
 {
-"id": 54,
+"id": 297,
 "level": 11
 }
 ],
@@ -18750,7 +21027,7 @@
 "y": 5
 },
 {
-"id": 6025,
+"id": 6060,
 "name": "Kid",
 "kind": "talker",
 "x": 5,
@@ -18811,14 +21088,14 @@
 "x": 6,
 "y": 1,
 "to": "town2",
-"tx": 34,
+"tx": 36,
 "ty": 21,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6026,
+"id": 6061,
 "name": "Day Care Lady",
 "kind": "daycare",
 "x": 4,
@@ -18842,7 +21119,7 @@
 "y": 7
 },
 {
-"id": 6027,
+"id": 6062,
 "name": "Day Care Man",
 "kind": "daycareman",
 "x": 8,
@@ -18866,7 +21143,7 @@
 "y": 7
 },
 {
-"id": 6028,
+"id": 6063,
 "name": "Breeder",
 "kind": "talker",
 "x": 10,
@@ -18928,14 +21205,14 @@
 "x": 6,
 "y": 1,
 "to": "town6",
-"tx": 22,
+"tx": 27,
 "ty": 21,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6029,
+"id": 6064,
 "name": "Tutor Blaze",
 "kind": "tutor",
 "x": 2,
@@ -18959,7 +21236,7 @@
 "y": 6
 },
 {
-"id": 6030,
+"id": 6065,
 "name": "Tutor Grit",
 "kind": "tutor",
 "x": 6,
@@ -18983,7 +21260,7 @@
 "y": 6
 },
 {
-"id": 6031,
+"id": 6066,
 "name": "Tutor Mystic",
 "kind": "tutor",
 "x": 10,
@@ -19007,7 +21284,7 @@
 "y": 6
 },
 {
-"id": 6032,
+"id": 6067,
 "name": "Student",
 "kind": "talker",
 "x": 9,
@@ -19070,7 +21347,7 @@
 ],
 "npcs": [
 {
-"id": 6033,
+"id": 6068,
 "name": "Curator Flint",
 "kind": "talker",
 "x": 7,
@@ -19094,7 +21371,7 @@
 "y": 7
 },
 {
-"id": 6034,
+"id": 6069,
 "name": "Visitor",
 "kind": "talker",
 "x": 12,
@@ -19117,7 +21394,7 @@
 "y": 5
 },
 {
-"id": 6035,
+"id": 6070,
 "name": "Old Professor",
 "kind": "gift",
 "x": 4,
@@ -19271,7 +21548,7 @@
 ],
 "npcs": [
 {
-"id": 6036,
+"id": 6071,
 "name": "Orb Clerk",
 "kind": "clerk",
 "x": 1,
@@ -19295,7 +21572,7 @@
 "y": 7
 },
 {
-"id": 6037,
+"id": 6072,
 "name": "Medicine Clerk",
 "kind": "clerk",
 "x": 3,
@@ -19319,7 +21596,7 @@
 "y": 7
 },
 {
-"id": 6038,
+"id": 6073,
 "name": "Field Clerk",
 "kind": "clerk",
 "x": 5,
@@ -19343,7 +21620,7 @@
 "y": 7
 },
 {
-"id": 6039,
+"id": 6074,
 "name": "Shopper",
 "kind": "talker",
 "x": 9,
@@ -19406,7 +21683,7 @@
 ],
 "npcs": [
 {
-"id": 6040,
+"id": 6075,
 "name": "Stone Clerk",
 "kind": "clerk",
 "x": 1,
@@ -19430,7 +21707,7 @@
 "y": 7
 },
 {
-"id": 6041,
+"id": 6076,
 "name": "LM Clerk",
 "kind": "clerk",
 "x": 3,
@@ -19454,7 +21731,7 @@
 "y": 7
 },
 {
-"id": 6042,
+"id": 6077,
 "name": "Held Item Clerk",
 "kind": "clerk",
 "x": 5,
@@ -19478,7 +21755,7 @@
 "y": 7
 },
 {
-"id": 6043,
+"id": 6078,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 9,
@@ -19543,7 +21820,7 @@
 ],
 "npcs": [
 {
-"id": 6044,
+"id": 6079,
 "name": "Orb Clerk",
 "kind": "clerk",
 "x": 1,
@@ -19567,7 +21844,7 @@
 "y": 7
 },
 {
-"id": 6045,
+"id": 6080,
 "name": "Medicine Clerk",
 "kind": "clerk",
 "x": 3,
@@ -19591,7 +21868,7 @@
 "y": 7
 },
 {
-"id": 6046,
+"id": 6081,
 "name": "Field Clerk",
 "kind": "clerk",
 "x": 5,
@@ -19615,7 +21892,7 @@
 "y": 7
 },
 {
-"id": 6047,
+"id": 6082,
 "name": "Shopper",
 "kind": "talker",
 "x": 9,
@@ -19678,7 +21955,7 @@
 ],
 "npcs": [
 {
-"id": 6048,
+"id": 6083,
 "name": "Stone Clerk",
 "kind": "clerk",
 "x": 1,
@@ -19702,7 +21979,7 @@
 "y": 7
 },
 {
-"id": 6049,
+"id": 6084,
 "name": "LM Clerk",
 "kind": "clerk",
 "x": 3,
@@ -19726,7 +22003,7 @@
 "y": 7
 },
 {
-"id": 6050,
+"id": 6085,
 "name": "Held Item Clerk",
 "kind": "clerk",
 "x": 5,
@@ -19750,7 +22027,7 @@
 "y": 7
 },
 {
-"id": 6051,
+"id": 6086,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 9,
@@ -19806,7 +22083,7 @@
 ],
 "npcs": [
 {
-"id": 6052,
+"id": 6087,
 "name": "Student",
 "kind": "talker",
 "x": 2,
@@ -19829,7 +22106,7 @@
 "count": 0
 },
 {
-"id": 6053,
+"id": 6088,
 "name": "Little Girl",
 "kind": "talker",
 "x": 8,
@@ -19885,7 +22162,7 @@
 ],
 "npcs": [
 {
-"id": 6054,
+"id": 6089,
 "name": "Collector",
 "kind": "talker",
 "x": 3,
@@ -19908,7 +22185,7 @@
 "count": 0
 },
 {
-"id": 6055,
+"id": 6090,
 "name": "Grandpa",
 "kind": "talker",
 "x": 7,
@@ -19957,14 +22234,14 @@
 "x": 5,
 "y": 1,
 "to": "town4",
-"tx": 14,
+"tx": 21,
 "ty": 10,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6056,
+"id": 6091,
 "name": "Bookworm",
 "kind": "talker",
 "x": 7,
@@ -19987,7 +22264,7 @@
 "count": 0
 },
 {
-"id": 6057,
+"id": 6092,
 "name": "Collector",
 "kind": "talker",
 "x": 8,
@@ -20036,14 +22313,14 @@
 "x": 5,
 "y": 1,
 "to": "town4",
-"tx": 21,
+"tx": 28,
 "ty": 10,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6058,
+"id": 6093,
 "name": "Cook",
 "kind": "talker",
 "x": 4,
@@ -20066,7 +22343,7 @@
 "count": 0
 },
 {
-"id": 6059,
+"id": 6094,
 "name": "Lady",
 "kind": "talker",
 "x": 8,
@@ -20122,7 +22399,7 @@
 ],
 "npcs": [
 {
-"id": 6060,
+"id": 6095,
 "name": "Mom",
 "kind": "talker",
 "x": 3,
@@ -20145,7 +22422,7 @@
 "count": 0
 },
 {
-"id": 6061,
+"id": 6096,
 "name": "Mom",
 "kind": "talker",
 "x": 8,
@@ -20201,7 +22478,7 @@
 ],
 "npcs": [
 {
-"id": 6062,
+"id": 6097,
 "name": "Mom",
 "kind": "talker",
 "x": 8,
@@ -20257,7 +22534,7 @@
 ],
 "npcs": [
 {
-"id": 6063,
+"id": 6098,
 "name": "Bookworm",
 "kind": "talker",
 "x": 8,
@@ -20313,7 +22590,7 @@
 ],
 "npcs": [
 {
-"id": 6064,
+"id": 6099,
 "name": "Cook",
 "kind": "talker",
 "x": 5,
@@ -20369,7 +22646,7 @@
 ],
 "npcs": [
 {
-"id": 6065,
+"id": 6100,
 "name": "Young Boy",
 "kind": "talker",
 "x": 3,
@@ -20392,7 +22669,7 @@
 "count": 0
 },
 {
-"id": 6066,
+"id": 6101,
 "name": "Lady",
 "kind": "talker",
 "x": 2,
@@ -20448,7 +22725,7 @@
 ],
 "npcs": [
 {
-"id": 6067,
+"id": 6102,
 "name": "Bookworm",
 "kind": "talker",
 "x": 8,
@@ -20471,7 +22748,7 @@
 "count": 0
 },
 {
-"id": 6068,
+"id": 6103,
 "name": "Mom",
 "kind": "talker",
 "x": 4,
@@ -20527,7 +22804,7 @@
 ],
 "npcs": [
 {
-"id": 6069,
+"id": 6104,
 "name": "Bookworm",
 "kind": "talker",
 "x": 5,
@@ -20576,14 +22853,14 @@
 "x": 5,
 "y": 1,
 "to": "town9",
-"tx": 22,
+"tx": 31,
 "ty": 10,
 "face": 0
 }
 ],
 "npcs": [
 {
-"id": 6070,
+"id": 6105,
 "name": "Hiker",
 "kind": "talker",
 "x": 6,
@@ -20639,7 +22916,7 @@
 ],
 "npcs": [
 {
-"id": 6071,
+"id": 6106,
 "name": "Mom",
 "kind": "talker",
 "x": 7,
@@ -20662,7 +22939,7 @@
 "count": 0
 },
 {
-"id": 6072,
+"id": 6107,
 "name": "Grandma",
 "kind": "talker",
 "x": 8,
@@ -20718,7 +22995,7 @@
 ],
 "npcs": [
 {
-"id": 6073,
+"id": 6108,
 "name": "Lady",
 "kind": "talker",
 "x": 7,
@@ -20741,7 +23018,7 @@
 "count": 0
 },
 {
-"id": 6074,
+"id": 6109,
 "name": "Old Man",
 "kind": "talker",
 "x": 3,
@@ -20797,7 +23074,7 @@
 ],
 "npcs": [
 {
-"id": 6075,
+"id": 6110,
 "name": "Fisherman",
 "kind": "talker",
 "x": 2,
@@ -20853,7 +23130,7 @@
 ],
 "npcs": [
 {
-"id": 6076,
+"id": 6111,
 "name": "Bookworm",
 "kind": "talker",
 "x": 2,
@@ -20876,7 +23153,7 @@
 "count": 0
 },
 {
-"id": 6077,
+"id": 6112,
 "name": "Student",
 "kind": "talker",
 "x": 3,
@@ -20932,7 +23209,7 @@
 ],
 "npcs": [
 {
-"id": 6078,
+"id": 6113,
 "name": "Hiker",
 "kind": "talker",
 "x": 6,
@@ -20988,7 +23265,7 @@
 ],
 "npcs": [
 {
-"id": 6079,
+"id": 6114,
 "name": "Mom",
 "kind": "talker",
 "x": 4,
@@ -21011,7 +23288,7 @@
 "count": 0
 },
 {
-"id": 6080,
+"id": 6115,
 "name": "Little Girl",
 "kind": "talker",
 "x": 2,
@@ -21023,6 +23300,490 @@
 "hair": "#FFB300",
 "lines": [
 "Talk to everyone you meet. People hand out useful items all the time!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town12_0",
+"name": "Thistle Hollow House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town12",
+"tx": 24,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6116,
+"name": "Mom",
+"kind": "talker",
+"x": 2,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#81C784",
+"hair": "#212121",
+"lines": [
+"My MonCub is napping in the garden. It loves the sunshine."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town12_1",
+"name": "Thistle Hollow House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town12",
+"tx": 31,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6117,
+"name": "Fisherman",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#EEEEEE",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 6118,
+"name": "Young Boy",
+"kind": "talker",
+"x": 5,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#5D4037",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town12_2",
+"name": "Thistle Hollow House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town12",
+"tx": 7,
+"ty": 10,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6119,
+"name": "Mom",
+"kind": "talker",
+"x": 6,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4DB6AC",
+"hair": "#8D6E63",
+"lines": [
+"Wild MonCubs only live on routes, in the tall grass and in the water. Towns are safe!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town12_3",
+"name": "Thistle Hollow House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wbbbbOwbbbw",
+"wooooooooow",
+"woAAoooAAow",
+"wocooooocow",
+"wooooooooow",
+"wUoouuuooUw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town12",
+"tx": 15,
+"ty": 10,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6120,
+"name": "Student",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#3E2723",
+"lines": [
+"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town13_0",
+"name": "Driftwood Isle House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town13",
+"tx": 21,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6121,
+"name": "Gentleman",
+"kind": "talker",
+"x": 8,
+"y": 2,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#FFB300",
+"lines": [
+"I'm reading a book about the history of MonCubs. It's fascinating!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 6122,
+"name": "Bookworm",
+"kind": "talker",
+"x": 8,
+"y": 5,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#212121",
+"lines": [
+"A Repel Spray keeps weak wild MonCubs away for a while. Handy on long routes!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town13_1",
+"name": "Driftwood Isle House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wOwwbbbwOww",
+"wIoooooooUw",
+"wioooooooIw",
+"woooAAoooiw",
+"woooccoooow",
+"wUoooooooVw",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town13",
+"tx": 28,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6123,
+"name": "Young Boy",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#BA68C8",
+"hair": "#EEEEEE",
+"lines": [
+"Dinner's almost ready! Oh, you're not my son..."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 6124,
+"name": "Cook",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#FFB300",
+"lines": [
+"Hold Shift to run! You'll get around twice as fast."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_town13_2",
+"name": "Driftwood Isle House",
+"theme": "house",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwww",
+"wKKKKwOwbbw",
+"wooooooooow",
+"wooAAAoooow",
+"woococoooUw",
+"wooooooooow",
+"wVoooooooow",
+"wUoooEoooUw",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "town13",
+"tx": 7,
+"ty": 10,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 6125,
+"name": "Gentleman",
+"kind": "talker",
+"x": 6,
+"y": 6,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Face the water and press F to fish. Some MonCubs only live underwater!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 6126,
+"name": "Old Man",
+"kind": "talker",
+"x": 2,
+"y": 6,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#FFD54F",
+"hair": "#5D4037",
+"lines": [
+"Isn't it cozy in here? I just cleaned up."
 ],
 "defeat": "",
 "after": "",
@@ -22441,6 +25202,251 @@
 "pads": []
 },
 {
+"id": "center_town12",
+"name": "Thistle Hollow Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town12",
+"tx": 7,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3040,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3041,
+"name": "Lady",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#C62828",
+"lines": [
+"Rest Centers are free! Come back whenever your MonCubs are tired."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3042,
+"name": "Trainer",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#A1887F",
+"hair": "#F5D06F",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "center_town13",
+"name": "Driftwood Isle Rest Center",
+"theme": "center",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wOwwwhwwwwOww",
+"wooooooooooow",
+"wUovvvvvvvopw",
+"wooooouooooow",
+"weeooouoooeew",
+"wooooouooooow",
+"wUoooouooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town13",
+"tx": 7,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 3043,
+"name": "Nurse Maple",
+"kind": "nurse",
+"x": 6,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#FFFFFF",
+"shirt": "#F8BBD0",
+"hair": "#F48FB1",
+"lines": [
+"Hello, and welcome to the Rest Center!",
+"We restore your tired MonCubs to full health.",
+"Would you like to rest your MonCubs?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3044,
+"name": "Hiker",
+"kind": "talker",
+"x": 1,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#F5D06F",
+"lines": [
+"My MonCub was so tired... Now look at it, full of energy again!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3045,
+"name": "Camper",
+"kind": "talker",
+"x": 10,
+"y": 5,
+"facing": 2,
+"sight": 0,
+"cap": "#1976D2",
+"shirt": "#FFD54F",
+"hair": "#B0BEC5",
+"lines": [
+"Talk to everyone you meet. People hand out useful items all the time!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 3046,
+"name": "Hiker",
+"kind": "talker",
+"x": 3,
+"y": 3,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#E57373",
+"hair": "#8D6E63",
+"lines": [
+"If your whole team faints, you'll wake up at the last Rest Center you used."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [
+{
+"x": 11,
+"y": 6,
+"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
+}
+],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
 "id": "mart_pebble",
 "name": "Pebble Town Mart",
 "theme": "mart",
@@ -22590,7 +25596,7 @@
 "x": 6,
 "y": 1,
 "to": "town1",
-"tx": 15,
+"tx": 16,
 "ty": 18,
 "face": 0
 }
@@ -23908,6 +26914,239 @@
 "pads": []
 },
 {
+"id": "mart_town12",
+"name": "Thistle Hollow Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town12",
+"tx": 14,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4046,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#C62828",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4047,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#8D6E63",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Thistle Hollow.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4048,
+"name": "Camper",
+"kind": "talker",
+"x": 7,
+"y": 2,
+"facing": 1,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#3E2723",
+"lines": [
+"Every time you earn a Gym badge, all the Marts start selling more supplies."
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 4049,
+"name": "Ace Trainer",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 2,
+"sight": 0,
+"cap": "",
+"shirt": "#FFB74D",
+"hair": "#8D6E63",
+"lines": [
+"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "mart_town13",
+"name": "Driftwood Isle Mart",
+"theme": "mart",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwww",
+"wbbbwwOwwbbbw",
+"wooooooooooow",
+"wvvvvvoZZoZZw",
+"wooooooooooow",
+"wUooooZZoZZow",
+"wooooooooooow",
+"wooooooooooUw",
+"woooooEooooow",
+"wwwwwwwwwwwww"
+],
+"warps": [
+{
+"x": 6,
+"y": 1,
+"to": "town13",
+"tx": 14,
+"ty": 18,
+"face": 0
+}
+],
+"npcs": [
+{
+"id": 4050,
+"name": "Mart Clerk",
+"kind": "clerk",
+"x": 2,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#3F7EDC",
+"hair": "#8D6E63",
+"lines": [
+"Hi there! Welcome to the Mart.",
+"May I help you?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "main",
+"count": 0
+},
+{
+"id": 4051,
+"name": "Specialty Clerk",
+"kind": "clerk",
+"x": 4,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#3F7EDC",
+"shirt": "#5C9BEA",
+"hair": "#F5D06F",
+"lines": [
+"Welcome! At this counter we sell things you can only find here in Driftwood Isle.",
+"Would you like to take a look?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "special",
+"count": 0
+},
+{
+"id": 4052,
+"name": "Shopper",
+"kind": "talker",
+"x": 9,
+"y": 3,
+"facing": 3,
+"sight": 0,
+"cap": "",
+"shirt": "#64B5F6",
+"hair": "#8D6E63",
+"lines": [
+"Buy 10 Catch Orbs at once and they throw in a free Super Orb!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"signs": [],
+"grass": [],
+"hidden": [],
+"pads": []
+},
+{
 "id": "elite1",
 "name": "MonCub League: Brigid",
 "theme": "gym_fire",
@@ -24457,7 +27696,7 @@
 "x": 5,
 "y": 1,
 "to": "town9",
-"tx": 31,
+"tx": 30,
 "ty": 3,
 "face": 0
 },
@@ -24630,5 +27869,422 @@
 }
 ]
 }
+],
+"region": {
+"spots": [
+{
+"id": "pebble",
+"town": true,
+"water": false,
+"path": [
+22,
+132
 ]
+},
+{
+"id": "route1",
+"town": false,
+"water": false,
+"path": [
+22,
+132,
+46,
+132
+]
+},
+{
+"id": "route2",
+"town": false,
+"water": false,
+"path": [
+46,
+132,
+64,
+132,
+64,
+108
+]
+},
+{
+"id": "town1",
+"town": true,
+"water": false,
+"path": [
+64,
+108
+]
+},
+{
+"id": "route3",
+"town": false,
+"water": false,
+"path": [
+64,
+108,
+112,
+108
+]
+},
+{
+"id": "town2",
+"town": true,
+"water": false,
+"path": [
+112,
+108
+]
+},
+{
+"id": "cave_glimmer",
+"town": false,
+"water": false,
+"path": [
+90,
+96
+]
+},
+{
+"id": "route13",
+"town": false,
+"water": false,
+"path": [
+112,
+108,
+112,
+90,
+152,
+90,
+152,
+106
+]
+},
+{
+"id": "route4",
+"town": false,
+"water": false,
+"path": [
+112,
+108,
+112,
+132,
+146,
+132
+]
+},
+{
+"id": "town3",
+"town": true,
+"water": false,
+"path": [
+146,
+132
+]
+},
+{
+"id": "route5",
+"town": false,
+"water": false,
+"path": [
+146,
+132,
+200,
+132
+]
+},
+{
+"id": "town4",
+"town": true,
+"water": false,
+"path": [
+200,
+132
+]
+},
+{
+"id": "route6",
+"town": false,
+"water": false,
+"path": [
+200,
+132,
+200,
+102
+]
+},
+{
+"id": "town5",
+"town": true,
+"water": false,
+"path": [
+200,
+102
+]
+},
+{
+"id": "route14",
+"town": false,
+"water": false,
+"path": [
+112,
+108,
+152,
+106,
+200,
+102
+]
+},
+{
+"id": "route7",
+"town": false,
+"water": false,
+"path": [
+200,
+102,
+200,
+86,
+244,
+86,
+244,
+70
+]
+},
+{
+"id": "lake_mirror",
+"town": false,
+"water": false,
+"path": [
+180,
+86
+]
+},
+{
+"id": "town6",
+"town": true,
+"water": false,
+"path": [
+244,
+70
+]
+},
+{
+"id": "route17",
+"town": false,
+"water": true,
+"path": [
+244,
+70,
+274,
+76,
+286,
+120,
+286,
+128
+]
+},
+{
+"id": "town13",
+"town": true,
+"water": false,
+"path": [
+286,
+128
+]
+},
+{
+"id": "route8",
+"town": false,
+"water": false,
+"path": [
+244,
+70,
+244,
+40,
+210,
+40
+]
+},
+{
+"id": "town7",
+"town": true,
+"water": false,
+"path": [
+210,
+40
+]
+},
+{
+"id": "route9",
+"town": false,
+"water": false,
+"path": [
+210,
+40,
+186,
+40,
+186,
+32,
+160,
+32
+]
+},
+{
+"id": "town8",
+"town": true,
+"water": false,
+"path": [
+160,
+32
+]
+},
+{
+"id": "route10",
+"town": false,
+"water": false,
+"path": [
+160,
+32,
+160,
+68
+]
+},
+{
+"id": "town12",
+"town": true,
+"water": false,
+"path": [
+160,
+68
+]
+},
+{
+"id": "route18",
+"town": false,
+"water": true,
+"path": [
+160,
+68,
+204,
+68,
+244,
+70
+]
+},
+{
+"id": "route16",
+"town": false,
+"water": false,
+"path": [
+160,
+68,
+104,
+68,
+80,
+66
+]
+},
+{
+"id": "town9",
+"town": true,
+"water": false,
+"path": [
+80,
+66
+]
+},
+{
+"id": "safari",
+"town": false,
+"water": false,
+"path": [
+64,
+58
+]
+},
+{
+"id": "route15",
+"town": false,
+"water": false,
+"path": [
+64,
+108,
+64,
+88,
+80,
+66
+]
+},
+{
+"id": "route11",
+"town": false,
+"water": false,
+"path": [
+80,
+66,
+80,
+30
+]
+},
+{
+"id": "cave_ember",
+"town": false,
+"water": false,
+"path": [
+62,
+48
+]
+},
+{
+"id": "town10",
+"town": true,
+"water": false,
+"path": [
+80,
+30
+]
+},
+{
+"id": "route12",
+"town": false,
+"water": false,
+"path": [
+80,
+30,
+80,
+16,
+128,
+16
+]
+},
+{
+"id": "town11",
+"town": true,
+"water": false,
+"path": [
+128,
+16
+]
+}
+],
+"league": [
+154,
+8
+],
+"landmarks": [
+{
+"id": "eventide_hideout",
+"x": 208,
+"y": 126
+},
+{
+"id": "tower_1f",
+"x": 208,
+"y": 96
+},
+{
+"id": "spire_1f",
+"x": 90,
+"y": 26
+}
+]
+}
 }

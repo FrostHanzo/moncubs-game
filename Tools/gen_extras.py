@@ -100,12 +100,17 @@ d['maps'] = [m for m in d['maps'] if m['id'] != 'safari_gate']
 mv = M['town9']
 mv['warps'] = [w for w in mv['warps'] if w['to'] != 'safari_gate']
 mv['signs'] = [s for s in mv['signs'] if not s.get('safari')]
-BX, BR, BW = 28, 20, 7          # building: columns 28-34, roof rows 20-21, wall row 22 (top-down rows)
-for r in range(BR, BR + 3):
-    for c in range(BX, BX + BW):
-        assert mv['rows'][r][c] in '.F', ('town9 spot taken', c, r, mv['rows'][r][c])
-for c in range(BX - 1, BX + BW + 1):
-    assert mv['rows'][BR + 3][c] in '.F', ('town9 front taken', c)
+BW = 7      # building: 7 wide, roof 2 rows, wall row; open ground all round it
+def fits(bx, br):
+    occ = occupied(mv)
+    for r in range(br - 1, br + 5):
+        for c in range(bx - 1, bx + BW + 1):
+            if not (0 <= r < H(mv) and 0 <= c < W(mv)) or mv['rows'][r][c] not in '.F' or (c, r) in occ: return False
+    return True
+R0 = reach(mv)
+spots_ = [(bx, br) for br in range(3, H(mv) - 6) for bx in range(3, W(mv) - BW - 3) if fits(bx, br) and (bx + BW // 2, br + 3) in R0]
+assert spots_, 'no room for the Safari Zone Gate in town9'
+BX, BR = max(spots_, key=lambda p: (p[1], -abs(p[0] - W(mv) // 2)))     # as far south as it goes, near the middle
 door = BX + BW // 2
 def setc(m, x, r, ch):
     row = m['rows'][r]; m['rows'][r] = row[:x] + ch + row[x + 1:]

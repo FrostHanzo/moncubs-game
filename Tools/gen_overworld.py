@@ -34,7 +34,7 @@ from gen_houses import TEMPLATES, SPOTS, NAMES, TIPS, FLAVOUR   # noqa: E402
 
 WALK = set('.,;:"=SBFHmGoEJDux%^$&+')
 GRASSY = set(',;:"')
-MAP_VERSION = 6
+MAP_VERSION = 7
 
 # ---------------------------------------------------------------- grid helpers
 class Grid:
@@ -240,6 +240,210 @@ def build_route(mid, name, theme, w, h, seed, west_row, east_row, extra=None):
     raise SystemExit("couldn't build " + mid)
 
 
+
+OPP = {'W': 'E', 'E': 'W', 'N': 'S', 'S': 'N'}
+def side_xy(w, h, side, pos):
+    return {'W': (0, pos), 'E': (w - 1, pos), 'N': (pos, 0), 'S': (pos, h - 1)}[side]
+def side_inner(w, h, side, pos):
+    return {'W': (1, pos), 'E': (w - 2, pos), 'N': (pos, 1), 'S': (pos, h - 2)}[side]
+
+
+def build_route_any(mid, name, theme, w, h, seed, opens, extra=None, kind='land'):
+    """A route between openings on any sides (opens: [(key, side, pos)]; the first two are the main ends).
+    kind: 'land' (paths, grass, ledges, ponds), 'water' (a river or sea you surf across, with docks at the ends)
+    or 'bridge' (a long bridge over the sea)."""
+    for attempt in range(80):
+        R = RouteBuild(mid, name, theme, w, h, seed * 101 + attempt)
+        G, rng = R.G, R.rng
+        inners = []
+        for key, side, pos in opens:
+            inners.append(R.opening(key, side, pos))
+        a, b = inners[0], inners[1]
+        horiz = abs(b[0] - a[0]) >= abs(b[1] - a[1])
+        # waypoints: a meander between the two ends that wanders across the map
+        n = rng.randint(3, 4)
+        pts = [a]
+        for i in range(1, n + 1):
+            t = i / (n + 1)
+            bx, by = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+            if horiz: by += rng.uniform(-1, 1) * (h / 2 - 5)
+            else: bx += rng.uniform(-1, 1) * (w / 2 - 5)
+            pts.append((int(min(w - 5, max(4, bx))), int(min(h - 5, max(4, by)))))
+        pts.append(b)
+        R.main_path = pts
+        if kind == 'land':
+            widths = [rng.choice([5, 5, 7]) for _ in pts]
+            for i in range(len(pts) - 1):
+                carve(G, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], widths[i], True, rng, horiz_first=((i % 2 == 0) == horiz))
+            # the other openings join the nearest waypoint
+            for p in inners[2:]:
+                q = min(pts[1:-1], key=lambda z: abs(z[0] - p[0]) + abs(z[1] - p[1]))
+                carve(G, p[0], p[1], q[0], q[1], 3, True, rng, horiz_first=False)
+            for (px, pr) in pts[1:-1]:
+                G.ellipse(px, pr, rng.uniform(5, 8), rng.uniform(3, 5), '.', only='T')
+            for _ in range(3):
+                px, pr = rng.choice([(x, r) for r in range(h) for x in range(6, w - 6) if G.g[r][x] == '='] or [pts[1]])
+                G.ellipse(px, pr, rng.uniform(4, 7), rng.uniform(2.5, 4), '.', only='T')
+            G.rect(0, 0, w - 1, 0, 'T'); G.rect(0, h - 1, w - 1, h - 1, 'T'); G.rect(0, 0, 0, h - 1, 'T'); G.rect(w - 1, 0, w - 1, h - 1, 'T')
+            # a wilder trail that loops back between two waypoints
+            i = rng.randint(1, len(pts) - 3)
+            p, q = pts[i], pts[i + 2]
+            if horiz:
+                far = 3 if (p[1] + q[1]) / 2 > h / 2 else h - 4
+                carve(G, p[0], p[1], p[0], far, 5, False); carve(G, p[0], far, q[0], far, 5, False); carve(G, q[0], far, q[0], q[1], 5, False)
+            else:
+                far = 3 if (p[0] + q[0]) / 2 > w / 2 else w - 4
+                carve(G, p[0], p[1], far, p[1], 5, False); carve(G, far, p[1], far, q[1], 5, False); carve(G, far, q[1], q[0], q[1], 5, False)
+            # dead-end pockets for items
+            for _ in range(3):
+                path = [(x, r) for r in range(4, h - 4) for x in range(4, w - 4) if G.g[r][x] == '=']
+                if not path: break
+                px, pr = rng.choice(path)
+                L = rng.randint(4, 7) * rng.choice([-1, 1])
+                if horiz: ex, er = px, max(3, min(h - 4, pr + L))
+                else: ex, er = max(3, min(w - 4, px + L)), pr
+                if abs(er - pr) + abs(ex - px) < 3: continue
+                carve(G, px, pr, ex, er, 1, False)
+                G.rect(ex - 1, er - 1, ex + 1, er + 1, '.', only='T')
+                R.pockets.append((ex, er))
+            # grass
+            for _ in range(rng.randint(5, 7) * (w * h) // 1800 + 2):
+                cx, cr = rng.randint(5, w - 6), rng.randint(3, h - 4)
+                G.ellipse(cx, cr, rng.uniform(3, 6.5), rng.uniform(2, 3.5), ',', only='.')
+            for _ in range(2):
+                px, pr = rng.choice(pts[1:-1])
+                G.ellipse(px, pr, 2.5, 2, ',', only='.=')
+            # ledges in open ground
+            for _ in range(rng.randint(2, 3)):
+                for _try in range(30):
+                    x0, r0 = rng.randint(4, max(5, w - 12)), rng.randint(5, h - 6)
+                    L = rng.randint(4, 7)
+                    if all(G.get(x, r0) in '.,' and G.get(x, r0 - 1) in '.,=' and G.get(x, r0 + 1) in '.,=' for x in range(x0, x0 + L)) \
+                            and G.get(x0 - 1, r0) in '.,=T' and G.get(x0 + L, r0) in '.,=T':
+                        for x in range(x0, x0 + L): G.put(x, r0, '_')
+                        break
+            # water by theme
+            sides_used = {sd for (_, sd, _) in opens}
+            if theme == 'beach':
+                coast = next((sd for sd in ('S', 'E', 'N', 'W') if sd not in sides_used), None)
+                if coast:
+                    for r in range(h):
+                        for x in range(w):
+                            deep = {'S': r - (h - 7), 'N': 6 - r, 'E': x - (w - 7), 'W': 6 - x}[coast]
+                            if deep >= 0 and 0 < x < w - 1 and 0 < r < h - 1 and G.g[r][x] in '.,T_' and not (deep == 0 and rng.random() < 0.4):
+                                G.g[r][x] = '~'
+                    for _try in range(20):
+                        ix, ir = rng.randint(4, w - 5), rng.randint(3, h - 4)
+                        if G.get(ix, ir) == '~' and all(G.get(ix + dx, ir + dy) == '~' for dx in (-3, 3) for dy in (-1, 1)):
+                            G.ellipse(ix, ir, 2.5, 1.2, 'S', only='~'); R.islands.append((ix, ir)); break
+            elif theme != 'volcanic':
+                # a stream across the route, with a bridge where the path crosses it
+                if horiz:
+                    sx = rng.randint(w // 3, 2 * w // 3)
+                    if any(G.g[r][sx] == '=' for r in range(h)):
+                        for r in range(1, h - 1):
+                            for x in (sx, sx + 1):
+                                if G.g[r][x] == '=': G.g[r][x] = 'B'
+                                elif G.g[r][x] in '.,T_': G.g[r][x] = '~'
+                else:
+                    sr = rng.randint(h // 3, 2 * h // 3)
+                    if any(G.g[sr][x] == '=' for x in range(w)):
+                        for x in range(1, w - 1):
+                            for r in (sr, sr + 1):
+                                if G.g[r][x] == '=': G.g[r][x] = 'B'
+                                elif G.g[r][x] in '.,T_': G.g[r][x] = '~'
+                for _try in range(20):
+                    cx, cr = rng.randint(8, w - 9), rng.randint(4, h - 5)
+                    if G.get(cx, cr) in '.,':
+                        G.ellipse(cx, cr, rng.uniform(3, 5), rng.uniform(1.8, 2.6), '~', only='.,T')
+                        if theme in ('snow', 'marsh', 'forest', 'meadow', 'mountain'):
+                            G.ellipse(cx, cr, 1.4, 0.8, 'S', only='~')
+                            if G.get(cx, cr) == 'S': R.islands.append((cx, cr))
+                        break
+            else:
+                for _try in range(20):
+                    cx, cr = rng.randint(8, w - 9), rng.randint(3, h - 4)
+                    if G.get(cx, cr) == '.':
+                        G.ellipse(cx, cr, rng.uniform(3, 4.5), 1.8, '~', only='.T'); break
+            if theme in ('mountain', 'volcanic'):
+                for _ in range(w * h // 70):
+                    x, r = rng.randint(1, w - 2), rng.randint(1, h - 2)
+                    if G.g[r][x] == '.' and '=' not in [G.get(*p) for p in neighbors4(x, r)]: G.g[r][x] = 'r'
+                for r in range(1, h - 1):
+                    for x in range(1, w - 1):
+                        if G.g[r][x] == 'T' and G.get(x, r + 1) in '.,' and rng.random() < 0.35: G.g[r][x] = '#'
+            for _ in range((w * h) // 60):
+                x, r = rng.randint(2, w - 3), rng.randint(2, h - 3)
+                if G.g[r][x] == '.' and all(G.get(*p) not in '=B_' for p in neighbors4(x, r)):
+                    G.g[r][x] = 'T' if rng.random() < 0.6 else 'F'
+        else:
+            # open water (a river through the marsh, or the open sea) with sandy shores and islets
+            G.rect(1, 1, w - 2, h - 2, '~')
+            # wavy shores where no opening is
+            sides_used = {sd for (_, sd, _) in opens}
+            for r in range(1, h - 1):
+                for x in range(1, w - 1):
+                    for sd in 'NSWE':
+                        if sd in sides_used and kind == 'water': continue
+                        dd = {'N': r, 'S': h - 1 - r, 'W': x, 'E': w - 1 - x}[sd]
+                        lim = 2 + int(2 * Noise1(x * 0.3 + r * 0.3 + ord(sd)))
+                        if dd <= lim: G.g[r][x] = 'T' if dd <= lim - 2 else ('S' if theme == 'beach' else '.')
+            # docks at each opening: a strip of land you start surfing from
+            for (key, side, pos), (ix, ir) in zip(opens, inners):
+                for k in range(0, 5):
+                    x, r = {'W': (1 + k, pos), 'E': (w - 2 - k, pos), 'N': (pos, 1 + k), 'S': (pos, h - 2 - k)}[side]
+                    for dx in (-1, 0, 1):
+                        for dy in (-1, 0, 1):
+                            if G.get(x + dx, r + dy) in '~T' and 0 < x + dx < w - 1 and 0 < r + dy < h - 1:
+                                G.put(x + dx, r + dy, 'S' if theme == 'beach' else '.')
+                    G.put(x, r, '=')
+            # islets with sand (and grass in the marsh), some for treasure
+            for _ in range(rng.randint(4, 6)):
+                cx, cr = rng.randint(6, w - 7), rng.randint(5, h - 6)
+                if G.get(cx, cr) != '~': continue
+                G.ellipse(cx, cr, rng.uniform(1.8, 3.2), rng.uniform(1.2, 2.2), 'S' if theme == 'beach' else '.', only='~')
+                if theme == 'marsh': G.ellipse(cx, cr, 1.2, 0.8, ',', only='.')
+                R.islands.append((cx, cr))
+            if kind == 'bridge':
+                # a long bridge between the docks, with two rest platforms
+                for i in range(len(pts) - 1):
+                    (x0, r0), (x1, r1) = pts[i], pts[i + 1]
+                    xm = x1 if (i % 2 == 0) == horiz else x0
+                    rm = r0 if (i % 2 == 0) == horiz else r1
+                    for (xa, ra, xb, rb) in ((x0, r0, xm, rm), (xm, rm, x1, r1)):
+                        for r in range(min(ra, rb), max(ra, rb) + 1):
+                            for x in range(min(xa, xb), max(xa, xb) + 1):
+                                for d in (0, 1):
+                                    xx, rr = (x, r + d) if xa != xb else (x + d, r)
+                                    if G.get(xx, rr) in '~S.,T': G.put(xx, rr, 'B')
+                for (px, pr) in pts[1:-1:2]:
+                    G.rect(px - 2, pr - 2, px + 3, pr + 3, 'S', only='~B')
+                    G.rect(px - 1, pr - 1, px + 2, pr + 2, '.', only='S')
+                    R.pockets.append((px, pr))
+        if kind == 'land':
+            # every entrance runs straight in for a few steps, like the Gen 3-5 route mouths
+            for (key, side, pos), (ix, ir) in zip(opens, inners):
+                dx, dr = {'W': (1, 0), 'E': (-1, 0), 'N': (0, 1), 'S': (0, -1)}[side]
+                carve(G, ix, ir, ix + dx * 7, ir + dr * 7, 3, True)
+        if extra: extra(R)
+        for key, (x, r, side) in R.openings.items():
+            G.put(x, r, '=')
+            ix, ir = {'W': (1, r), 'E': (w - 2, r), 'N': (x, 1), 'S': (x, h - 2)}[side]
+            G.put(ix, ir, '=')
+        ends = [(x, r) for (x, r, s) in R.openings.values()] + list(R.cave_mouths.values())
+        surf = kind == 'water'
+        good = all(e2 in reach(G, [e1], surf=surf) for e1 in ends for e2 in ends)
+        if good and all(p in reach(G, [ends[0]], surf=True) for p in R.pockets):
+            R.kind = kind
+            return R
+    raise SystemExit("couldn't build " + mid)
+
+
+def Noise1(t):
+    import math
+    return (math.sin(t * 1.7) + math.sin(t * 0.63 + 1.3)) * 0.25 + 0.5
+
+
 # ---------------------------------------------------------------- towns
 BUILD = {   # roof, wall, door, width, height
     'center': ('C', 'Q', 'H', 5, 3), 'mart': ('M', 'N', 'm', 5, 3), 'gym': ('Y', 'y', 'G', 7, 5),
@@ -260,7 +464,7 @@ def place_building(G, x, bottom, kind):
     return (dx, bottom)
 
 
-def build_town(tid, name, theme, size, buildings, seed, side_exits=()):
+def build_town(tid, name, theme, size, buildings, seed, side_exits=(), we=('W', 'E'), island=False):
     """buildings: list of kinds in the order they should appear. Returns (grid, doors list [(kind, x, r)], exits)."""
     rng = random.Random(seed)
     W, H = {'village': (40, 27), 'town': (44, 30), 'city': (52, 36)}[size]
@@ -300,7 +504,8 @@ def build_town(tid, name, theme, size, buildings, seed, side_exits=()):
     for rr in used: G.rect(3, rr, W - 4, rr, '=')
     for sx in (3, W - 4): G.rect(sx, used[0], sx, used[-1], '=')
     if size == 'city': G.rect(W // 2, used[0], W // 2, used[-1], '=')
-    G.rect(0, main, 3, main, '='); G.rect(W - 4, main, W - 1, main, '=')
+    if 'W' in we: G.rect(0, main, 3, main, '=')
+    if 'E' in we: G.rect(W - 4, main, W - 1, main, '=')
     # empty bands become a park: a pond, a fenced flower garden and trees
     for rr in roads:
         if rr in used: continue
@@ -323,7 +528,7 @@ def build_town(tid, name, theme, size, buildings, seed, side_exits=()):
         if G.g[rr][x] == '.' and all(G.get(*p) not in '=HmGDJB' for p in neighbors4(x, rr)) and G.get(x, rr + 1) not in 'HmGDJ':
             G.g[rr][x] = rng.choice('FFFTT')
     # exits: through the tree border
-    exits = {'W': (0, main), 'E': (W - 1, main)}
+    exits = {sd: {'W': (0, main), 'E': (W - 1, main)}[sd] for sd in we}
     for side, pos in side_exits:
         if side == 'N':
             sx = pos if pos else W // 2
@@ -335,6 +540,18 @@ def build_town(tid, name, theme, size, buildings, seed, side_exits=()):
             exits['S'] = (sx, H - 1)
     # the town sign by the west entrance
     G.put(4, main - 1, 's') if G.get(4, main - 1) == '.' else None
+    if island:
+        # an island: the sea all round instead of trees, with a sandy shore
+        for r in range(H):
+            for x in range(W):
+                if (x, r) in [exits[k] for k in exits]: continue
+                edge = min(x, r, W - 1 - x, H - 1 - r)
+                if edge <= 1 and G.g[r][x] == 'T': G.g[r][x] = '~'
+                elif edge == 2 and G.g[r][x] in '.T': G.g[r][x] = 'S'
+        for sd, (x, r) in exits.items():
+            for k in range(3):
+                xx, rr = {'W': (x + k, r), 'E': (x - k, r), 'N': (x, r + k), 'S': (x, r - k)}[sd]
+                G.put(xx, rr, '=')
     return G, doors, exits, main
 
 
@@ -412,23 +629,80 @@ def main():
     M = {m['id']: m for m in d['maps']}
     old = copy.deepcopy(M)
 
-    TOWNS = {   # size, buildings (in order), side exits
-        'town1': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
-        'town2': ('town', ['center', 'mart', 'school', 'daycare', 'house', 'house', 'bighouse', 'house'], [('N', 20)]),
-        'town3': ('town', ['center', 'mart', 'gym', 'house', 'house', 'house', 'bighouse', 'house'], []),
-        'town4': ('village', ['center', 'mart', 'gym', 'story', 'house', 'house', 'house'], []),
-        'town5': ('city', ['center', 'mart', 'gym', 'dept', 'story', 'house', 'house', 'house', 'bighouse', 'house', 'house'], []),
-        'town6': ('town', ['center', 'mart', 'tutor', 'house', 'bighouse', 'house', 'house', 'house'], []),
-        'town7': ('town', ['center', 'mart', 'gym', 'museum', 'house', 'house', 'house', 'house'], []),
-        'town8': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], []),
-        'town9': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house', 'house'], []),
-        'town10': ('town', ['center', 'mart', 'gym', 'story', 'house', 'house', 'bighouse', 'house'], []),
-        'town11': ('city', ['center', 'mart', 'gym', 'dept', 'house', 'house', 'bighouse', 'house', 'house', 'house'], []),
+    # ================= THE REGION =================
+    # A 2D region like Hoenn, Sinnoh or Unova. The story runs in a big loop round the region:
+    #   Pebble -> Route 1 -> Route 2 (bends north) -> Willowmere -> Route 3 -> Meadowbrook (a crossroads)
+    #   -> Route 4 south -> Coralport -> Route 5 east along the coast -> Emberfall -> Route 6 north -> Sparkton
+    #   -> Route 7 north -> Harborlight -> Route 8 -> Stonereach -> Route 9 west -> Frostpeak -> Route 10 south
+    #   -> Thistle Hollow -> Route 16 west -> Mistvale -> Route 11 north -> Drakespire -> Route 12 east -> Summit City
+    # Loops and shortcuts (opened by badges, so the story order holds):
+    #   Route 13 (a trail loop above Meadowbrook), Route 14 (Meadowbrook <-> Sparkton, 4 badges),
+    #   Route 15 (a marsh river, Willowmere <-> Mistvale, Surfboard + 7 badges),
+    #   Route 17 (open sea, Harborlight <-> Driftwood Isle), Route 18 (Skyline Bridge, Thistle Hollow <-> Harborlight, 6 badges)
+    TOWNS = {   # size, buildings (in order), exits (side -> x for N/S; W/E use the main street)
+        'town1': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], {'S': 20, 'E': 0, 'N': 12}),
+        'town2': ('town', ['center', 'mart', 'school', 'daycare', 'house', 'house', 'bighouse', 'house'], {'W': 0, 'E': 0, 'N': 22, 'S': 22}),
+        'town3': ('town', ['center', 'mart', 'gym', 'house', 'house', 'house', 'bighouse', 'house'], {'W': 0, 'E': 0}),
+        'town4': ('village', ['center', 'mart', 'gym', 'story', 'house', 'house', 'house'], {'W': 0, 'N': 20}),
+        'town5': ('city', ['center', 'mart', 'gym', 'dept', 'story', 'house', 'house', 'house', 'bighouse', 'house', 'house'], {'S': 26, 'W': 0, 'N': 26}),
+        'town6': ('town', ['center', 'mart', 'tutor', 'house', 'bighouse', 'house', 'house', 'house'], {'S': 22, 'N': 22, 'E': 0, 'W': 0}),
+        'town7': ('town', ['center', 'mart', 'gym', 'museum', 'house', 'house', 'house', 'house'], {'E': 0, 'W': 0}),
+        'town8': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house'], {'E': 0, 'S': 20}),
+        'town9': ('village', ['center', 'mart', 'gym', 'house', 'house', 'house', 'house'], {'E': 0, 'N': 20, 'S': 12}),
+        'town10': ('town', ['center', 'mart', 'gym', 'story', 'house', 'house', 'bighouse', 'house'], {'S': 22, 'E': 0}),
+        'town11': ('city', ['center', 'mart', 'gym', 'dept', 'house', 'house', 'bighouse', 'house', 'house', 'house'], {'W': 0}),
+        'town12': ('village', ['center', 'mart', 'house', 'house', 'house', 'bighouse'], {'N': 20, 'W': 0, 'E': 0}),
+        'town13': ('village', ['center', 'mart', 'house', 'house', 'house'], {'W': 0}),
     }
-    ROUTE_SIZE = {'route2': (56, 26), 'route3': (60, 30), 'route4': (58, 28), 'route5': (62, 30), 'route6': (60, 28), 'route7': (62, 30),
-                  'route8': (60, 32), 'route9': (62, 30), 'route10': (64, 32), 'route11': (62, 30), 'route12': (66, 34)}
-    chain = ['route1', 'route2', 'town1', 'route3', 'town2', 'route4', 'town3', 'route5', 'town4', 'route6', 'town5',
-             'route7', 'town6', 'route8', 'town7', 'route9', 'town8', 'route10', 'town9', 'route11', 'town10', 'route12', 'town11']
+    TOWN_IDS = ['town%d' % i for i in range(1, 14)]
+    NEW_TOWNS = {'town12': ('Thistle Hollow', 'meadow'), 'town13': ('Driftwood Isle', 'beach')}
+    # routes: id -> (name, theme, w, h, kind, [(key, side)], {key: (map, that map's side)})
+    ROUTES = {
+        'route2':  ('Route 2', 'meadow', 50, 40, 'land', [('W', 'W'), ('N', 'N')]),
+        'route3':  ('Route 3', 'forest', 62, 30, 'land', [('W', 'W'), ('E', 'E')]),
+        'route4':  ('Route 4', 'beach', 50, 44, 'land', [('N', 'N'), ('E', 'E')]),
+        'route5':  ('Route 5', 'marsh', 64, 30, 'land', [('W', 'W'), ('E', 'E')]),
+        'route6':  ('Route 6', 'volcanic', 34, 58, 'land', [('S', 'S'), ('N', 'N')]),
+        'route7':  ('Route 7', 'meadow', 36, 60, 'land', [('S', 'S'), ('N', 'N'), ('Wlake', 'W')]),
+        'route8':  ('Route 8', 'mountain', 52, 48, 'land', [('S', 'S'), ('W', 'W')]),
+        'route9':  ('Route 9', 'snow', 64, 32, 'land', [('E', 'E'), ('W', 'W')]),
+        'route10': ('Route 10', 'forest', 36, 60, 'land', [('N', 'N'), ('S', 'S')]),
+        'route11': ('Route 11', 'volcanic', 36, 60, 'land', [('S', 'S'), ('N', 'N')]),
+        'route12': ('Route 12', 'mountain', 66, 34, 'land', [('W', 'W'), ('E', 'E')]),
+        'route13': ('Route 13', 'meadow', 52, 26, 'land', [('A', 'S'), ('B', 'S')]),
+        'route14': ('Route 14', 'meadow', 66, 30, 'land', [('W', 'W'), ('E', 'E'), ('N13', 'N')]),
+        'route15': ('Route 15', 'marsh', 34, 56, 'water', [('S', 'S'), ('N', 'N')]),
+        'route16': ('Route 16', 'marsh', 62, 30, 'land', [('E', 'E'), ('W', 'W')]),
+        'route17': ('Route 17', 'beach', 60, 34, 'water', [('W', 'W'), ('E', 'E')]),
+        'route18': ('Skyline Bridge', 'beach', 70, 30, 'bridge', [('W', 'W'), ('E', 'E')]),
+    }
+    # (map a, a's exit, map b, b's exit): walk off a's exit, arrive inside b's exit
+    LINKS = [
+        ('route2', 'N', 'town1', 'S'), ('town1', 'E', 'route3', 'W'), ('route3', 'E', 'town2', 'W'),
+        ('town2', 'S', 'route4', 'N'), ('route4', 'E', 'town3', 'W'), ('town3', 'E', 'route5', 'W'), ('route5', 'E', 'town4', 'W'),
+        ('town4', 'N', 'route6', 'S'), ('route6', 'N', 'town5', 'S'), ('town5', 'N', 'route7', 'S'), ('route7', 'N', 'town6', 'S'),
+        ('town6', 'N', 'route8', 'S'), ('route8', 'W', 'town7', 'E'), ('town7', 'W', 'route9', 'E'), ('route9', 'W', 'town8', 'E'),
+        ('town8', 'S', 'route10', 'N'), ('route10', 'S', 'town12', 'N'), ('town12', 'W', 'route16', 'E'), ('route16', 'W', 'town9', 'E'),
+        ('town9', 'N', 'route11', 'S'), ('route11', 'N', 'town10', 'S'), ('town10', 'E', 'route12', 'W'), ('route12', 'E', 'town11', 'W'),
+        ('town2', 'N', 'route13', 'A'), ('route13', 'B', 'route14', 'N13'), ('town2', 'E', 'route14', 'W'), ('route14', 'E', 'town5', 'W'),
+        ('town1', 'N', 'route15', 'S'), ('route15', 'N', 'town9', 'S'), ('town6', 'E', 'route17', 'W'), ('route17', 'E', 'town13', 'W'),
+        ('town12', 'E', 'route18', 'W'), ('route18', 'E', 'town6', 'W'),
+    ]
+    # the exit you take to go on with the story: the old guards stand here until you have the badge
+    FORWARD = {'town1': 'E', 'town3': 'E', 'town4': 'N', 'town5': 'N', 'town7': 'W', 'town8': 'S', 'town9': 'N', 'town10': 'E'}
+    # new guards on the shortcuts: (town, exit, badges)
+    SHORTCUT_GATES = [('town2', 'E', 4, "Route 14 is closed while the bridge to Sparkton is repaired. Come back with 4 badges!"),
+                      ('town6', 'W', 6, "The Skyline Bridge is only open to trainers with 6 badges. The sea winds are fierce up there!"),
+                      ('town1', 'N', 7, "The marsh river to the north is wild and fast. Only trainers with 7 badges may surf it.")]
+    chain = ['pebble', 'route1', 'route2', 'town1', 'route3', 'town2', 'route13', 'route4', 'town3', 'route5', 'town4', 'route6', 'town5', 'route14',
+             'route7', 'town6', 'route17', 'town13', 'route8', 'town7', 'route9', 'town8', 'route10', 'town12', 'route18', 'route16', 'town9', 'route15',
+             'route11', 'town10', 'route12', 'town11']
+    # stand-ins for the brand-new places (no old map to carry over)
+    for mid, (nm_, th) in list(NEW_TOWNS.items()) + [(k, (v[0], v[1])) for k, v in ROUTES.items() if k not in old]:
+        if mid not in old:
+            old[mid] = {'id': mid, 'name': nm_, 'theme': th, 'kind': 'outdoor', 'rows': ['T' * 40] * 27, 'warps': [], 'npcs': [], 'signs': [], 'grass': []}
+            M[mid] = old[mid]
+            d['maps'].append(old[mid])
 
     new = {}         # id -> dict(grid, warps, npcs, signs, grass, name, theme)
     door_of = {}     # interior id -> (outdoor id, x, r)  new door positions
@@ -442,15 +716,15 @@ def main():
     # ---------- towns ----------
     town_main_row = {}
     town_exits = {}
-    for i in range(1, 12):
-        tid = 'town%d' % i
+    for i, tid in enumerate(TOWN_IDS, 1):
         o = old[tid]
-        size, blds, side = TOWNS[tid]
-        G, doors, exits, main_row = build_town(tid, o['name'], o['theme'], size, blds, 500 + i, side)
+        size, blds, sides = TOWNS[tid]
+        side_exits = [(sd, sides[sd]) for sd in ('N', 'S') if sd in sides]
+        we = tuple(sd for sd in ('W', 'E') if sd in sides)
+        G, doors, exits, main_row = build_town(tid, o['name'], o['theme'], size, blds, 500 + i, side_exits, we, island=(tid == 'town13'))
         town_main_row[tid] = main_row
         town_exits[tid] = exits
         warps = []
-        # interiors behind the doors: keep the old ones, in the same order
         old_houses = sorted([w['to'] for w in o['warps'] if w['to'].startswith('house_')], key=lambda s: int(s.rsplit('_', 1)[1]))
         hk = 0
         extra_houses = []
@@ -469,7 +743,7 @@ def main():
             elif kind == 'school': target = 'school_%s' % tid
             elif kind == 'daycare': target = 'daycare_%s' % tid
             elif kind == 'tutor': target = 'tutor_%s' % tid
-            else: continue   # Rest Center and Mart insides are made by gen_centers.py / gen_marts.py
+            else: continue
             door_of[target] = (tid, x, r)
             warps.append({'target': target, 'x': x, 'r': r})
         new[tid] = {'G': G, 'warps': warps, 'npcs': [], 'signs': [], 'grass': copy.deepcopy(o['grass']), 'name': o['name'],
@@ -479,57 +753,67 @@ def main():
     def route_extra(rid):
         def f(R):
             G = R.G
-            if rid == 'route4':      # Route 13 loops off to the north
-                R.opening('N13', 'N', G.w - 14)
-                carve(G, G.w - 14, 1, G.w - 14, G.h // 2, 3, True)
-            if rid == 'route3':      # two ways into Glimmer Cave
+            if rid == 'route3':      # two ways into Glimmer Cave, on the north side
                 for key, x in (('cave_a', 14), ('cave_b', G.w - 16)):
                     carve(G, x, 3, x, G.h // 2, 3, True)
                     G.put(x, 2, '^'); G.rect(x - 1, 1, x + 1, 1, 'T'); G.put(x - 1, 2, '#'); G.put(x + 1, 2, '#')
                     R.cave_mouths[key] = (x, 2)
-            if rid == 'route7':      # Mirror Lake to the north
-                R.opening('Nlake', 'N', G.w // 2)
-                carve(G, G.w // 2, 1, G.w // 2, G.h // 2, 3, True)
-            if rid == 'route11':     # Ember Cavern to the south
-                x = 18
-                carve(G, x, G.h // 2, x, G.h - 4, 3, True)
-                G.put(x, G.h - 3, '^'); G.rect(x - 1, G.h - 2, x + 1, G.h - 2, 'T'); G.put(x - 1, G.h - 3, '#'); G.put(x + 1, G.h - 3, '#')
-                R.cave_mouths['ember'] = (x, G.h - 3)
+            if rid == 'route11':     # Ember Cavern, off to the west
+                r = G.h // 2 + 6
+                carve(G, 4, r, G.w // 2, r, 3, True)
+                G.put(2, r, '^'); G.rect(1, r - 1, 1, r + 1, 'T'); G.put(2, r - 1, '#'); G.put(2, r + 1, '#')
+                R.cave_mouths['ember'] = (2, r)
         return f
 
     routes = {}
-    for k in range(2, 13):
-        rid = 'route%d' % k
-        o = old[rid]
-        w, h = ROUTE_SIZE[rid]
-        R = build_route(rid, o['name'], o['theme'], w, h, 900 + k, west_row=random.Random(k).randint(5, h - 6),
-                        east_row=random.Random(k * 7).randint(5, h - 6), extra=route_extra(rid))
+    for k, rid in enumerate(sorted(ROUTES, key=lambda z: int(z[5:]))):
+        name, theme, w, h, kind, opens = ROUTES[rid]
+        rr = random.Random(k * 7 + 3)
+        spec = []
+        for key, side in opens:
+            span = (w if side in 'NS' else h)
+            pos = rr.randint(6, span - 7)
+            if rid == 'route13': pos = 8 if key == 'A' else w - 9
+            spec.append((key, side, pos))
+        R = build_route_any(rid, name, theme, w, h, 900 + int(rid[5:]), spec, extra=route_extra(rid), kind=kind)
         routes[rid] = R
-        new[rid] = {'G': R.G, 'warps': [], 'npcs': [], 'signs': [], 'grass': copy.deepcopy(o['grass']), 'name': o['name'], 'theme': o['theme'], 'R': R}
+        o = old[rid]
+        new[rid] = {'G': R.G, 'warps': [], 'npcs': [], 'signs': [], 'grass': copy.deepcopy(o['grass']), 'name': name, 'theme': theme, 'R': R}
 
     # ---------- side areas ----------
-    r13 = build_route('route13', 'Route 13', 'meadow', 52, 24, 1313, west_row=8, east_row=14)
-    # Route 13 is entered from the south on both ends: reuse its west/east openings as the two ends of the loop
-    new['route13'] = {'G': r13.G, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Route 13', 'theme': 'meadow', 'R': r13}
     gc, gc_ends, gc_pockets = build_cave('cave_glimmer', 'Glimmer Cave', 44, 26, 77, [('a', 'S', 10), ('b', 'S', 33)])
     new['cave_glimmer'] = {'G': gc, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Glimmer Cave', 'theme': 'cave', 'pockets': gc_pockets}
-    ec, ec_ends, ec_pockets = build_cave('cave_ember', 'Ember Cavern', 40, 28, 99, [('a', 'N', 12)])
+    ec, ec_ends, ec_pockets = build_cave('cave_ember', 'Ember Cavern', 40, 28, 99, [('a', 'E', 14)])
     new['cave_ember'] = {'G': ec, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Ember Cavern', 'theme': 'cave', 'pockets': ec_pockets}
     lk, lk_islands = build_lake('lake_mirror', 'Mirror Lake', 44, 30, 55, 22)
+    # Mirror Lake is entered from the east now (it sits west of Route 7)
+    lk.g[lk.h - 1][22] = 'T'; lk.rect(22, lk.h - 6, 22, lk.h - 2, '.', only='=')
+    lr = lk.h // 2
+    for x in range(lk.w - 1, lk.w - 9, -1):
+        if lk.g[lr][x] in 'T,F~': lk.g[lr][x] = '='
+        elif lk.g[lr][x] == '.': lk.g[lr][x] = '='; break
     new['lake_mirror'] = {'G': lk, 'warps': [], 'npcs': [], 'signs': [], 'grass': [], 'name': 'Mirror Lake', 'theme': 'meadow', 'islands': lk_islands}
 
     # ---------- connections (edges) ----------
     def edge(a, ax, ar, b, bx, br, face):
         """A step onto (ax, ar) in map a lands on (bx, br) in map b."""
-        new_or_old = new.get(a)
         hb = (new[b]['G'].h if b in new else len(old[b]['rows']))
-        warp = {'x': ax, 'to': b, 'tx': bx, 'ty': hb - 1 - br, 'face': face, 'edge': 1}
-        if new_or_old: new_or_old['warps'].append(dict(warp, r=ar))
-        else: return warp
+        new[a]['warps'].append({'x': ax, 'r': ar, 'to': b, 'tx': bx, 'ty': hb - 1 - br, 'face': face, 'edge': 1})
     def inner(G, x, r, side):
         return {'W': (x + 1, r), 'E': (x - 1, r), 'N': (x, r + 1), 'S': (x, r - 1)}[side]
+    FACE_INTO = {'W': 2, 'E': 3, 'N': 0, 'S': 1}    # arriving through this side of a map, you face into it
+    def exit_of(mid, key):
+        if mid in routes:
+            x, r, side = routes[mid].openings[key]
+            return x, r, side
+        x, r = town_exits[mid][key]
+        return x, r, key
+    for a, ka, b, kb in LINKS:
+        ax, ar, asd = exit_of(a, ka); bx, br, bsd = exit_of(b, kb)
+        edge(a, ax, ar, b, *inner(new[b]['G'], bx, br, bsd), FACE_INTO[bsd])
+        edge(b, bx, br, a, *inner(new[a]['G'], ax, ar, asd), FACE_INTO[asd])
 
-    # route 1 (kept) -> route 2
+    # route 1 (kept as it is) -> route 2's west end
     r2 = routes['route2']; wx, wr, _ = r2.openings['W']
     r1 = M['route1']
     for wp in r1['warps']:
@@ -540,29 +824,6 @@ def main():
     for wp in M['pebble']['warps']:
         if wp['to'] == 'route1': wp['edge'] = 1
     new['route2']['warps'].append({'x': wx, 'r': wr, 'to': 'route1', 'tx': r1_exit[0], 'ty': r1_exit[1], 'face': 3, 'edge': 1})
-    # the main chain: route k <-> town k-1 (west) and town k-1 ... built in pairs
-    for k in range(2, 13):
-        rid = 'route%d' % k
-        R = routes[rid]
-        west = 'route1' if k == 2 else 'town%d' % (k - 2)
-        east = 'town%d' % (k - 1)
-        ex, er, _ = R.openings['E']
-        tG = new[east]['G']; tx, tr = town_exits[east]['W']
-        edge(rid, ex, er, east, *inner(tG, tx, tr, 'W'), 2)
-        edge(east, tx, tr, rid, *inner(R.G, ex, er, 'E'), 3)
-        if k > 2:
-            wx, wr, _ = R.openings['W']
-            sG = new[west]['G']; sx, sr = town_exits[west]['E']
-            edge(rid, wx, wr, west, *inner(sG, sx, sr, 'E'), 3)
-            edge(west, sx, sr, rid, *inner(R.G, wx, wr, 'W'), 2)
-    # Route 13: Meadowbrook's north exit <-> Route 13's west end; Route 13's east end <-> Route 4's north opening
-    t2 = new['town2']['G']; nx_, nr_ = town_exits['town2']['N']
-    wx, wr, _ = r13.openings['W']; ex, er, _ = r13.openings['E']
-    edge('town2', nx_, nr_, 'route13', *inner(r13.G, wx, wr, 'W'), 2)
-    edge('route13', wx, wr, 'town2', *inner(t2, nx_, nr_, 'N'), 0)
-    R4 = routes['route4']; qx, qr, _ = R4.openings['N13']
-    edge('route13', ex, er, 'route4', *inner(R4.G, qx, qr, 'N'), 0)
-    edge('route4', qx, qr, 'route13', *inner(r13.G, ex, er, 'E'), 3)
     # Glimmer Cave <-> Route 3 (two cave mouths)
     R3 = routes['route3']
     for key, ck in (('cave_a', 'a'), ('cave_b', 'b')):
@@ -570,14 +831,14 @@ def main():
         cx, cr, cs = gc_ends[ck]
         new['route3']['warps'].append({'x': mx, 'r': mr, 'to': 'cave_glimmer', 'tx': cx, 'ty': gc.h - 1 - (cr - 1), 'face': 1})
         new['cave_glimmer']['warps'].append({'x': cx, 'r': cr, 'to': 'route3', 'tx': mx, 'ty': R3.G.h - 1 - (mr + 1), 'face': 0})
-    # Ember Cavern <-> Route 11
+    # Ember Cavern <-> Route 11 (the mouth is on the route's west side; the cave's door is on its east side)
     R11 = routes['route11']; mx, mr = R11.cave_mouths['ember']; cx, cr, cs = ec_ends['a']
-    new['route11']['warps'].append({'x': mx, 'r': mr, 'to': 'cave_ember', 'tx': cx, 'ty': ec.h - 1 - (cr + 1), 'face': 0})
-    new['cave_ember']['warps'].append({'x': cx, 'r': cr, 'to': 'route11', 'tx': mx, 'ty': R11.G.h - 1 - (mr - 1), 'face': 1})
-    # Mirror Lake <-> Route 7
-    R7 = routes['route7']; qx, qr, _ = R7.openings['Nlake']
-    edge('route7', qx, qr, 'lake_mirror', 22, lk.h - 2, 1)
-    edge('lake_mirror', 22, lk.h - 1, 'route7', *inner(R7.G, qx, qr, 'N'), 0)
+    new['route11']['warps'].append({'x': mx, 'r': mr, 'to': 'cave_ember', 'tx': cx - 1, 'ty': ec.h - 1 - cr, 'face': 3})
+    new['cave_ember']['warps'].append({'x': cx, 'r': cr, 'to': 'route11', 'tx': mx + 1, 'ty': R11.G.h - 1 - mr, 'face': 2})
+    # Mirror Lake <-> Route 7's west opening
+    R7 = routes['route7']; qx, qr, _ = R7.openings['Wlake']
+    edge('route7', qx, qr, 'lake_mirror', lk.w - 2, lr, 3)
+    edge('lake_mirror', lk.w - 1, lr, 'route7', *inner(R7.G, qx, qr, 'W'), 2)
 
     # ---------- people, items and signs ----------
     def free_tiles(nm, allow='.F', avoid=True):
@@ -624,11 +885,13 @@ def main():
         oexit_r = oh - 1 - 10 if is_town else None
         npcs = [dict(n, r=oh - 1 - n['y']) for n in o['npcs']]
         # 1) blockers at the east exit (badge gates, and story grunts standing in the way)
-        if is_town:
-            ex, er = town_exits[mid]['E']
+        if is_town and mid in FORWARD:
+            fs = FORWARD[mid]
+            ex, er = town_exits[mid][fs]
+            gx, gr = inner(G, ex, er, fs)
             for n in npcs:
                 if n['x'] == ow - 2 and n['r'] == 10 and n['kind'] in ('gate', 'trainer'):
-                    put_npc(nm, n, ex - 1, er, 3); n['done'] = True
+                    put_npc(nm, n, gx, gr, FACE_INTO[fs]); n['done'] = True
         # 2) next to a special door (the League guard): same spot relative to the new door
         for n in npcs:
             if n.get('done'): continue
@@ -698,7 +961,8 @@ def main():
             if is_town:
                 tx, tr = 4, town_main_row[mid] - 1
             else:
-                R = nm['R']; wx, wr, _ = R.openings['W']; tx, tr = 2, wr - 1
+                R = nm['R']; wx, wr, wsd = list(R.openings.values())[0]
+                tx, tr = {'W': (2, wr - 1), 'E': (G.w - 3, wr - 1), 'N': (wx + 1, 2), 'S': (wx + 1, G.h - 3)}[wsd]
             text = s['text']
             if not is_town and 'West:' in text:
                 text = text.split('.')[0] + '.  ' + text.split('.', 1)[1].strip()
@@ -795,6 +1059,69 @@ def main():
             placed.append((x, r))
 
     side_trainers('route13', 3, ['Normal', 'Fairy', 'Flying', 'Bug'], 14, 18, ['Picnicker', 'Camper', 'Birdkeeper'])
+
+    # ---------- the new routes and villages ----------
+    zone('route14', ',', 'grass', ['Normal', 'Electric', 'Grass', 'Flying'], 20, 24)
+    water('route14', 20, 24, ['Flying'])
+    side_trainers('route14', 4, ['Normal', 'Electric', 'Grass', 'Flying'], 21, 25, ['Cyclist', 'Camper', 'Picnicker', 'Birdkeeper'])
+    zone('route15', ',', 'grass', ['Poison', 'Water', 'Dragon', 'Grass'], 38, 42)
+    water('route15', 38, 42, ['Poison', 'Dragon'])
+    side_trainers('route15', 2, ['Water', 'Poison'], 39, 42, ['Swimmer', 'Fisher'])
+    zone('route16', ',', 'grass', ['Poison', 'Water', 'Ghost', 'Grass'], 34, 38)
+    water('route16', 34, 38, ['Ghost'])
+    side_trainers('route16', 4, ['Poison', 'Ghost', 'Water', 'Grass'], 35, 38, ['Hex Maniac', 'Fisher', 'Ranger', 'Camper'])
+    water('route17', 26, 31, ['Flying'])
+    side_trainers('route17', 3, ['Water', 'Flying'], 27, 30, ['Swimmer', 'Sailor', 'Birdkeeper'])
+    water('route18', 33, 37, ['Flying', 'Ice'])
+    side_trainers('route18', 3, ['Water', 'Flying', 'Electric'], 34, 37, ['Sailor', 'Ace Trainer', 'Birdkeeper'])
+    for mid in ('route14', 'route15', 'route16', 'route17', 'route18'):
+        R = routes[mid]
+        for (x, r) in (R.pockets[:2] + R.islands[:2]):
+            on_water = new[mid]['G'].get(x, r) not in WALK
+            sp = (x, r) if not on_water else None
+            if sp is None or any((n['x'], n['r']) == sp for n in new[mid]['npcs']):
+                sp = nearest_free(new[mid], x, r, allow='.F,S', min_gap=1, avoid=False)
+            if sp: pickup(new[mid], sp[0], sp[1], rng.choice(['super_potion', 'ultra_orb', 'level_treat', 'max_repel', 'revive', 'hyper_potion']),
+                          surf=R.kind != 'land')
+    for mid, txt in (('route14', 'ROUTE 14.  West: Meadowbrook.  East: Sparkton.'), ('route15', 'ROUTE 15.  The Mistvale marsh river. Surfers only!'),
+                     ('route16', 'ROUTE 16.  West: Mistvale.  East: Thistle Hollow.'), ('route17', 'ROUTE 17.  East across the sea: Driftwood Isle.'),
+                     ('route18', 'SKYLINE BRIDGE.  West: Thistle Hollow.  East: Harborlight.')):
+        nm = new[mid]; G = nm['G']
+        w0 = nm['warps'][0]
+        sp = nearest_free(nm, w0['x'] + (2 if w0['x'] < G.w // 2 else -2), w0['r'] + (2 if w0['r'] < G.h // 2 else -2), allow='.S', min_gap=1, avoid=False)
+        if sp: place_sign(nm, sp[0], sp[1], txt)
+    # people in the new villages
+    def villagers(tid, folks):
+        nm = new[tid]; G = nm['G']
+        for name, lines, kw in folks:
+            sp = nearest_free(nm, rng.randint(6, G.w - 7), rng.randint(5, G.h - 6), allow='.F', min_gap=4)
+            if sp: person(nm, name, sp[0], sp[1], lines, facing=rng.choice([0, 1, 2, 3]), cols=rng.choice(PEOPLE), **kw)
+    villagers('town12', [
+        ('Old Miller', ["Welcome to Thistle Hollow! We grind flour here, and we've done it the same way for 200 years."], {}),
+        ('Bridge Keeper', ["The Skyline Bridge runs east from here over the sea, all the way to Harborlight.",
+                           "On a clear day you can see Driftwood Isle from the top!"], {}),
+        ('Hiker', ["Frostpeak is up the hill to the north. Mistvale is west, through the marsh."], {}),
+        ('Herbalist Maple', ["You look tired. Take these, they're good for your MonCubs."], {'kind': 'gift', 'item': 'full_heal', 'count': 3,
+                            'after': "Herbs from the hollow. Use them well!"}),
+    ])
+    villagers('town13', [
+        ('Island Elder', ["Driftwood Isle... Long ago, a great MonCub of the sea rested on this beach.",
+                          "They say it still roams the waters of the region, never staying in one place."], {}),
+        ('Beachcomber', ["The tide brings all kinds of treasure. I found this today, but you can have it!"], {'kind': 'gift', 'item': 'ultra_orb', 'count': 3,
+                         'after': "Come back after the next tide!"}),
+        ('Surfer Kai Jr.', ["My dad's the Surf Coach in Coralport. I surfed here all by myself!"], {}),
+    ])
+    for tid in ('town12', 'town13'):
+        for g in (new['route16'] if tid == 'town12' else new['route17'])['grass']:
+            if g['tile'] == '~': new[tid]['grass'].append(copy.deepcopy(g))
+    # guards on the shortcuts
+    for tid, sd, badges, line in SHORTCUT_GATES:
+        nm = new[tid]; G = nm['G']
+        ex, er = town_exits[tid][sd]
+        gx, gr = inner(G, ex, er, sd)
+        n = person(nm, 'Guard', gx, gr, ["Sorry, you can't go this way yet.", line], kind='gate', facing=FACE_INTO[sd],
+                   cols=('#37474F', '#546E7A', '#212121'))
+        n['needBadges'] = badges
     side_trainers('cave_glimmer', 2, ['Rock', 'Ground', 'Steel'], 12, 15, ['Hiker', 'Explorer'])
     side_trainers('lake_mirror', 2, ['Water', 'Flying'], 25, 28, ['Fisher', 'Swimmer'])
     side_trainers('cave_ember', 3, ['Fire', 'Dragon', 'Rock'], 42, 46, ['Ace Trainer', 'Explorer', 'Hiker'])
@@ -805,7 +1132,7 @@ def main():
             pickup(nm, sp[0], sp[1], it)
     for it, (x, r) in zip(['level_treat', 'ultra_orb', 'max_revive'], new['lake_mirror']['islands']):
         pickup(new['lake_mirror'], x, r, it, surf=True)
-    for (x, r) in r13.pockets[:2]:
+    for (x, r) in routes['route13'].pockets[:2]:
         sp = nearest_free(new['route13'], x, r, allow='.F,', min_gap=1)
         pickup(new['route13'], sp[0], sp[1], rng.choice(['super_potion', 'super_orb', 'level_treat']))
     for mid, txt in (('route13', 'ROUTE 13.  A quiet trail above Meadowbrook.'), ('lake_mirror', 'MIRROR LAKE.  Surfers welcome! Treasure on the islands, they say.'),
@@ -1002,8 +1329,7 @@ def main():
 
     # door warps (outdoor side) for every building with an inside, and fix the insides' exits
     by_id = {m['id']: m for m in d['maps']}
-    for i in range(1, 12):
-        tid = 'town%d' % i
+    for tid in TOWN_IDS:
         nm = new[tid]
         tH = nm['G'].h
         door_warps = []
@@ -1053,11 +1379,33 @@ def main():
     for m in d['maps']:
         if m['id'] in new: out_maps.append(to_json(m['id'], new[m['id']]))
         else: out_maps.append(m)
-    for mid in ('route13', 'cave_glimmer', 'lake_mirror', 'cave_ember'):
+    for mid in ('cave_glimmer', 'lake_mirror', 'cave_ember'):
         out_maps.append(to_json(mid, new[mid]))
     out_maps += interiors
     d['maps'] = out_maps
     d['mapVersion'] = MAP_VERSION
+    # the Town Map: where every place sits (map pixels, y down), in the order the cursor visits them
+    TP = {'pebble': (22, 132), 'town1': (64, 108), 'town2': (112, 108), 'town3': (146, 132), 'town4': (200, 132), 'town5': (200, 102),
+          'town6': (244, 70), 'town7': (210, 40), 'town8': (160, 32), 'town12': (160, 68), 'town9': (80, 66), 'town10': (80, 30),
+          'town11': (128, 16), 'town13': (286, 128)}
+    RP = {'route1': [TP['pebble'], (46, 132)], 'route2': [(46, 132), (64, 132), TP['town1']], 'route3': [TP['town1'], TP['town2']],
+          'route4': [TP['town2'], (112, 132), TP['town3']], 'route5': [TP['town3'], TP['town4']], 'route6': [TP['town4'], TP['town5']],
+          'route7': [TP['town5'], (200, 86), (244, 86), TP['town6']], 'route8': [TP['town6'], (244, 40), TP['town7']],
+          'route9': [TP['town7'], (186, 40), (186, 32), TP['town8']], 'route10': [TP['town8'], TP['town12']],
+          'route16': [TP['town12'], (104, 68), TP['town9']], 'route11': [TP['town9'], TP['town10']], 'route12': [TP['town10'], (80, 16), TP['town11']],
+          'route13': [TP['town2'], (112, 90), (152, 90), (152, 106)], 'route14': [TP['town2'], (152, 106), TP['town5']],
+          'route15': [TP['town1'], (64, 88), TP['town9']], 'route17': [TP['town6'], (274, 76), (286, 120), TP['town13']],
+          'route18': [TP['town12'], (204, 68), TP['town6']]}
+    PL = {'cave_glimmer': (90, 96), 'lake_mirror': (180, 86), 'cave_ember': (62, 48), 'safari': (64, 58)}
+    spots = []
+    for mid in chain[:6] + ['cave_glimmer'] + chain[6:15] + ['lake_mirror'] + chain[15:] :
+        if mid in TP: spots.append({'id': mid, 'town': True, 'water': False, 'path': list(TP[mid])})
+        elif mid in RP: spots.append({'id': mid, 'town': False, 'water': mid in ('route17', 'route18'), 'path': [c for pt in RP[mid] for c in pt]})
+        else: spots.append({'id': mid, 'town': False, 'water': False, 'path': list(PL[mid])})
+        if mid == 'town9': spots.append({'id': 'safari', 'town': False, 'water': False, 'path': list(PL['safari'])})
+        if mid == 'route11': spots.append({'id': 'cave_ember', 'town': False, 'water': False, 'path': list(PL['cave_ember'])})
+    d['region'] = {'spots': spots, 'league': [154, 8],
+                   'landmarks': [{'id': 'eventide_hideout', 'x': 208, 'y': 126}, {'id': 'tower_1f', 'x': 208, 'y': 96}, {'id': 'spire_1f', 'x': 90, 'y': 26}]}
 
     # ---------- checks ----------
     problems = []
@@ -1073,7 +1421,7 @@ def main():
                 problems.append(('bad warp target', m['id'], w['to'], w['tx'], w['ty']))
         if m['kind'] == 'outdoor' and m['id'] in new:
             starts = [(w['x'], H - 1 - w['y']) for w in m['warps'] if w.get('edge') or m['id'].startswith('cave')]
-            seen = reach(G, starts[:1]) if starts else set()
+            seen = reach(G, starts[:1], surf=m['id'] in ('route15', 'route17')) if starts else set()
             seen_s = reach(G, starts[:1], surf=True) if starts else set()
             for w in m['warps']:
                 if (w['x'], H - 1 - w['y']) not in seen: problems.append(('unreachable warp', m['id'], w['to']))

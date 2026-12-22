@@ -72,7 +72,13 @@ namespace MonsterGame
         public string start; public int startX; public int startY; public int mapVersion;
         public string[] badges;
         public MapData[] maps;
+        public RegionData region;
     }
+
+    // The Town Map's layout (made by Tools/gen_overworld.py): where each place sits, in map pixels (y down)
+    [Serializable] public class RegionSpotData { public string id; public bool town, water; public float[] path; }
+    [Serializable] public class RegionLandmarkData { public string id; public float x, y; }
+    [Serializable] public class RegionData { public RegionSpotData[] spots; public float[] league; public RegionLandmarkData[] landmarks; }
 
     public class Zone
     {
@@ -98,12 +104,15 @@ namespace MonsterGame
         public static string[] Rows { get { return Cur.rows; } }
         public static NpcData[] Npcs { get { return Cur.npcs; } }
 
+        public static RegionData Region;
+
         public static void Load()
         {
             Maps.Clear();
             var file = JsonUtility.FromJson<MapsFile>(Resources.Load<TextAsset>("maps").text);
             StartMap = file.start; StartX = file.startX; StartY = file.startY;
             MapVersion = file.mapVersion;
+            Region = file.region;
             FoundOn.Clear();
             BadgeNames = file.badges;
             foreach (var m in file.maps)

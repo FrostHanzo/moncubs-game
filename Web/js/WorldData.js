@@ -20,6 +20,7 @@ export const World = {
     const file = JSON.parse(Resources.Load("maps").text);
     this.StartMap = file.start; this.StartX = file.startX; this.StartY = file.startY;
     this.MapVersion = file.mapVersion | 0;
+    this.Region = file.region || null;
     this.FoundOn.clear();
     this.BadgeNames = file.badges || [];
     for (const m of file.maps) {

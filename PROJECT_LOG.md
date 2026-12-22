@@ -114,6 +114,22 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-22 — The whole region redesigned in 2D, like Hoenn, Sinnoh and Unova (Unity + web)
+- The world is no longer one long west-to-east line. Towns are spread across the region and routes run north, south, east and west, with bends, loops and shortcuts. The story and gym order are the same.
+- **Main journey (a big loop round the region):** Pebble Town → Route 1 → Route 2 (bends north) → Willowmere → Route 3 → Meadowbrook (a crossroads with four exits) → Route 4 south → Coralport → Route 5 along the south coast → Emberfall → Route 6 north → Sparkton → Route 7 north → Harborlight → Route 8 → Stonereach → Route 9 west → Frostpeak → Route 10 south → **Thistle Hollow** → Route 16 west → Mistvale → Route 11 north → Drakespire → Route 12 east → Summit City.
+- **New places:** two villages, **Thistle Hollow** (between Frostpeak and Mistvale) and **Driftwood Isle** (an island village across the sea). Five new routes:
+  - **Route 14** (Meadowbrook to Sparkton, opens at 4 badges); Route 13 now loops from Meadowbrook onto it.
+  - **Route 15** (a marsh river you surf, Willowmere to Mistvale, opens at 7 badges).
+  - **Route 16** (marsh, Thistle Hollow to Mistvale).
+  - **Route 17** (open sea from Harborlight to Driftwood Isle; needs the Surfboard).
+  - **Skyline Bridge** (Route 18), a long bridge over the sea from Thistle Hollow to Harborlight (opens at 6 badges).
+- Shortcut guards keep the story order; each shortcut becomes a fast way home once you pass it.
+- Routes now come in more shapes: wide east-west routes, tall north-south ones, L-shaped bends, water routes and a bridge. Every route entrance runs straight in for a few steps.
+- Mirror Lake is now reached from Route 7's west side; Ember Cavern from Route 11's west side.
+- The **Town Map** is now drawn from the layout stored in `maps.json` (`region`), so the map and the world always match. Sea routes show as lanes over the water and the bridge as a grey span.
+- 148 maps, mapVersion 7 (old saves wake up at their last Rest Center). New world checker: `Tools/check_world.py`.
+- Generator run order: gen_overworld → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → sync_web_data, then check_world.
+
 ### 2026-12-21 — Safari Zone gate building, like Gen 4's Great Marsh (Unity + web)
 - Mistvale now has a big green-roofed **Safari Zone Gate** in the south of town, with a sign by the door.
 - Inside: Warden Moss at the counter takes the 500 Coins, then you walk out through the doorway at the back into the park. Without paying, the Warden stops you at the doorway. Ranger Tess gives tips.
