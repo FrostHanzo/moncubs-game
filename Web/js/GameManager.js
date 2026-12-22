@@ -9,7 +9,7 @@ import { World } from "./WorldData.js";
 import { Items } from "./Items.js";
 import { SpriteFactory } from "./SpriteFactory.Overworld.js";
 
-export const Mode = { Opening: "Opening", Nickname: "Nickname", Ending: "Ending", Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
+export const Mode = { Opening: "Opening", Nickname: "Nickname", Ending: "Ending", Summary: "Summary", PC: "PC", Title: "Title", Intro: "Intro", Name: "Name", Starter: "Starter", World: "World", Dialog: "Dialog", Cutscene: "Cutscene", Battle: "Battle",
   Party: "Party", Dex: "Dex", Bag: "Bag", Shop: "Shop", Menu: "Menu", Map: "Map" };
 
 const EncounterChance = 0.12;
@@ -193,6 +193,7 @@ export class GameManager {
       rt.Sr = go.AddComponent(SpriteRenderer); rt.Sr.sortingOrder = 9;
       rt.T = go.transform; rt.T.position = TileCenter(rt.Pos);
       if (d.kind === "pickup") rt.Sr.sprite = this.itemBallSprite;
+      else if (d.kind === "seal") { rt.Sr.sprite = null; rt.Sprites = null; }   // the League's sealed stairs: invisible, but in the way until you win
       else if (d.kind === "legend" && d.team && d.team.length) {
         rt.Sr.sprite = SpriteFactory.ToSprite(this.Front(d.team[0].id), new Vector2(0.5, 0.12));
         rt.T.localScale = Vector3.one.mul(0.75);
@@ -246,6 +247,8 @@ export class GameManager {
       case Mode.World: this.UpdateWorld(kb); break;
       case Mode.Intro: this.UpdateIntro(kb); break;
       case Mode.Ending: this.UpdateEnding(kb); break;
+      case Mode.Summary: this.UpdateSummary(kb); break;
+      case Mode.PC: this.UpdatePC(kb); break;
       case Mode.Opening: this.UpdateOpening(kb); break;
       case Mode.Title: this.UpdateTitle(kb); break;
       case Mode.Dialog: this.UpdateDialog(kb); break;
@@ -483,6 +486,7 @@ export class GameManager {
     }
     if (this.TryTalkToFollower && this.TryTalkToFollower(front)) return;
     if (World.TileAt(front.x, front.y) === "q") { this.OpenStarterChoice(); return; }
+    if (World.TileAt(front.x, front.y) === "p") { this.OpenPC(); return; }   // the Rest Center PC
     const sign = World.SignAt(front.x, front.y);
     if (sign) this.ShowDialog("", [sign.text], null);
   }

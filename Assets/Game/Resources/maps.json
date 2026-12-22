@@ -11903,7 +11903,7 @@
 "kind": "indoor",
 "rows": [
 "wwwwwwwwwwwwwww",
-"wwwwwwwwwwwwwww",
+"wwwwwwwxwwwwwww",
 "wooooooooooooow",
 "wooooooooooooow",
 "woookoooookooow",
@@ -11928,6 +11928,14 @@
 "tx": 31,
 "ty": 27,
 "face": 0
+},
+{
+"x": 7,
+"y": 15,
+"to": "elite1",
+"tx": 7,
+"ty": 1,
+"face": 1
 }
 ],
 "npcs": [
@@ -11965,56 +11973,37 @@
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"setFlag": "corvin_done"
 },
 {
-"id": 131,
-"name": "Champion Aurora",
-"kind": "champion",
+"id": 9900,
+"name": "Sealed stairs",
+"kind": "seal",
 "x": 7,
-"y": 13,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
-"shirt": "#FFFFFF",
-"hair": "#FFD54F",
+"shirt": "#000000",
+"hair": "#000000",
 "lines": [
-"So you collected all eight badges and climbed all the way here.",
-"I'm Aurora, the MonCub Champion. Let's make this a battle to remember!"
+"A strange force seals the stairs.",
+"Beat League Ace Corvin to open the way!"
 ],
-"defeat": "Incredible! You are the new MonCub Champion!",
-"after": "Champion, the world of MonCubs is yours to explore. Can you complete the MonDex?",
-"team": [
-{
-"id": 247,
-"level": 53
-},
-{
-"id": 60,
-"level": 53
-},
-{
-"id": 37,
-"level": 54
-},
-{
-"id": 68,
-"level": 54
-},
-{
-"id": 83,
-"level": 55
-},
-{
-"id": 179,
-"level": 56
-}
-],
-"reward": 10000,
-"badge": 8,
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"needFlag": "",
+"hideFlag": "corvin_done",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
 }
 ],
 "signs": [],
@@ -22076,6 +22065,525 @@
 ],
 "signs": [],
 "grass": []
+},
+{
+"id": "elite1",
+"name": "MonCub League: Brigid",
+"theme": "gym_fire",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwxwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+],
+"grass": [],
+"signs": [],
+"warps": [
+{
+"x": 7,
+"y": 11,
+"to": "elite2",
+"tx": 7,
+"ty": 1,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 9910,
+"name": "Elite Brigid",
+"kind": "leader",
+"x": 7,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#C62828",
+"hair": "#3E2723",
+"lines": [
+"Welcome to the MonCub League. I am Brigid of the Elite Four.",
+"My MonCubs train until they can't stand, then they train some more. Ready?"
+],
+"defeat": "Hmph! Your bond is stronger than my training.",
+"after": "Hmph! Your bond is stronger than my training.",
+"team": [
+{
+"id": 121,
+"level": 50
+},
+{
+"id": 124,
+"level": 50
+},
+{
+"id": 46,
+"level": 51
+},
+{
+"id": 9,
+"level": 52
+}
+],
+"reward": 5000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "elite1_done",
+"showBadges": 0,
+"time": ""
+},
+{
+"id": 9901,
+"name": "Sealed stairs",
+"kind": "seal",
+"x": 7,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#000000",
+"hair": "#000000",
+"lines": [
+"A strange force seals the stairs.",
+"Beat Elite Brigid to open the way!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "elite1_done",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
+}
+]
+},
+{
+"id": "elite2",
+"name": "MonCub League: Sable",
+"theme": "gym_psychic",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwxwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+],
+"grass": [],
+"signs": [],
+"warps": [
+{
+"x": 7,
+"y": 11,
+"to": "elite3",
+"tx": 7,
+"ty": 1,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 9911,
+"name": "Elite Sable",
+"kind": "leader",
+"x": 7,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#212121",
+"shirt": "#311B92",
+"hair": "#ECEFF1",
+"lines": [
+"Sable of the Elite Four. The night has taught me patience.",
+"Let's see if your team can see in the dark."
+],
+"defeat": "The dawn always comes, doesn't it...",
+"after": "The dawn always comes, doesn't it...",
+"team": [
+{
+"id": 258,
+"level": 51
+},
+{
+"id": 270,
+"level": 51
+},
+{
+"id": 267,
+"level": 52
+},
+{
+"id": 264,
+"level": 53
+}
+],
+"reward": 5000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "elite2_done",
+"showBadges": 0,
+"time": ""
+},
+{
+"id": 9902,
+"name": "Sealed stairs",
+"kind": "seal",
+"x": 7,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#000000",
+"hair": "#000000",
+"lines": [
+"A strange force seals the stairs.",
+"Beat Elite Sable to open the way!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "elite2_done",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
+}
+]
+},
+{
+"id": "elite3",
+"name": "MonCub League: Ferro",
+"theme": "gym_electric",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwxwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+],
+"grass": [],
+"signs": [],
+"warps": [
+{
+"x": 7,
+"y": 11,
+"to": "elite4",
+"tx": 7,
+"ty": 1,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 9912,
+"name": "Elite Ferro",
+"kind": "leader",
+"x": 7,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "#607D8B",
+"shirt": "#78909C",
+"hair": "#263238",
+"lines": [
+"I am Ferro. My MonCubs are forged like iron.",
+"Nothing breaks them. Try your best!"
+],
+"defeat": "Even iron bends... to a stronger will.",
+"after": "Even iron bends... to a stronger will.",
+"team": [
+{
+"id": 203,
+"level": 52
+},
+{
+"id": 282,
+"level": 52
+},
+{
+"id": 285,
+"level": 53
+},
+{
+"id": 288,
+"level": 54
+}
+],
+"reward": 5000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "elite3_done",
+"showBadges": 0,
+"time": ""
+},
+{
+"id": 9903,
+"name": "Sealed stairs",
+"kind": "seal",
+"x": 7,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#000000",
+"hair": "#000000",
+"lines": [
+"A strange force seals the stairs.",
+"Beat Elite Ferro to open the way!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "elite3_done",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
+}
+]
+},
+{
+"id": "elite4",
+"name": "MonCub League: Wyvern",
+"theme": "gym_dragon",
+"kind": "indoor",
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwxwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+],
+"grass": [],
+"signs": [],
+"warps": [
+{
+"x": 7,
+"y": 11,
+"to": "league_champion",
+"tx": 7,
+"ty": 1,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 9913,
+"name": "Elite Wyvern",
+"kind": "leader",
+"x": 7,
+"y": 7,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4527A0",
+"hair": "#B71C1C",
+"lines": [
+"I am Wyvern, last of the Elite Four. Dragons answer only to the worthy.",
+"Show me you deserve to face the Champion!"
+],
+"defeat": "You are worthy. The Champion awaits beyond these stairs.",
+"after": "You are worthy. The Champion awaits beyond these stairs.",
+"team": [
+{
+"id": 252,
+"level": 53
+},
+{
+"id": 242,
+"level": 54
+},
+{
+"id": 244,
+"level": 54
+},
+{
+"id": 249,
+"level": 55
+},
+{
+"id": 240,
+"level": 56
+}
+],
+"reward": 5000,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "",
+"setFlag": "elite4_done",
+"showBadges": 0,
+"time": ""
+},
+{
+"id": 9904,
+"name": "Sealed stairs",
+"kind": "seal",
+"x": 7,
+"y": 10,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#000000",
+"hair": "#000000",
+"lines": [
+"A strange force seals the stairs.",
+"Beat Elite Wyvern to open the way!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"needFlag": "",
+"hideFlag": "elite4_done",
+"setFlag": "",
+"showBadges": 0,
+"time": ""
+}
+]
+},
+{
+"id": "league_champion",
+"name": "MonCub League: Champion's Room",
+"theme": "gym_ice",
+"kind": "indoor",
+"grass": [],
+"signs": [],
+"warps": [],
+"npcs": [
+{
+"id": 131,
+"name": "Champion Aurora",
+"kind": "champion",
+"x": 7,
+"y": 8,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#FFFFFF",
+"hair": "#FFD54F",
+"lines": [
+"So you defeated the Elite Four. I've been waiting for you.",
+"I'm Aurora, the MonCub Champion. Let's make this a battle to remember!"
+],
+"defeat": "Incredible! You are the new MonCub Champion!",
+"after": "Champion, the world of MonCubs is yours to explore. Can you complete the MonDex?",
+"team": [
+{
+"id": 247,
+"level": 56
+},
+{
+"id": 60,
+"level": 56
+},
+{
+"id": 37,
+"level": 57
+},
+{
+"id": 68,
+"level": 57
+},
+{
+"id": 83,
+"level": 58
+},
+{
+"id": 179,
+"level": 60
+}
+],
+"reward": 10000,
+"badge": 8,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"rows": [
+"wwwwwwwwwwwwwww",
+"wwwwwwwwwwwwwww",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"woookoooookooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wooooooooooooow",
+"wwwwwwwwwwwwwww"
+]
 }
 ]
 }

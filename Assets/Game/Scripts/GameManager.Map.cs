@@ -20,7 +20,7 @@ namespace MonsterGame
                 MapData m;
                 if (!World.Maps.TryGetValue(mapId, out m)) return null;
                 if (m.kind == "outdoor") return m.id;
-                if (m.id == "league") return "league";
+                if (m.id == "league" || m.id.StartsWith("elite") || m.id == "league_champion") return "league";
                 string next = null;
                 if (m.warps != null) foreach (var w in m.warps) { next = w.to; MapData nm; if (World.Maps.TryGetValue(w.to, out nm) && nm.kind == "outdoor") break; }
                 mapId = next;
@@ -72,6 +72,7 @@ namespace MonsterGame
             if (kb == null) return;
             int n = SpriteFactory.RegionSpots.Count;
             if (kb.nKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) { CloseSub(); return; }
+            if ((kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) && CanFlyTo(SpriteFactory.RegionSpots[Mathf.Clamp(mapSel, 0, n - 1)])) { FlyTo(SpriteFactory.RegionSpots[mapSel].Id); return; }
             if (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame) mapSel = (mapSel + 1) % n;
             if (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame) mapSel = (mapSel + n - 1) % n;
         }
@@ -135,7 +136,39 @@ namespace MonsterGame
             string name = seen && m != null ? m.name : "???";
             GUI.Label(new Rect(info.x + 16, info.y + 4, 420, 30), "<b><size=22>" + name + "</size></b>" + (sel.Id == here ? "   <color=#FF8A80>You are here</color>" : ""), label);
             GUI.Label(new Rect(info.x + 16, info.y + 34, info.width - 32, 22), seen && m != null ? MapPlaceInfo(m) : "You haven't been here yet.", small);
-            GUI.Label(new Rect(info.xMax - 330, info.y + 10, 314, 24), "<size=14>←/→ move   ·   N or Esc: close</size>", new GUIStyle(small) { alignment = TextAnchor.UpperRight });
+            if (CanFlyTo(sel)) { if (GUI.Button(new Rect(info.xMax - 190, info.y + 8, 174, 30), "<b>Fly here</b> (A)", button)) FlyTo(sel.Id); }
+            else GUI.Label(new Rect(info.xMax - 330, info.y + 10, 314, 24), "<size=14>←/→ move   ·   N or Esc: close</size>", new GUIStyle(small) { alignment = TextAnchor.UpperRight });
+            if (CanFlyTo(sel)) { }
+            else if (save.Count("sky_whistle") > 0 && sel.IsTown && seen && sel.Id != here && !CanFlyFromHere)
+                GUI.Label(new Rect(info.xMax - 330, info.y + 40, 314, 22), "<size=12>You can only fly from outdoors.</size>", new GUIStyle(small) { alignment = TextAnchor.UpperRight });
+        }
+
+        // ---------------- Fly (the Sky Whistle) ----------------
+        bool CanFlyFromHere { get { return World.Cur != null && World.Cur.kind == "outdoor"; } }
+        bool CanFlyTo(SpriteFactory.RegionSpot s)
+        {
+            if (s == null || !s.IsTown || save.Count("sky_whistle") <= 0 || !CanFlyFromHere) return false;
+            string here = World.Cur != null ? MapAreaOf(World.Cur.id) : null;
+            return save.visited.Contains(s.Id) && s.Id != here && World.Maps.ContainsKey(s.Id);
+        }
+        // you land in front of the town's Rest Center (Pebble Town: outside your house)
+        Vector2Int FlyPoint(string town)
+        {
+            if (town == World.StartMap) return new Vector2Int(World.StartX, World.StartY);
+            MapData c;
+            if (World.Maps.TryGetValue("center_" + town, out c))
+                foreach (var w in c.warps) if (w.to == town) return new Vector2Int(w.tx, w.ty);
+            var m = World.Maps[town];
+            return m.warps.Length > 0 ? new Vector2Int(m.warps[0].x, m.warps[0].y) : new Vector2Int(1, 1);
+        }
+        void FlyTo(string town)
+        {
+            fromMenu = false;
+            mode = Mode.World;
+            save.surfing = false;
+            Sfx("throw");
+            var at = FlyPoint(town);
+            StartCoroutine(Travel(town, at, 0));
         }
 
         string MapPlaceInfo(MapData m)

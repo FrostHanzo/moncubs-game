@@ -35,7 +35,7 @@ namespace MonsterGame
 
         const float EncounterChance = 0.12f;   // per step in tall grass
 
-        enum Mode { Opening, Title, Intro, Nickname, Ending, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
+        enum Mode { Opening, Title, Intro, Nickname, Ending, Summary, PC, Name, Starter, World, Dialog, Cutscene, Battle, Party, Dex, Bag, Shop, Menu, Map }
 
         Mode mode = Mode.Title;
         SaveData save;
@@ -366,6 +366,12 @@ namespace MonsterGame
                     rt.Sr.sprite = itemBallSprite;
                     rt.Sprites = null;
                 }
+                else if (d.kind == "seal")
+                {
+                    // the League's sealed stairs: invisible, but in the way until you win
+                    rt.Sr.sprite = null;
+                    rt.Sprites = null;
+                }
                 else if (d.kind == "legend" && d.team != null && d.team.Length > 0)
                 {
                     // a legendary MonCub waiting on the map, drawn big
@@ -454,6 +460,8 @@ namespace MonsterGame
                 case Mode.Intro: UpdateIntro(kb); break;
                 case Mode.Opening: UpdateOpening(kb); break;
                 case Mode.Ending: UpdateEnding(kb); break;
+                case Mode.Summary: UpdateSummary(kb); break;
+                case Mode.PC: UpdatePC(kb); break;
                 case Mode.Title: UpdateTitle(kb); break;
                 case Mode.Dialog: UpdateDialog(kb); break;
                 case Mode.Party:
@@ -878,6 +886,7 @@ namespace MonsterGame
             }
             if (TryTalkToFollower(front)) return;
             if (World.TileAt(front.x, front.y) == 'q') { OpenStarterChoice(); return; }
+            if (World.TileAt(front.x, front.y) == 'p') { OpenPC(); return; }   // the Rest Center PC
             var sign = World.SignAt(front.x, front.y);
             if (sign != null) ShowDialog("", new[] { sign.text }, null);
         }

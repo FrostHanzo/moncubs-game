@@ -25,7 +25,7 @@ Object.assign(GameManager.prototype, {
       const m = World.Maps.get(mapId);
       if (!m) return null;
       if (m.kind === "outdoor") return m.id;
-      if (m.id === "league") return "league";
+      if (m.id === "league" || m.id.startsWith("elite") || m.id === "league_champion") return "league";
       let next = null;
       for (const w of m.warps || []) { next = w.to; const nm = World.Maps.get(w.to); if (nm && nm.kind === "outdoor") break; }
       mapId = next;
@@ -65,6 +65,7 @@ Object.assign(GameManager.prototype, {
   UpdateMap(kb) {
     const n = SpriteFactory.RegionSpots.length;
     if (kb.nKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame || kb.xKey.wasPressedThisFrame) { this.CloseSub(); return; }
+    if ((kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame) && this.CanFlyTo(SpriteFactory.RegionSpots[Mathf.Clamp(this.mapSel, 0, n - 1)])) { this.FlyTo(SpriteFactory.RegionSpots[this.mapSel].Id); return; }
     if (kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame || kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame) this.mapSel = (this.mapSel + 1) % n;
     if (kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame || kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame) this.mapSel = (this.mapSel + n - 1) % n;
   },
@@ -102,7 +103,11 @@ Object.assign(GameManager.prototype, {
     const seen = this.save.visited.includes(sel.Id), m = World.Maps.get(sel.Id), name = seen && m ? m.name : "???";
     GUI.Label(new Rect(info.x + 16, info.y + 4, 420, 30), "<b><size=22>" + name + "</size></b>" + (sel.Id === here ? "   <color=#FF8A80>You are here</color>" : ""), this.label);
     GUI.Label(new Rect(info.x + 16, info.y + 34, info.width - 32, 22), seen && m ? this.MapPlaceInfo(m) : "You haven't been here yet.", this.small);
-    GUI.Label(new Rect(info.xMax - 330, info.y + 10, 314, 24), "<size=14>←/→ move   ·   N or Esc: close</size>", GUIStyle.from(this.small, { alignment: TextAnchor.UpperRight }));
+    if (this.CanFlyTo(sel)) { if (GUI.Button(new Rect(info.xMax - 190, info.y + 8, 174, 30), "<b>Fly here</b> (A)", this.button)) this.FlyTo(sel.Id); }
+    else GUI.Label(new Rect(info.xMax - 330, info.y + 10, 314, 24), "<size=14>←/→ move   ·   N or Esc: close</size>", GUIStyle.from(this.small, { alignment: TextAnchor.UpperRight }));
+    if (this.CanFlyTo(sel)) { /* button drawn above */ }
+    else if (this.save.Count("sky_whistle") > 0 && sel.IsTown && seen && sel.Id !== here && !this.CanFlyFromHere())
+      GUI.Label(new Rect(info.xMax - 330, info.y + 40, 314, 22), "<size=12>You can only fly from outdoors.</size>", GUIStyle.from(this.small, { alignment: TextAnchor.UpperRight }));
   },
   MapPlaceInfo(m) {
     const bits = [];

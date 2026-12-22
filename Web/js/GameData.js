@@ -132,6 +132,27 @@ function buildChart() {
 }
 
 const idiv = (a, b) => Math.trunc(a / b);
+export const NatureNames = ["Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful"];
+const NatUp = [-1, 0, 0, 1, -1, 1, 2, 2, -1], NatDown = [-1, 1, 2, 0, -1, 2, 0, 1, -1];   // 0 Attack, 1 Defense, 2 Speed
+export const Abilities = {
+  blaze_heart: ["Blaze Heart", "Fire moves are 50% stronger when HP is low."], tide_heart: ["Tide Heart", "Water moves are 50% stronger when HP is low."],
+  leaf_heart: ["Leaf Heart", "Grass moves are 50% stronger when HP is low."], glare: ["Glare", "Lowers the foe's Attack when it comes out."],
+  eerie_aura: ["Eerie Aura", "Lowers the foe's Speed when it comes out."], awe: ["Awe", "Its presence lowers the foe's Attack and Speed."],
+  static: ["Static", "May paralyze a foe that hits it."], flame_body: ["Flame Body", "May burn a foe that hits it."],
+  frost_body: ["Frost Body", "Sometimes freezes a foe that hits it."], poison_touch: ["Poison Touch", "May poison the foe when it hits."],
+  levitate: ["Levitate", "Floats, so Ground moves miss it."], thick_fur: ["Thick Fur", "Takes half damage from Fire and Ice moves."],
+  sturdy: ["Sturdy", "Survives a knockout hit with 1 HP when at full HP."], solid_rock: ["Solid Rock", "Takes less damage from super effective moves."],
+  scales: ["Scales", "Takes half damage when at full HP."], swift: ["Swift", "Its Speed is 50% higher."], sharp_eye: ["Sharp Eye", "Lands critical hits more often."],
+  iron_fist: ["Iron Fist", "Its attacks are 20% stronger."], adaptable: ["Adaptable", "Moves of its own type get a bigger bonus."],
+  regrow: ["Regrow", "Restores a little HP every turn."], mind_guard: ["Mind Guard", "Can't fall asleep or be paralyzed."],
+};
+const TypeAbilities = {
+  Normal: ["adaptable", "thick_fur"], Fire: ["blaze_heart", "flame_body"], Water: ["tide_heart", "adaptable"], Grass: ["leaf_heart", "regrow"],
+  Electric: ["static", "swift"], Ice: ["thick_fur", "frost_body"], Fighting: ["iron_fist", "glare"], Poison: ["poison_touch", "regrow"],
+  Ground: ["solid_rock", "sturdy"], Flying: ["swift", "sharp_eye"], Psychic: ["mind_guard", "levitate"], Bug: ["swift", "regrow"],
+  Rock: ["sturdy", "solid_rock"], Ghost: ["levitate", "eerie_aura"], Dragon: ["scales", "glare"], Dark: ["glare", "sharp_eye"],
+  Steel: ["sturdy", "solid_rock"], Fairy: ["regrow", "mind_guard"],
+};
 
 export class Creature {
   constructor() {
@@ -160,9 +181,29 @@ export class Creature {
   get Name() { return this.nickname ? this.nickname : this.Species.Name; }
   Bonus(ev) { return idiv(ev * this.level, 400); }
   get MaxHp() { return idiv(this.Species.BaseHp * 2 * this.level, 50) + this.level + 10 + this.Bonus(this.evHp); }
-  get Atk() { return idiv(this.Species.BaseAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk); }
-  get Def() { return idiv(this.Species.BaseDef * 2 * this.level, 50) + 5 + this.Bonus(this.evDef); }
-  get Spd() { return idiv(this.Species.BaseSpd * 2 * this.level, 50) + 5 + this.Bonus(this.evSpd); }
+  get Atk() { return this.Nat(idiv(this.Species.BaseAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk), 0); }
+  get Def() { return this.Nat(idiv(this.Species.BaseDef * 2 * this.level, 50) + 5 + this.Bonus(this.evDef), 1); }
+  get Spd() { return this.Nat(idiv(this.Species.BaseSpd * 2 * this.level, 50) + 5 + this.Bonus(this.evSpd), 2); }
+  // natures (Gen 3+): one stat +10%, another -10% (integer maths, same as Unity)
+  Nat(v, stat) {
+    const n = this.nature;
+    if (n === undefined || n < 0 || n >= NatUp.length) return v;
+    if (NatUp[n] === stat) return idiv(v * 11, 10);
+    if (NatDown[n] === stat) return idiv(v * 9, 10);
+    return v;
+  }
+  get NatureName() { const n = this.nature; return n >= 0 && n < NatureNames.length ? NatureNames[n] : "Easygoing"; }
+  get NatureText() { const n = this.nature, st = ["Attack", "Defense", "Speed"]; if (!(n >= 0) || NatUp[n] < 0) return "No stat changes"; return st[NatUp[n]] + " up, " + st[NatDown[n]] + " down"; }
+  // abilities (Gen 3+): every family has one, picked by its type
+  static AbilityOf(id) {
+    const s = Dex.Species[id];
+    if (s.Legendary) return "awe";
+    const b = Creature.BaseForm(id), opts = TypeAbilities[TypeName(Dex.Species[b].Type)];
+    return opts[b <= 2 ? 0 : b % 2];
+  }
+  get Ability() { return Creature.AbilityOf(this.speciesId); }
+  get AbilityName() { return Abilities[this.Ability][0]; }
+  get AbilityDesc() { return Abilities[this.Ability][1]; }
   get Fainted() { return this.hp <= 0; }
   get XpToNext() { return this.level * 20; }
   get CanEvolveAtAll() { return this.Species.EvolvesTo >= 0; }
@@ -171,6 +212,7 @@ export class Creature {
   static Create(id, lvl) {
     const c = new Creature(); c.speciesId = id; c.level = lvl; c.xp = 0;
     c.gender = Creature.RollGender(id);
+    c.nature = Random.Range(0, NatureNames.length);
     c.hp = c.MaxHp; c.moves = c.LevelMoves();
     return c;
   }
@@ -253,9 +295,13 @@ export class SaveData {
   FixUp() {
     for (const k of ["party", "box", "seenIds", "caughtIds", "defeated", "badges", "visited", "bag", "flags", "daycare", "daycareFrom", "eggs", "hallOfFame"]) if (!this[k]) this[k] = [];
     if (this.starter === undefined) this.starter = -1;
+    if (this.badges.length >= 5 && this.Count("sky_whistle") === 0) this.AddItem("sky_whistle", 1);   // Fly came with the 5th badge
     if (this.champion && !this.flags.includes("champion")) this.flags.push("champion");
     while (this.daycareFrom.length < this.daycare.length) this.daycareFrom.push(this.daycare[this.daycareFrom.length].level);
-    for (const list of [this.party, this.box, this.daycare]) for (const c of list) if (!c.gender) c.gender = Creature.RollGender(c.speciesId);
+    for (const list of [this.party, this.box, this.daycare]) for (const c of list) {
+      if (!c.gender) c.gender = Creature.RollGender(c.speciesId);
+      if (c.nature === undefined || c.nature < 0) c.nature = Random.Range(0, NatureNames.length);
+    }
     if (!this.playerName) this.playerName = "Trainer";
     if (this.trainerId === 0) this.trainerId = Random.Range(10000, 99999);
     for (const c of this.party) { this.MarkCaught(c.speciesId); c.EnsureMoves(); }

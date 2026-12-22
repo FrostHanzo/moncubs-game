@@ -155,6 +155,8 @@ namespace MonsterGame
             yield return Say(first);
             playerHeld = false; playerIntro = -0.35f;   // you step away and throw the orb
             yield return Say("Go, " + Active.Name + "!");
+            yield return EntryAbility(false);   // once both are out, like Intimidate
+            yield return EntryAbility(true);
             EndTurn();
         }
 
@@ -278,11 +280,52 @@ namespace MonsterGame
             }
         }
 
+        // ---- abilities in battle ----
+        static float AbilityPower(Creature atk, Creature def, MoveData mv, float mult)
+        {
+            float m = 1f;
+            string a = atk.Ability, d = def.Ability;
+            bool low = atk.hp * 3 <= atk.MaxHp;
+            if (low && ((a == "blaze_heart" && mv.Type == ElementType.Fire) || (a == "tide_heart" && mv.Type == ElementType.Water) || (a == "leaf_heart" && mv.Type == ElementType.Grass))) m *= 1.5f;
+            if (a == "iron_fist") m *= 1.2f;
+            if (d == "thick_fur" && (mv.Type == ElementType.Fire || mv.Type == ElementType.Ice)) m *= 0.5f;
+            if (d == "solid_rock" && mult > 1f) m *= 0.75f;
+            if (d == "scales" && def.hp == def.MaxHp) m *= 0.5f;
+            return m;
+        }
+        IEnumerator HitAbilities(Creature atk, Creature def, bool playerSide)
+        {
+            if (!atk.Fainted && atk.status == "")
+            {
+                string d = def.Ability;
+                if (d == "static" && Random.value < 0.3f) { yield return Say(SideName(!playerSide) + "'s Static!"); yield return TryStatus(atk, "par", playerSide, false); }
+                else if (d == "flame_body" && Random.value < 0.3f) { yield return Say(SideName(!playerSide) + "'s Flame Body!"); yield return TryStatus(atk, "brn", playerSide, false); }
+                else if (d == "frost_body" && Random.value < 0.1f) { yield return Say(SideName(!playerSide) + "'s Frost Body!"); yield return TryStatus(atk, "frz", playerSide, false); }
+            }
+            if (!def.Fainted && def.status == "" && atk.Ability == "poison_touch" && Random.value < 0.3f)
+            {
+                yield return Say(SideName(playerSide) + "'s Poison Touch!");
+                yield return TryStatus(def, "psn", !playerSide, false);
+            }
+        }
+        // abilities that work as soon as a MonCub comes out
+        IEnumerator EntryAbility(bool player)
+        {
+            var c = player ? Active : Enemy;
+            if (c == null || c.Fainted) yield break;
+            string a = c.Ability;
+            if (a != "glare" && a != "eerie_aura" && a != "awe") yield break;
+            yield return Say(SideName(player) + "'s " + c.AbilityName + "!");
+            if (a == "glare" || a == "awe") yield return ChangeStage(!player, "atk", -1);
+            if (a == "eerie_aura" || a == "awe") yield return ChangeStage(!player, "spd", -1);
+        }
+
         float EffSpd(Creature c, bool player)
         {
             float s = c.Spd * Stage(GetStage(player, "spd"));
             if (c.status == "par") s *= 0.5f;
             if (c.held == "dash_scarf") s *= 1.5f;
+            if (c.Ability == "swift") s *= 1.5f;
             return s;
         }
 
@@ -363,6 +406,11 @@ namespace MonsterGame
                 if (c.status == "brn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is hurt by its burn!"); }
                 else if (c.status == "psn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 8)); Shake(player); yield return Say(who + " is hurt by poison!"); }
                 if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
+                if (c.Ability == "regrow" && c.hp < c.MaxHp)
+                {
+                    c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
+                    yield return Say(who + " restored a little HP with Regrow!");
+                }
                 if (c.held == "snack_pouch" && c.hp < c.MaxHp)
                 {
                     c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
@@ -414,6 +462,7 @@ namespace MonsterGame
             bool immune = (st == "brn" && has(ElementType.Fire)) || (st == "psn" && (has(ElementType.Poison) || has(ElementType.Steel)))
                           || (st == "par" && has(ElementType.Electric)) || (st == "frz" && has(ElementType.Ice));
             if (immune) { if (fromStatusMove) yield return Say("It doesn't affect " + who + "..."); yield break; }
+            if ((st == "slp" || st == "par") && target.Ability == "mind_guard") { if (fromStatusMove) yield return Say(who + "'s Mind Guard protects it!"); yield break; }
             target.status = st;
             if (st == "slp") target.sleepTurns = Random.Range(1, 4);
             switch (st)
@@ -502,7 +551,7 @@ namespace MonsterGame
             if (mv.IsStatus) { yield return ApplyEffect(mv, atk, def, playerSide, 0); yield break; }
 
             float mult = Dex.Effectiveness(mv.Type, def.Species);
-            if (mv.Type == ElementType.Ground && def.held == "float_balloon") mult = 0f;
+            if (mv.Type == ElementType.Ground && (def.held == "float_balloon" || def.Ability == "levitate")) mult = 0f;
             if (mult == 0f) { yield return Say("It doesn't affect " + dn + "..."); yield break; }
 
             var held = Items.Get(atk.held);
@@ -512,8 +561,8 @@ namespace MonsterGame
             bool anyCrit = false;
             for (int h = 0; h < hits && !def.Fainted; h++)
             {
-                float stab = (mv.Type == atk.Species.Type || (atk.Species.HasType2 && mv.Type == atk.Species.Type2)) ? 1.5f : 1f;
-                int critStage = Mathf.Clamp(GetStage(playerSide, "crit") + (mv.Effect == "highcrit" ? 1 : 0) + (atk.held == "keen_lens" ? 1 : 0), 0, 3);
+                float stab = (mv.Type == atk.Species.Type || (atk.Species.HasType2 && mv.Type == atk.Species.Type2)) ? (atk.Ability == "adaptable" ? 2f : 1.5f) : 1f;
+                int critStage = Mathf.Clamp(GetStage(playerSide, "crit") + (mv.Effect == "highcrit" ? 1 : 0) + (atk.held == "keen_lens" ? 1 : 0) + (atk.Ability == "sharp_eye" ? 1 : 0), 0, 3);
                 bool crit = Random.value < new[] { 0.0625f, 0.125f, 0.25f, 0.5f }[critStage];
                 anyCrit |= crit;
                 float a = atk.Atk * Stage(GetStage(playerSide, "atk"));
@@ -521,7 +570,7 @@ namespace MonsterGame
                 float d = def.Def * Stage(GetStage(!playerSide, "def"));
                 if (def.held == "growth_vest" && def.CanEvolveAtAll) d *= 1.5f;
                 float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
-                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f);
+                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult);
                 if (held != null)
                 {
                     if (held.Boost == mv.Type.ToString()) mod *= 1.2f;
@@ -537,7 +586,8 @@ namespace MonsterGame
                 int dmg = Mathf.Max(1, Mathf.RoundToInt(baseDmg * mod));
                 if (dmg >= def.hp)
                 {
-                    if (def.held == "grit_ribbon" && def.hp == def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.Add(dn + " held on using its Grit Ribbon!"); }
+                    if (def.Ability == "sturdy" && def.hp == def.MaxHp && def.hp > 1) { dmg = def.hp - 1; notes.Add(dn + " endured the hit with Sturdy!"); }
+                    else if (def.held == "grit_ribbon" && def.hp == def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.Add(dn + " held on using its Grit Ribbon!"); }
                     else if (def.held == "tough_headband" && Random.value < 0.1f) { dmg = def.hp - 1; notes.Add(dn + " hung on using its Tough Headband!"); }
                 }
                 def.hp = Mathf.Max(0, def.hp - dmg);
@@ -555,8 +605,9 @@ namespace MonsterGame
             else if (mult < 1f) yield return Say("It's not very effective...");
             foreach (var n in notes) yield return Say(n);
 
-            // the move's extra effect, then held items
+            // the move's extra effect, abilities that react to a hit, then held items
             yield return ApplyEffect(mv, atk, def, playerSide, total);
+            if (landed > 0) yield return HitAbilities(atk, def, playerSide);
             if (!def.Fainted && atk.held == "daunt_crown" && Random.value < 0.1f) { if (playerSide) flinchE = true; else flinchP = true; }
             if (atk.held == "echo_shell" && !atk.Fainted && atk.hp < atk.MaxHp) { atk.hp = Mathf.Min(atk.MaxHp, atk.hp + Mathf.Max(1, total / 8)); yield return Say(an + " restored a little HP with its Echo Shell!"); }
             if (atk.held == "power_charm" && !atk.Fainted) { atk.hp = Mathf.Max(0, atk.hp - Mathf.Max(1, atk.MaxHp / 10)); Shake(playerSide); yield return Say(an + " lost some HP to its Power Charm!"); }
@@ -604,6 +655,7 @@ namespace MonsterGame
                 enemyIntro = 0; faintE = 0;
                 ResetFoeBoosts();
                 yield return Say(trainer.D.name + " sent out " + Enemy.Name + "!");
+                yield return EntryAbility(false);
                 EndTurn();
                 yield break;
             }
@@ -628,6 +680,12 @@ namespace MonsterGame
                     yield return Say("You received the " + World.BadgeNames[d.badge] + "!");
                     if (save.badges.Count == 1) { save.AddItem("super_orb", 5); yield return Say("The Leader also gave you 5 Super Orbs!"); }
                     if (save.badges.Count == 4) { save.AddItem("ultra_orb", 3); yield return Say("The Leader also gave you 3 Ultra Orbs!"); }
+                    if (save.badges.Count == 5 && save.Count("sky_whistle") == 0)
+                    {
+                        save.AddItem("sky_whistle", 1);
+                        yield return Say("The Leader also gave you the Sky Whistle!");
+                        yield return Say("Blow it outdoors to fly to any town you've been to. Open the Town Map (N) and pick a town!");
+                    }
                     // like Gen 5, every Gym Leader hands over an LM of their type
                     var lm = GymLM(World.Cur.theme);
                     if (lm != null && save.Count(lm.Id) == 0) { save.AddItem(lm.Id, 1); yield return Say("The Leader also gave you " + lm.Name + "!"); }
@@ -970,6 +1028,7 @@ namespace MonsterGame
             dispPlayerHp = Active.hp;
             playerIntro = 0; faintP = 0;
             yield return Say("Go, " + Active.Name + "!");
+            yield return EntryAbility(true);
             if (!wasForced) { yield return FoeTurn(); yield break; }
             EndTurn();
         }

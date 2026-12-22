@@ -114,6 +114,15 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Gap batch 1: PC Storage, Natures, Abilities, Summary screen, Elite Four, Fly (Unity + web)
+- **PC Storage System**: face the PC in any Rest Center and press A. Deposit, Withdraw, Swap and Summary between your team and the boxes (24 per page).
+- **Natures** (9, original names: Reckless, Stubborn, Gentle, Steady, Timid, Hasty, Easygoing, Curious, Cheerful): one stat +10%, another -10%, integer maths so both versions agree. Every MonCub gets one; old saves too.
+- **Abilities** (21): each family gets one by type (first partners get Blaze/Tide/Leaf Heart, legendaries Awe). Working in battle: Glare / Eerie Aura / Awe on entry (once both are out), Static / Flame Body / Frost Body / Poison Touch on hits, Levitate, Thick Fur, Sturdy, Solid Rock, Scales, Swift, Sharp Eye, Iron Fist, Adaptable, Regrow, Mind Guard.
+- **Summary screen**: "Summary" on each team card (and in the PC): nature, ability, stats with nature colours and base-stat bars, XP, held item, moves with type, power, accuracy and effect. ←/→ to flip through.
+- **Elite Four** (`Tools/gen_league.py`, run after gen_legends): League Ace Corvin in the hall, then Elite Brigid (Fighting), Sable (Dark), Ferro (Steel), Wyvern (Dragon), then Champion Aurora's room (her team now Lv 56–60). Each room's stairs are sealed by an invisible "seal" until you win.
+- **Fly**: the **Sky Whistle** comes with the 5th badge (old saves with 5+ badges get it). Outdoors, open the Town Map (or use the whistle) and pick any visited town: "Fly here" lands you outside its Rest Center.
+- Checked: C# compiles; world check 0 problems (128 maps); Chrome: natures/abilities on the team, Summary, PC deposit/withdraw, the seal and the climb to Elite Brigid, flying to Coralport, a wild Glare.
+
 ### 2026-12-21 — Story, legendaries and the little Gen 3–5 details (Unity + web)
 - Compared with Gen 3–5 (story beats, legendaries, the small things players take for granted). Full details in **STORY.md**.
 - **Rival Rook**: picks the partner strong against yours (team ids 9000–9002 are swapped for his partner's family at battle start; `save.starter`). Battles on Route 1, at the Coralport and Sparkton entrances, on Route 12 before the League, and a post-League rematch in Pebble Town. He spots you as you arrive. Own battle theme ("battle:rival").

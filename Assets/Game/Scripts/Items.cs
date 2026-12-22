@@ -95,6 +95,7 @@ namespace MonsterGame
             Add(new ItemData { Id = "escape_rope", Name = "Escape Rope", Desc = "Takes you back to the last Rest Center you visited.", Kind = ItemKind.Field, Price = 550, MinBadges = 0 });
 
             // ---- key items (never used up) ----
+            Add(new ItemData { Id = "sky_whistle", Name = "Sky Whistle", Desc = "Calls a big bird MonCub to fly you to any town you've visited. Use it outdoors, or pick a town on the Town Map.", Kind = ItemKind.Key, MinBadges = 99 });
             Add(new ItemData { Id = "fishing_rod", Name = "Fishing Rod", Desc = "An old rod. Face water and press F to fish for MonCubs.", Kind = ItemKind.Key, MinBadges = 99 });
             Add(new ItemData { Id = "better_rod", Name = "Better Rod", Desc = "A sturdier rod that hooks more kinds of MonCubs.", Kind = ItemKind.Key, MinBadges = 99 });
             Add(new ItemData { Id = "expert_rod", Name = "Expert Rod", Desc = "The best rod there is. Hooks strong, rare MonCubs.", Kind = ItemKind.Key, MinBadges = 99 });

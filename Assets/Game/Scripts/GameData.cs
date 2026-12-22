@@ -300,9 +300,80 @@ namespace MonsterGame
         public string Name { get { return string.IsNullOrEmpty(nickname) ? Species.Name : nickname; } }
         int Bonus(int ev) { return ev * level / 400; }
         public int MaxHp { get { return Species.BaseHp * 2 * level / 50 + level + 10 + Bonus(evHp); } }
-        public int Atk { get { return Species.BaseAtk * 2 * level / 50 + 5 + Bonus(evAtk); } }
-        public int Def { get { return Species.BaseDef * 2 * level / 50 + 5 + Bonus(evDef); } }
-        public int Spd { get { return Species.BaseSpd * 2 * level / 50 + 5 + Bonus(evSpd); } }
+        public int Atk { get { return Nat(Species.BaseAtk * 2 * level / 50 + 5 + Bonus(evAtk), 0); } }
+        public int Def { get { return Nat(Species.BaseDef * 2 * level / 50 + 5 + Bonus(evDef), 1); } }
+        public int Spd { get { return Nat(Species.BaseSpd * 2 * level / 50 + 5 + Bonus(evSpd), 2); } }
+
+        // ---- natures (Gen 3+): one stat +10%, another -10% (integer maths, so Unity and the web agree) ----
+        public int nature = -1;
+        public static readonly string[] NatureNames = { "Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful" };
+        static readonly int[] NatUp = { -1, 0, 0, 1, -1, 1, 2, 2, -1 }, NatDown = { -1, 1, 2, 0, -1, 2, 0, 1, -1 };   // 0 Attack, 1 Defense, 2 Speed
+        int Nat(int v, int stat)
+        {
+            if (nature < 0 || nature >= NatUp.Length) return v;
+            if (NatUp[nature] == stat) return v * 11 / 10;
+            if (NatDown[nature] == stat) return v * 9 / 10;
+            return v;
+        }
+        public string NatureName { get { return nature >= 0 && nature < NatureNames.Length ? NatureNames[nature] : "Easygoing"; } }
+        public string NatureText
+        {
+            get
+            {
+                if (nature < 0 || NatUp[nature] < 0) return "No stat changes";
+                string[] st = { "Attack", "Defense", "Speed" };
+                return st[NatUp[nature]] + " up, " + st[NatDown[nature]] + " down";
+            }
+        }
+
+        // ---- abilities (Gen 3+): every family has one, picked by its type ----
+        public static readonly Dictionary<string, string[]> Abilities = new Dictionary<string, string[]>
+        {
+            { "blaze_heart", new[] { "Blaze Heart", "Fire moves are 50% stronger when HP is low." } },
+            { "tide_heart", new[] { "Tide Heart", "Water moves are 50% stronger when HP is low." } },
+            { "leaf_heart", new[] { "Leaf Heart", "Grass moves are 50% stronger when HP is low." } },
+            { "glare", new[] { "Glare", "Lowers the foe's Attack when it comes out." } },
+            { "eerie_aura", new[] { "Eerie Aura", "Lowers the foe's Speed when it comes out." } },
+            { "awe", new[] { "Awe", "Its presence lowers the foe's Attack and Speed." } },
+            { "static", new[] { "Static", "May paralyze a foe that hits it." } },
+            { "flame_body", new[] { "Flame Body", "May burn a foe that hits it." } },
+            { "frost_body", new[] { "Frost Body", "Sometimes freezes a foe that hits it." } },
+            { "poison_touch", new[] { "Poison Touch", "May poison the foe when it hits." } },
+            { "levitate", new[] { "Levitate", "Floats, so Ground moves miss it." } },
+            { "thick_fur", new[] { "Thick Fur", "Takes half damage from Fire and Ice moves." } },
+            { "sturdy", new[] { "Sturdy", "Survives a knockout hit with 1 HP when at full HP." } },
+            { "solid_rock", new[] { "Solid Rock", "Takes less damage from super effective moves." } },
+            { "scales", new[] { "Scales", "Takes half damage when at full HP." } },
+            { "swift", new[] { "Swift", "Its Speed is 50% higher." } },
+            { "sharp_eye", new[] { "Sharp Eye", "Lands critical hits more often." } },
+            { "iron_fist", new[] { "Iron Fist", "Its attacks are 20% stronger." } },
+            { "adaptable", new[] { "Adaptable", "Moves of its own type get a bigger bonus." } },
+            { "regrow", new[] { "Regrow", "Restores a little HP every turn." } },
+            { "mind_guard", new[] { "Mind Guard", "Can't fall asleep or be paralyzed." } },
+        };
+        static readonly Dictionary<ElementType, string[]> TypeAbilities = new Dictionary<ElementType, string[]>
+        {
+            { ElementType.Normal, new[] { "adaptable", "thick_fur" } }, { ElementType.Fire, new[] { "blaze_heart", "flame_body" } },
+            { ElementType.Water, new[] { "tide_heart", "adaptable" } }, { ElementType.Grass, new[] { "leaf_heart", "regrow" } },
+            { ElementType.Electric, new[] { "static", "swift" } }, { ElementType.Ice, new[] { "thick_fur", "frost_body" } },
+            { ElementType.Fighting, new[] { "iron_fist", "glare" } }, { ElementType.Poison, new[] { "poison_touch", "regrow" } },
+            { ElementType.Ground, new[] { "solid_rock", "sturdy" } }, { ElementType.Flying, new[] { "swift", "sharp_eye" } },
+            { ElementType.Psychic, new[] { "mind_guard", "levitate" } }, { ElementType.Bug, new[] { "swift", "regrow" } },
+            { ElementType.Rock, new[] { "sturdy", "solid_rock" } }, { ElementType.Ghost, new[] { "levitate", "eerie_aura" } },
+            { ElementType.Dragon, new[] { "scales", "glare" } }, { ElementType.Dark, new[] { "glare", "sharp_eye" } },
+            { ElementType.Steel, new[] { "sturdy", "solid_rock" } }, { ElementType.Fairy, new[] { "regrow", "mind_guard" } },
+        };
+        public static string AbilityOf(int id)
+        {
+            var s = Dex.Species[id];
+            if (s.Legendary) return "awe";
+            int b = BaseForm(id);
+            var opts = TypeAbilities[Dex.Species[b].Type];
+            return opts[b <= 2 ? 0 : b % 2];   // the first partners get the "heart" abilities, like Blaze / Torrent / Overgrow
+        }
+        public string Ability { get { return AbilityOf(speciesId); } }
+        public string AbilityName { get { return Abilities[Ability][0]; } }
+        public string AbilityDesc { get { return Abilities[Ability][1]; } }
         public bool Fainted { get { return hp <= 0; } }
         public int XpToNext { get { return level * 20; } }
         public bool CanEvolveAtAll { get { return Species.EvolvesTo >= 0; } }
@@ -312,6 +383,7 @@ namespace MonsterGame
         {
             var c = new Creature { speciesId = id, level = lvl, xp = 0 };
             c.gender = RollGender(id);
+            c.nature = UnityEngine.Random.Range(0, NatureNames.Length);
             c.hp = c.MaxHp;
             c.moves = c.LevelMoves();
             return c;
@@ -474,12 +546,17 @@ namespace MonsterGame
         {
             if (daycare == null) daycare = new List<Creature>();
             if (hallOfFame == null) hallOfFame = new List<string>();
+            if (badges != null && badges.Count >= 5 && Count("sky_whistle") == 0) AddItem("sky_whistle", 1);   // Fly came with the 5th badge
             if (champion && !flags.Contains("champion")) flags.Add("champion");
             if (daycareFrom == null) daycareFrom = new List<int>();
             while (daycareFrom.Count < daycare.Count) daycareFrom.Add(daycare[daycareFrom.Count].level);
             if (eggs == null) eggs = new List<Egg>();
             foreach (var list in new[] { party, box, daycare })
-                if (list != null) foreach (var c in list) if (c.gender == 0) c.gender = Creature.RollGender(c.speciesId);
+                if (list != null) foreach (var c in list)
+                {
+                    if (c.gender == 0) c.gender = Creature.RollGender(c.speciesId);
+                    if (c.nature < 0) c.nature = UnityEngine.Random.Range(0, Creature.NatureNames.Length);
+                }
             if (party == null) party = new List<Creature>();
             if (box == null) box = new List<Creature>();
             if (seenIds == null) seenIds = new List<int>();

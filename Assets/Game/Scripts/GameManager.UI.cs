@@ -55,6 +55,8 @@ namespace MonsterGame
                 case Mode.Intro: DrawIntro(vw); break;
                 case Mode.Opening: DrawOpening(vw); break;
                 case Mode.Nickname: DrawNickname(vw); break;
+                case Mode.Summary: DrawSummary(vw); break;
+                case Mode.PC: DrawPC(vw); break;
                 case Mode.Ending: DrawEnding(vw); break;
                 case Mode.Menu: DrawWorldHud(vw); DrawMenu(vw); break;
                 case Mode.Starter: DrawStarter(vw); break;
@@ -679,6 +681,7 @@ namespace MonsterGame
                     break;
                 case ItemKind.Key:
                     if (it.Id == "surfboard") bagMsg = "Just walk into water to start surfing!";
+                    else if (it.Id == "sky_whistle") { if (!CanFlyFromHere) bagMsg = "You can only fly from outdoors."; else { CloseBag(); OpenMap(false); } }
                     else { CloseBag(); TryFish(it.Id); }
                     break;
                 default:
@@ -813,13 +816,15 @@ namespace MonsterGame
                 {
                     GUI.Label(new Rect(r.x + 6, r.y + 100, 112, 22), "<size=11>Holds: " + ItemName(c.held) + "</size>", small);
                     var cc = c;
-                    if (GUI.Button(new Rect(r.x + 300, r.y + 34, 60, 22), "<size=11>Take</size>", button)) { save.AddItem(cc.held, 1); cc.held = ""; Save(); }
+                    if (GUI.Button(new Rect(r.x + 68, r.y + 78, 50, 20), "<size=11>Take</size>", button)) { save.AddItem(cc.held, 1); cc.held = ""; Save(); }
                 }
                 else if (c.Species.EvolvesTo >= 0)
                     GUI.Label(new Rect(r.x + 300, r.y + 72, 125, 22), "<size=12>Evolves at Lv " + c.Species.EvolveLevel + "</size>", small);
                 var fb = new Rect(r.x + 330, r.y + 6, 94, 26);
                 if (c.following) Fill(new Rect(fb.x - 2, fb.y - 2, fb.width + 4, fb.height + 4), new Color(0.95f, 0.8f, 0.3f));
                 if (GUI.Button(fb, c.following ? "<size=13><b>Following</b></size>" : "<size=13>Follow</size>", button)) { SetFollower(c); Save(); }
+                int si = i;
+                if (GUI.Button(new Rect(r.x + 330, r.y + 36, 94, 24), "<size=13>Summary</size>", button)) OpenSummary(save.party, si, Mode.Party);
                 if (i == 0) GUI.Label(new Rect(r.x + 340, r.y + 96, 85, 26), "<b>Leader</b>", small);
                 else if (GUI.Button(new Rect(r.x + 322, r.y + 92, 100, 28), "<size=14>Make leader</size>", button))
                 {
@@ -830,7 +835,7 @@ namespace MonsterGame
                 }
             }
             DrawEggs(vw);
-            GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs     \"Follow\" picks who walks with you     P or Esc to close", labelCenter);
+            GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + save.box.Count + " MonCubs (use a Rest Center PC)     \"Follow\" picks who walks with you     P or Esc to close", labelCenter);
             if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", button)) CloseSub();
         }
 

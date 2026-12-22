@@ -42,6 +42,8 @@ Object.assign(GameManager.prototype, {
       case Mode.Intro: this.DrawIntro(vw); break;
       case Mode.Opening: this.DrawOpening(vw); break;
       case Mode.Nickname: this.DrawNickname(vw); break;
+      case Mode.Summary: this.DrawSummary(vw); break;
+      case Mode.PC: this.DrawPC(vw); break;
       case Mode.Ending: this.DrawEnding(vw); break;
       case Mode.Menu: this.DrawWorldHud(vw); this.DrawMenu(vw); break;
       case Mode.Starter: this.DrawStarter(vw); break;
@@ -210,18 +212,19 @@ Object.assign(GameManager.prototype, {
       GUI.Label(new Rect(r.x + 125, r.y + 94, 200, 30), "<size=12>" + c.KnownMoves().join(" · ") + "</size>", this.small);
       if (c.held) {
         GUI.Label(new Rect(r.x + 6, r.y + 100, 112, 22), "<size=11>Holds: " + ItemName(c.held) + "</size>", this.small);
-        if (GUI.Button(new Rect(r.x + 300, r.y + 34, 60, 22), "<size=11>Take</size>", this.button)) { this.save.AddItem(c.held, 1); c.held = ""; this.Save(); }
+        if (GUI.Button(new Rect(r.x + 68, r.y + 78, 50, 20), "<size=11>Take</size>", this.button)) { this.save.AddItem(c.held, 1); c.held = ""; this.Save(); }
       } else if (c.Species.EvolvesTo >= 0) GUI.Label(new Rect(r.x + 300, r.y + 72, 125, 22), "<size=12>Evolves at Lv " + c.Species.EvolveLevel + "</size>", this.small);
       const fb = new Rect(r.x + 330, r.y + 6, 94, 26);
       if (c.following) this.Fill(new Rect(fb.x - 2, fb.y - 2, fb.width + 4, fb.height + 4), new Color(0.95, 0.8, 0.3, 1));
       if (GUI.Button(fb, c.following ? "<size=13><b>Following</b></size>" : "<size=13>Follow</size>", this.button)) { this.SetFollower(c); this.Save(); }
+      { const si = i; if (GUI.Button(new Rect(r.x + 330, r.y + 36, 94, 24), "<size=13>Summary</size>", this.button)) { this.OpenSummary(this.save.party, si, Mode.Party); return; } }
       if (i === 0) GUI.Label(new Rect(r.x + 340, r.y + 96, 85, 26), "<b>Leader</b>", this.small);
       else if (GUI.Button(new Rect(r.x + 322, r.y + 92, 100, 28), "<size=14>Make leader</size>", this.button)) {
         [this.save.party[0], this.save.party[i]] = [this.save.party[i], this.save.party[0]]; this.Save();
       }
     }
     this.DrawEggs(vw);
-    GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + this.save.box.length + " MonCubs     P or Esc to close", this.labelCenter);
+    GUI.Label(new Rect(0, 505, vw, 30), "Storage Box: " + this.save.box.length + " MonCubs (use a Rest Center PC)     P or Esc to close", this.labelCenter);
     if (GUI.Button(new Rect(vw - 130, 8, 110, 36), "Close", this.button)) this.CloseSub();
   },
 

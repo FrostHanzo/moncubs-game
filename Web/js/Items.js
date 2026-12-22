@@ -58,6 +58,7 @@ export const Items = {
     add({ Id: "max_repel", Name: "Max Repel Spray", Desc: "Keeps weaker wild MonCubs away for 250 steps.", Kind: ItemKind.Field, Price: 700, Steps: 250, MinBadges: 5 });
     add({ Id: "escape_rope", Name: "Escape Rope", Desc: "Takes you back to the last Rest Center you visited.", Kind: ItemKind.Field, Price: 550, MinBadges: 0 });
     // ---- key items ----
+    add({ Id: "sky_whistle", Name: "Sky Whistle", Desc: "Calls a big bird MonCub to fly you to any town you've visited. Use it outdoors, or pick a town on the Town Map.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "fishing_rod", Name: "Fishing Rod", Desc: "An old rod. Face water and press F to fish for MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "better_rod", Name: "Better Rod", Desc: "A sturdier rod that hooks more kinds of MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });
     add({ Id: "expert_rod", Name: "Expert Rod", Desc: "The best rod there is. Hooks strong, rare MonCubs.", Kind: ItemKind.Key, MinBadges: 99 });

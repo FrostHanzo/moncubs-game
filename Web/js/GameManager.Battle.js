@@ -72,6 +72,17 @@ function GymLM(theme) {
   return best;
 }
 
+function AbilityPower(atk, def, mv, mult) {
+  let m = 1;
+  const a = atk.Ability, d = def.Ability, low = atk.hp * 3 <= atk.MaxHp;
+  if (low && ((a === "blaze_heart" && mv.Type === ElementType.Fire) || (a === "tide_heart" && mv.Type === ElementType.Water) || (a === "leaf_heart" && mv.Type === ElementType.Grass))) m *= 1.5;
+  if (a === "iron_fist") m *= 1.2;
+  if (d === "thick_fur" && (mv.Type === ElementType.Fire || mv.Type === ElementType.Ice)) m *= 0.5;
+  if (d === "solid_rock" && mult > 1) m *= 0.75;
+  if (d === "scales" && def.hp === def.MaxHp) m *= 0.5;
+  return m;
+}
+
 Object.assign(GameManager.prototype, {
   ForceShiny() { forceShiny = true; },
   InitBattle() {
@@ -172,6 +183,8 @@ Object.assign(GameManager.prototype, {
     yield this.Say(first);
     this.playerHeld = false; this.playerIntro = -0.35;
     yield this.Say("Go, " + this.Active.Name + "!");
+    yield this.EntryAbility(false);   // once both are out, like Intimidate
+    yield this.EntryAbility(true);
     this.EndTurn();
   },
   *Say(text) {
@@ -218,7 +231,26 @@ Object.assign(GameManager.prototype, {
       yield this.Say(who + " used its Calming Herb to return its stats to normal!");
     }
   },
-  EffSpd(c, player) { let s = c.Spd * Stage(this.GetStage(player, "spd")); if (c.status === "par") s *= 0.5; if (c.held === "dash_scarf") s *= 1.5; return s; },
+  // ---- abilities in battle ----
+  *HitAbilities(atk, def, playerSide) {
+    if (!atk.Fainted && atk.status === "") {
+      const d = def.Ability;
+      if (d === "static" && Random.value < 0.3) { yield this.Say(this.SideName(!playerSide) + "'s Static!"); yield this.TryStatus(atk, "par", playerSide, false); }
+      else if (d === "flame_body" && Random.value < 0.3) { yield this.Say(this.SideName(!playerSide) + "'s Flame Body!"); yield this.TryStatus(atk, "brn", playerSide, false); }
+      else if (d === "frost_body" && Random.value < 0.1) { yield this.Say(this.SideName(!playerSide) + "'s Frost Body!"); yield this.TryStatus(atk, "frz", playerSide, false); }
+    }
+    if (!def.Fainted && def.status === "" && atk.Ability === "poison_touch" && Random.value < 0.3) { yield this.Say(this.SideName(playerSide) + "'s Poison Touch!"); yield this.TryStatus(def, "psn", !playerSide, false); }
+  },
+  *EntryAbility(player) {
+    const c = player ? this.Active : this.Enemy;
+    if (!c || c.Fainted) return;
+    const a = c.Ability;
+    if (a !== "glare" && a !== "eerie_aura" && a !== "awe") return;
+    yield this.Say(this.SideName(player) + "'s " + c.AbilityName + "!");
+    if (a === "glare" || a === "awe") yield this.ChangeStage(!player, "atk", -1);
+    if (a === "eerie_aura" || a === "awe") yield this.ChangeStage(!player, "spd", -1);
+  },
+  EffSpd(c, player) { let s = c.Spd * Stage(this.GetStage(player, "spd")); if (c.status === "par") s *= 0.5; if (c.held === "dash_scarf") s *= 1.5; if (c.Ability === "swift") s *= 1.5; return s; },
 
   // ---------------- turns ----------------
   *UseMove(move) {
@@ -266,6 +298,7 @@ Object.assign(GameManager.prototype, {
       if (c.status === "brn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is hurt by its burn!"); }
       else if (c.status === "psn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 8))); this.Shake(player); yield this.Say(who + " is hurt by poison!"); }
       if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); continue; }
+      if (c.Ability === "regrow" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with Regrow!"); }
       if (c.held === "snack_pouch" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with its Snack Pouch!"); }
       yield this.CheckBerry(c, player);
     }
@@ -299,6 +332,7 @@ Object.assign(GameManager.prototype, {
     const T = ElementType, has = (t) => HasType(target, t);
     const immune = (st === "brn" && has(T.Fire)) || (st === "psn" && (has(T.Poison) || has(T.Steel))) || (st === "par" && has(T.Electric)) || (st === "frz" && has(T.Ice));
     if (immune) { if (fromStatusMove) yield this.Say("It doesn't affect " + who + "..."); return; }
+    if ((st === "slp" || st === "par") && target.Ability === "mind_guard") { if (fromStatusMove) yield this.Say(who + "'s Mind Guard protects it!"); return; }
     target.status = st;
     if (st === "slp") target.sleepTurns = Random.Range(1, 4);
     yield this.Say(who + { brn: " was burned!", psn: " was poisoned!", par: " is paralyzed! It may be unable to move!", slp: " fell asleep!", frz: " was frozen solid!" }[st]);
@@ -344,14 +378,14 @@ Object.assign(GameManager.prototype, {
     yield this.PlayFx(mv, playerSide);
     if (mv.IsStatus) { yield this.ApplyEffect(mv, atk, def, playerSide, 0); return; }
     let mult = Dex.Effectiveness(mv.Type, def.Species);
-    if (mv.Type === ElementType.Ground && def.held === "float_balloon") mult = 0;
+    if (mv.Type === ElementType.Ground && (def.held === "float_balloon" || def.Ability === "levitate")) mult = 0;
     if (mult === 0) { yield this.Say("It doesn't affect " + dn + "..."); return; }
     let held = Items.Get(atk.held), dheld = Items.Get(def.held);
     const notes = [], hits = mv.Effect === "twice" ? 2 : 1, tn = TN(mv.Type);
     let total = 0, landed = 0, anyCrit = false;
     for (let h = 0; h < hits && !def.Fainted; h++) {
-      const stab = mv.Type === atk.Species.Type || (atk.Species.HasType2 && mv.Type === atk.Species.Type2) ? 1.5 : 1;
-      const critStage = Mathf.Clamp(this.GetStage(playerSide, "crit") + (mv.Effect === "highcrit" ? 1 : 0) + (atk.held === "keen_lens" ? 1 : 0), 0, 3);
+      const stab = mv.Type === atk.Species.Type || (atk.Species.HasType2 && mv.Type === atk.Species.Type2) ? (atk.Ability === "adaptable" ? 2 : 1.5) : 1;
+      const critStage = Mathf.Clamp(this.GetStage(playerSide, "crit") + (mv.Effect === "highcrit" ? 1 : 0) + (atk.held === "keen_lens" ? 1 : 0) + (atk.Ability === "sharp_eye" ? 1 : 0), 0, 3);
       const crit = Random.value < [0.0625, 0.125, 0.25, 0.5][critStage];
       anyCrit = anyCrit || crit;
       let a = atk.Atk * Stage(this.GetStage(playerSide, "atk"));
@@ -359,7 +393,7 @@ Object.assign(GameManager.prototype, {
       let d = def.Def * Stage(this.GetStage(!playerSide, "def"));
       if (def.held === "growth_vest" && def.CanEvolveAtAll) d *= 1.5;
       const baseDmg = (((2 * atk.level) / 5 + 2) * mv.Power * a) / Math.max(1, d) / 50 + 2;
-      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1);
+      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult);
       if (held) {
         if (held.Boost === tn) mod *= 1.2;
         if (held.Gem === tn) { mod *= 1.5; atk.held = ""; held = null; notes.push("The " + tn + " Gem strengthened " + an + "'s power!"); }
@@ -372,7 +406,8 @@ Object.assign(GameManager.prototype, {
       }
       let dmg = Math.max(1, Mathf.RoundToInt(baseDmg * mod));
       if (dmg >= def.hp) {
-        if (def.held === "grit_ribbon" && def.hp === def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.push(dn + " held on using its Grit Ribbon!"); }
+        if (def.Ability === "sturdy" && def.hp === def.MaxHp && def.hp > 1) { dmg = def.hp - 1; notes.push(dn + " endured the hit with Sturdy!"); }
+        else if (def.held === "grit_ribbon" && def.hp === def.MaxHp) { dmg = def.hp - 1; def.held = ""; notes.push(dn + " held on using its Grit Ribbon!"); }
         else if (def.held === "tough_headband" && Random.value < 0.1) { dmg = def.hp - 1; notes.push(dn + " hung on using its Tough Headband!"); }
       }
       def.hp = Math.max(0, def.hp - dmg);
@@ -388,6 +423,7 @@ Object.assign(GameManager.prototype, {
     else if (mult < 1) yield this.Say("It's not very effective...");
     for (const n of notes) yield this.Say(n);
     yield this.ApplyEffect(mv, atk, def, playerSide, total);
+    if (landed > 0) yield this.HitAbilities(atk, def, playerSide);
     if (!def.Fainted && atk.held === "daunt_crown" && Random.value < 0.1) { if (playerSide) this.flinchE = true; else this.flinchP = true; }
     if (atk.held === "echo_shell" && !atk.Fainted && atk.hp < atk.MaxHp) { atk.hp = Math.min(atk.MaxHp, atk.hp + Math.max(1, Math.trunc(total / 8))); yield this.Say(an + " restored a little HP with its Echo Shell!"); }
     if (atk.held === "power_charm" && !atk.Fainted) { atk.hp = Math.max(0, atk.hp - Math.max(1, Math.trunc(atk.MaxHp / 10))); this.Shake(playerSide); yield this.Say(an + " lost some HP to its Power Charm!"); }
@@ -423,6 +459,7 @@ Object.assign(GameManager.prototype, {
       this.dispEnemyHp = this.Enemy.hp; this.enemyIntro = 0; this.faintE = 0;
       this.ResetFoeBoosts();
       yield this.Say(this.trainer.D.name + " sent out " + this.Enemy.Name + "!");
+      yield this.EntryAbility(false);
       this.EndTurn();
       return;
     }
@@ -443,6 +480,11 @@ Object.assign(GameManager.prototype, {
         yield this.Say("You received the " + World.BadgeNames[d.badge] + "!");
         if (this.save.badges.length === 1) { this.save.AddItem("super_orb", 5); yield this.Say("The Leader also gave you 5 Super Orbs!"); }
         if (this.save.badges.length === 4) { this.save.AddItem("ultra_orb", 3); yield this.Say("The Leader also gave you 3 Ultra Orbs!"); }
+        if (this.save.badges.length === 5 && this.save.Count("sky_whistle") === 0) {
+          this.save.AddItem("sky_whistle", 1);
+          yield this.Say("The Leader also gave you the Sky Whistle!");
+          yield this.Say("Blow it outdoors to fly to any town you've been to. Open the Town Map (N) and pick a town!");
+        }
         const lm = GymLM(World.Cur.theme);
         if (lm && this.save.Count(lm.Id) === 0) { this.save.AddItem(lm.Id, 1); yield this.Say("The Leader also gave you " + lm.Name + "!"); }
       }
@@ -646,6 +688,7 @@ Object.assign(GameManager.prototype, {
     this.ResetBoosts();
     this.dispPlayerHp = this.Active.hp; this.playerIntro = 0; this.faintP = 0;
     yield this.Say("Go, " + this.Active.Name + "!");
+    yield this.EntryAbility(true);
     if (!wasForced) { yield this.FoeTurn(); return; }
     this.EndTurn();
   },
@@ -902,6 +945,7 @@ Object.assign(GameManager.prototype, {
         break;
       case ItemKind.Key:
         if (it.Id === "surfboard") this.bagMsg = "Just walk into water to start surfing!";
+        else if (it.Id === "sky_whistle") { if (!this.CanFlyFromHere()) this.bagMsg = "You can only fly from outdoors."; else { this.CloseBag(); this.OpenMap(false); } }
         else { this.CloseBag(); this.TryFish(it.Id); }
         break;
       default: this.bagMsg = it.Kind === ItemKind.Orb ? "Throw orbs during a battle with a wild MonCub." : "That can only be used in battle."; break;
