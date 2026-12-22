@@ -299,8 +299,10 @@ export class GameManager {
       if (this.moveT < 1) {
         const lift = this.hopping ? Math.sin(this.moveT * Math.PI) * 0.6 : 0;
         this.player.position = this.SnapPx(Vector3.Lerp(this.moveFrom, this.moveTo, this.moveT).add(new Vector3(0, lift, 0)));
-        const a = this.Running(kb) ? 0.05 : 0.12;
-        this.SetPlayerSprite(this.moveT >= a && this.moveT < 1 - a ? (this.steps % 2 === 0 ? 1 : 2) : 0);
+        // Gen 5 rhythm: step (body dips) for the first half of each tile, standing for the second, feet alternating;
+        // running uses wide strides with the head leaning forward, then rolls through the walking step
+        const step = this.steps % 2 === 0 ? 1 : 2;
+        this.SetPlayerSprite(this.Running(kb) && !this.hopping ? (this.moveT < 0.6 ? step + 2 : step) : (this.moveT < 0.5 ? step : 0));
         return;
       }
       let carry = this.moveT - 1;
@@ -417,7 +419,7 @@ export class GameManager {
     for (const n of this.npcs) if (n.Pos.eq(p)) return false;
     return true;
   }
-  SetPlayerSprite(frame) { const f = this.facing === 3 ? 2 : this.facing; this.playerSr.sprite = this.playerSprites[f * 3 + frame]; this.playerSr.flipX = this.facing === 3; }
+  SetPlayerSprite(frame) { const f = this.facing === 3 ? 2 : this.facing; this.playerSr.sprite = this.playerSprites[f * 5 + frame]; this.playerSr.flipX = this.facing === 3; }
 
   UpdateGrassOver() {
     const c = World.TileAt(this.pos.x, this.pos.y), tall = SpriteFactory.IsTallGrass(c);
@@ -621,9 +623,9 @@ export class GameManager {
   }
   // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)
   BuildPlayerSprites(gender) {
-    for (let f = 0; f < 3; f++)
-      for (let fr = 0; fr < 3; fr++)
-        this.playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(gender === 1
+    for (let f = 0; f < 3; f++)   // [facing * 5 + frame]: 0 stand, 1-2 walk, 3-4 run
+      for (let fr = 0; fr < 5; fr++)
+        this.playerSprites[f * 5 + fr] = SpriteFactory.ToSprite(gender === 1
           ? SpriteFactory.Person(f, fr, Dex.Hex("#F5F5F5"), Dex.Hex("#E53935"), Dex.Hex("#4E342E"), true, true)
           : SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5, 8 / SpriteFactory.PersonH));
     if (this.playerSr) this.SetPlayerSprite(0);

@@ -581,7 +581,7 @@ function Cage(cv, ox, oy, col, f) {
 function Mat(cv, ox, oy) { cv.Rect(ox + 1, oy + 1, ox + 14, oy + 11, Ink); cv.Rect(ox + 2, oy + 2, ox + 13, oy + 10, H("#B23434")); cv.Rect(ox + 4, oy + 4, ox + 11, oy + 8, H("#D64545")); for (let x = 3; x < 13; x += 2) cv.Set(ox + x, oy + 3, H("#E87070")); }
 
 // ---------------- people: Gen 3-5 style, 16 x 24, from the templates in data/people.json (Tools/gen_people.py) ----------------
-// facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps.
+// facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps, 3 & 4 running strides.
 let peopleLayers = null;
 function PeopleRows(name) {
   if (!peopleLayers) { peopleLayers = new Map(); for (const l of JSON.parse(Resources.Load("people").text).layers) peopleLayers.set(l.name, l.rows); }
@@ -600,13 +600,15 @@ SpriteFactory.Person = function (facing, frame, cap, shirt, hair, hasCap, longHa
   const bob = frame === 0 ? 0 : 1;                               // the body dips a pixel on each step
   const names = ["body_" + facing + "_" + frame, "head_" + facing + (hasCap ? "_cap" : "_hair")];
   if (longHair) names.push("long_" + facing);
+  const lean = frame >= 3 && facing === 2 ? 1 : 0;   // running sideways, the head leans forward
   for (const n of names) {
     const rows = PeopleRows(n);
     if (!rows) continue;
+    const dx = n.startsWith("body") ? 0 : lean;
     for (let r = 0; r < rows.length; r++) {
       const y = PH - 1 - (r + bob);
       if (y < 0) continue;
-      for (let x = 0; x < 16 && x < rows[r].length; x++) { const ch = rows[r][x]; if (ch !== "." && pal[ch]) cv.Set(x, y, pal[ch]); }
+      for (let x = 0; x < 16 && x < rows[r].length; x++) { const ch = rows[r][x]; if (ch !== "." && pal[ch] && x + dx < 16) cv.Set(x + dx, y, pal[ch]); }
     }
   }
   return cv.ToTexture();

@@ -89,7 +89,7 @@ namespace MonsterGame
             {
                 float k = playerHeld ? 0f : Mathf.Clamp01((playerIntro + 0.35f) / 0.35f);
                 float h = 220, w = h * 16f / SpriteFactory.PersonH;
-                GUI.DrawTexture(new Rect(ox + 250 - w / 2 - k * 460, 402 - h, w, h), playerSprites[3].texture);
+                GUI.DrawTexture(new Rect(ox + 250 - w / 2 - k * 460, 402 - h, w, h), playerSprites[5].texture);
             }
         }
 

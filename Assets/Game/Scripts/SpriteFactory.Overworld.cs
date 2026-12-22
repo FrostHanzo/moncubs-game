@@ -1060,7 +1060,7 @@ namespace MonsterGame
             return peopleLayers.TryGetValue(name, out rows) ? rows : null;
         }
 
-        // facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps.
+        // facing: 0 down, 1 up, 2 side (looking right; flip for left). frame: 0 stand, 1 & 2 walking steps, 3 & 4 running strides.
         public static Texture2D Person(int facing, int frame, Color cap, Color shirt, Color hair, bool hasCap, bool longHair = false)
         {
             var cv = new Canvas(16, PersonH);
@@ -1076,10 +1076,12 @@ namespace MonsterGame
             int bob = frame == 0 ? 0 : 1;                                     // the body dips a pixel on each step
             var names = new List<string> { "body_" + facing + "_" + frame, "head_" + facing + (hasCap ? "_cap" : "_hair") };
             if (longHair) names.Add("long_" + facing);
+            int lean = frame >= 3 && facing == 2 ? 1 : 0;                     // running sideways, the head leans forward
             foreach (var n in names)
             {
                 var rows = PeopleRows(n);
                 if (rows == null) continue;
+                int dx = n.StartsWith("body") ? 0 : lean;
                 for (int r = 0; r < rows.Length; r++)
                 {
                     int y = PersonH - 1 - (r + bob);
@@ -1087,7 +1089,7 @@ namespace MonsterGame
                     for (int x = 0; x < 16 && x < rows[r].Length; x++)
                     {
                         Color32 c;
-                        if (rows[r][x] != '.' && pal.TryGetValue(rows[r][x], out c)) cv.Set(x, y, c);
+                        if (rows[r][x] != '.' && x + dx < 16 && pal.TryGetValue(rows[r][x], out c)) cv.Set(x + dx, y, c);
                     }
                 }
             }

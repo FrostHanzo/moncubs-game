@@ -580,10 +580,11 @@ namespace MonsterGame
                 if (moveT < 1f)
                 {
                     player.position = SnapPx(Vector3.Lerp(moveFrom, moveTo, moveT) + (hopping ? Vector3.up * Mathf.Sin(moveT * Mathf.PI) * 0.6f : Vector3.zero));
-                    // Gen 5 style: the stride pose is held for most of each step (feet alternate every step),
-                    // passing through the standing pose only briefly as one step rolls into the next
-                    float a = Running(kb) ? 0.05f : 0.12f;
-                    SetPlayerSprite(moveT >= a && moveT < 1f - a ? (steps % 2 == 0 ? 1 : 2) : 0);
+                    // Gen 5 rhythm: the first half of each tile is a step (the body dips a pixel), the second half
+                    // standing tall, feet alternating every tile, so you bob along instead of sliding. Running uses
+                    // its own wide strides with the head leaning forward, then rolls through the walking step.
+                    int step = steps % 2 == 0 ? 1 : 2;
+                    SetPlayerSprite(Running(kb) && !hopping ? (moveT < 0.6f ? step + 2 : step) : (moveT < 0.5f ? step : 0));
                     return;
                 }
                 float carry = moveT - 1f;
@@ -779,7 +780,7 @@ namespace MonsterGame
         void SetPlayerSprite(int frame)
         {
             int f = facing == 3 ? 2 : facing;
-            playerSr.sprite = playerSprites[f * 3 + frame];
+            playerSr.sprite = playerSprites[f * 5 + frame];
             playerSr.flipX = facing == 3;
         }
 
@@ -1133,10 +1134,10 @@ namespace MonsterGame
         // The player's look: a boy (red cap, blue top) or a girl (white hat, red top, long hair)
         void BuildPlayerSprites(int gender)
         {
-            playerSprites = new Sprite[9];
+            playerSprites = new Sprite[15];   // [facing * 5 + frame]: 0 stand, 1-2 walk, 3-4 run
             for (int f = 0; f < 3; f++)
-                for (int fr = 0; fr < 3; fr++)
-                    playerSprites[f * 3 + fr] = SpriteFactory.ToSprite(gender == 1
+                for (int fr = 0; fr < 5; fr++)
+                    playerSprites[f * 5 + fr] = SpriteFactory.ToSprite(gender == 1
                         ? SpriteFactory.Person(f, fr, Dex.Hex("#F5F5F5"), Dex.Hex("#E53935"), Dex.Hex("#4E342E"), true, true)
                         : SpriteFactory.Person(f, fr, Dex.Hex("#D83A3A"), Dex.Hex("#3A6FD8"), Dex.Hex("#5A3A1A"), true), new Vector2(0.5f, 8f / SpriteFactory.PersonH));
             if (playerSr != null) SetPlayerSprite(0);

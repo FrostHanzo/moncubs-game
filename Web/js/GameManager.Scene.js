@@ -66,7 +66,7 @@ Object.assign(GameManager.prototype, {
     }
     if (this.playerIntro < 0) {
       const k = this.playerHeld ? 0 : Mathf.Clamp01((this.playerIntro + 0.35) / 0.35), h = 220, w = (h * 16) / SpriteFactory.PersonH;
-      GUI.DrawTexture(new Rect(ox + 250 - w / 2 - k * 460, 402 - h, w, h), this.playerSprites[3].texture);
+      GUI.DrawTexture(new Rect(ox + 250 - w / 2 - k * 460, 402 - h, w, h), this.playerSprites[5].texture);
     }
   },
 

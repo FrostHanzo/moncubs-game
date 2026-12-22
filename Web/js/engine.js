@@ -467,7 +467,21 @@ export const JsonUtility = {
 // ---------------- audio (Web Audio) ----------------
 let actx = null;
 function audioCtx() { if (!actx) { const C = window.AudioContext || window.webkitAudioContext; actx = C ? new C() : null; } return actx; }
-function resumeAudio() { const c = audioCtx(); if (c && c.state === "suspended") c.resume(); }
+// Phones only let a page start sound from a finished tap (touchend / click), not from the first touch, and iPhones
+// mute web audio with the side switch unless the page asks for "playback" audio. So: ask for playback, resume the
+// audio on every kind of tap, and play one silent sample (the old iOS unlock) the first time.
+let silentPlayed = false;
+function resumeAudio() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== "playback") navigator.audioSession.type = "playback"; } catch (e) { /* older browsers */ }
+  const c = audioCtx();
+  if (!c) return;
+  if (c.state !== "running") { const p = c.resume(); if (p && p.catch) p.catch(() => {}); }
+  if (!silentPlayed) {
+    try { const b = c.createBuffer(1, 1, 22050), s = c.createBufferSource(); s.buffer = b; s.connect(c.destination); s.start(0); silentPlayed = true; } catch (e) { /* try again next tap */ }
+  }
+}
+for (const t of ["touchend", "click", "pointerup", "keydown", "mousedown"]) window.addEventListener(t, resumeAudio, { capture: true, passive: true });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && audioUnlocked) resumeAudio(); });
 
 export class AudioClip {
   constructor(name, len, ch, freq) { this.name = name; this.samples = len; this.channels = ch; this.frequency = freq; this.buffer = null; }
