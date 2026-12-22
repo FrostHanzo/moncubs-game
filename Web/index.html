@@ -33,7 +33,12 @@
     #btnA { right: max(18px, env(safe-area-inset-right)); bottom: 70px; width: 72px; height: 72px; background: rgba(216,58,58,.6); }
     #btnB { right: calc(max(18px, env(safe-area-inset-right)) + 82px); bottom: 22px; width: 62px; height: 62px; background: rgba(58,111,216,.6); }
     .tb.on { filter: brightness(1.5); transform: scale(.94); }
-    #touchHint { position: absolute; right: max(18px, env(safe-area-inset-right)); bottom: 150px; color: rgba(255,255,255,.75); font: 11px Arial, sans-serif; text-align: right; }
+    /* MENU (pause, save, team, Satchel, MonDex, Options) and MAP, like Start and Select */
+    .pill { position: absolute; pointer-events: auto; touch-action: none; bottom: max(6px, env(safe-area-inset-bottom)); padding: 5px 12px; border-radius: 14px; border: 2px solid rgba(255,255,255,.6); background: rgba(30,34,58,.75); color: #fff; font: bold 12px Arial, sans-serif; letter-spacing: .5px; }
+    .pill.on { background: rgba(255,214,90,.85); color: #222; }
+    #btnMap { right: calc(50% + 6px); }
+    #btnMenu { left: calc(50% + 6px); }
+    #touchHint { position: absolute; left: max(14px, env(safe-area-inset-left)); bottom: 176px; color: rgba(255,255,255,.8); font: 11px Arial, sans-serif; text-shadow: 0 1px 2px #000; }
   </style>
 </head>
 <body>
@@ -44,7 +49,9 @@
     <div id="dpad"><div class="u">▲</div><div class="l">◀</div><div class="c"></div><div class="r">▶</div><div class="d">▼</div></div>
     <div class="tb" id="btnB">B</div>
     <div class="tb" id="btnA">A</div>
-    <div id="touchHint">A: talk / OK · B: back, menu<br>hold B while walking to run</div>
+    <div class="pill" id="btnMap">MAP</div>
+    <div class="pill" id="btnMenu">☰ MENU</div>
+    <div id="touchHint">A: talk / OK · B: back<br>hold B while walking to run<br>MENU pauses: save, team, Satchel</div>
   </div>
   <div id="loading"><img src="logo.png" alt=""><div id="loadText">Loading MonCubs...</div></div>
   <script type="module">
@@ -136,8 +143,14 @@
           if (t === "pointerup" && !bWalked && !cur && Date.now() - bAt < 400) { key("Escape", true); setTimeout(function () { key("Escape", false); }, 60); }
         });
       });
+      // MENU = Esc (opens the menu, which also pauses; press again to close). MAP = N (the Town Map; press again to close)
+      [["btnMenu", "Escape"], ["btnMap", "KeyN"]].forEach(function (p) {
+        var el = document.getElementById(p[0]);
+        el.addEventListener("pointerdown", function (e) { capture(el, e); el.classList.add("on"); key(p[1], true); e.preventDefault(); });
+        ["pointerup", "pointercancel"].forEach(function (t) { el.addEventListener(t, function () { el.classList.remove("on"); key(p[1], false); }); });
+      });
       // hide the hint after a while
-      setTimeout(function () { var h = document.getElementById("touchHint"); if (h) h.style.display = "none"; }, 20000);
+      setInterval(function () { var h = document.getElementById("touchHint"), g = window.moncubs; if (h) h.style.display = g && g.mode === "World" && performance.now() < 90000 ? "block" : "none"; }, 300);   // only while walking, for the first minute and a half
     })();
     // the buttons only show on the title screen, so they never cover the game
     setInterval(function () {

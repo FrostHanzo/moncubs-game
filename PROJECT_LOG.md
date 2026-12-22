@@ -114,6 +114,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — MENU and MAP buttons on phones (web)
+- Touch screens now have **☰ MENU** (opens the menu, which pauses the game: MonDex, team, Satchel, Map, Trainer Card, Save, Options; tap again to close) and **MAP** (the Town Map; tap again to close), at the bottom centre like Start and Select on a DS, so they never cover the menu or dialogue.
+- The controls hint now sits above the D-pad and only shows while walking, for the first minute and a half.
+
 ### 2026-12-21 — Gen 5 walking rhythm, running frames, and sound on phones (Unity + web)
 - **Walking like Gen 5**: each tile is now half a step (the body dips a pixel) and half standing tall, feet alternating every tile, so characters bob along instead of sliding (before, the stride pose was held for 76–90% of every tile).
 - **Running frames** (new templates, frames 3–4 in `people.json`): wider strides with a knee up and pumping arms from the front and back, and in side view a long stride with the head leaning forward a pixel. Running shows the stride for 60% of each tile, then rolls through the walking step. The back view's arms now swing when walking too.
