@@ -310,7 +310,7 @@ const KEY_CODES = {
   nKey: "KeyN", oKey: "KeyO", pKey: "KeyP", qKey: "KeyQ", rKey: "KeyR", sKey: "KeyS", tKey: "KeyT", uKey: "KeyU", vKey: "KeyV", wKey: "KeyW", xKey: "KeyX", yKey: "KeyY", zKey: "KeyZ",
   upArrowKey: "ArrowUp", downArrowKey: "ArrowDown", leftArrowKey: "ArrowLeft", rightArrowKey: "ArrowRight",
   spaceKey: "Space", enterKey: "Enter", numpadEnterKey: "NumpadEnter", escapeKey: "Escape", tabKey: "Tab", backspaceKey: "Backspace",
-  leftShiftKey: "ShiftLeft", rightShiftKey: "ShiftRight", f1Key: "F1", f2Key: "F2", f3Key: "F3", f4Key: "F4",
+  leftShiftKey: "ShiftLeft", rightShiftKey: "ShiftRight", f1Key: "F1", f2Key: "F2", f3Key: "F3", f4Key: "F4", f6Key: "F6",
 };
 const keyboard = {};
 const byCode = {};

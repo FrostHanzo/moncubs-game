@@ -159,6 +159,7 @@ Object.assign(GameManager.prototype, {
   // ---------------- world ----------------
   DrawWorldHud(vw) {
     if (!this.save) return;
+    this.DrawWorldAtmosphere(vw);   // day/night colour and rain (GameManager.Scene.js)
     const r = new Rect(12, 12, 290, 80);
     this.Panel(r);
     GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + this.save.party.length + "/6    Coins " + this.save.coins, this.small);

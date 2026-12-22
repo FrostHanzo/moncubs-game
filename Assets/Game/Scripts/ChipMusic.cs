@@ -137,6 +137,7 @@ namespace MonsterGame
         {
             var s = new Spec { Bpm = 120, Key = 0, Scale = Major };
             var song = new Song { S = s, Step = 0.02 };
+            if (kind.StartsWith("cry:")) { AddCry(song, kind); return Render(song, 0.25); }
             switch (kind)
             {
                 case "throw":   // a quick rising whoosh
@@ -188,6 +189,28 @@ namespace MonsterGame
                     break;
             }
             return Render(song, 0.25);
+        }
+
+        // Every MonCub has its own short cry ("cry:<id>:<stage>"): a few quick chirps whose pitch and shape come from its number.
+        // Bigger (later-stage) MonCubs sound lower and growl a little.
+        static void AddCry(Song song, string kind)
+        {
+            var parts = kind.Split(':');
+            int id = int.Parse(parts[1]), stage = parts.Length > 2 ? int.Parse(parts[2]) : 1;
+            var r = new Random(id * 7919 + 13);
+            int basePitch = 76 - stage * 6 + r.Next(-5, 6);
+            int n = 4 + r.Next(3);
+            float duty = r.Next(3) == 0 ? 0.125f : r.Next(2) == 0 ? 0.25f : 0.5f;
+            double t = 0, wob = r.NextDouble() * 3;
+            for (int i = 0; i < n; i++)
+            {
+                int len = 2 + r.Next(3);
+                int pitch = basePitch + (int)Math.Round(Math.Sin(i * 1.3 + wob) * 6) - (i == n - 1 ? 4 : 0);
+                song.Add(Ch.Melody, t, len, pitch, 0.26f, duty, false);
+                song.Add(Ch.Harmony, t + 0.5, len, pitch + (r.Next(2) == 0 ? 7 : 12), 0.10f, 0.125f, false);
+                t += len * 0.8;
+            }
+            if (stage >= 2) song.Add(Ch.Drum, 0, 3, 3, 0.12f * stage);
         }
 
         // ---------------- composing ----------------

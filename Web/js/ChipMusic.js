@@ -49,8 +49,26 @@ function Make(id, spec) {
   return { Id: id, Intro: intro.Length > 0 ? Render(intro) : new Float32Array(0), Loop: Render(loop) };
 }
 
+// Every MonCub has its own short cry ("cry:<id>:<stage>"), same as ChipMusic.cs.
+function AddCry(song, kind) {
+  const parts = kind.split(":"), id = parseInt(parts[1], 10), stage = parts.length > 2 ? parseInt(parts[2], 10) : 1;
+  const r = new NetRandom(id * 7919 + 13);
+  const basePitch = 76 - stage * 6 + r.Next(-5, 6), n = 4 + r.Next(3);
+  const duty = r.Next(3) === 0 ? 0.125 : r.Next(2) === 0 ? 0.25 : 0.5;
+  let t = 0; const wob = r.NextDouble() * 3;
+  for (let i = 0; i < n; i++) {
+    const len = 2 + r.Next(3);
+    const pitch = basePitch + Math.round(Math.sin(i * 1.3 + wob) * 6) - (i === n - 1 ? 4 : 0);
+    song.Add(Ch.Melody, t, len, pitch, 0.26, duty, false);
+    song.Add(Ch.Harmony, t + 0.5, len, pitch + (r.Next(2) === 0 ? 7 : 12), 0.1, 0.125, false);
+    t += len * 0.8;
+  }
+  if (stage >= 2) song.Add(Ch.Drum, 0, 3, 3, 0.12 * stage);
+}
+
 function Sfx(kind) {
   const song = new Song({ Bpm: 120, Key: 0, Scale: Major }, 0.02);
+  if (kind.startsWith("cry:")) { AddCry(song, kind); return Render(song, 0.25); }
   switch (kind) {
     case "throw": for (let i = 0; i < 10; i++) song.Add(Ch.Harmony, i, 1, 60 + i * 3, 0.1 + i * 0.01, 0.125, false); break;
     case "pop": for (let i = 0; i < 6; i++) song.Add(Ch.Melody, i, 1, 72 + i * 4, 0.3, 0.25, false); song.Add(Ch.Drum, 0, 3, 3, 0.25); break;

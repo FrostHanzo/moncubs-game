@@ -94,8 +94,10 @@ Object.assign(GameManager.prototype, {
     this.enemyShake = Math.max(0, this.enemyShake - dt);
     this.playerShake = Math.max(0, this.playerShake - dt);
     const eIn = this.enemyIntro < 1, pIn = this.playerIntro < 1;
-    this.enemyIntro = Mathf.MoveTowards(this.enemyIntro, 1, dt * 2.2);
-    this.playerIntro = Mathf.MoveTowards(this.playerIntro, 1, dt * 2.2);
+    this.enemyIntro = Mathf.MoveTowards(this.enemyIntro, 1, dt * (this.trainer ? 1.5 : 2.2));
+    if (!this.playerHeld) this.playerIntro = Mathf.MoveTowards(this.playerIntro, 1, dt * 1.5);
+    if (eIn && this.enemyIntro >= 1) this.Cry(e);
+    if (pIn && this.playerIntro >= 1 && !this.playerHeld) this.Cry(this.Active);
     if (eIn && this.enemyIntro >= 1 && e.shiny) { this.sparkE = 0; this.Sfx("shiny"); }
     if (pIn && this.playerIntro >= 1 && this.Active.shiny) { this.sparkP = 0; this.Sfx("shiny"); }
     if (this.sparkE >= 0) this.sparkE += dt;
@@ -150,7 +152,9 @@ Object.assign(GameManager.prototype, {
     if (this.activeIdx < 0) { for (const p of this.save.party) p.Heal(); this.activeIdx = 0; }
     this.save.MarkSeen(this.Enemy.speciesId);
     this.dispEnemyHp = this.Enemy.hp; this.dispPlayerHp = this.Active.hp;
-    this.enemyIntro = 0; this.playerIntro = 0; this.faintE = 0; this.faintP = 0; this.fx = null;
+    this.enemyIntro = this.trainer ? -1.2 : 0;   // a trainer stands on the platform first, then throws
+    this.playerIntro = -1; this.playerHeld = true;   // you're on screen until "Go, ...!"
+    this.faintE = 0; this.faintP = 0; this.fx = null;
     this.ResetFoeBoosts();
     this.aimOn = this.mistOn = this.flinchP = this.flinchE = false;
     this.menu = Menu.Main; this.forcedSwap = false;
@@ -164,7 +168,7 @@ Object.assign(GameManager.prototype, {
   ResetFoeBoosts() { this.enAtk = this.enDef = this.enSpd = this.enCrit = 0; },
   *Intro(first) {
     yield this.Say(first);
-    this.playerIntro = 0;
+    this.playerHeld = false; this.playerIntro = -0.35;
     yield this.Say("Go, " + this.Active.Name + "!");
     this.EndTurn();
   },
@@ -633,15 +637,15 @@ Object.assign(GameManager.prototype, {
     const foe = this.Enemy;
     if (!foe) return;
     const ox = (vw - 960) / 2, t = Time.time;
-    this.Fill(new Rect(0, 0, vw, 400), new Color(0.62, 0.85, 0.98, 1));
-    this.Fill(new Rect(0, 200, vw, 200), new Color(0.55, 0.8, 0.45, 1));
-    this.Fill(new Rect(ox + 560, 215, 300, 40), new Color(0.42, 0.66, 0.33, 1));
-    this.Fill(new Rect(ox + 90, 360, 320, 40), new Color(0.42, 0.66, 0.33, 1));
+    this.DrawBattleScene(vw, ox);   // backdrop, platforms and time of day (GameManager.Scene.js)
 
-    const slideE = (1 - this.enemyIntro) * 520, es = this.enemyShake > 0 ? Math.sin(t * 70) * 6 : 0, bobE = Math.sin(t * 2.4) * 3, sizeE = 200 * SizeOf(foe);
+    const orbE = !!this.trainer, popE = orbE ? this.SendOutScale(this.enemyIntro) : 1;
+    const slideE = orbE ? 0 : (1 - Mathf.Clamp01(this.enemyIntro)) * 520, es = this.enemyShake > 0 ? Math.sin(t * 70) * 6 : 0, bobE = Math.sin(t * 2.4) * 3, sizeE = 200 * SizeOf(foe) * popE;
     const foeRect = new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE);
     this.cE = new Vector2(ox + 710, 250 - sizeE / 2); this.sizeEDraw = sizeE;
+    if (orbE && this.enemyIntro < 1) this.DrawSendOut(this.enemyIntro, new Vector2(ox + 710, 250), 180, false, ox);
     if (this.catchPhase !== CatchPhase.None) this.DrawCatch(foeRect, this.Front(foe), ox, sizeE, vw);
+    else if (popE <= 0.01) { /* still in its orb */ }
     else if (!(this.enemyShake > 0 && Mathf.Repeat(t * 12, 1) < 0.3)) this.DrawMon(foeRect, this.Front(foe), true, 256, vw);
     if (this.sparkE >= 0 && this.sparkE < 1.4) this.DrawSparkles(this.cE, sizeE, this.sparkE);
 
@@ -663,13 +667,15 @@ Object.assign(GameManager.prototype, {
       }
     } else GUI.Label(new Rect(eb.x, eb.y - 30, 360, 26), World.Cur.name, this.small);
 
-    const me = this.Active, slideP = (1 - this.playerIntro) * -520, ps = this.playerShake > 0 ? Math.sin(t * 70) * 6 : 0, bobP = Math.sin(t * 2.4 + 1.5) * 3, sizeP = 220 * SizeOf(me);
+    const me = this.Active, popP = this.SendOutScale(this.playerIntro), slideP = 0, ps = this.playerShake > 0 ? Math.sin(t * 70) * 6 : 0, bobP = Math.sin(t * 2.4 + 1.5) * 3, sizeP = 220 * SizeOf(me) * (this.evolving ? 1 : popP);
     const pr = new Rect(ox + 250 - sizeP / 2 + ps + slideP, 400 - sizeP + bobP, sizeP, sizeP);
     if (this.evolving) {
       const speed = 2 + this.evoT * 6, id = Math.sin(t * speed) > 0 ? this.evoFrom : this.evoTo;
       GUI.DrawTexture(pr, this.Back(id, me.shiny));
       this.Fill(new Rect(0, 0, vw, 400), new Color(1, 1, 1, Mathf.Clamp01(this.evoT / 3) * 0.55 * (0.5 + 0.5 * Math.sin(t * 12))));
-    } else if (!(this.playerShake > 0 && Mathf.Repeat(t * 12, 1) < 0.3)) this.DrawMon(pr, this.Back(me), false, 402, vw);
+    } else if (popP <= 0.01) { /* still in its orb */ }
+    else if (!(this.playerShake > 0 && Mathf.Repeat(t * 12, 1) < 0.3)) this.DrawMon(pr, this.Back(me), false, 402, vw);
+    if (!this.evolving && this.playerIntro < 1) this.DrawSendOut(this.playerIntro, new Vector2(ox + 250, 400), 200, true, ox);
     this.cP = new Vector2(ox + 250, 400 - sizeP / 2); this.sizePDraw = sizeP;
     if (this.sparkP >= 0 && this.sparkP < 1.4) this.DrawSparkles(this.cP, sizeP, this.sparkP);
     this.DrawFx(vw);

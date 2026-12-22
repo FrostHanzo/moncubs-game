@@ -442,6 +442,7 @@ namespace MonsterGame
             TrackDirections(kb);
             if (kb != null && kb.f3Key.wasPressedThisFrame) showMoveDebug = !showMoveDebug;
             if (kb != null && kb.f4Key.wasPressedThisFrame && mode == Mode.World) { forceShiny = true; Toast("Testing: the next wild MonCub will be shiny!"); }
+            if (kb != null && kb.f6Key.wasPressedThisFrame && mode == Mode.World) CycleTimeForTesting();
             UpdateMusic();
             if (save != null) UpdateFollower();
             if (save != null && player != null) UpdateDrawOrder();

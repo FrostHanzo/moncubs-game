@@ -19,6 +19,7 @@ namespace MonsterGame
         string battleText = "";
         float dispEnemyHp, dispPlayerHp, enemyShake, playerShake;
         float enemyIntro, playerIntro;
+        bool playerHeld;   // your trainer is still on screen (before "Go, ...!")
         bool evolving;
         int evoFrom, evoTo;
         float evoT;
@@ -41,8 +42,10 @@ namespace MonsterGame
             enemyShake = Mathf.Max(0, enemyShake - Time.deltaTime);
             playerShake = Mathf.Max(0, playerShake - Time.deltaTime);
             bool eIn = enemyIntro < 1f, pIn = playerIntro < 1f;
-            enemyIntro = Mathf.MoveTowards(enemyIntro, 1f, Time.deltaTime * 2.2f);
-            playerIntro = Mathf.MoveTowards(playerIntro, 1f, Time.deltaTime * 2.2f);
+            enemyIntro = Mathf.MoveTowards(enemyIntro, 1f, Time.deltaTime * (trainer != null ? 1.5f : 2.2f));
+            if (!playerHeld) playerIntro = Mathf.MoveTowards(playerIntro, 1f, Time.deltaTime * 1.5f);
+            if (eIn && enemyIntro >= 1f) Cry(e);
+            if (pIn && playerIntro >= 1f && !playerHeld) Cry(Active);
             // a shiny MonCub sparkles as it comes out
             if (eIn && enemyIntro >= 1f && e.shiny) { sparkE = 0f; Sfx("shiny"); }
             if (pIn && playerIntro >= 1f && Active.shiny) { sparkP = 0f; Sfx("shiny"); }
@@ -123,7 +126,9 @@ namespace MonsterGame
             save.MarkSeen(Enemy.speciesId);
             dispEnemyHp = Enemy.hp;
             dispPlayerHp = Active.hp;
-            enemyIntro = 0; playerIntro = 0; faintE = 0; faintP = 0; fx = null;
+            enemyIntro = trainer != null ? -1.2f : 0f;   // a trainer stands on the platform first, then throws
+            playerIntro = -1f; playerHeld = true;          // you're on screen until "Go, ...!"
+            faintE = 0; faintP = 0; fx = null;
             ResetFoeBoosts();
             aimOn = mistOn = flinchP = flinchE = false;
             menu = Menu.Main;
@@ -146,7 +151,7 @@ namespace MonsterGame
         IEnumerator Intro(string first)
         {
             yield return Say(first);
-            playerIntro = 0;
+            playerHeld = false; playerIntro = -0.35f;   // you step away and throw the orb
             yield return Say("Go, " + Active.Name + "!");
             EndTurn();
         }

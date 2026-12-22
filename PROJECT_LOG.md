@@ -114,6 +114,15 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-21 — Gen 4/5 presentation pass: battle scenes, send-outs, day/night, rain, cries (Unity + web)
+- Compared MonCubs with Pokémon Gen 1–5. The full list of what's built and what's missing (with priorities) is in the **MonCubs Amethyst feature tracker** Sheet in Claude.
+- **Battle backdrops and platforms** (`SpriteFactory.Battle.cs/.js`): a painted scene for meadow, forest, beach, sea (surfing/fishing), marsh, volcanic, mountain, cave, snow, city, indoors and gyms/villain bases, with an oval platform under each MonCub.
+- **Send-outs**: the opposing trainer stands on their platform, then slides away as their orb flies in; you're seen from behind until "Go, …!", then your orb arcs onto the platform and bursts open and the MonCub grows out. Switching in uses the orb too. Wild MonCubs still slide in.
+- **Cries**: every MonCub has its own short chiptune cry (from its number; bigger forms sound lower and growl), played when it comes out.
+- **Day and night** from the real clock: warm at dawn (5–7) and dusk (17–19), deep blue at night (19–5), on outdoor maps and battle backdrops. **F6** cycles morning/day/evening/night/real clock for testing.
+- **Rain** on marsh areas.
+- Code: `GameManager.Scene.cs/.js`; changes in the battle intro (`playerHeld`, trainers start at enemyIntro −1.2).
+
 ### 2026-12-21 — Gen 4-style opening and the "MonCubs Amethyst" title (Unity + web)
 - The game is now **MonCubs Amethyst** (like Pokémon Diamond / Pearl). Page title and installed-app name updated.
 - Opening (about 19 s, any key or click skips): "FrostHanzo presents" → three slow cinematic pans over real places (Pebble Town, Route 2, Harborlight's shore) with letterbox bars and a MonCub hopping past → fast Gen 4 cut-ins of Cindercub, Driplet and Thornling (type-coloured band, speed lines, name) → the legendary **Lumivale** revealed as a glowing amethyst outline → white flash to the title.

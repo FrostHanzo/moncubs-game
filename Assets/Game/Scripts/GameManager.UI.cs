@@ -226,6 +226,7 @@ namespace MonsterGame
         void DrawWorldHud(float vw)
         {
             if (save == null) return;
+            DrawWorldAtmosphere(vw);   // day/night colour and rain (GameManager.Scene.cs)
             var r = new Rect(12, 12, 290, 80);
             Panel(r);
             GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + save.party.Count + "/6    Coins " + save.coins, small);
@@ -273,18 +274,19 @@ namespace MonsterGame
             if (foe == null) return;
             float ox = (vw - 960) / 2f;
 
-            Fill(new Rect(0, 0, vw, 400), new Color(0.62f, 0.85f, 0.98f));
-            Fill(new Rect(0, 200, vw, 200), new Color(0.55f, 0.8f, 0.45f));
-            Fill(new Rect(ox + 560, 215, 300, 40), new Color(0.42f, 0.66f, 0.33f));
-            Fill(new Rect(ox + 90, 360, 320, 40), new Color(0.42f, 0.66f, 0.33f));
+            DrawBattleScene(vw, ox);   // backdrop, platforms and time of day (GameManager.Scene.cs)
 
-            float slideE = (1f - enemyIntro) * 520f;
+            bool orbE = trainer != null;
+            float slideE = orbE ? 0f : (1f - Mathf.Clamp01(enemyIntro)) * 520f;
+            float popE = orbE ? SendOutScale(enemyIntro) : 1f;
             float es = enemyShake > 0 ? Mathf.Sin(Time.time * 70f) * 6f : 0f;
             float bobE = Mathf.Sin(Time.time * 2.4f) * 3f;
-            float sizeE = 200f * SizeOf(foe);
+            float sizeE = 200f * SizeOf(foe) * popE;
             var foeRect = new Rect(ox + 710 - sizeE / 2 + es + slideE, 250 - sizeE + bobE, sizeE, sizeE);
             cE = new Vector2(ox + 710, 250 - sizeE / 2); sizeEDraw = sizeE;
+            if (orbE && enemyIntro < 1f) DrawSendOut(enemyIntro, new Vector2(ox + 710, 250), 180f, false, ox);
             if (catchPhase != CatchPhase.None) DrawCatch(foeRect, Front(foe), ox, sizeE, vw);
+            else if (popE <= 0.01f) { }
             else if (!(enemyShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
                 DrawMon(foeRect, Front(foe), true, 256f, vw);
             if (sparkE >= 0f && sparkE < 1.4f) DrawSparkles(cE, sizeE, sparkE);
@@ -311,10 +313,10 @@ namespace MonsterGame
             else GUI.Label(new Rect(eb.x, eb.y - 30, 360, 26), World.Cur.name, small);
 
             var me = Active;
-            float slideP = (1f - playerIntro) * -520f;
+            float slideP = 0f, popP = SendOutScale(playerIntro);
             float ps = playerShake > 0 ? Mathf.Sin(Time.time * 70f) * 6f : 0f;
             float bobP = Mathf.Sin(Time.time * 2.4f + 1.5f) * 3f;
-            float sizeP = 220f * SizeOf(me);
+            float sizeP = 220f * SizeOf(me) * (evolving ? 1f : popP);
             var pr = new Rect(ox + 250 - sizeP / 2 + ps + slideP, 400 - sizeP + bobP, sizeP, sizeP);
             if (evolving)
             {
@@ -323,8 +325,10 @@ namespace MonsterGame
                 GUI.DrawTexture(pr, Back(id, me.shiny));
                 Fill(new Rect(0, 0, vw, 400), new Color(1f, 1f, 1f, Mathf.Clamp01(evoT / 3f) * 0.55f * (0.5f + 0.5f * Mathf.Sin(Time.time * 12f))));
             }
+            else if (popP <= 0.01f) { }
             else if (!(playerShake > 0 && Mathf.Repeat(Time.time * 12f, 1f) < 0.3f))
                 DrawMon(pr, Back(me), false, 402f, vw);
+            if (!evolving && playerIntro < 1f) DrawSendOut(playerIntro, new Vector2(ox + 250, 400), 200f, true, ox);
             cP = new Vector2(ox + 250, 400 - sizeP / 2); sizePDraw = sizeP;
             if (sparkP >= 0f && sparkP < 1.4f) DrawSparkles(cP, sizeP, sparkP);
             DrawFx(vw);
