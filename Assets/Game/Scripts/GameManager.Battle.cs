@@ -195,7 +195,7 @@ namespace MonsterGame
 
         void EndBattle()
         {
-            format = BattleFormat.Single; multiActing = false; multiReplace = -1;
+            format = BattleFormat.Single; multiActing = false; multiReplace = -1; pairOf = null;
             // beating or catching a legendary moves the story on
             if (legendFight != null && ((Enemy != null && Enemy.Fainted) || caughtThisBattle)) SetFlag(legendFight.setFlag);
             legendFight = null;
@@ -786,6 +786,7 @@ namespace MonsterGame
                 yield return Say("You defeated " + d.name + "!");
                 yield return Say(d.name + ": \"" + d.defeat + "\"");
                 if (!save.defeated.Contains(d.id)) save.defeated.Add(d.id);
+                if (pairOf != null) foreach (var pn in pairOf) if (!save.defeated.Contains(pn.D.id)) save.defeated.Add(pn.D.id);
                 if (!string.IsNullOrEmpty(d.setFlag)) SetFlag(d.setFlag);
                 if (d.reward > 0)
                 {

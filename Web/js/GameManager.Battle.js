@@ -243,7 +243,7 @@ Object.assign(GameManager.prototype, {
     if (this.format && this.format !== BattleFormat.Single) { this.MultiCommandStart(); return; }
     this.busy = false; this.menu = Menu.Main; this.turnCount++; this.battleText = "What will " + this.Active.Name + " do?"; },
   EndBattle() {
-    this.format = BattleFormat.Single; this.multiActing = false; this.multiReplace = -1;
+    this.format = BattleFormat.Single; this.multiActing = false; this.multiReplace = -1; this.pairOf = null;
     if (this.legendFight && ((this.Enemy && this.Enemy.Fainted) || this.caughtThisBattle)) this.SetFlag(this.legendFight.setFlag);
     this.legendFight = null; this.caughtThisBattle = false; this.roaming = false;
     this.enemyTeam = []; this.trainer = null;
@@ -571,6 +571,7 @@ Object.assign(GameManager.prototype, {
       yield this.Say("You defeated " + d.name + "!");
       yield this.Say(d.name + ': "' + d.defeat + '"');
       if (!this.save.defeated.includes(d.id)) this.save.defeated.push(d.id);
+      if (this.pairOf) for (const pn of this.pairOf) if (!this.save.defeated.includes(pn.D.id)) this.save.defeated.push(pn.D.id);
       if (d.setFlag) this.SetFlag(d.setFlag);
       if (d.reward > 0) {
         const r = this.save.party.some((c) => c.held === "coin_charm") ? d.reward * 2 : d.reward;

@@ -512,6 +512,7 @@ export class GameManager {
     switch (d.kind) {
       case "trainer": case "leader": case "champion":
         if (this.save.defeated.includes(d.id)) { if (!this.TryOfferRematch(n)) this.ShowDialog(d.name, [d.after], null); }
+        else if (this.PartnerOf(n)) this.ChallengeAsPair(n, this.PartnerOf(n));   // twins and pairs battle together
         else this.ShowDialog(d.name, d.lines, () => this.StartTrainerBattle(n));
         break;
       case "gift":
@@ -540,32 +541,51 @@ export class GameManager {
   }
 
   CheckTrainerSight() {
+    // everyone who can see you right now: two trainers at once team up for a Double Battle, like Gen 4-5
+    const seen = [];
     for (const n of this.npcs) {
       if (n.D.kind !== "trainer" || this.save.defeated.includes(n.D.id) || n.D.sight <= 0) continue;
       const dir = FacingToDir(n.Facing);
       for (let i = 1; i <= n.D.sight; i++) {
         const t = n.Pos.add(dir.mul(i));
-        if (t.eq(this.pos)) { StartCoroutine(this.TrainerSpotted(n, i)); return true; }
+        if (t.eq(this.pos)) { seen.push([n, i]); break; }
         if (!World.Walkable(World.TileAt(t.x, t.y))) break;
         if (this.npcs.some((o) => o !== n && o.Pos.eq(t))) break;
       }
     }
-    return false;
+    if (seen.length === 0) return false;
+    const [a, ad] = seen[0];
+    let b = this.PartnerOf(a), bd = 0;
+    if (!b && seen.length > 1 && this.AbleCount() >= 2 && this.CanTeamUp(a) && this.CanTeamUp(seen[1][0])) { b = seen[1][0]; bd = seen[1][1]; }
+    StartCoroutine(this.TrainerSpotted(a, ad, b, bd));
+    return true;
   }
-  *TrainerSpotted(n, dist) {
+  *TrainerSpotted(n, dist, partner = null, partnerDist = 0) {
     this.mode = Mode.Cutscene;
     this.exclaimSr.gameObject.SetActive(true);
     this.exclaimSr.transform.position = n.T.position.add(new Vector3(0, 0.55, 0));
     yield new WaitForSeconds(0.8);
     this.exclaimSr.gameObject.SetActive(false);
+    yield this.WalkUp(n, dist);
+    if (partner && partnerDist > 0) {
+      // the second trainer spots you too and comes over
+      this.exclaimSr.gameObject.SetActive(true);
+      this.exclaimSr.transform.position = partner.T.position.add(new Vector3(0, 0.55, 0));
+      yield new WaitForSeconds(0.6);
+      this.exclaimSr.gameObject.SetActive(false);
+      yield this.WalkUp(partner, partnerDist);
+    }
+    this.facing = DirToFacing(FacingToDir(n.Facing).mul(-1)); this.SetPlayerSprite(0);
+    if (partner) { this.ChallengeAsPair(n, partner); return; }
+    this.ShowDialog(n.D.name, n.D.lines, () => this.StartTrainerBattle(n));
+  }
+  *WalkUp(n, dist) {
     const dir = FacingToDir(n.Facing);
     for (let i = 1; i < dist; i++) {
       const from = TileCenter(n.Pos); n.Pos = n.Pos.add(dir); const to = TileCenter(n.Pos);
       let t = 0;
       while (t < 1) { t += Time.deltaTime * 5; n.T.position = Vector3.Lerp(from, to, Math.min(t, 1)); this.SetNpcSprite(n, t < 0.5 ? (i % 2 === 0 ? 1 : 2) : 0); yield null; }
     }
-    this.facing = DirToFacing(dir.mul(-1)); this.SetPlayerSprite(0);
-    this.ShowDialog(n.D.name, n.D.lines, () => this.StartTrainerBattle(n));
   }
 
   UpdateNpcIdle() {

@@ -926,6 +926,7 @@ namespace MonsterGame
                 case "leader":
                 case "champion":
                     if (save.defeated.Contains(d.id)) { if (!TryOfferRematch(n)) ShowDialog(d.name, new[] { d.after }, null); }
+                    else if (PartnerOf(n) != null) ChallengeAsPair(n, PartnerOf(n));   // twins and pairs battle together
                     else ShowDialog(d.name, d.lines, () => StartTrainerBattle(n));
                     break;
                 case "gift":
@@ -992,6 +993,8 @@ namespace MonsterGame
 
         bool CheckTrainerSight()
         {
+            // everyone who can see you right now: two trainers at once team up for a Double Battle, like Gen 4-5
+            var seen = new List<KeyValuePair<NpcRt, int>>();
             foreach (var n in npcs)
             {
                 if (n.D.kind != "trainer" || save.defeated.Contains(n.D.id) || n.D.sight <= 0) continue;
@@ -999,24 +1002,47 @@ namespace MonsterGame
                 for (int i = 1; i <= n.D.sight; i++)
                 {
                     var t = n.Pos + dir * i;
-                    if (t == pos) { StartCoroutine(TrainerSpotted(n, i)); return true; }
+                    if (t == pos) { seen.Add(new KeyValuePair<NpcRt, int>(n, i)); break; }
                     if (!World.Walkable(World.TileAt(t.x, t.y))) break;
                     bool blocked = false;
                     foreach (var o in npcs) if (o != n && o.Pos == t) blocked = true;
                     if (blocked) break;
                 }
             }
-            return false;
+            if (seen.Count == 0) return false;
+            var a = seen[0];
+            NpcRt b = PartnerOf(a.Key);
+            int bd = 0;
+            if (b == null && seen.Count > 1 && AbleCount() >= 2 && CanTeamUp(a.Key) && CanTeamUp(seen[1].Key)) { b = seen[1].Key; bd = seen[1].Value; }
+            StartCoroutine(TrainerSpotted(a.Key, a.Value, b, bd));
+            return true;
         }
 
-        IEnumerator TrainerSpotted(NpcRt n, int dist)
+        IEnumerator TrainerSpotted(NpcRt n, int dist, NpcRt partner = null, int partnerDist = 0)
         {
             mode = Mode.Cutscene;
             exclaimSr.gameObject.SetActive(true);
             exclaimSr.transform.position = n.T.position + new Vector3(0, 0.55f, 0);
             yield return new WaitForSeconds(0.8f);
             exclaimSr.gameObject.SetActive(false);
+            yield return WalkUp(n, dist);
+            if (partner != null && partnerDist > 0)
+            {
+                // the second trainer spots you too and comes over
+                exclaimSr.gameObject.SetActive(true);
+                exclaimSr.transform.position = partner.T.position + new Vector3(0, 0.55f, 0);
+                yield return new WaitForSeconds(0.6f);
+                exclaimSr.gameObject.SetActive(false);
+                yield return WalkUp(partner, partnerDist);
+            }
+            facing = DirToFacing(-FacingToDir(n.Facing));
+            SetPlayerSprite(0);
+            if (partner != null) { ChallengeAsPair(n, partner); yield break; }
+            ShowDialog(n.D.name, n.D.lines, () => StartTrainerBattle(n));
+        }
 
+        IEnumerator WalkUp(NpcRt n, int dist)
+        {
             var dir = FacingToDir(n.Facing);
             for (int i = 1; i < dist; i++)
             {
@@ -1032,9 +1058,6 @@ namespace MonsterGame
                     yield return null;
                 }
             }
-            facing = DirToFacing(-dir);
-            SetPlayerSprite(0);
-            ShowDialog(n.D.name, n.D.lines, () => StartTrainerBattle(n));
         }
 
         void UpdateNpcIdle()

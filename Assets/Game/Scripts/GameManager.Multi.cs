@@ -53,6 +53,55 @@ namespace MonsterGame
             }
         }
 
+
+        // ---------------- two trainers as a team (twins, or two who spot you at once) ----------------
+        NpcRt[] pairOf;                                   // the two real trainers, while a pair battle runs
+        readonly List<int> eOwner = new List<int>();      // which of the two each foe MonCub belongs to
+
+        NpcRt PartnerOf(NpcRt n)
+        {
+            if (n.D.partner == 0) return null;
+            foreach (var o in npcs) if (o.D.id == n.D.partner && !save.defeated.Contains(o.D.id)) return o;
+            return null;
+        }
+
+        int AbleCount() { return save.party.FindAll(c => !c.Fainted).Count; }
+
+        // only ordinary trainers team up on the spot (not ones who already fight Triples or Rotations)
+        static bool CanTeamUp(NpcRt n) { return n.D.partner == 0 && (string.IsNullOrEmpty(n.D.format) || n.D.format == "double") && n.D.team != null && n.D.team.Length > 0; }
+
+        static string PairName(NpcData a, NpcData b)
+        {
+            if (a.name.StartsWith("Twins ") && b.name.StartsWith("Twins ")) return "Twins " + a.name.Substring(6) + " & " + b.name.Substring(6);
+            return a.name + " & " + b.name;
+        }
+
+        void ChallengeAsPair(NpcRt a, NpcRt b)
+        {
+            if (AbleCount() < 2)
+            {
+                // like Gen 5's twins: they won't battle you with just one MonCub
+                ShowDialog(a.D.name, new[] { "Huh? You've only got one MonCub that can battle?", "We battle two at a time! Come back when you have two." }, null);
+                return;
+            }
+            ShowDialog(a.D.name, a.D.lines, () => ShowDialog(b.D.name, b.D.lines, () => StartPairBattle(a, b)));
+        }
+
+        void StartPairBattle(NpcRt a, NpcRt b)
+        {
+            var team = new List<TeamSlot>(a.D.team); team.AddRange(b.D.team);
+            var d = new NpcData { id = a.D.id, name = PairName(a.D, b.D), kind = "trainer", team = team.ToArray(), format = "double",
+                reward = a.D.reward + b.D.reward, badge = -1, lines = new string[0], defeat = a.D.defeat, after = a.D.after,
+                cap = a.D.cap, shirt = a.D.shirt, hair = a.D.hair };
+            pairOf = new[] { a, b };
+            eOwner.Clear();
+            for (int k = 0; k < a.D.team.Length; k++) eOwner.Add(0);
+            for (int k = 0; k < b.D.team.Length; k++) eOwner.Add(1);
+            StartTrainerBattle(new NpcRt { D = d, T = a.T, Sr = a.Sr, Pos = a.Pos, Facing = a.Facing, Sprites = a.Sprites });
+        }
+
+        string OwnerName(int k) { return pairOf != null && k >= 0 && k < eOwner.Count ? pairOf[eOwner[k]].D.name : trainer.D.name; }
+
         // ---------------- setting up ----------------
         void MultiBegin()
         {
@@ -65,6 +114,7 @@ namespace MonsterGame
             for (int i = 0; i < save.party.Count && k < n; i++) if (!save.party[i].Fainted) pField[k++] = i;
             for (; k < n; k++) pField[k] = -1;
             for (int i = 0; i < n; i++) eField[i] = i < enemyTeam.Count ? i : -1;
+            if (pairOf != null) { eField[0] = 0; eField[1] = pairOf[0].D.team.Length; }   // one MonCub from each of the pair
             if (format == BattleFormat.Double) { /* two each */ }
             rotP = rotE = 0; rotAnimP = rotAnimE = 0f;
             mStages.Clear(); mDisp.Clear(); mFlinch.Clear();
@@ -82,8 +132,17 @@ namespace MonsterGame
             multiActing = true;
             yield return PlayTransition();
             string kind = format == BattleFormat.Double ? "a Double Battle" : format == BattleFormat.Triple ? "a Triple Battle" : "a Rotation Battle";
-            yield return Say(trainer.D.name + " challenges you to " + kind + "!");
-            yield return Say(trainer.D.name + " sent out " + Names(false) + "!");
+            if (pairOf != null)
+            {
+                yield return Say(pairOf[0].D.name + " and " + pairOf[1].D.name + " want to battle!");
+                yield return Say(pairOf[0].D.name + " sent out " + FieldMon(false, 0).Name + "!");
+                yield return Say(pairOf[1].D.name + " sent out " + FieldMon(false, 1).Name + "!");
+            }
+            else
+            {
+                yield return Say(trainer.D.name + " challenges you to " + kind + "!");
+                yield return Say(trainer.D.name + " sent out " + Names(false) + "!");
+            }
             playerHeld = false; playerIntro = -0.35f;
             yield return Say("Go! " + Names(true) + "!");
             if (battleWeather != "") yield return Say(battleWeather == "rain" ? "Rain is falling." : battleWeather == "sun" ? "The sunlight is harsh." : "Hail is falling.");
@@ -431,18 +490,20 @@ namespace MonsterGame
                 if (foe == null || !foe.Fainted) continue;
                 Bind(FirstLiving(true), j);
                 if (Active != null && !Active.Fainted) yield return GiveXp(foe);
+                int owner = pairOf != null ? eOwner[eField[j]] : 0;
                 eField[j] = -1;
                 faintE = 0;
-                // the next one from the trainer's bench
+                // the next one from the trainer's bench (in a pair battle, from the same trainer)
                 int next = -1;
-                for (int k = 0; k < enemyTeam.Count; k++) if (!enemyTeam[k].Fainted && Array.IndexOf(eField, k) < 0) { next = k; break; }
+                for (int k = 0; k < enemyTeam.Count; k++)
+                    if (!enemyTeam[k].Fainted && Array.IndexOf(eField, k) < 0 && (pairOf == null || eOwner[k] == owner)) { next = k; break; }
                 if (next >= 0)
                 {
                     eField[j] = next;
                     mDisp[enemyTeam[next]] = enemyTeam[next].hp;
                     save.MarkSeen(enemyTeam[next].speciesId);
                     Bind(-1, j);
-                    yield return Say(trainer.D.name + " sent out " + enemyTeam[next].Name + "!");
+                    yield return Say(OwnerName(next) + " sent out " + enemyTeam[next].Name + "!");
                     fought.Clear(); for (int i = 0; i < Slots; i++) if (pField[i] >= 0 && !save.party[pField[i]].Fainted) fought.Add(pField[i]);
                 }
                 else if (format == BattleFormat.Rotation && j == rotE)

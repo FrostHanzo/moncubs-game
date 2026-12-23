@@ -12,6 +12,13 @@ import { Items, ItemKind } from "./Items.js";
 import { GameManager } from "./GameManager.js";
 import { Menu, FoeHealsAction, StatusTag, SizeOf, Stage } from "./GameManager.Battle.js";
 
+
+// only ordinary trainers team up on the spot (not ones who already fight Triples or Rotations)
+export function CanTeamUp(n) { return !n.D.partner && (!n.D.format || n.D.format === "double") && n.D.team && n.D.team.length > 0; }
+function PairName(a, b) {
+  if (a.name.startsWith("Twins ") && b.name.startsWith("Twins ")) return "Twins " + a.name.substring(6) + " & " + b.name.substring(6);
+  return a.name + " & " + b.name;
+}
 export const BattleFormat = { Single: 0, Double: 1, Triple: 2, Rotation: 3 };
 export function FormatFor(d) {
   switch (d.format) {
@@ -30,6 +37,30 @@ Object.assign(GameManager.prototype, {
   get_Slots() { return this.format === BattleFormat.Double ? 2 : 3; },
 
   // ---------------- setting up ----------------
+  // ---------------- two trainers as a team (twins, or two who spot you at once) ----------------
+  PartnerOf(n) {
+    if (!n.D.partner) return null;
+    return this.npcs.find((o) => o.D.id === n.D.partner && !this.save.defeated.includes(o.D.id)) || null;
+  },
+  CanTeamUp(n) { return CanTeamUp(n); },
+  AbleCount() { return this.save.party.filter((c) => !c.Fainted).length; },
+  ChallengeAsPair(a, b) {
+    if (this.AbleCount() < 2) {
+      // like Gen 5's twins: they won't battle you with just one MonCub
+      this.ShowDialog(a.D.name, ["Huh? You've only got one MonCub that can battle?", "We battle two at a time! Come back when you have two."], null);
+      return;
+    }
+    this.ShowDialog(a.D.name, a.D.lines, () => this.ShowDialog(b.D.name, b.D.lines, () => this.StartPairBattle(a, b)));
+  },
+  StartPairBattle(a, b) {
+    const d = { id: a.D.id, name: PairName(a.D, b.D), kind: "trainer", team: [...a.D.team, ...b.D.team], format: "double",
+      reward: a.D.reward + b.D.reward, badge: -1, lines: [], defeat: a.D.defeat, after: a.D.after, cap: a.D.cap, shirt: a.D.shirt, hair: a.D.hair };
+    this.pairOf = [a, b];
+    this.eOwner = [...a.D.team.map(() => 0), ...b.D.team.map(() => 1)];
+    this.StartTrainerBattle({ D: d, T: a.T, Sr: a.Sr, Pos: a.Pos, Facing: a.Facing, Sprites: a.Sprites });
+  },
+  OwnerName(k) { return this.pairOf && k >= 0 && k < this.eOwner.length ? this.pairOf[this.eOwner[k]].D.name : this.trainer.D.name; },
+
   MultiBegin() {
     const n = this.get_Slots();
     this.mStages = new Map(); this.mDisp = new Map(); this.mFlinch = new Set(); this.mGone = new Set();
@@ -40,6 +71,7 @@ Object.assign(GameManager.prototype, {
     for (let i = 0; i < this.save.party.length && this.pField.length < n; i++) if (!this.save.party[i].Fainted) this.pField.push(i);
     while (this.pField.length < n) this.pField.push(-1);
     for (let i = 0; i < n; i++) this.eField.push(i < this.enemyTeam.length ? i : -1);
+    if (this.pairOf) { this.eField[0] = 0; this.eField[1] = this.pairOf[0].D.team.length; }   // one MonCub from each of the pair
     this.rotP = this.rotE = 0; this.rotAnimP = this.rotAnimE = 0;
     this.fought = this.pField.filter((i) => i >= 0);
     for (const c of this.save.party) this.mDisp.set(c, c.hp);
@@ -55,8 +87,14 @@ Object.assign(GameManager.prototype, {
     this.multiActing = true;
     yield this.PlayTransition();
     const kind = this.format === BattleFormat.Double ? "a Double Battle" : this.format === BattleFormat.Triple ? "a Triple Battle" : "a Rotation Battle";
-    yield this.Say(this.trainer.D.name + " challenges you to " + kind + "!");
-    yield this.Say(this.trainer.D.name + " sent out " + this.Names(false) + "!");
+    if (this.pairOf) {
+      yield this.Say(this.pairOf[0].D.name + " and " + this.pairOf[1].D.name + " want to battle!");
+      yield this.Say(this.pairOf[0].D.name + " sent out " + this.FieldMon(false, 0).Name + "!");
+      yield this.Say(this.pairOf[1].D.name + " sent out " + this.FieldMon(false, 1).Name + "!");
+    } else {
+      yield this.Say(this.trainer.D.name + " challenges you to " + kind + "!");
+      yield this.Say(this.trainer.D.name + " sent out " + this.Names(false) + "!");
+    }
     this.playerHeld = false; this.playerIntro = -0.35;
     yield this.Say("Go! " + this.Names(true) + "!");
     if (this.battleWeather) yield this.Say(this.battleWeather === "rain" ? "Rain is falling." : this.battleWeather === "sun" ? "The sunlight is harsh." : "Hail is falling.");
@@ -341,16 +379,18 @@ Object.assign(GameManager.prototype, {
       if (!foe || !foe.Fainted) continue;
       this.Bind(this.FirstLiving(true), j);
       if (this.Active && !this.Active.Fainted) yield this.GiveXp(foe);
+      const owner = this.pairOf ? this.eOwner[this.eField[j]] : 0;
       this.eField[j] = -1;
       this.faintE = 0;
+      // the next one from the trainer's bench (in a pair battle, from the same trainer)
       let next = -1;
-      for (let k = 0; k < this.enemyTeam.length; k++) if (!this.enemyTeam[k].Fainted && !this.eField.includes(k)) { next = k; break; }
+      for (let k = 0; k < this.enemyTeam.length; k++) if (!this.enemyTeam[k].Fainted && !this.eField.includes(k) && (!this.pairOf || this.eOwner[k] === owner)) { next = k; break; }
       if (next >= 0) {
         this.eField[j] = next;
         this.mDisp.set(this.enemyTeam[next], this.enemyTeam[next].hp);
         this.save.MarkSeen(this.enemyTeam[next].speciesId);
         this.Bind(-1, j);
-        yield this.Say(this.trainer.D.name + " sent out " + this.enemyTeam[next].Name + "!");
+        yield this.Say(this.OwnerName(next) + " sent out " + this.enemyTeam[next].Name + "!");
         this.fought = this.pField.filter((i) => i >= 0 && !this.save.party[i].Fainted);
       } else if (this.format === BattleFormat.Rotation && j === this.rotE) {
         const alive = this.FirstLivingAny(false);

@@ -5860,7 +5860,7 @@
 "npcs": [
 {
 "id": 132,
-"name": "Fisher Quinn",
+"name": "Twins Ada",
 "kind": "trainer",
 "x": 11,
 "y": 22,
@@ -5870,13 +5870,17 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
-"Our eyes met! That means a battle!"
+"We're twins! We battle together!"
 ],
-"defeat": "Aww, I lost!",
+"defeat": "Aww, even together we lost!",
 "after": "I'll train harder for our next battle!",
 "team": [
 {
-"id": 20,
+"id": 166,
+"level": 5
+},
+{
+"id": 57,
 "level": 5
 }
 ],
@@ -5884,7 +5888,9 @@
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"partner": 9914,
+"format": "double"
 },
 {
 "id": 133,
@@ -6334,6 +6340,40 @@
 "item": "ruby_shard",
 "count": 1,
 "ground": true
+},
+{
+"id": 9914,
+"name": "Twins Bo",
+"kind": "trainer",
+"x": 11,
+"y": 21,
+"facing": 3,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Two against two! Ready?"
+],
+"defeat": "We'll train harder... together!",
+"after": "That was fun!",
+"team": [
+{
+"id": 49,
+"level": 5
+},
+{
+"id": 57,
+"level": 5
+}
+],
+"reward": 150,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"partner": 132,
+"format": "double"
 }
 ],
 "signs": [
@@ -7480,6 +7520,70 @@
 "item": "super_potion",
 "count": 2,
 "ground": true
+},
+{
+"id": 9923,
+"name": "Swimmer Tia",
+"kind": "trainer",
+"x": 27,
+"y": 36,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#26C6DA",
+"hair": "#F9A825",
+"lines": [
+"Hey! You walked right into my view!"
+],
+"defeat": "Nice moves!",
+"after": "That was fun!",
+"team": [
+{
+"id": 295,
+"level": 14
+},
+{
+"id": 241,
+"level": 14
+}
+],
+"reward": 450,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 9924,
+"name": "Fisher Ned",
+"kind": "trainer",
+"x": 30,
+"y": 33,
+"facing": 1,
+"sight": 3,
+"cap": "#FBC02D",
+"shirt": "#4E342E",
+"hair": "#212121",
+"lines": [
+"Me too! Let's take you on together!"
+],
+"defeat": "You're tough!",
+"after": "That was fun!",
+"team": [
+{
+"id": 34,
+"level": 15
+},
+{
+"id": 160,
+"level": 15
+}
+],
+"reward": 450,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -7681,7 +7785,7 @@
 },
 {
 "id": 156,
-"name": "Black Belt Owen",
+"name": "Twins Kit",
 "kind": "trainer",
 "x": 51,
 "y": 23,
@@ -7691,17 +7795,17 @@
 "shirt": "#90A4AE",
 "hair": "#212121",
 "lines": [
-"You look strong. Prove it!"
+"We're twins! We battle together!"
 ],
-"defeat": "I need more training...",
+"defeat": "Aww, even together we lost!",
 "after": "There are rare MonCubs in this grass.",
 "team": [
 {
-"id": 196,
-"level": 14
+"id": 142,
+"level": 15
 },
 {
-"id": 234,
+"id": 94,
 "level": 15
 }
 ],
@@ -7709,7 +7813,9 @@
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"partner": 9915,
+"format": "double"
 },
 {
 "id": 157,
@@ -7991,6 +8097,40 @@
 "item": "star_sand",
 "count": 1,
 "ground": true
+},
+{
+"id": 9915,
+"name": "Twins Kat",
+"kind": "trainer",
+"x": 51,
+"y": 22,
+"facing": 2,
+"sight": 3,
+"cap": "#455A64",
+"shirt": "#90A4AE",
+"hair": "#212121",
+"lines": [
+"Two against two! Ready?"
+],
+"defeat": "We'll train harder... together!",
+"after": "That was fun!",
+"team": [
+{
+"id": 55,
+"level": 14
+},
+{
+"id": 237,
+"level": 15
+}
+],
+"reward": 450,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"partner": 156,
+"format": "double"
 }
 ],
 "signs": [
@@ -8733,7 +8873,7 @@
 },
 {
 "id": 171,
-"name": "Ranger Finn",
+"name": "Twins Lea",
 "kind": "trainer",
 "x": 15,
 "y": 14,
@@ -8743,17 +8883,17 @@
 "shirt": "#A1887F",
 "hair": "#3E2723",
 "lines": [
-"My MonCubs are itching for a fight!"
+"We're twins! We battle together!"
 ],
-"defeat": "Wow, you're tough!",
+"defeat": "Aww, even together we lost!",
 "after": "Keep going, you'll be a champion someday.",
 "team": [
 {
-"id": 85,
-"level": 25
+"id": 19,
+"level": 26
 },
 {
-"id": 30,
+"id": 60,
 "level": 26
 }
 ],
@@ -8761,7 +8901,9 @@
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"partner": 9916,
+"format": "double"
 },
 {
 "id": 172,
@@ -9064,6 +9206,40 @@
 "item": "max_repel",
 "count": 1,
 "ground": true
+},
+{
+"id": 9916,
+"name": "Twins Lou",
+"kind": "trainer",
+"x": 15,
+"y": 15,
+"facing": 3,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#A1887F",
+"hair": "#3E2723",
+"lines": [
+"Two against two! Ready?"
+],
+"defeat": "We'll train harder... together!",
+"after": "That was fun!",
+"team": [
+{
+"id": 62,
+"level": 25
+},
+{
+"id": 178,
+"level": 26
+}
+],
+"reward": 780,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"partner": 171,
+"format": "double"
 }
 ],
 "signs": [
@@ -10335,6 +10511,70 @@
 "setFlag": "glaciel_done",
 "showBadges": 0,
 "time": "night"
+},
+{
+"id": 9919,
+"name": "Hiker Rocco",
+"kind": "trainer",
+"x": 17,
+"y": 27,
+"facing": 2,
+"sight": 3,
+"cap": "#795548",
+"shirt": "#8D6E63",
+"hair": "#3E2723",
+"lines": [
+"Hey! You walked right into my view!"
+],
+"defeat": "Nice moves!",
+"after": "That was fun!",
+"team": [
+{
+"id": 240,
+"level": 33
+},
+{
+"id": 63,
+"level": 33
+}
+],
+"reward": 990,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 9920,
+"name": "Skier Lin",
+"kind": "trainer",
+"x": 20,
+"y": 24,
+"facing": 1,
+"sight": 3,
+"cap": "#29B6F6",
+"shirt": "#E1F5FE",
+"hair": "#212121",
+"lines": [
+"Me too! Let's take you on together!"
+],
+"defeat": "You're tough!",
+"after": "That was fun!",
+"team": [
+{
+"id": 242,
+"level": 32
+},
+{
+"id": 184,
+"level": 32
+}
+],
+"reward": 990,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -12240,6 +12480,70 @@
 "item": "star_chip",
 "count": 1,
 "ground": true
+},
+{
+"id": 9921,
+"name": "Ace Trainer Vera",
+"kind": "trainer",
+"x": 31,
+"y": 29,
+"facing": 2,
+"sight": 3,
+"cap": "",
+"shirt": "#1A237E",
+"hair": "#6D4C41",
+"lines": [
+"Hey! You walked right into my view!"
+],
+"defeat": "Nice moves!",
+"after": "That was fun!",
+"team": [
+{
+"id": 56,
+"level": 48
+},
+{
+"id": 252,
+"level": 49
+}
+],
+"reward": 1470,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 9922,
+"name": "Ace Trainer Joss",
+"kind": "trainer",
+"x": 34,
+"y": 26,
+"facing": 1,
+"sight": 3,
+"cap": "",
+"shirt": "#B71C1C",
+"hair": "#212121",
+"lines": [
+"Me too! Let's take you on together!"
+],
+"defeat": "You're tough!",
+"after": "That was fun!",
+"team": [
+{
+"id": 276,
+"level": 49
+},
+{
+"id": 19,
+"level": 48
+}
+],
+"reward": 1470,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
 }
 ],
 "signs": [
@@ -18476,7 +18780,7 @@
 },
 {
 "id": 6006,
-"name": "Picnicker Little Girl",
+"name": "Twins Mo",
 "kind": "trainer",
 "x": 49,
 "facing": 3,
@@ -18485,17 +18789,17 @@
 "shirt": "#FFF176",
 "hair": "#5D4037",
 "lines": [
-"You came all the way out here? Then battle me!"
+"We're twins! We battle together!"
 ],
-"defeat": "You're tough!",
+"defeat": "Aww, even together we lost!",
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 263,
-"level": 21
+"id": 161,
+"level": 22
 },
 {
-"id": 68,
+"id": 24,
 "level": 22
 }
 ],
@@ -18504,7 +18808,9 @@
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 7
+"y": 7,
+"partner": 9917,
+"format": "double"
 },
 {
 "id": 6007,
@@ -18600,6 +18906,40 @@
 "item": "ultra_orb",
 "count": 1,
 "y": 18
+},
+{
+"id": 9917,
+"name": "Twins Max",
+"kind": "trainer",
+"x": 49,
+"y": 8,
+"facing": 3,
+"sight": 3,
+"cap": "#F9A825",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"Two against two! Ready?"
+],
+"defeat": "We'll train harder... together!",
+"after": "That was fun!",
+"team": [
+{
+"id": 24,
+"level": 22
+},
+{
+"id": 55,
+"level": 22
+}
+],
+"reward": 660,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"partner": 6006,
+"format": "double"
 }
 ],
 "signs": [
@@ -19111,7 +19451,7 @@
 },
 {
 "id": 6011,
-"name": "Hex Maniac Young Boy",
+"name": "Twins Pip",
 "kind": "trainer",
 "x": 47,
 "facing": 1,
@@ -19120,17 +19460,17 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
-"Our eyes met! Let's battle!"
+"We're twins! We battle together!"
 ],
-"defeat": "You're tough!",
+"defeat": "Aww, even together we lost!",
 "after": "There are rare MonCubs around here, you know.",
 "team": [
 {
-"id": 68,
-"level": 34
+"id": 236,
+"level": 35
 },
 {
-"id": 233,
+"id": 77,
 "level": 35
 }
 ],
@@ -19139,7 +19479,9 @@
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 12
+"y": 12,
+"partner": 9918,
+"format": "double"
 },
 {
 "id": 6012,
@@ -19235,6 +19577,40 @@
 "item": "max_repel",
 "count": 1,
 "y": 5
+},
+{
+"id": 9918,
+"name": "Twins Pia",
+"kind": "trainer",
+"x": 46,
+"y": 12,
+"facing": 1,
+"sight": 3,
+"cap": "#E65100",
+"shirt": "#FFCC80",
+"hair": "#4E342E",
+"lines": [
+"Two against two! Ready?"
+],
+"defeat": "We'll train harder... together!",
+"after": "That was fun!",
+"team": [
+{
+"id": 143,
+"level": 35
+},
+{
+"id": 229,
+"level": 34
+}
+],
+"reward": 1050,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0,
+"partner": 6011,
+"format": "double"
 }
 ],
 "signs": [

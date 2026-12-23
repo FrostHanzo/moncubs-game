@@ -114,6 +114,11 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-23 — Tag battles: twins and two trainers at once (Unity + web)
+- **Twins**: five pairs (Routes 2, 5, 7, 14, 16) stand side by side and battle as a team. Each sends one MonCub; when one faints, only that twin sends a replacement. Beating them marks both as defeated. With just one able MonCub they tell you to come back with two, like Gen 5.
+- **Two trainers spot you at once**: if you step where two trainers can both see you, both get the "!", walk over, say their lines, and fight you together in a Double Battle (Gen 4-5 style). Three set-ups where two sight lines cross: Routes 4, 9 and 12. With only one able MonCub, you fight just the first trainer.
+- Data: new `partner` field on trainers; `Tools/gen_multi.py` now places the twins and the crossing pairs without blocking paths.
+
 ### 2026-12-23 — Double, Triple and Rotation Battles, like Gen 5 (Unity + web)
 - **Double Battles**: two MonCubs a side. Each of yours picks its own command, and a target when there's a choice. Moves whose names end in wave, storm, rumble, landslide, howl, gale, torrent, miasma, rockfall, roar or mudslide hit every foe for 75% ("hits all" on the button).
 - **Triple Battles**: three a side in a row. The MonCubs on the ends can only reach the foes in front of them and the middle; **Shift** moves an end MonCub to the middle.
