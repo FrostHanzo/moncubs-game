@@ -37,6 +37,39 @@ function TabOf(k) {
 }
 function CanUseFromBag(d) { return [ItemKind.Medicine, ItemKind.Revive, ItemKind.Treat, ItemKind.Vitamin, ItemKind.Berry, ItemKind.Evolution, ItemKind.LM, ItemKind.Field, ItemKind.Key].includes(d.Kind); }
 function SizeOf(c) { return Mathf.Clamp(c.Species.Size, 0.85, 1.3); }
+// What the foe does. Wild MonCubs pick a sensible move at random. Trainers think, like Gen 3-5's trainer AI:
+// they usually pick the move that hurts most (type, STAB, their stronger attacking stat), and the big names
+// (Gym Leaders, the rival, the Elite Four, the Champion) heal once with a Hyper Potion when they're in trouble.
+const FoeHealsAction = "*heal";
+Object.assign(GameManager.prototype, {
+  FoeAction(foe, target) {
+    const t = this.trainer;
+    if (t && !this.foeHealed && foe.hp > 0 && foe.hp <= Math.trunc(foe.MaxHp / 4) && !this.towerRun && !this.InSafari
+        && (t.D.kind === "leader" || t.D.kind === "champion" || this.IsRival(t.D)) && Random.value < 0.8) return FoeHealsAction;
+    if (!t || Random.value < 0.2) return FoeMove(foe, target);
+    let best = null, bestScore = -1;
+    for (const m of foe.KnownMoves()) {
+      const d = Dex.Moves.get(m);
+      if (d.IsStatus) continue;
+      let eff = Dex.Effectiveness(d.Type, target.Species);
+      if (d.Type === ElementType.Ground && (target.held === "float_balloon" || target.Ability === "levitate")) eff = 0;
+      const stab = foe.Species.Type === d.Type || (foe.Species.HasType2 && foe.Species.Type2 === d.Type) ? 1.5 : 1;
+      const ratio = d.Special ? foe.SAtk / Math.max(1, target.SDef) : foe.Atk / Math.max(1, target.Def);
+      const score = d.Power * eff * stab * ratio * (d.Accuracy / 100);
+      if (score > bestScore) { bestScore = score; best = m; }
+    }
+    if (!best || bestScore <= 0) return FoeMove(foe, target);
+    return best;
+  },
+  *FoeHeals() {
+    this.foeHealed = true;
+    this.Enemy.hp = Math.min(this.Enemy.MaxHp, this.Enemy.hp + 120);
+    if (this.Sfx) this.Sfx("heal");
+    yield this.Say(this.trainer.D.name + " used a Hyper Potion!");
+    yield this.Say("Foe " + this.Enemy.Name + "'s HP was restored!");
+  },
+});
+
 function FoeMove(foe, target) {
   const moves = foe.KnownMoves(), good = [];
   for (const m of moves) {
@@ -164,12 +197,14 @@ Object.assign(GameManager.prototype, {
   BeginBattle() {
     this.activeIdx = this.save.party.findIndex((c) => !c.Fainted);
     if (this.activeIdx < 0) { for (const p of this.save.party) p.Heal(); this.activeIdx = 0; }
+    this.fought = [this.activeIdx];
     this.save.MarkSeen(this.Enemy.speciesId);
     this.dispEnemyHp = this.Enemy.hp; this.dispPlayerHp = this.Active.hp;
     this.enemyIntro = this.trainer ? -1.2 : 0;   // a trainer stands on the platform first, then throws
     this.playerIntro = -1; this.playerHeld = true;   // you're on screen until "Go, ...!"
     this.faintE = 0; this.faintP = 0; this.fx = null;
     this.battleWeather = this.AreaWeather();
+    this.foeHealed = false;
     this.safariCatch = this.safariFlee = 1;
     this.ResetFoeBoosts();
     this.aimOn = this.mistOn = this.flinchP = this.flinchE = false;
@@ -179,10 +214,12 @@ Object.assign(GameManager.prototype, {
     this.ResetBoosts();
     this.busy = true;
     this.mode = Mode.Battle;
+    this.StartTransition();
   },
   ResetBoosts() { this.stAtk = this.stDef = this.stSpd = this.stCrit = 0; },
   ResetFoeBoosts() { this.enAtk = this.enDef = this.enSpd = this.enCrit = 0; },
   *Intro(first) {
+    yield this.PlayTransition();
     yield this.Say(first);
     this.playerHeld = false; this.playerIntro = -0.35;
     yield this.Say("Go, " + this.Active.Name + "!");
@@ -271,8 +308,16 @@ Object.assign(GameManager.prototype, {
     this.busy = true; this.menu = Menu.Main;
     const me = this.Active, foe = this.Enemy;
     if (move !== "Struggle") me.UsePP(move);
-    const foeMove = FoeMove(foe, me);
+    const foeMove = this.FoeAction(foe, me);
     this.flinchP = this.flinchE = false;
+    if (foeMove === FoeHealsAction) {
+      // using an item comes before any move
+      yield this.FoeHeals();
+      yield this.Attack(me, foe, move, true); yield this.ResolveFaints(); if (this.turnStop) return;
+      yield this.EndOfTurn(); yield this.ResolveFaints(); if (this.turnStop) return;
+      this.EndTurn();
+      return;
+    }
     const pp = Dex.Moves.get(move).Priority, ep = Dex.Moves.get(foeMove).Priority;
     let meFirst;
     if (pp !== ep) meFirst = pp > ep;
@@ -290,7 +335,9 @@ Object.assign(GameManager.prototype, {
   *FoeTurn() {
     if (this.RoamerFlees()) { yield this.RoamerRun(); return; }
     this.flinchP = this.flinchE = false;
-    yield this.Attack(this.Enemy, this.Active, FoeMove(this.Enemy, this.Active), false);
+    const act = this.FoeAction(this.Enemy, this.Active);
+    if (act === FoeHealsAction) yield this.FoeHeals();
+    else yield this.Attack(this.Enemy, this.Active, act, false);
     yield this.ResolveFaints(); if (this.turnStop) return;
     yield this.EndOfTurn();
     yield this.ResolveFaints(); if (this.turnStop) return;
@@ -408,9 +455,10 @@ Object.assign(GameManager.prototype, {
       const critStage = Mathf.Clamp(this.GetStage(playerSide, "crit") + (mv.Effect === "highcrit" ? 1 : 0) + (atk.held === "keen_lens" ? 1 : 0) + (atk.Ability === "sharp_eye" ? 1 : 0), 0, 3);
       const crit = Random.value < [0.0625, 0.125, 0.25, 0.5][critStage];
       anyCrit = anyCrit || crit;
-      let a = atk.Atk * Stage(this.GetStage(playerSide, "atk"));
-      if (atk.status === "brn") a *= 0.5;
-      let d = def.Def * Stage(this.GetStage(!playerSide, "def"));
+      // physical moves: Attack vs Defense (and a burn halves them); special moves: Sp. Atk vs Sp. Def
+      let a = (mv.Special ? atk.SAtk : atk.Atk) * Stage(this.GetStage(playerSide, "atk"));
+      if (atk.status === "brn" && !mv.Special) a *= 0.5;
+      let d = (mv.Special ? def.SDef : def.Def) * Stage(this.GetStage(!playerSide, "def"));
       if (def.held === "growth_vest" && def.CanEvolveAtAll) d *= 1.5;
       const baseDmg = (((2 * atk.level) / 5 + 2) * mv.Power * a) / Math.max(1, d) / 50 + 2;
       let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult) * this.WeatherPower(mv.Type);
@@ -468,14 +516,25 @@ Object.assign(GameManager.prototype, {
       // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
       if (this.Active.level > lvBefore && this.Active.CanEvolve) yield this.Evolve(this.Active);
     }
+    // like Gen 5: every MonCub that fought this foe gets the XP too
     for (let i = 0; i < this.save.party.length; i++) {
       const c = this.save.party[i];
-      if (i === this.activeIdx || c.Fainted || c.held !== "share_ribbon") continue;
+      if (i === this.activeIdx || c.Fainted || !this.fought.includes(i)) continue;
+      const g = c.held === "lucky_charm" ? Math.trunc(gain * 3 / 2) : gain;
+      yield this.Say(c.Name + " gained " + g + " XP!");
+      const lv0 = c.level;
+      for (const msg of c.GainXp(g)) { yield this.Say(msg); if (msg.includes(" grew to level ")) c.AddFriendship(2); }
+      if (c.level > lv0 && c.CanEvolve) yield this.Evolve(c);
+    }
+    for (let i = 0; i < this.save.party.length; i++) {
+      const c = this.save.party[i];
+      if (i === this.activeIdx || c.Fainted || c.held !== "share_ribbon" || this.fought.includes(i)) continue;
       yield this.Say(c.Name + " gained " + Math.trunc(gain / 2) + " XP from its Share Ribbon!");
       for (const msg of c.GainXp(Math.trunc(gain / 2))) yield this.Say(msg);
     }
     if (this.trainer && this.enemyIdx + 1 < this.enemyTeam.length) {
       this.enemyIdx++;
+      this.fought = [this.activeIdx];   // a new foe: only who fights it shares its XP
       this.save.MarkSeen(this.Enemy.speciesId);
       this.dispEnemyHp = this.Enemy.hp; this.enemyIntro = 0; this.faintE = 0;
       this.ResetFoeBoosts();
@@ -713,6 +772,8 @@ Object.assign(GameManager.prototype, {
     this.forcedSwap = false; this.busy = true; this.menu = Menu.Main;
     if (!wasForced) yield this.Say("Come back, " + this.Active.Name + "!");
     this.activeIdx = idx;
+    if (!this.fought) this.fought = [];
+    if (!this.fought.includes(idx)) this.fought.push(idx);
     this.ResetBoosts();
     this.dispPlayerHp = this.Active.hp; this.playerIntro = 0; this.faintP = 0;
     yield this.Say("Go, " + this.Active.Name + "!");

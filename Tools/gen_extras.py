@@ -43,7 +43,7 @@ def reach(m, extra_block=()):
             if 0 <= nx < W(m) and 0 <= nr < H(m) and (nx, nr) not in seen and g[nr][nx] in WALK and (nx, nr) not in occ:
                 seen.add((nx, nr)); q.append((nx, nr))
     return seen
-def spot(m, near=None, need_ring=3, avoid=()):
+def spot(m, near=None, need_ring=3, avoid=(), gap=4):
     """a free ground tile, near the middle (or a point), that blocks nothing"""
     R = reach(m); occ = occupied(m) | set(avoid); ws = set(warps_rc(m))
     tx, tr = near if near else (W(m) // 2, H(m) // 2)
@@ -51,6 +51,7 @@ def spot(m, near=None, need_ring=3, avoid=()):
     for x, r in R:
         if m['rows'][r][x] not in '.o' or (x, r) in occ: continue
         if any(abs(x - a) + abs(r - b) < 3 for a, b in ws): continue
+        if any(abs(x - a) + abs(r - b) < gap for a, b in occ): continue    # don't crowd other people
         if sum(m['rows'][r + dr][x + dx] in WALK for dx, dr in DIRS) < need_ring: continue
         R2 = reach(m, [(x, r)] + list(avoid))
         if len(R2) < len(R) - 1 - len(avoid): continue        # would cut something off
@@ -89,7 +90,7 @@ npc(mb, 'gift', gx, gr, 'Gardener Fern', item='bluebud_berry', count=5, shirt='#
     after="Any berry will grow in soft soil. Try the ones you find, too!")
 placed = []
 for i in range(4):
-    x, r = spot(mb, near=(gx + 2 + i, gr), avoid=placed)
+    x, r = spot(mb, near=(gx + 2 + i, gr), avoid=placed, gap=0)
     placed.append((x, r))
     npc(mb, 'soil', x, r, 'Soft Soil')
 

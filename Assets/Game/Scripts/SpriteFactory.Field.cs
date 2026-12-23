@@ -72,6 +72,26 @@ namespace MonsterGame
             return cv.ToTexture();
         }
 
+        // a door standing open: what you see for a moment as you step through it
+        public static Texture2D OpenDoor()
+        {
+            var cv = new Canvas(16, 16);
+            cv.Rect(3, 0, 12, 13, Ink);
+            cv.Rect(4, 0, 11, 12, H("#1C1820"));
+            cv.Rect(4, 0, 11, 3, H("#3A3242"));      // light from inside on the floor
+            cv.Rect(4, 0, 11, 0, H("#6A5A48"));
+            return cv.ToTexture();
+        }
+
+        // footprints in sand or snow: two small marks, drawn for one step
+        public static Texture2D Footprints(bool snow)
+        {
+            var cv = new Canvas(16, 16);
+            Color32 c = snow ? new Color32(150, 170, 200, 170) : new Color32(150, 120, 70, 150);
+            cv.Ellipse(5.5f, 9, 1.6f, 2.2f, c); cv.Ellipse(10.5f, 6, 1.6f, 2.2f, c);
+            return cv.ToTexture();
+        }
+
         // puzzle floors, drawn on top of the room's own floor
         static void IceFloor(Canvas cv, int ox, int oy, int col, int r)
         {

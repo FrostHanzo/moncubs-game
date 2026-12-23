@@ -122,7 +122,7 @@ namespace MonsterGame
         // ---------------- level-up stat box ----------------
         int[] statOld, statNew;
         float statBoxT = -1f;
-        static int[] StatsOf(Creature c) { return new[] { c.MaxHp, c.Atk, c.Def, c.Spd }; }
+        static int[] StatsOf(Creature c) { return new[] { c.MaxHp, c.Atk, c.Def, c.SAtk, c.SDef, c.Spd }; }
         IEnumerator ShowStatBox(int[] before, Creature c)
         {
             statOld = before; statNew = StatsOf(c); statBoxT = 0f;
@@ -138,10 +138,10 @@ namespace MonsterGame
         void DrawStatBox(float ox)
         {
             if (statBoxT < 0f || statOld == null) return;
-            var r = new Rect(ox + 600, 120, 300, 150);
+            var r = new Rect(ox + 600, 100, 300, 212);
             Panel(r);
-            string[] names = { "Max HP", "Attack", "Defense", "Speed" };
-            for (int i = 0; i < 4; i++)
+            string[] names = { "Max HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed" };
+            for (int i = 0; i < 6; i++)
             {
                 GUI.Label(new Rect(r.x + 16, r.y + 12 + i * 32, 140, 30), names[i], label);
                 string v = statBoxT < 1.4f ? "<color=#FFD54F>+" + (statNew[i] - statOld[i]) + "</color>" : statNew[i].ToString();

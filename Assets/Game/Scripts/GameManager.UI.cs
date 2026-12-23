@@ -62,7 +62,7 @@ namespace MonsterGame
                 case Mode.Starter: DrawStarter(vw); break;
                 case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;
                 case Mode.Dialog: DrawWorldHud(vw); DrawDialog(vw); break;
-                case Mode.Battle: DrawBattle(vw); break;
+                case Mode.Battle: if (!TransitionCovers) DrawBattle(vw); DrawTransition(vw); break;
                 case Mode.Party: DrawParty(vw); break;
                 case Mode.Dex: DrawDex(vw); break;
                 case Mode.Map: DrawMap(vw); break;

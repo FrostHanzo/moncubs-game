@@ -148,6 +148,9 @@ namespace MonsterGame
                     for (int i = 0; i < 6; i++) song.Add(Ch.Melody, i, 1, 72 + i * 4, 0.30f, 0.25f, false);
                     song.Add(Ch.Drum, 0, 3, 3, 0.25f);
                     break;
+                case "door":    // a door opening as you walk in
+                    song.Add(Ch.Drum, 0, 2, 2, 0.35f); song.Add(Ch.Bass, 1, 3, 45, 0.3f); song.Add(Ch.Melody, 2, 2, 69, 0.08f, 0.5f, false);
+                    break;
                 case "drop":
                     song.Add(Ch.Bass, 0, 4, 52, 0.5f); song.Add(Ch.Bass, 8, 3, 50, 0.35f); song.Add(Ch.Bass, 14, 2, 48, 0.25f);
                     break;

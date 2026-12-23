@@ -101,7 +101,7 @@ Object.assign(GameManager.prototype, {
   },
 
   // ---------------- level-up stat box ----------------
-  StatsOf(c) { return [c.MaxHp, c.Atk, c.Def, c.Spd]; },
+  StatsOf(c) { return [c.MaxHp, c.Atk, c.Def, c.SAtk, c.SDef, c.Spd]; },
   *ShowStatBox(before, c) {
     this.statOld = before; this.statNew = this.StatsOf(c); this.statBoxT = 0;
     const kb = Keyboard.current;
@@ -114,10 +114,10 @@ Object.assign(GameManager.prototype, {
   },
   DrawStatBox(ox) {
     if (!(this.statBoxT >= 0) || !this.statOld) return;
-    const r = new Rect(ox + 600, 120, 300, 150);
+    const r = new Rect(ox + 600, 100, 300, 212);
     this.Panel(r);
-    const names = ["Max HP", "Attack", "Defense", "Speed"];
-    for (let i = 0; i < 4; i++) {
+    const names = ["Max HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"];
+    for (let i = 0; i < 6; i++) {
       GUI.Label(new Rect(r.x + 16, r.y + 12 + i * 32, 140, 30), names[i], this.label);
       const v = this.statBoxT < 1.4 ? "<color=#FFD54F>+" + (this.statNew[i] - this.statOld[i]) + "</color>" : String(this.statNew[i]);
       GUI.Label(new Rect(r.x + 180, r.y + 12 + i * 32, 100, 30), v, this.label);

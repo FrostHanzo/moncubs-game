@@ -50,7 +50,7 @@ Object.assign(GameManager.prototype, {
       case Mode.World: case Mode.Cutscene: this.DrawWorldHud(vw); this.DrawMoveDebug(); break;
       case Mode.Dialog: this.DrawWorldHud(vw); this.DrawDialog(vw); break;
       case Mode.Party: this.DrawParty(vw); break;
-      case Mode.Battle: this.DrawBattle(vw); break;
+      case Mode.Battle: if (!this.TransitionCovers) this.DrawBattle(vw); this.DrawTransition(vw); break;
       case Mode.Dex: this.DrawDex(vw); break;
       case Mode.Shop: this.DrawShop(vw); break;
       case Mode.Map: this.DrawMap(vw); break;

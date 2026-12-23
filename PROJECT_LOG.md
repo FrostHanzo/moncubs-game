@@ -114,6 +114,18 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-23 — Gen 3-5 review: playthrough check, special split, smarter trainers, battle transitions, doors and footprints (Unity + web)
+- **Playthrough check** (`Tools/check_playthrough.py`): plays the story on the map data from a new game: walks everywhere it can, beats every Gym, story trainer, the Elite Four and the Champion it reaches, picks up key items, and opens badge gates. Result: all 8 badges in order, then the League and the Champion. The level curve along the new route order rises steadily (Route 1 Lv 2–8 → Champion Lv 60).
+- **Physical/special split (Gen 4–5)**: every MonCub now has **Sp. Atk** and **Sp. Def** (worked out from its types and stats, so fire, water, psychic and dragon types lean special; rock, fighting and steel types lean physical). Every damaging move is Physical or Special (punches, bites, charges vs beams, blasts, waves, breaths). A burn only halves physical moves. The Summary screen and the level-up stat box show all six stats; moves show their category.
+- **25 natures** like Gen 3–5 (every stat pair plus five neutral ones). Existing MonCubs keep their nature.
+- **Smarter trainers**: trainers usually pick the move that hurts most (type matchup, STAB, their stronger attacking stat vs your defence); wild MonCubs still pick at random. Gym Leaders, the rival, the Elite Four and the Champion use a Hyper Potion once when they drop to a quarter HP.
+- **XP for everyone who fought** (Gen 5 style): every MonCub that battled a foe gets its XP, not just the one on the field at the end.
+- **Battle transitions**: the screen flashes twice, then wipes: sliding bars for wild MonCubs, falling blinds with a rolling orb for trainers, closing shutters with a gold streak for Gym Leaders, the rival, the Elite Four, the Champion and legendaries. The battle opens from the middle.
+- **Doors open**: stepping into a building shows the door swinging open (with a sound) before the fade; coming out, the door behind you is open for a moment.
+- **Footprints** in sand and snow that fade behind you.
+- People placed by the side-content generators no longer bunch up next to each other.
+- Still not done: **double battles**.
+
 ### 2026-12-22 — The whole region redesigned in 2D, like Hoenn, Sinnoh and Unova (Unity + web)
 - The world is no longer one long west-to-east line. Towns are spread across the region and routes run north, south, east and west, with bends, loops and shortcuts. The story and gym order are the same.
 - **Main journey (a big loop round the region):** Pebble Town → Route 1 → Route 2 (bends north) → Willowmere → Route 3 → Meadowbrook (a crossroads with four exits) → Route 4 south → Coralport → Route 5 along the south coast → Emberfall → Route 6 north → Sparkton → Route 7 north → Harborlight → Route 8 → Stonereach → Route 9 west → Frostpeak → Route 10 south → **Thistle Hollow** → Route 16 west → Mistvale → Route 11 north → Drakespire → Route 12 east → Summit City.

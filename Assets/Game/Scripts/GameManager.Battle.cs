@@ -126,6 +126,7 @@ namespace MonsterGame
         {
             activeIdx = save.party.FindIndex(c => !c.Fainted);
             if (activeIdx < 0) { foreach (var p in save.party) p.Heal(); activeIdx = 0; }
+            fought.Clear(); fought.Add(activeIdx);
             save.MarkSeen(Enemy.speciesId);
             dispEnemyHp = Enemy.hp;
             dispPlayerHp = Active.hp;
@@ -133,6 +134,7 @@ namespace MonsterGame
             playerIntro = -1f; playerHeld = true;          // you're on screen until "Go, ...!"
             faintE = 0; faintP = 0; fx = null;
             battleWeather = AreaWeather();
+            foeHealed = false;
             safariCatch = safariFlee = 1f;
             ResetFoeBoosts();
             aimOn = mistOn = flinchP = flinchE = false;
@@ -148,6 +150,7 @@ namespace MonsterGame
             ResetBoosts();
             busy = true;
             mode = Mode.Battle;
+            StartTransition();
         }
 
         void ResetBoosts() { stAtk = stDef = stSpd = stCrit = 0; }
@@ -155,6 +158,7 @@ namespace MonsterGame
 
         IEnumerator Intro(string first)
         {
+            yield return PlayTransition();
             yield return Say(first);
             playerHeld = false; playerIntro = -0.35f;   // you step away and throw the orb
             yield return Say("Go, " + Active.Name + "!");
@@ -211,6 +215,46 @@ namespace MonsterGame
         {
             var moves = c.KnownMoves();
             return moves[Random.Range(0, moves.Count)];
+        }
+
+        // What the foe does. Wild MonCubs pick a sensible move at random. Trainers think, like Gen 3-5's trainer AI:
+        // they usually pick the move that hurts most (type, STAB, their stronger attacking stat), and the big names
+        // (Gym Leaders, the rival, the Elite Four, the Champion) heal once with a Hyper Potion when they're in trouble.
+        const string FoeHealsAction = "*heal";
+        bool foeHealed;
+        readonly List<int> fought = new List<int>();   // party slots that have fought the current foe
+        string FoeAction(Creature foe, Creature target)
+        {
+            if (trainer != null && !foeHealed && foe.hp > 0 && foe.hp <= foe.MaxHp / 4 && !InTowerOrSafari()
+                && (trainer.D.kind == "leader" || trainer.D.kind == "champion" || IsRival(trainer.D)) && Random.value < 0.8f)
+                return FoeHealsAction;
+            if (trainer == null || Random.value < 0.2f) return FoeMove(foe, target);
+            string best = null; float bestScore = -1f;
+            foreach (var m in foe.KnownMoves())
+            {
+                var d = Dex.Moves[m];
+                if (d.IsStatus) continue;
+                float eff = Dex.Effectiveness(d.Type, target.Species);
+                if (d.Type == ElementType.Ground && (target.held == "float_balloon" || target.Ability == "levitate")) eff = 0f;
+                float stab = foe.Species.HasTypeOf(d.Type) ? 1.5f : 1f;
+                float ratio = d.Special ? foe.SAtk / (float)Mathf.Max(1, target.SDef) : foe.Atk / (float)Mathf.Max(1, target.Def);
+                float score = d.Power * eff * stab * ratio * (d.Accuracy / 100f);
+                if (score > bestScore) { bestScore = score; best = m; }
+            }
+            // nothing hits well: a status move might still help
+            if (best == null || bestScore <= 0f) return FoeMove(foe, target);
+            return best;
+        }
+        bool InTowerOrSafari() { return towerRun || InSafari; }
+
+        IEnumerator FoeHeals()
+        {
+            foeHealed = true;
+            int before = Enemy.hp;
+            Enemy.hp = Mathf.Min(Enemy.MaxHp, Enemy.hp + 120);
+            Sfx("heal");
+            yield return Say(trainer.D.name + " used a Hyper Potion!");
+            yield return Say("Foe " + Enemy.Name + "'s HP was restored!");
         }
 
         // The foe mostly attacks, sometimes uses a status move when it makes sense.
@@ -356,8 +400,19 @@ namespace MonsterGame
             var me = Active;
             var foe = Enemy;
             if (move != "Struggle") me.UsePP(move);
-            string foeMove = FoeMove(foe, me);
+            string foeMove = FoeAction(foe, me);
             flinchP = flinchE = false;
+            if (foeMove == FoeHealsAction)
+            {
+                // using an item comes before any move
+                yield return FoeHeals();
+                yield return Attack(me, foe, move, true);
+                yield return ResolveFaints(); if (turnStop) yield break;
+                yield return EndOfTurn();
+                yield return ResolveFaints(); if (turnStop) yield break;
+                EndTurn();
+                yield break;
+            }
 
             int pp = Dex.Moves[move].Priority, ep = Dex.Moves[foeMove].Priority;
             bool meFirst;
@@ -393,7 +448,9 @@ namespace MonsterGame
         {
             if (RoamerFlees()) { yield return RoamerRun(); yield break; }
             flinchP = flinchE = false;
-            yield return Attack(Enemy, Active, FoeMove(Enemy, Active), false);
+            string act = FoeAction(Enemy, Active);
+            if (act == FoeHealsAction) yield return FoeHeals();
+            else yield return Attack(Enemy, Active, act, false);
             yield return ResolveFaints(); if (turnStop) yield break;
             yield return EndOfTurn();
             yield return ResolveFaints(); if (turnStop) yield break;
@@ -590,9 +647,10 @@ namespace MonsterGame
                 int critStage = Mathf.Clamp(GetStage(playerSide, "crit") + (mv.Effect == "highcrit" ? 1 : 0) + (atk.held == "keen_lens" ? 1 : 0) + (atk.Ability == "sharp_eye" ? 1 : 0), 0, 3);
                 bool crit = Random.value < new[] { 0.0625f, 0.125f, 0.25f, 0.5f }[critStage];
                 anyCrit |= crit;
-                float a = atk.Atk * Stage(GetStage(playerSide, "atk"));
-                if (atk.status == "brn") a *= 0.5f;
-                float d = def.Def * Stage(GetStage(!playerSide, "def"));
+                // physical moves: Attack vs Defense (and a burn halves them); special moves: Sp. Atk vs Sp. Def
+                float a = (mv.Special ? atk.SAtk : atk.Atk) * Stage(GetStage(playerSide, "atk"));
+                if (atk.status == "brn" && !mv.Special) a *= 0.5f;
+                float d = (mv.Special ? def.SDef : def.Def) * Stage(GetStage(!playerSide, "def"));
                 if (def.held == "growth_vest" && def.CanEvolveAtAll) d *= 1.5f;
                 float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
                 float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult) * WeatherPower(mv.Type);
@@ -664,11 +722,22 @@ namespace MonsterGame
                 // like the games, a MonCub only tries to evolve when it levels up (so stopping it with B sticks)
                 if (Active.level > lvBefore && Active.CanEvolve) yield return Evolve(Active);
             }
+            // like Gen 5: every MonCub that fought this foe gets the XP too
+            for (int i = 0; i < save.party.Count; i++)
+            {
+                var c = save.party[i];
+                if (i == activeIdx || c.Fainted || !fought.Contains(i)) continue;
+                int g = c.held == "lucky_charm" ? gain * 3 / 2 : gain;
+                yield return Say(c.Name + " gained " + g + " XP!");
+                int lv0 = c.level;
+                foreach (var msg in c.GainXp(g)) { yield return Say(msg); if (msg.Contains(" grew to level ")) c.AddFriendship(2); }
+                if (c.level > lv0 && c.CanEvolve) yield return Evolve(c);
+            }
             // MonCubs holding a Share Ribbon learn from watching
             for (int i = 0; i < save.party.Count; i++)
             {
                 var c = save.party[i];
-                if (i == activeIdx || c.Fainted || c.held != "share_ribbon") continue;
+                if (i == activeIdx || c.Fainted || c.held != "share_ribbon" || fought.Contains(i)) continue;
                 yield return Say(c.Name + " gained " + gain / 2 + " XP from its Share Ribbon!");
                 foreach (var msg in c.GainXp(gain / 2)) yield return Say(msg);
             }
@@ -676,6 +745,7 @@ namespace MonsterGame
             if (trainer != null && enemyIdx + 1 < enemyTeam.Count)
             {
                 enemyIdx++;
+                fought.Clear(); fought.Add(activeIdx);   // a new foe: only who fights it shares its XP
                 save.MarkSeen(Enemy.speciesId);
                 dispEnemyHp = Enemy.hp;
                 enemyIntro = 0; faintE = 0;
@@ -1061,6 +1131,7 @@ namespace MonsterGame
             menu = Menu.Main;
             if (!wasForced) yield return Say("Come back, " + Active.Name + "!");
             activeIdx = idx;
+            if (!fought.Contains(idx)) fought.Add(idx);
             ResetBoosts();
             dispPlayerHp = Active.hp;
             playerIntro = 0; faintP = 0;

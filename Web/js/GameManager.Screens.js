@@ -46,17 +46,17 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Nature:</b> " + c.NatureName + "   <size=13>(" + c.NatureText + ")</size>", this.label); y += 32;
     GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Ability:</b> " + c.AbilityName, this.label); y += 26;
     GUI.Label(new Rect(right.x + 32, y, 500, 22), "<size=13>" + c.AbilityDesc + "</size>", this.small); y += 32;
-    const names = ["HP", "Attack", "Defense", "Speed"], vals = [c.MaxHp, c.Atk, c.Def, c.Spd];
-    const bases = [c.Species.BaseHp, c.Species.BaseAtk, c.Species.BaseDef, c.Species.BaseSpd], nt = c.NatureText;
-    for (let i = 0; i < 4; i++) {
+    const names = ["HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed"], vals = [c.MaxHp, c.Atk, c.Def, c.SAtk, c.SDef, c.Spd];
+    const bases = [c.Species.BaseHp, c.Species.BaseAtk, c.Species.BaseDef, c.Species.BaseSAtk, c.Species.BaseSDef, c.Species.BaseSpd], nt = c.NatureText;
+    for (let i = 0; i < 6; i++) {
       const col = i > 0 && nt.startsWith(names[i] + " up") ? "#FF8A80" : i > 0 && nt.includes(names[i] + " down") ? "#82B1FF" : "#FFFFFF";
       GUI.Label(new Rect(right.x + 16, y, 120, 24), "<color=" + col + ">" + names[i] + "</color>", this.label);
       GUI.Label(new Rect(right.x + 140, y, 110, 24), i === 0 ? c.hp + " / " + vals[0] : String(vals[i]), this.label);
       this.Fill(new Rect(right.x + 260, y + 8, 270, 8), new Color(0.2, 0.2, 0.25, 1));
       this.Fill(new Rect(right.x + 260, y + 8, 270 * Mathf.Clamp01(bases[i] / 150), 8), new Color(0.4, 0.8, 0.5, 1));
-      y += 28;
+      y += 25;
     }
-    y += 10;
+    y += 6;
     GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Moves</b>", this.label); y += 30;
     const mid = GUIStyle.from(this.small, { alignment: TextAnchor.MiddleCenter });
     for (const m of c.KnownMoves()) {
@@ -65,7 +65,7 @@ Object.assign(GameManager.prototype, {
       this.Fill(new Rect(right.x + 16, y + 2, 84, 20), Dex.TypeColor(mv.Type));
       GUI.Label(new Rect(right.x + 16, y, 84, 24), "<size=12><b>" + TypeName(mv.Type) + "</b></size>", mid);
       GUI.Label(new Rect(right.x + 110, y, 200, 24), mv.Name, this.label);
-      GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  ·  Acc " + mv.Accuracy + "  ·  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", this.small);
+      GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + mv.CategoryName + (mv.IsStatus ? "" : " " + mv.Power) + "  ·  Acc " + mv.Accuracy + "  ·  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", this.small);
       if (mv.EffectText) GUI.Label(new Rect(right.x + 110, y + 22, 420, 20), "<size=11>" + mv.EffectText + "</size>", this.small);
       y += 46;
     }

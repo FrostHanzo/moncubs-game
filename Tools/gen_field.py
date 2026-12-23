@@ -126,6 +126,7 @@ def free_near(m, tx, tr, rad=8):
         if m['rows'][r][x] not in '.o' or (x, r) in occ or (x, r) in ws: continue
         dd = abs(x - tx) + abs(r - tr)
         if dd < 2 or dd > rad: continue
+        if any(abs(x - a) + abs(r - b) < 4 for a, b in occ): continue      # don't crowd other people
         # keep a walkable ring so nobody gets boxed in
         if sum(m['rows'][r + dr][x + dx] in WALK for dx, dr in DIRS) < 3: continue
         if best is None or dd < best[0]: best = (dd, x, r)

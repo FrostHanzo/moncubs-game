@@ -167,6 +167,7 @@ export class GameManager {
     this.mode = Mode.Cutscene;
     while (this.fade < 1) { this.fade = Mathf.MoveTowards(this.fade, 1, Time.deltaTime * 5); yield null; }
     this.LoadMap(mapId, at, face);
+    StartCoroutine(this.LeftDoor());
     this.Save();
     while (this.fade > 0) { this.fade = Mathf.MoveTowards(this.fade, 0, Time.deltaTime * 5); yield null; }
     this.mode = Mode.World;
@@ -266,6 +267,7 @@ export class GameManager {
       case Mode.Battle: if (this.UpdateBattle) this.UpdateBattle(); break;
     }
     if (this.mode !== Mode.Battle) this.UpdateNpcIdle();
+    this.UpdateFootprints();
     this.UpdateParticles();
     this.UpdateAmbient();
     this.FollowCamera();
@@ -446,6 +448,7 @@ export class GameManager {
     if (this.DaycareStep()) return;   // an Egg hatched
     const c = World.TileAt(this.pos.x, this.pos.y);
     if (SpriteFactory.IsTallGrass(c)) this.Rustle(TileCenter(this.pos));
+    this.LeaveFootprint(this.prevPos, this.facing);   // sand and snow keep your steps for a moment
     if (++this.save.friendSteps >= 128) { this.save.friendSteps = 0; for (const pm of this.save.party) pm.AddFriendship(1); }   // walking together makes your team fonder of you
     if (this.save.repelSteps > 0) { this.save.repelSteps--; if (this.save.repelSteps === 0) this.RepelWoreOff(); }
     if (this.FieldArrive(c)) return;   // a warp pad, or sliding on along the ice
@@ -464,6 +467,7 @@ export class GameManager {
       this.Save();
       return;
     }
+    if (warp && World.Cur.kind === "outdoor" && "DHmGJ".includes(c)) { StartCoroutine(this.EnterDoor(warp)); return; }   // the door opens and you step in
     if (warp) { StartCoroutine(this.Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); return; }
     if (c === "H") {
       for (const p of this.save.party) p.Heal();

@@ -4,7 +4,7 @@
 //  - the Bike (R to hop on and off, outdoors and in caves)
 //  - Gym puzzles: ice you slide across, warp pads, floor switches that flip red and blue gates
 //  - Dr. Flint brings fossils back to life; trainers you've beaten want a rematch once a day (3+ badges)
-import { Mathf, Time, Vector2, Vector3, Vector2Int, GameObject, SpriteRenderer, StartCoroutine } from "./engine.js";
+import { Mathf, Time, Vector2, Vector3, Vector2Int, GameObject, SpriteRenderer, StartCoroutine, Quaternion, Color } from "./engine.js";
 import { Creature, ElementType, TypeName } from "./GameData.js";
 import { World } from "./WorldData.js";
 import { SpriteFactory } from "./SpriteFactory.js";
@@ -21,6 +21,7 @@ const FossilSpecies = [211, 214, 222, 220, 208, 217, 144, 157, 220, 208];
 const hasType = (s, t) => s.Type === t || (s.HasType2 && s.Type2 === t);
 const Today = () => { const t = new Date(); return t.getFullYear() * 10000 + (t.getMonth() + 1) * 100 + t.getDate(); };
 
+export function IsDoorChar(c) { return c === "D" || c === "H" || c === "m" || c === "G" || c === "J"; }
 export function IsFieldKind(k) { return k === "cut" || k === "rock" || k === "boulder" || k === "gateA" || k === "gateB"; }
 
 Object.assign(GameManager.prototype, {
@@ -40,6 +41,7 @@ Object.assign(GameManager.prototype, {
     this.FieldState();
     this.clearedHere.clear(); this.movedHere.clear();
     this.switchOn = this.strengthOn = this.sliding = false;
+    this.ClearFootprints();
     this.SafariLeftCheck();
     if (this.save && this.save.biking && !this.CanBikeHere()) this.save.biking = false;
     this.UpdateBike();
@@ -219,6 +221,81 @@ Object.assign(GameManager.prototype, {
     this.bikeSr.flipX = this.facing === 3;
     this.bikeSr.transform.localPosition = new Vector3(0, f2 === 2 ? -0.32 : -0.28, 0);
     this.bikeSr.sortingOrder = this.playerSr.sortingOrder + (this.facing === 0 ? 1 : -1);
+  },
+
+  // ---------------- doors that open, footprints in sand and snow (Gen 3-5 overworld touches) ----------------
+  ShowOpenDoor(at, on) {
+    if (!this.doorSr) {
+      const go = new GameObject("Open door");
+      this.doorSr = go.AddComponent(SpriteRenderer);
+      this.doorSr.sprite = SpriteFactory.ToSprite(SpriteFactory.OpenDoor(), new Vector2(0.5, 0.5));
+    }
+    this.doorSr.gameObject.SetActive(on);
+    if (!on) return;
+    this.doorSr.transform.position = TileCenter(at);
+    this.doorSr.sortingOrder = this.playerSr.sortingOrder - 2;
+  },
+
+  // walking into a building: the door swings open, you step in, then the screen fades
+  *EnterDoor(warp) {
+    this.mode = Mode.Cutscene;
+    this.ShowOpenDoor(this.pos, true);
+    if (this.Sfx) this.Sfx("door");
+    let t = 0;
+    const from = this.player.position;
+    while (t < 0.22) { t += Time.deltaTime; this.player.position = from.add(new Vector3(0, 0.25 * Math.min(1, t / 0.22), 0)); yield null; }
+    this.playerSr.enabled = false;
+    yield this.Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face);
+    this.playerSr.enabled = true;
+    this.ShowOpenDoor(this.pos, false);
+  },
+
+  // coming out of a building: the door behind you shows open for a moment
+  *LeftDoor() {
+    const behind = this.pos.add(new Vector2Int(0, 1));
+    if (!World.Cur || World.Cur.kind !== "outdoor" || !IsDoorChar(World.TileAt(behind.x, behind.y))) return;
+    this.ShowOpenDoor(behind, true);
+    let t = 0;
+    while (t < 0.45) { t += Time.deltaTime; yield null; }
+    this.ShowOpenDoor(behind, false);
+  },
+
+  LeaveFootprint(at, face) {
+    if (!World.Cur || World.Cur.kind !== "outdoor" || this.save.surfing || this.save.biking) return;
+    const c = World.TileAt(at.x, at.y);
+    const snow = World.Cur.theme === "snow" && (c === "." || c === ",");
+    const sand = c === "S" || (World.Cur.theme === "beach" && c === ".");
+    if (!sand && !snow) return;
+    if (!this.prints) { this.prints = []; this.printT = []; }
+    if (!this.printSprites) this.printSprites = [false, true].map((s) => SpriteFactory.ToSprite(SpriteFactory.Footprints(s), new Vector2(0.5, 0.5)));
+    let k = this.printT.findIndex((v) => v <= 0);
+    if (k < 0) {
+      if (this.prints.length >= 14) { k = 0; for (let i = 1; i < this.prints.length; i++) if (this.printT[i] < this.printT[k]) k = i; }
+      else { const go = new GameObject("Footprints"); this.prints.push(go.AddComponent(SpriteRenderer)); this.printT.push(0); k = this.prints.length - 1; }
+    }
+    const sr = this.prints[k];
+    sr.sprite = this.printSprites[snow ? 1 : 0];
+    sr.transform.position = TileCenter(at);
+    sr.transform.rotation = Quaternion.Euler(0, 0, face === 0 ? 0 : face === 1 ? 180 : face === 2 ? 90 : -90);
+    sr.sortingOrder = -9;
+    sr.color = new Color(1, 1, 1, 1);
+    sr.gameObject.SetActive(true);
+    this.printT[k] = 1.6;
+  },
+
+  UpdateFootprints() {
+    if (!this.prints) return;
+    for (let i = 0; i < this.prints.length; i++) {
+      if (this.printT[i] <= 0) continue;
+      this.printT[i] -= Time.deltaTime;
+      this.prints[i].color = new Color(1, 1, 1, Mathf.Clamp01(this.printT[i] / 0.8));
+      if (this.printT[i] <= 0) this.prints[i].gameObject.SetActive(false);
+    }
+  },
+
+  ClearFootprints() {
+    if (!this.prints) return;
+    for (let i = 0; i < this.prints.length; i++) { this.printT[i] = 0; this.prints[i].gameObject.SetActive(false); }
   },
 
   // ---------------- fossils ----------------

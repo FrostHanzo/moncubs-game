@@ -72,6 +72,7 @@ function Sfx(kind) {
   switch (kind) {
     case "throw": for (let i = 0; i < 10; i++) song.Add(Ch.Harmony, i, 1, 60 + i * 3, 0.1 + i * 0.01, 0.125, false); break;
     case "pop": for (let i = 0; i < 6; i++) song.Add(Ch.Melody, i, 1, 72 + i * 4, 0.3, 0.25, false); song.Add(Ch.Drum, 0, 3, 3, 0.25); break;
+    case "door": song.Add(Ch.Drum, 0, 2, 2, 0.35); song.Add(Ch.Bass, 1, 3, 45, 0.3); song.Add(Ch.Melody, 2, 2, 69, 0.08, 0.5, false); break;   // a door opening as you walk in
     case "drop": song.Add(Ch.Bass, 0, 4, 52, 0.5); song.Add(Ch.Bass, 8, 3, 50, 0.35); song.Add(Ch.Bass, 14, 2, 48, 0.25); break;
     case "wobble":
       song.Add(Ch.Drum, 0, 2, 2, 0.45); song.Add(Ch.Melody, 0, 2, 64, 0.18, 0.5, false);

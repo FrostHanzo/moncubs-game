@@ -51,20 +51,20 @@ namespace MonsterGame
             GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Nature:</b> " + c.NatureName + "   <size=13>(" + c.NatureText + ")</size>", label); y += 32;
             GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Ability:</b> " + c.AbilityName, label); y += 26;
             GUI.Label(new Rect(right.x + 32, y, 500, 22), "<size=13>" + c.AbilityDesc + "</size>", small); y += 32;
-            string[] names = { "HP", "Attack", "Defense", "Speed" };
-            int[] vals = { c.MaxHp, c.Atk, c.Def, c.Spd };
-            int[] bases = { c.Species.BaseHp, c.Species.BaseAtk, c.Species.BaseDef, c.Species.BaseSpd };
+            string[] names = { "HP", "Attack", "Defense", "Sp. Atk", "Sp. Def", "Speed" };
+            int[] vals = { c.MaxHp, c.Atk, c.Def, c.SAtk, c.SDef, c.Spd };
+            int[] bases = { c.Species.BaseHp, c.Species.BaseAtk, c.Species.BaseDef, c.Species.BaseSAtk, c.Species.BaseSDef, c.Species.BaseSpd };
             string nt = c.NatureText;
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 6; i++)
             {
                 string col = i > 0 && nt.StartsWith(names[i] + " up") ? "#FF8A80" : i > 0 && nt.Contains(names[i] + " down") ? "#82B1FF" : "#FFFFFF";
                 GUI.Label(new Rect(right.x + 16, y, 120, 24), "<color=" + col + ">" + names[i] + "</color>", label);
                 GUI.Label(new Rect(right.x + 140, y, 110, 24), i == 0 ? c.hp + " / " + vals[0] : vals[i].ToString(), label);
                 Fill(new Rect(right.x + 260, y + 8, 270, 8), new Color(0.2f, 0.2f, 0.25f));
                 Fill(new Rect(right.x + 260, y + 8, 270 * Mathf.Clamp01(bases[i] / 150f), 8), new Color(0.4f, 0.8f, 0.5f));
-                y += 28;
+                y += 25;
             }
-            y += 10;
+            y += 6;
             GUI.Label(new Rect(right.x + 16, y, 520, 26), "<b>Moves</b>", label); y += 30;
             foreach (var m in c.KnownMoves())
             {
@@ -73,7 +73,7 @@ namespace MonsterGame
                 Fill(new Rect(right.x + 16, y + 2, 84, 20), Dex.TypeColor(mv.Type));
                 GUI.Label(new Rect(right.x + 16, y, 84, 24), "<size=12><b>" + mv.Type + "</b></size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
                 GUI.Label(new Rect(right.x + 110, y, 200, 24), mv.Name, label);
-                GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + (mv.IsStatus ? "Status" : "Power " + mv.Power) + "  \u00b7  Acc " + mv.Accuracy + "  \u00b7  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", small);
+                GUI.Label(new Rect(right.x + 300, y, 240, 24), "<size=13>" + mv.CategoryName + (mv.IsStatus ? "" : " " + mv.Power) + "  \u00b7  Acc " + mv.Accuracy + "  \u00b7  PP " + c.PP(m) + "/" + Creature.MaxPP(m) + "</size>", small);
                 if (!string.IsNullOrEmpty(mv.EffectText)) GUI.Label(new Rect(right.x + 110, y + 22, 420, 20), "<size=11>" + mv.EffectText + "</size>", small);
                 y += 46;
             }

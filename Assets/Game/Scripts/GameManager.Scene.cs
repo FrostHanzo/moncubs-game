@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -131,6 +132,93 @@ namespace MonsterGame
         {
             if (c == null) return;
             Sfx("cry:" + c.speciesId + ":" + Mathf.Max(1, c.Species.Stage));
+        }
+    
+        // ---------------- the battle transition, like Gen 3-5 ----------------
+        // The world flashes twice, then a wipe covers it: bars for wild MonCubs, blinds for trainers,
+        // shutters with a bright streak for Gym Leaders, the rival, the Elite Four and legendaries.
+        // Then the battle opens up from the middle.
+        public const float TransOut = 0.95f, TransDur = 1.3f;
+        float transT = 99f;
+        int transKind;
+
+        void StartTransition()
+        {
+            transT = 0f;
+            transKind = trainer == null ? (Enemy.Species.Legendary ? 2 : 0)
+                : (trainer.D.kind == "leader" || trainer.D.kind == "champion" || IsRival(trainer.D) ? 2 : 1);
+        }
+
+        IEnumerator PlayTransition()
+        {
+            while (transT < TransDur) { transT += Time.deltaTime; yield return null; }
+        }
+
+        bool TransitionCovers { get { return transT < TransOut; } }
+
+        void DrawTransition(float vw)
+        {
+            if (transT >= TransDur) return;
+            if (transT >= TransOut)
+            {
+                // the battle opens from the middle
+                float p = Mathf.Clamp01((transT - TransOut) / (TransDur - TransOut));
+                float hh = 270f * (1f - p * p);
+                Fill(new Rect(0, 0, vw, hh), Color.black);
+                Fill(new Rect(0, 540 - hh, vw, hh), Color.black);
+                return;
+            }
+            // two quick white flashes
+            if (transT < 0.32f)
+            {
+                float f = Mathf.Sin(transT / 0.16f * Mathf.PI);
+                Fill(new Rect(0, 0, vw, 540), new Color(1, 1, 1, Mathf.Abs(f) * 0.85f));
+                return;
+            }
+            float t = Mathf.Clamp01((transT - 0.32f) / (TransOut - 0.32f - 0.05f));
+            if (transKind == 0)
+            {
+                // eight bars, sliding in from alternate sides
+                int n = 8; float bh = 540f / n;
+                for (int i = 0; i < n; i++)
+                {
+                    float k = Mathf.Clamp01(t * 1.6f - i * 0.075f);
+                    float w = vw * k;
+                    Fill(new Rect(i % 2 == 0 ? 0 : vw - w, i * bh, w, bh + 1), Color.black);
+                }
+            }
+            else if (transKind == 1)
+            {
+                // blinds drop down one after another, with an orb rolling across
+                int n = 12; float bw = vw / n;
+                for (int i = 0; i < n; i++)
+                {
+                    float k = Mathf.Clamp01(t * 1.7f - i * 0.06f);
+                    Fill(new Rect(i * bw, 0, bw + 1, 540 * k), Color.black);
+                }
+                if (orbTex != null && t < 0.95f)
+                {
+                    float x = -60 + (vw + 120) * t, y = 270 - 40;
+                    var m = GUI.matrix;
+                    GUIUtility.RotateAroundPivot(t * 720f, new Vector2(x + 40, y + 40));
+                    GUI.DrawTexture(new Rect(x, y, 80, 80), orbTex);
+                    GUI.matrix = m;
+                }
+            }
+            else
+            {
+                // shutters close from top and bottom, then a bright streak where they meet
+                float k = Mathf.Clamp01(t * 1.25f);
+                float hh = 270f * k * k;
+                Fill(new Rect(0, 0, vw, hh), Color.black);
+                Fill(new Rect(0, 540 - hh, vw, hh), Color.black);
+                if (k > 0.55f)
+                {
+                    float sw = vw * Mathf.Clamp01((k - 0.55f) / 0.4f);
+                    Fill(new Rect(vw / 2 - sw / 2, 262, sw, 16), new Color(1f, 0.85f, 0.3f, 1f));
+                    Fill(new Rect(vw / 2 - sw / 2, 267, sw, 6), Color.white);
+                }
+            }
         }
     }
 }

@@ -68,6 +68,24 @@ Object.assign(SpriteFactory, {
     return cv.ToTexture();
   },
 
+  // a door standing open: what you see for a moment as you step through it
+  OpenDoor() {
+    const cv = new Canvas(16, 16);
+    cv.Rect(3, 0, 12, 13, Ink);
+    cv.Rect(4, 0, 11, 12, H("#1C1820"));
+    cv.Rect(4, 0, 11, 3, H("#3A3242"));
+    cv.Rect(4, 0, 11, 0, H("#6A5A48"));
+    return cv.ToTexture();
+  },
+
+  // footprints in sand or snow: two small marks, drawn for one step
+  Footprints(snow) {
+    const cv = new Canvas(16, 16);
+    const c = snow ? new Color32(150, 170, 200, 170) : new Color32(150, 120, 70, 150);
+    cv.Ellipse(5.5, 9, 1.6, 2.2, c); cv.Ellipse(10.5, 6, 1.6, 2.2, c);
+    return cv.ToTexture();
+  },
+
   IceFloorTile(cv, ox, oy, col, r) {
     cv.Rect(ox, oy, ox + 15, oy + 15, H("#BFE6F5"));
     cv.Rect(ox, oy, ox + 15, oy, H("#9ED2E8")); cv.Rect(ox, oy, ox, oy + 15, H("#9ED2E8"));

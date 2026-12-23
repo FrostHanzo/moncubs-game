@@ -30,9 +30,36 @@ namespace MonsterGame
         public MoveData(string name, ElementType type, int power, int accuracy, string effect = "", int chance = 0, int amount = 0)
         {
             Name = name; Type = type; Power = power; Accuracy = accuracy; Effect = effect ?? ""; Chance = chance; Amount = amount;
+            Special = power > 0 && CategoryOf(name, type);
         }
 
         public bool IsStatus { get { return Power <= 0; } }
+
+        // Gen 4-5 physical/special split: punches, bites and charges hit with Attack against Defense;
+        // beams, blasts, waves and breaths with Sp. Atk against Sp. Def. Names decide; the type decides the rest (like Gen 3).
+        public readonly bool Special;
+        static readonly string[] PhysicalWords = { "Tackle", "Bite", "Slam", "Charge", "Dash", "Crash", "Lash", "Pelt", "Spark", "Nip", "Shard", "Crush",
+            "Jab", "Kick", "Punch", "Strike", "Sting", "Toss", "Fang", "Peck", "Slash", "Dive", "Poke", "Drop", "Landslide", "Claw", "Rush", "Swipe",
+            "Ambush", "Tap", "Grind", "Pounce", "Flop", "Chomp", "Blaze", "Undertow", "Whip", "Snap", "Lance", "Dart", "Snowball", "Uppercut", "Smash",
+            "Stomp", "Burrow", "Slice", "Spin", "Swarm", "Megapincer", "Fist", "Rockfall", "Step", "Rake", "Hammer", "Toss" };
+        static readonly string[] SpecialWords = { "Ember", "Puff", "Burst", "Jet", "Shot", "Wave", "Storm", "Beam", "Zap", "Miasma", "Slap", "Rumble",
+            "Gust", "Pulse", "Blast", "Spook", "Haunt", "Terror", "Fury", "Cannon", "Twinkle", "Spit", "Firestream", "Riptide", "Sip", "Drain", "Gale",
+            "Bolt", "Breath", "Howl", "Corrode", "Bomb", "Roar", "Mudslide", "Flap", "Psyburst", "Orb", "Glow", "Glimmer", "Torrent", "Smog" };
+        static bool IsSpecialType(ElementType t)
+        {
+            return t == ElementType.Fire || t == ElementType.Water || t == ElementType.Grass || t == ElementType.Electric || t == ElementType.Ice
+                || t == ElementType.Psychic || t == ElementType.Dragon || t == ElementType.Dark || t == ElementType.Fairy;
+        }
+        static bool CategoryOf(string name, ElementType type)
+        {
+            var words = name.Split(' ');
+            string last = words[words.Length - 1];
+            if (Array.IndexOf(SpecialWords, last) >= 0) return true;
+            if (Array.IndexOf(PhysicalWords, last) >= 0) return false;
+            foreach (var w in words) { if (Array.IndexOf(SpecialWords, w) >= 0) return true; if (Array.IndexOf(PhysicalWords, w) >= 0) return false; }
+            return IsSpecialType(type);
+        }
+        public string CategoryName { get { return IsStatus ? "Status" : Special ? "Special" : "Physical"; } }
         public bool TargetsSelf
         {
             get
@@ -86,6 +113,7 @@ namespace MonsterGame
         public int EvolvesTo = -1;
         public int EvolveLevel;
         public int BaseHp, BaseAtk, BaseDef, BaseSpd;
+        public int BaseSAtk, BaseSDef;   // Sp. Atk and Sp. Def (Gen 3+), worked out from the type and the other stats
         public bool HasTypeOf(ElementType t) { return Type == t || (HasType2 && Type2 == t); }
         public Color Main, Accent;
         public string Feature;     // original-8 art style ("" = part-based art)
@@ -158,6 +186,7 @@ namespace MonsterGame
                     Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb
                 };
                 if (s.HasType2) s.Type2 = ParseType(j.type2);
+                DeriveSpecialStats(s);
                 Species.Add(s);
                 if (s.Stage == 1 && !s.Legendary)
                     for (int r = 0; r < s.Rarity; r++) WildPool.Add(s.Id);
@@ -165,6 +194,29 @@ namespace MonsterGame
         }
 
         public static int Count { get { return Species.Count; } }
+
+        // Sp. Atk and Sp. Def for every species, from its types and its other stats (integer maths, so Unity and the web agree):
+        // fire, water, grass, electric, ice, psychic, dragon, dark and fairy types lean special; fighting, rock, ground,
+        // steel, bug and normal types lean physical; a little per-species wobble so no two families are the same.
+        static int Lean(ElementType t)
+        {
+            switch (t)
+            {
+                case ElementType.Fire: case ElementType.Water: case ElementType.Grass: case ElementType.Electric: case ElementType.Ice:
+                case ElementType.Psychic: case ElementType.Dragon: case ElementType.Fairy: case ElementType.Ghost: return 2;
+                case ElementType.Fighting: case ElementType.Rock: case ElementType.Ground: case ElementType.Steel: case ElementType.Bug: return -2;
+                default: return 0;
+            }
+        }
+        public static void DeriveSpecialStats(SpeciesData s)
+        {
+            int lean = Lean(s.Type) * 2 + (s.HasType2 ? Lean(s.Type2) : 0);        // -6 .. 6
+            int wob = (s.Id * 37 + 11) % 21 - 10;                                     // -10 .. 10
+            int wob2 = (s.Id * 53 + 7) % 21 - 10;
+            int mid = (s.BaseAtk + s.BaseDef) / 2;
+            s.BaseSAtk = Math.Max(10, s.BaseAtk * (100 + lean * 3) / 100 + wob / 2);
+            s.BaseSDef = Math.Max(10, (s.BaseDef * (100 + wob2) + mid * 10) / 110 + lean);
+        }
 
         static ElementType ParseType(string t)
         {
@@ -307,11 +359,17 @@ namespace MonsterGame
         public int Atk { get { return Nat(Species.BaseAtk * 2 * level / 50 + 5 + Bonus(evAtk), 0); } }
         public int Def { get { return Nat(Species.BaseDef * 2 * level / 50 + 5 + Bonus(evDef), 1); } }
         public int Spd { get { return Nat(Species.BaseSpd * 2 * level / 50 + 5 + Bonus(evSpd), 2); } }
+        public int SAtk { get { return Nat(Species.BaseSAtk * 2 * level / 50 + 5 + Bonus(evAtk), 3); } }
+        public int SDef { get { return Nat(Species.BaseSDef * 2 * level / 50 + 5 + Bonus(evDef), 4); } }
 
         // ---- natures (Gen 3+): one stat +10%, another -10% (integer maths, so Unity and the web agree) ----
         public int nature = -1;
-        public static readonly string[] NatureNames = { "Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful" };
-        static readonly int[] NatUp = { -1, 0, 0, 1, -1, 1, 2, 2, -1 }, NatDown = { -1, 1, 2, 0, -1, 2, 0, 1, -1 };   // 0 Attack, 1 Defense, 2 Speed
+        // 25 natures like Gen 3-5: every stat pair, plus five that change nothing. The first nine are the old ones, so saves keep theirs.
+        public static readonly string[] NatureNames = { "Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful",
+            "Fierce", "Brash", "Guarded", "Rugged", "Brisk", "Zippy", "Clever", "Dreamy", "Thoughtful", "Witty",
+            "Serene", "Polite", "Patient", "Wary", "Mellow", "Plain" };
+        static readonly int[] NatUp =   { -1, 0, 0, 1, -1, 1, 2, 2, -1,  0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, -1, -1 };
+        static readonly int[] NatDown = { -1, 1, 2, 0, -1, 2, 0, 1, -1,  3, 4, 3, 4, 3, 4, 0, 1, 2, 4, 0, 1, 2, 3, -1, -1 };   // 0 Atk, 1 Def, 2 Speed, 3 Sp. Atk, 4 Sp. Def
         int Nat(int v, int stat)
         {
             if (nature < 0 || nature >= NatUp.Length) return v;
@@ -325,7 +383,7 @@ namespace MonsterGame
             get
             {
                 if (nature < 0 || NatUp[nature] < 0) return "No stat changes";
-                string[] st = { "Attack", "Defense", "Speed" };
+                string[] st = { "Attack", "Defense", "Speed", "Sp. Atk", "Sp. Def" };
                 return st[NatUp[nature]] + " up, " + st[NatDown[nature]] + " down";
             }
         }

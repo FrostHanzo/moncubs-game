@@ -298,6 +298,7 @@ namespace MonsterGame
             while (fade < 1f) { fade = Mathf.MoveTowards(fade, 1f, Time.deltaTime * 5f); yield return null; }
             LoadMap(mapId, at, face);
             Save();
+            StartCoroutine(LeftDoor());
             while (fade > 0f) { fade = Mathf.MoveTowards(fade, 0f, Time.deltaTime * 5f); yield return null; }
             mode = Mode.World;
         }
@@ -488,6 +489,7 @@ namespace MonsterGame
             }
 
             if (mode != Mode.Battle) UpdateNpcIdle();
+            UpdateFootprints();
             UpdateParticles();
             UpdateAmbient();
             FollowCamera();
@@ -833,6 +835,7 @@ namespace MonsterGame
             if (DaycareStep()) return;   // an Egg hatched
             char c = World.TileAt(pos.x, pos.y);
             if (SpriteFactory.IsTallGrass(c)) Rustle(TileCenter(pos));
+            LeaveFootprint(prevPos, facing);   // sand and snow keep your steps for a moment
 
             // walking together makes your team fonder of you
             if (++save.friendSteps >= 128) { save.friendSteps = 0; foreach (var pm in save.party) pm.AddFriendship(1); }
@@ -863,6 +866,7 @@ namespace MonsterGame
                 Save();
                 return;
             }
+            if (warp != null && World.Cur.kind == "outdoor" && IsDoorChar(c)) { StartCoroutine(EnterDoor(warp)); return; }   // the door opens and you step in
             if (warp != null) { StartCoroutine(Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face)); return; }
 
             if (c == 'H')

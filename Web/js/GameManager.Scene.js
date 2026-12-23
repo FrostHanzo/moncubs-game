@@ -96,4 +96,67 @@ Object.assign(GameManager.prototype, {
   },
 
   Cry(c) { if (c) this.Sfx("cry:" + c.speciesId + ":" + Math.max(1, c.Species.Stage)); },
+
+  // ---------------- the battle transition, like Gen 3-5 ----------------
+  // The world flashes twice, then a wipe covers it: bars for wild MonCubs, blinds for trainers,
+  // shutters with a bright streak for Gym Leaders, the rival, the Elite Four and legendaries.
+  // Then the battle opens up from the middle.
+  StartTransition() {
+    this.transT = 0;
+    const t = this.trainer;
+    this.transKind = !t ? (this.Enemy.Species.Legendary ? 2 : 0)
+      : (t.D.kind === "leader" || t.D.kind === "champion" || (this.IsRival && this.IsRival(t.D)) ? 2 : 1);
+  },
+
+  *PlayTransition() {
+    while (this.transT < TransDur) { this.transT += Time.deltaTime; yield null; }
+  },
+
+  DrawTransition(vw) {
+    const T = this.transT ?? 99;
+    if (T >= TransDur) return;
+    const black = new Color(0, 0, 0, 1);
+    if (T >= TransOut) {
+      const p = Mathf.Clamp01((T - TransOut) / (TransDur - TransOut)), hh = 270 * (1 - p * p);
+      this.Fill(new Rect(0, 0, vw, hh), black);
+      this.Fill(new Rect(0, 540 - hh, vw, hh), black);
+      return;
+    }
+    if (T < 0.32) {
+      const f = Math.sin(T / 0.16 * Math.PI);
+      this.Fill(new Rect(0, 0, vw, 540), new Color(1, 1, 1, Math.abs(f) * 0.85));
+      return;
+    }
+    const t = Mathf.Clamp01((T - 0.32) / (TransOut - 0.32 - 0.05));
+    if (this.transKind === 0) {
+      const n = 8, bh = 540 / n;
+      for (let i = 0; i < n; i++) {
+        const k = Mathf.Clamp01(t * 1.6 - i * 0.075), w = vw * k;
+        this.Fill(new Rect(i % 2 === 0 ? 0 : vw - w, i * bh, w, bh + 1), black);
+      }
+    } else if (this.transKind === 1) {
+      const n = 12, bw = vw / n;
+      for (let i = 0; i < n; i++) {
+        const k = Mathf.Clamp01(t * 1.7 - i * 0.06);
+        this.Fill(new Rect(i * bw, 0, bw + 1, 540 * k), black);
+      }
+      if (this.orbTex && t < 0.95) {
+        const x = -60 + (vw + 120) * t, y = 270 - 40;
+        GUI.DrawTexture(new Rect(x, y, 80, 80), this.orbTex);
+      }
+    } else {
+      const k = Mathf.Clamp01(t * 1.25), hh = 270 * k * k;
+      this.Fill(new Rect(0, 0, vw, hh), black);
+      this.Fill(new Rect(0, 540 - hh, vw, hh), black);
+      if (k > 0.55) {
+        const sw = vw * Mathf.Clamp01((k - 0.55) / 0.4);
+        this.Fill(new Rect(vw / 2 - sw / 2, 262, sw, 16), new Color(1, 0.85, 0.3, 1));
+        this.Fill(new Rect(vw / 2 - sw / 2, 267, sw, 6), new Color(1, 1, 1, 1));
+      }
+    }
+  },
 });
+
+const TransOut = 0.95, TransDur = 1.3;
+
+Object.defineProperty(GameManager.prototype, "TransitionCovers", { get() { return (this.transT ?? 99) < TransOut; } });

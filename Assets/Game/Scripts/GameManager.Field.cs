@@ -35,6 +35,7 @@ namespace MonsterGame
         {
             clearedHere.Clear(); movedHere.Clear();
             switchOn = strengthOn = sliding = false;
+            ClearFootprints();
             SafariLeftCheck();
             if (save != null && save.biking && !CanBikeHere()) save.biking = false;
             UpdateBike();
@@ -262,6 +263,95 @@ namespace MonsterGame
             bikeSr.flipX = facing == 3;
             bikeSr.transform.localPosition = new Vector3(0, f2 == 2 ? -0.32f : -0.28f, 0);
             bikeSr.sortingOrder = playerSr.sortingOrder + (facing == 0 ? 1 : -1);
+        }
+
+        // ---------------- doors that open, footprints in sand and snow (Gen 3-5 overworld touches) ----------------
+        SpriteRenderer doorSr;
+        readonly List<SpriteRenderer> prints = new List<SpriteRenderer>();
+        readonly List<float> printT = new List<float>();
+        Sprite[] printSprites;
+
+        static bool IsDoorChar(char c) { return c == 'D' || c == 'H' || c == 'm' || c == 'G' || c == 'J'; }
+
+        void ShowOpenDoor(Vector2Int at, bool on)
+        {
+            if (doorSr == null)
+            {
+                var go = new GameObject("Open door");
+                doorSr = go.AddComponent<SpriteRenderer>();
+                doorSr.sprite = SpriteFactory.ToSprite(SpriteFactory.OpenDoor(), new Vector2(0.5f, 0.5f));
+            }
+            doorSr.gameObject.SetActive(on);
+            if (!on) return;
+            doorSr.transform.position = TileCenter(at);
+            doorSr.sortingOrder = playerSr.sortingOrder - 2;
+        }
+
+        // walking into a building: the door swings open, you step in, then the screen fades
+        IEnumerator EnterDoor(WarpData warp)
+        {
+            mode = Mode.Cutscene;
+            ShowOpenDoor(pos, true);
+            Sfx("door");
+            float t = 0;
+            var from = player.position;
+            while (t < 0.22f) { t += Time.deltaTime; player.position = from + new Vector3(0, 0.25f * t / 0.22f, 0); yield return null; }
+            playerSr.enabled = false;
+            yield return Travel(warp.to, new Vector2Int(warp.tx, warp.ty), warp.face);
+            playerSr.enabled = true;
+            ShowOpenDoor(pos, false);
+        }
+
+        // coming out of a building: the door behind you shows open for a moment
+        IEnumerator LeftDoor()
+        {
+            var behind = pos + new Vector2Int(0, 1);
+            if (World.Cur == null || World.Cur.kind != "outdoor" || !IsDoorChar(World.TileAt(behind.x, behind.y))) yield break;
+            ShowOpenDoor(behind, true);
+            yield return new WaitForSeconds(0.45f);
+            ShowOpenDoor(behind, false);
+        }
+
+        void LeaveFootprint(Vector2Int at, int face)
+        {
+            if (World.Cur == null || World.Cur.kind != "outdoor" || save.surfing || save.biking) return;
+            char c = World.TileAt(at.x, at.y);
+            bool snow = World.Cur.theme == "snow" && (c == '.' || c == ',');
+            bool sand = c == 'S' || (World.Cur.theme == "beach" && c == '.');
+            if (!sand && !snow) return;
+            if (printSprites == null)
+                printSprites = new[] { SpriteFactory.ToSprite(SpriteFactory.Footprints(false), new Vector2(0.5f, 0.5f)),
+                                       SpriteFactory.ToSprite(SpriteFactory.Footprints(true), new Vector2(0.5f, 0.5f)) };
+            SpriteRenderer sr = null; int k = -1;
+            for (int i = 0; i < prints.Count; i++) if (printT[i] <= 0f) { sr = prints[i]; k = i; break; }
+            if (sr == null)
+            {
+                if (prints.Count >= 14) { k = 0; for (int i = 1; i < prints.Count; i++) if (printT[i] < printT[k]) k = i; sr = prints[k]; }
+                else { var go = new GameObject("Footprints"); sr = go.AddComponent<SpriteRenderer>(); prints.Add(sr); printT.Add(0f); k = prints.Count - 1; }
+            }
+            sr.sprite = printSprites[snow ? 1 : 0];
+            sr.transform.position = TileCenter(at);
+            sr.transform.rotation = Quaternion.Euler(0, 0, face == 0 ? 0 : face == 1 ? 180 : face == 2 ? 90 : -90);
+            sr.sortingOrder = -9;
+            sr.color = Color.white;
+            sr.gameObject.SetActive(true);
+            printT[k] = 1.6f;
+        }
+
+        void UpdateFootprints()
+        {
+            for (int i = 0; i < prints.Count; i++)
+            {
+                if (printT[i] <= 0f) continue;
+                printT[i] -= Time.deltaTime;
+                prints[i].color = new Color(1, 1, 1, Mathf.Clamp01(printT[i] / 0.8f));
+                if (printT[i] <= 0f) prints[i].gameObject.SetActive(false);
+            }
+        }
+
+        void ClearFootprints()
+        {
+            for (int i = 0; i < prints.Count; i++) { printT[i] = 0f; prints[i].gameObject.SetActive(false); }
         }
 
         // ---------------- fossils ----------------

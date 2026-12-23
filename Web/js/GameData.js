@@ -8,11 +8,45 @@ export const ElementType = {};
 ElementTypeNames.forEach((n, i) => (ElementType[n] = i));
 export function TypeName(t) { return ElementTypeNames[t]; }
 
+// Gen 4-5 physical/special split: punches, bites and charges hit with Attack against Defense;
+// beams, blasts, waves and breaths with Sp. Atk against Sp. Def. Names decide; the type decides the rest (like Gen 3).
+const PhysicalWords = ["Tackle", "Bite", "Slam", "Charge", "Dash", "Crash", "Lash", "Pelt", "Spark", "Nip", "Shard", "Crush",
+  "Jab", "Kick", "Punch", "Strike", "Sting", "Toss", "Fang", "Peck", "Slash", "Dive", "Poke", "Drop", "Landslide", "Claw", "Rush", "Swipe",
+  "Ambush", "Tap", "Grind", "Pounce", "Flop", "Chomp", "Blaze", "Undertow", "Whip", "Snap", "Lance", "Dart", "Snowball", "Uppercut", "Smash",
+  "Stomp", "Burrow", "Slice", "Spin", "Swarm", "Megapincer", "Fist", "Rockfall", "Step", "Rake", "Hammer", "Toss"];
+const SpecialWords = ["Ember", "Puff", "Burst", "Jet", "Shot", "Wave", "Storm", "Beam", "Zap", "Miasma", "Slap", "Rumble",
+  "Gust", "Pulse", "Blast", "Spook", "Haunt", "Terror", "Fury", "Cannon", "Twinkle", "Spit", "Firestream", "Riptide", "Sip", "Drain", "Gale",
+  "Bolt", "Breath", "Howl", "Corrode", "Bomb", "Roar", "Mudslide", "Flap", "Psyburst", "Orb", "Glow", "Glimmer", "Torrent", "Smog"];
+const SpecialTypeNames = ["Fire", "Water", "Grass", "Electric", "Ice", "Psychic", "Dragon", "Dark", "Fairy"];
+function CategoryOf(name, type) {
+  const words = name.split(" "), last = words[words.length - 1];
+  if (SpecialWords.includes(last)) return true;
+  if (PhysicalWords.includes(last)) return false;
+  for (const w of words) { if (SpecialWords.includes(w)) return true; if (PhysicalWords.includes(w)) return false; }
+  return SpecialTypeNames.includes(ElementTypeNames[type]);
+}
+// Sp. Atk and Sp. Def for every species, from its types and its other stats (same integer maths as Unity)
+function Lean(t) {
+  const n = ElementTypeNames[t];
+  if (["Fire", "Water", "Grass", "Electric", "Ice", "Psychic", "Dragon", "Fairy", "Ghost"].includes(n)) return 2;
+  if (["Fighting", "Rock", "Ground", "Steel", "Bug"].includes(n)) return -2;
+  return 0;
+}
+export function DeriveSpecialStats(s) {
+  const lean = Lean(s.Type) * 2 + (s.HasType2 ? Lean(s.Type2) : 0);
+  const wob = (s.Id * 37 + 11) % 21 - 10, wob2 = (s.Id * 53 + 7) % 21 - 10;
+  const mid = Math.trunc((s.BaseAtk + s.BaseDef) / 2);
+  s.BaseSAtk = Math.max(10, Math.trunc(s.BaseAtk * (100 + lean * 3) / 100) + Math.trunc(wob / 2));
+  s.BaseSDef = Math.max(10, Math.trunc((s.BaseDef * (100 + wob2) + mid * 10) / 110) + lean);
+}
+
 export class MoveData {
   constructor(name, type, power, accuracy, effect = "", chance = 0, amount = 0) {
     this.Name = name; this.Type = type; this.Power = power; this.Accuracy = accuracy; this.Effect = effect || ""; this.Chance = chance; this.Amount = amount;
+    this.Special = power > 0 && CategoryOf(name, type);
   }
   get IsStatus() { return this.Power <= 0; }
+  get CategoryName() { return this.IsStatus ? "Status" : this.Special ? "Special" : "Physical"; }
   get TargetsSelf() { return ["atk+", "def+", "spd+", "crit+", "bulk", "dance", "heal"].includes(this.Effect); }
   get Priority() { return this.Effect === "priority" ? 1 : 0; }
   get EffectText() {
@@ -71,7 +105,7 @@ export const Dex = {
       Object.assign(s, {
         Id: j.id, Name: j.name, Type: parseType(j.type), HasType2: !!j.type2,
         Stage: j.stage, EvolvesTo: j.evolvesTo, EvolveLevel: j.evolveLevel,
-        BaseHp: j.hp, BaseAtk: j.atk, BaseDef: j.def, BaseSpd: j.spd,
+        BaseHp: j.hp, BaseAtk: j.atk, BaseDef: j.def, BaseSpd: j.spd, BaseSAtk: 0, BaseSDef: 0,
         Main: Dex.Hex(j.main), Accent: Dex.Hex(j.accent), Feature: j.feature || "",
         Body: j.body || "", Parts: j.parts || [], Pattern: j.pattern || "none",
         Eyes: j.eyes || "normal", Size: !j.size || j.size <= 0 ? 1 : j.size,
@@ -79,6 +113,7 @@ export const Dex = {
         Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb,
       });
       if (s.HasType2) s.Type2 = parseType(j.type2);
+      DeriveSpecialStats(s);
       this.Species.push(s);
       if (s.Stage === 1 && !s.Legendary) for (let r = 0; r < s.Rarity; r++) this.WildPool.push(s.Id);
     }
@@ -133,8 +168,12 @@ function buildChart() {
 }
 
 const idiv = (a, b) => Math.trunc(a / b);
-export const NatureNames = ["Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful"];
-const NatUp = [-1, 0, 0, 1, -1, 1, 2, 2, -1], NatDown = [-1, 1, 2, 0, -1, 2, 0, 1, -1];   // 0 Attack, 1 Defense, 2 Speed
+// 25 natures like Gen 3-5: every stat pair, plus five that change nothing. The first nine are the old ones, so saves keep theirs.
+export const NatureNames = ["Easygoing", "Reckless", "Stubborn", "Gentle", "Curious", "Steady", "Timid", "Hasty", "Cheerful",
+  "Fierce", "Brash", "Guarded", "Rugged", "Brisk", "Zippy", "Clever", "Dreamy", "Thoughtful", "Witty",
+  "Serene", "Polite", "Patient", "Wary", "Mellow", "Plain"];
+const NatUp =   [-1, 0, 0, 1, -1, 1, 2, 2, -1,  0, 0, 1, 1, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, -1, -1];
+const NatDown = [-1, 1, 2, 0, -1, 2, 0, 1, -1,  3, 4, 3, 4, 3, 4, 0, 1, 2, 4, 0, 1, 2, 3, -1, -1];   // 0 Atk, 1 Def, 2 Speed, 3 Sp. Atk, 4 Sp. Def
 export const Abilities = {
   blaze_heart: ["Blaze Heart", "Fire moves are 50% stronger when HP is low."], tide_heart: ["Tide Heart", "Water moves are 50% stronger when HP is low."],
   leaf_heart: ["Leaf Heart", "Grass moves are 50% stronger when HP is low."], glare: ["Glare", "Lowers the foe's Attack when it comes out."],
@@ -185,6 +224,8 @@ export class Creature {
   get Atk() { return this.Nat(idiv(this.Species.BaseAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk), 0); }
   get Def() { return this.Nat(idiv(this.Species.BaseDef * 2 * this.level, 50) + 5 + this.Bonus(this.evDef), 1); }
   get Spd() { return this.Nat(idiv(this.Species.BaseSpd * 2 * this.level, 50) + 5 + this.Bonus(this.evSpd), 2); }
+  get SAtk() { return this.Nat(idiv(this.Species.BaseSAtk * 2 * this.level, 50) + 5 + this.Bonus(this.evAtk), 3); }
+  get SDef() { return this.Nat(idiv(this.Species.BaseSDef * 2 * this.level, 50) + 5 + this.Bonus(this.evDef), 4); }
   // natures (Gen 3+): one stat +10%, another -10% (integer maths, same as Unity)
   Nat(v, stat) {
     const n = this.nature;
@@ -194,7 +235,7 @@ export class Creature {
     return v;
   }
   get NatureName() { const n = this.nature; return n >= 0 && n < NatureNames.length ? NatureNames[n] : "Easygoing"; }
-  get NatureText() { const n = this.nature, st = ["Attack", "Defense", "Speed"]; if (!(n >= 0) || NatUp[n] < 0) return "No stat changes"; return st[NatUp[n]] + " up, " + st[NatDown[n]] + " down"; }
+  get NatureText() { const n = this.nature, st = ["Attack", "Defense", "Speed", "Sp. Atk", "Sp. Def"]; if (!(n >= 0) || NatUp[n] < 0) return "No stat changes"; return st[NatUp[n]] + " up, " + st[NatDown[n]] + " down"; }
   // abilities (Gen 3+): every family has one, picked by its type
   static AbilityOf(id) {
     const s = Dex.Species[id];
