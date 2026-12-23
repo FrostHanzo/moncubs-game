@@ -62,7 +62,7 @@ namespace MonsterGame
                 case Mode.Starter: DrawStarter(vw); break;
                 case Mode.World: case Mode.Cutscene: DrawWorldHud(vw); DrawMoveDebug(); break;
                 case Mode.Dialog: DrawWorldHud(vw); DrawDialog(vw); break;
-                case Mode.Battle: if (!TransitionCovers) DrawBattle(vw); DrawTransition(vw); break;
+                case Mode.Battle: if (!TransitionCovers) { if (format != BattleFormat.Single) DrawMultiBattle(vw); else DrawBattle(vw); } DrawTransition(vw); break;
                 case Mode.Party: DrawParty(vw); break;
                 case Mode.Dex: DrawDex(vw); break;
                 case Mode.Map: DrawMap(vw); break;
@@ -429,9 +429,9 @@ namespace MonsterGame
             {
                 var c = save.party[i];
                 var r = new Rect(area.x + 10, area.y + 40 + i * 52, area.width - 20, 48);
-                bool can = pickTarget || (!c.Fainted && i != activeIdx);
+                bool can = pickTarget || (!c.Fainted && i != activeIdx && !(format != BattleFormat.Single && OnField(i)));
                 GUI.enabled = can;
-                string status = c.Fainted ? "fainted" : (!pickTarget && i == activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
+                string status = c.Fainted ? "fainted" : (!pickTarget && (i == activeIdx || (format != BattleFormat.Single && OnField(i))) ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
                 if (GUI.Button(r, "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + "   <size=14>" + status + "</size>", button))
                 {
                     int pick = i;

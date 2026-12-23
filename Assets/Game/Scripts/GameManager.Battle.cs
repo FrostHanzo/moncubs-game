@@ -37,6 +37,7 @@ namespace MonsterGame
         {
             var e = Enemy;
             if (e == null) return;
+            if (format != BattleFormat.Single) UpdateMulti();
             UpdateLowHp();
             dispEnemyHp = Mathf.MoveTowards(dispEnemyHp, e.hp, Time.deltaTime * 60f);
             dispPlayerHp = Mathf.MoveTowards(dispPlayerHp, Active.hp, Time.deltaTime * 60f);
@@ -117,8 +118,10 @@ namespace MonsterGame
             if (enemyTeam.Count == 0) return;
             enemyIdx = 0;
             trainer = n;
+            format = FormatFor(n.D);
             BeginBattle();
             encounterMethod = "trainer";
+            if (format != BattleFormat.Single) { MultiBegin(); StartCoroutine(MultiIntro()); return; }
             StartCoroutine(Intro(n.D.name + " sent out " + Enemy.Name + "!"));
         }
 
@@ -182,6 +185,8 @@ namespace MonsterGame
 
         void EndTurn()
         {
+            if (multiActing) return;           // a Double/Triple/Rotation turn carries on by itself
+            if (format != BattleFormat.Single) { MultiCommandStart(); return; }
             busy = false;
             menu = Menu.Main;
             turnCount++;
@@ -190,6 +195,7 @@ namespace MonsterGame
 
         void EndBattle()
         {
+            format = BattleFormat.Single; multiActing = false; multiReplace = -1;
             // beating or catching a legendary moves the story on
             if (legendFight != null && ((Enemy != null && Enemy.Fainted) || caughtThisBattle)) SetFlag(legendFight.setFlag);
             legendFight = null;
@@ -446,6 +452,7 @@ namespace MonsterGame
         // The foe gets a free attack (after you use an item, switch, or fail to run).
         IEnumerator FoeTurn()
         {
+            if (multiActing) yield break;      // in a Double/Triple/Rotation battle every foe acts in the turn order
             if (RoamerFlees()) { yield return RoamerRun(); yield break; }
             flinchP = flinchE = false;
             string act = FoeAction(Enemy, Active);
@@ -474,32 +481,34 @@ namespace MonsterGame
         // Burns, poison, Snack Pouches and berries, after both sides have moved.
         IEnumerator EndOfTurn()
         {
-            for (int side = 0; side < 2; side++)
+            for (int side = 0; side < 2; side++) yield return EndOfTurnSide(side == 0);
+        }
+
+        // one side's end of turn: hail, burns and poison, Regrow, held items and berries
+        IEnumerator EndOfTurnSide(bool player)
+        {
+            var c = player ? Active : Enemy;
+            if (c == null || c.Fainted) yield break;
+            string who = SideName(player);
+            if (battleWeather == "hail" && !c.Species.HasTypeOf(ElementType.Ice))
             {
-                bool player = side == 0;
-                var c = player ? Active : Enemy;
-                if (c == null || c.Fainted) continue;
-                string who = SideName(player);
-                if (battleWeather == "hail" && !c.Species.HasTypeOf(ElementType.Ice))
-                {
-                    c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is buffeted by the hail!");
-                    if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
-                }
-                if (c.status == "brn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is hurt by its burn!"); }
-                else if (c.status == "psn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 8)); Shake(player); yield return Say(who + " is hurt by poison!"); }
-                if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); continue; }
-                if (c.Ability == "regrow" && c.hp < c.MaxHp)
-                {
-                    c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
-                    yield return Say(who + " restored a little HP with Regrow!");
-                }
-                if (c.held == "snack_pouch" && c.hp < c.MaxHp)
-                {
-                    c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
-                    yield return Say(who + " restored a little HP with its Snack Pouch!");
-                }
-                yield return CheckBerry(c, player);
+                c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is buffeted by the hail!");
+                if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); yield break; }
             }
+            if (c.status == "brn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 16)); Shake(player); yield return Say(who + " is hurt by its burn!"); }
+            else if (c.status == "psn") { c.hp = Mathf.Max(0, c.hp - Mathf.Max(1, c.MaxHp / 8)); Shake(player); yield return Say(who + " is hurt by poison!"); }
+            if (c.Fainted) { if (BattleAnimsOn) yield return Faint(!player); yield return Say(who + " fainted!"); yield break; }
+            if (c.Ability == "regrow" && c.hp < c.MaxHp)
+            {
+                c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
+                yield return Say(who + " restored a little HP with Regrow!");
+            }
+            if (c.held == "snack_pouch" && c.hp < c.MaxHp)
+            {
+                c.hp = Mathf.Min(c.MaxHp, c.hp + Mathf.Max(1, c.MaxHp / 16));
+                yield return Say(who + " restored a little HP with its Snack Pouch!");
+            }
+            yield return CheckBerry(c, player);
         }
 
         void Shake(bool player) { if (player) playerShake = 0.4f; else enemyShake = 0.4f; }
@@ -619,16 +628,19 @@ namespace MonsterGame
             if (playerSide ? flinchP : flinchE) { yield return Say(an + " flinched and couldn't move!"); yield break; }
             if (atk.status == "par" && Random.value < 0.25f) { yield return Say(an + " is paralyzed! It can't move!"); yield break; }
 
-            battleText = an + " used " + mv.Name + "!";
-            yield return new WaitForSeconds(BattleAnimsOn ? 0.45f : 0f);
-            if (!BattleAnimsOn) yield return Say(battleText);
+            if (!quietUse)
+            {
+                battleText = an + " used " + mv.Name + "!";
+                yield return new WaitForSeconds(BattleAnimsOn ? 0.45f : 0f);
+                if (!BattleAnimsOn) yield return Say(battleText);
+            }
 
             if (!mv.TargetsSelf)
             {
                 int acc = mv.Accuracy + (atk.held == "wide_lens" ? 10 : 0) - (def.held == "haze_dust" ? 10 : 0);
                 if (!(playerSide && aimOn) && Random.Range(0, 100) >= acc) { yield return Say("But it missed!"); yield break; }
             }
-            yield return PlayFx(mv, playerSide);
+            if (!quietUse) yield return PlayFx(mv, playerSide);
 
             if (mv.IsStatus) { yield return ApplyEffect(mv, atk, def, playerSide, 0); yield break; }
 
@@ -653,7 +665,7 @@ namespace MonsterGame
                 float d = (mv.Special ? def.SDef : def.Def) * Stage(GetStage(!playerSide, "def"));
                 if (def.held == "growth_vest" && def.CanEvolveAtAll) d *= 1.5f;
                 float baseDmg = ((2f * atk.level / 5f + 2f) * mv.Power * a / Mathf.Max(1f, d)) / 50f + 2f;
-                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult) * WeatherPower(mv.Type);
+                float mod = stab * mult * Random.Range(0.85f, 1f) * (crit ? 1.5f : 1f) * AbilityPower(atk, def, mv, mult) * WeatherPower(mv.Type) * spreadMult;
                 if (held != null)
                 {
                     if (held.Boost == mv.Type.ToString()) mod *= 1.2f;
@@ -706,6 +718,26 @@ namespace MonsterGame
         IEnumerator EnemyFainted()
         {
             var foe = Enemy;
+            yield return GiveXp(foe);
+            if (trainer != null && enemyIdx + 1 < enemyTeam.Count)
+            {
+                enemyIdx++;
+                fought.Clear(); fought.Add(activeIdx);   // a new foe: only who fights it shares its XP
+                save.MarkSeen(Enemy.speciesId);
+                dispEnemyHp = Enemy.hp;
+                enemyIntro = 0; faintE = 0;
+                ResetFoeBoosts();
+                yield return Say(trainer.D.name + " sent out " + Enemy.Name + "!");
+                yield return EntryAbility(false);
+                EndTurn();
+                yield break;
+            }
+            yield return BattleWon();
+        }
+
+        // XP for beating a foe: the one out now, everyone else who fought it, and Share Ribbon holders
+        IEnumerator GiveXp(Creature foe)
+        {
             int gain = foe.level * (trainer != null ? 14 : 10) + 5;
             if (!Active.Fainted)
             {
@@ -742,20 +774,11 @@ namespace MonsterGame
                 foreach (var msg in c.GainXp(gain / 2)) yield return Say(msg);
             }
 
-            if (trainer != null && enemyIdx + 1 < enemyTeam.Count)
-            {
-                enemyIdx++;
-                fought.Clear(); fought.Add(activeIdx);   // a new foe: only who fights it shares its XP
-                save.MarkSeen(Enemy.speciesId);
-                dispEnemyHp = Enemy.hp;
-                enemyIntro = 0; faintE = 0;
-                ResetFoeBoosts();
-                yield return Say(trainer.D.name + " sent out " + Enemy.Name + "!");
-                yield return EntryAbility(false);
-                EndTurn();
-                yield break;
-            }
+        }
 
+        // the last foe is down: rewards, badges, the Champion's title, then back to the world
+        IEnumerator BattleWon()
+        {
             musicOverride = "victory";
             if (trainer != null)
             {
@@ -981,6 +1004,7 @@ namespace MonsterGame
 
         IEnumerator UseBattleItem(string id, int target)
         {
+            if (MultiItemPicked(id, target)) yield break;   // in a multi-battle it becomes this MonCub's action
             busy = true;
             menu = Menu.Main;
             var it = Items.Get(id);
@@ -1125,6 +1149,7 @@ namespace MonsterGame
 
         IEnumerator SwapTo(int idx)
         {
+            if (format != BattleFormat.Single) { yield return MultiSwapPicked(idx); yield break; }
             bool wasForced = forcedSwap;
             forcedSwap = false;
             busy = true;

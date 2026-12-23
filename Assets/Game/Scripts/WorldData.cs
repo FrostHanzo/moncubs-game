@@ -26,6 +26,7 @@ namespace MonsterGame
         public string[] lines;
         public string defeat, after;
         public TeamSlot[] team;
+        public string format;     // trainers: "" single, "double", "triple" or "rotation"
         public int reward;        // Coins
         // story (Tools/gen_story.py): only shown once needFlag is set / hidden once hideFlag is set /
         // sets setFlag when beaten or talked to / only shown with at least showBadges badges

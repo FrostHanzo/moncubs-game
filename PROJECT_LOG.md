@@ -114,6 +114,15 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-23 — Double, Triple and Rotation Battles, like Gen 5 (Unity + web)
+- **Double Battles**: two MonCubs a side. Each of yours picks its own command, and a target when there's a choice. Moves whose names end in wave, storm, rumble, landslide, howl, gale, torrent, miasma, rockfall, roar or mudslide hit every foe for 75% ("hits all" on the button).
+- **Triple Battles**: three a side in a row. The MonCubs on the ends can only reach the foes in front of them and the middle; **Shift** moves an end MonCub to the middle.
+- **Rotation Battles**: three a side on a turning wheel. Only the one at the front fights. Rotate the wheel left or right (Q / E or the buttons) once a turn for free before you choose a move; trainers sometimes rotate too. The back two stand smaller and dimmer behind the front one.
+- Everyone acts in one turn order (priority, then Speed). Each MonCub keeps its own stat changes. Fainted foes are replaced straight away from the trainer's bench; you choose your replacements after the turn. Glare-type abilities hit every foe. Items from the Satchel count as that MonCub's action. Every MonCub on the field shares the XP.
+- Gen 5 layout: foes' info boxes top left, yours on the right, a ▼ over the MonCub choosing.
+- **24 route trainers** now battle this way (13 Double from Route 3 on; 6 Triple and 5 Rotation in the second half of the journey), with teams topped up from that route's wild MonCubs. Like Gen 5, they fall back to a single battle if you have only one MonCub that can fight.
+- New files: `GameManager.Multi.cs/.js`, `Tools/gen_multi.py` (run after gen_extras.py). The battle code now has `GiveXp`, `BattleWon` and `EndOfTurnSide`, so all formats share the same rules.
+
 ### 2026-12-23 — Gen 3-5 review: playthrough check, special split, smarter trainers, battle transitions, doors and footprints (Unity + web)
 - **Playthrough check** (`Tools/check_playthrough.py`): plays the story on the map data from a new game: walks everywhere it can, beats every Gym, story trainer, the Elite Four and the Champion it reaches, picks up key items, and opens badge gates. Result: all 8 badges in order, then the League and the Champion. The level curve along the new route order rises steadily (Route 1 Lv 2–8 → Champion Lv 60).
 - **Physical/special split (Gen 4–5)**: every MonCub now has **Sp. Atk** and **Sp. Def** (worked out from its types and stats, so fire, water, psychic and dragon types lean special; rock, fighting and steel types lean physical). Every damaging move is Physical or Special (punches, bites, charges vs beams, blasts, waves, breaths). A burn only halves physical moves. The Summary screen and the level-up stat box show all six stats; moves show their category.

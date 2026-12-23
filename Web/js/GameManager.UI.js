@@ -3,6 +3,7 @@ import {
   Mathf, Time, Screen, Vector2, Vector3, Vector2Int, Color, Rect, Matrix4x4, Quaternion, GUI, GUIStyle, TextAnchor, FontStyle,
   GameObject, SpriteRenderer, Destroy, Keyboard, StartCoroutine, WaitForSeconds, AudioState,
 } from "./engine.js";
+import { BattleFormat } from "./GameManager.Multi.js";
 import { Dex, ElementTypeNames } from "./GameData.js";
 import { World } from "./WorldData.js";
 import { SpriteFactory } from "./SpriteFactory.Overworld.js";
@@ -50,7 +51,7 @@ Object.assign(GameManager.prototype, {
       case Mode.World: case Mode.Cutscene: this.DrawWorldHud(vw); this.DrawMoveDebug(); break;
       case Mode.Dialog: this.DrawWorldHud(vw); this.DrawDialog(vw); break;
       case Mode.Party: this.DrawParty(vw); break;
-      case Mode.Battle: if (!this.TransitionCovers) this.DrawBattle(vw); this.DrawTransition(vw); break;
+      case Mode.Battle: if (!this.TransitionCovers) { if (this.format && this.format !== BattleFormat.Single) this.DrawMultiBattle(vw); else this.DrawBattle(vw); } this.DrawTransition(vw); break;
       case Mode.Dex: this.DrawDex(vw); break;
       case Mode.Shop: this.DrawShop(vw); break;
       case Mode.Map: this.DrawMap(vw); break;

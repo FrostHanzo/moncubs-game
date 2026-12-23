@@ -6523,6 +6523,7 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "Our eyes met! That means a battle!"
 ],
 "defeat": "I need more training...",
@@ -6537,11 +6538,12 @@
 "level": 12
 }
 ],
-"reward": 330,
+"reward": 495,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 140,
@@ -7145,6 +7147,7 @@
 "shirt": "#90A4AE",
 "hair": "#212121",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "My MonCubs are itching for a fight!"
 ],
 "defeat": "I need more training...",
@@ -7159,11 +7162,12 @@
 "level": 15
 }
 ],
-"reward": 390,
+"reward": 585,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 148,
@@ -7653,6 +7657,7 @@
 "shirt": "#26A69A",
 "hair": "#FFB300",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You look strong. Prove it!"
 ],
 "defeat": "I need more training...",
@@ -7667,11 +7672,12 @@
 "level": 18
 }
 ],
-"reward": 510,
+"reward": 765,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 156,
@@ -8190,6 +8196,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You look strong. Prove it!"
 ],
 "defeat": "Good battle!",
@@ -8204,11 +8211,12 @@
 "level": 22
 }
 ],
-"reward": 600,
+"reward": 900,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 164,
@@ -8701,6 +8709,7 @@
 "shirt": "#26A69A",
 "hair": "#FFB300",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You look strong. Prove it!"
 ],
 "defeat": "Wow, you're tough!",
@@ -8715,11 +8724,12 @@
 "level": 24
 }
 ],
-"reward": 690,
+"reward": 1035,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 171,
@@ -9245,6 +9255,7 @@
 "shirt": "#90A4AE",
 "hair": "#212121",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "I've been training here all day. Battle me!"
 ],
 "defeat": "Good battle!",
@@ -9259,11 +9270,12 @@
 "level": 26
 }
 ],
-"reward": 750,
+"reward": 1125,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 178,
@@ -9277,6 +9289,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "You look strong. Prove it!"
 ],
 "defeat": "Good battle!",
@@ -9289,13 +9302,22 @@
 {
 "id": 284,
 "level": 29
+},
+{
+"id": 272,
+"level": 29
+},
+{
+"id": 62,
+"level": 28
 }
 ],
-"reward": 840,
+"reward": 1260,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "triple"
 },
 {
 "id": 179,
@@ -9861,6 +9883,7 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "I've been training here all day. Battle me!"
 ],
 "defeat": "I need more training...",
@@ -9873,13 +9896,22 @@
 {
 "id": 105,
 "level": 31
+},
+{
+"id": 110,
+"level": 29
+},
+{
+"id": 110,
+"level": 30
 }
 ],
-"reward": 930,
+"reward": 1395,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "triple"
 },
 {
 "id": 185,
@@ -9893,6 +9925,7 @@
 "shirt": "#26A69A",
 "hair": "#FFB300",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "I've been training here all day. Battle me!"
 ],
 "defeat": "Good battle!",
@@ -9907,11 +9940,12 @@
 "level": 32
 }
 ],
-"reward": 960,
+"reward": 1440,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 186,
@@ -10509,6 +10543,7 @@
 "shirt": "#26A69A",
 "hair": "#FFB300",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "Our eyes met! That means a battle!"
 ],
 "defeat": "I need more training...",
@@ -10525,13 +10560,18 @@
 {
 "id": 182,
 "level": 35
+},
+{
+"id": 205,
+"level": 34
 }
 ],
-"reward": 1050,
+"reward": 1575,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "triple"
 },
 {
 "id": 193,
@@ -10545,6 +10585,7 @@
 "shirt": "#FFF176",
 "hair": "#5D4037",
 "lines": [
+"My team spins like a wheel! Let's have a Rotation Battle!",
 "My MonCubs are itching for a fight!"
 ],
 "defeat": "I need more training...",
@@ -10561,13 +10602,18 @@
 {
 "id": 233,
 "level": 37
+},
+{
+"id": 60,
+"level": 36
 }
 ],
-"reward": 1110,
+"reward": 1665,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "rotation"
 },
 {
 "id": 194,
@@ -11111,6 +11157,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "My MonCubs are itching for a fight!"
 ],
 "defeat": "Aww, I lost!",
@@ -11129,11 +11176,12 @@
 "level": 41
 }
 ],
-"reward": 1200,
+"reward": 1800,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "triple"
 },
 {
 "id": 201,
@@ -11147,6 +11195,7 @@
 "shirt": "#7E57C2",
 "hair": "#000000",
 "lines": [
+"My team spins like a wheel! Let's have a Rotation Battle!",
 "Hey, you! Let's battle!"
 ],
 "defeat": "I need more training...",
@@ -11163,13 +11212,18 @@
 {
 "id": 252,
 "level": 40
+},
+{
+"id": 116,
+"level": 39
 }
 ],
-"reward": 1140,
+"reward": 1710,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "rotation"
 },
 {
 "id": 202,
@@ -11603,6 +11657,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "Our eyes met! That means a battle!"
 ],
 "defeat": "Good battle!",
@@ -11621,11 +11676,12 @@
 "level": 45
 }
 ],
-"reward": 1290,
+"reward": 1935,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "double"
 },
 {
 "id": 208,
@@ -11639,6 +11695,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "Our eyes met! That means a battle!"
 ],
 "defeat": "Good battle!",
@@ -11657,11 +11714,12 @@
 "level": 48
 }
 ],
-"reward": 1410,
+"reward": 2115,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "triple"
 },
 {
 "id": 209,
@@ -11675,6 +11733,7 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
+"My team spins like a wheel! Let's have a Rotation Battle!",
 "Our eyes met! That means a battle!"
 ],
 "defeat": "Wow, you're tough!",
@@ -11691,13 +11750,18 @@
 {
 "id": 126,
 "level": 44
+},
+{
+"id": 244,
+"level": 43
 }
 ],
-"reward": 1260,
+"reward": 1890,
 "badge": -1,
 "needBadges": 0,
 "item": "",
-"count": 0
+"count": 0,
+"format": "rotation"
 },
 {
 "id": 210,
@@ -17997,6 +18061,7 @@
 "shirt": "#FFCC80",
 "hair": "#4E342E",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You came all the way out here? Then battle me!"
 ],
 "defeat": "What a battle!",
@@ -18011,12 +18076,13 @@
 "level": 15
 }
 ],
-"reward": 525,
+"reward": 787,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 6
+"y": 6,
+"format": "double"
 },
 {
 "id": 6002,
@@ -18351,6 +18417,7 @@
 "shirt": "#F48FB1",
 "hair": "#6D4C41",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You came all the way out here? Then battle me!"
 ],
 "defeat": "I'll train harder.",
@@ -18365,12 +18432,13 @@
 "level": 25
 }
 ],
-"reward": 875,
+"reward": 1312,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 21
+"y": 21,
+"format": "double"
 },
 {
 "id": 6005,
@@ -18383,6 +18451,7 @@
 "shirt": "#26A69A",
 "hair": "#FFB300",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "Our eyes met! Let's battle!"
 ],
 "defeat": "You're tough!",
@@ -18397,12 +18466,13 @@
 "level": 25
 }
 ],
-"reward": 875,
+"reward": 1312,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 3
+"y": 3,
+"format": "double"
 },
 {
 "id": 6006,
@@ -18732,6 +18802,7 @@
 "shirt": "#FFF176",
 "hair": "#5D4037",
 "lines": [
+"My team spins like a wheel! Let's have a Rotation Battle!",
 "I've been training in this spot for days!"
 ],
 "defeat": "I'll train harder.",
@@ -18744,14 +18815,23 @@
 {
 "id": 129,
 "level": 41
+},
+{
+"id": 71,
+"level": 39
+},
+{
+"id": 11,
+"level": 40
 }
 ],
-"reward": 1435,
+"reward": 2152,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 3
+"y": 3,
+"format": "rotation"
 },
 {
 "id": 6018,
@@ -18968,6 +19048,7 @@
 "shirt": "#64B5F6",
 "hair": "#3E2723",
 "lines": [
+"My team spins like a wheel! Let's have a Rotation Battle!",
 "You came all the way out here? Then battle me!"
 ],
 "defeat": "You're tough!",
@@ -18980,14 +19061,19 @@
 {
 "id": 74,
 "level": 36
+},
+{
+"id": 229,
+"level": 34
 }
 ],
-"reward": 1260,
+"reward": 1890,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 8
+"y": 8,
+"format": "rotation"
 },
 {
 "id": 6010,
@@ -19000,6 +19086,7 @@
 "shirt": "#F48FB1",
 "hair": "#6D4C41",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "Our eyes met! Let's battle!"
 ],
 "defeat": "You're tough!",
@@ -19014,12 +19101,13 @@
 "level": 37
 }
 ],
-"reward": 1295,
+"reward": 1942,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 27
+"y": 27,
+"format": "double"
 },
 {
 "id": 6011,
@@ -19495,6 +19583,7 @@
 "shirt": "#FFF176",
 "hair": "#5D4037",
 "lines": [
+"Two against two! Let's have a Double Battle!",
 "You came all the way out here? Then battle me!"
 ],
 "defeat": "I'll train harder.",
@@ -19509,12 +19598,13 @@
 "level": 37
 }
 ],
-"reward": 1295,
+"reward": 1942,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 16
+"y": 16,
+"format": "double"
 },
 {
 "id": 6014,
@@ -19527,6 +19617,7 @@
 "shirt": "#EF5350",
 "hair": "#212121",
 "lines": [
+"Three at once! Ready for a Triple Battle?",
 "Our eyes met! Let's battle!"
 ],
 "defeat": "I'll train harder.",
@@ -19539,14 +19630,23 @@
 {
 "id": 137,
 "level": 34
+},
+{
+"id": 171,
+"level": 32
+},
+{
+"id": 165,
+"level": 33
 }
 ],
-"reward": 1190,
+"reward": 1785,
 "badge": -1,
 "needBadges": 0,
 "item": "",
 "count": 0,
-"y": 18
+"y": 18,
+"format": "triple"
 },
 {
 "id": 6025,

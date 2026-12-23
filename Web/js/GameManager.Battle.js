@@ -5,17 +5,18 @@ import { World } from "./WorldData.js";
 import { Items, ItemKind } from "./Items.js";
 import { GameManager, Mode, AdvancePressed, ItemName, TileCenter } from "./GameManager.js";
 import { CatchPhase } from "./GameManager.Fx.js";
+import { BattleFormat, FormatFor } from "./GameManager.Multi.js";
 
 export const Menu = { Main: 0, Fight: 1, Swap: 2, Bag: 3, BagTarget: 4 };
 const BagTabs = ["Orbs", "Medicine", "Berries", "Battle", "Items", "LMs", "Treasure", "Key"];
 const TN = (t) => ElementTypeNames[t];
-const Stage = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
+export const Stage = (s) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
 const IsStatusEffect = (e) => ["brn", "psn", "par", "slp", "frz"].includes(e);
 const StatLabel = (s) => (s === "atk" ? "Attack" : s === "def" ? "Defense" : s === "spd" ? "Speed" : "focus");
 const HasType = (c, t) => c.Species.Type === t || (c.Species.HasType2 && c.Species.Type2 === t);
 const pick = (arr) => arr[Random.Range(0, arr.length)];
 
-function StatusTag(st) {
+export function StatusTag(st) {
   return { brn: "  <color=#FF7043><b>BRN</b></color>", psn: "  <color=#BA68C8><b>PSN</b></color>", par: "  <color=#FFD54F><b>PAR</b></color>",
     slp: "  <color=#90A4AE><b>SLP</b></color>", frz: "  <color=#81D4FA><b>FRZ</b></color>" }[st] || "";
 }
@@ -36,11 +37,11 @@ function TabOf(k) {
   }
 }
 function CanUseFromBag(d) { return [ItemKind.Medicine, ItemKind.Revive, ItemKind.Treat, ItemKind.Vitamin, ItemKind.Berry, ItemKind.Evolution, ItemKind.LM, ItemKind.Field, ItemKind.Key].includes(d.Kind); }
-function SizeOf(c) { return Mathf.Clamp(c.Species.Size, 0.85, 1.3); }
+export function SizeOf(c) { return Mathf.Clamp(c.Species.Size, 0.85, 1.3); }
 // What the foe does. Wild MonCubs pick a sensible move at random. Trainers think, like Gen 3-5's trainer AI:
 // they usually pick the move that hurts most (type, STAB, their stronger attacking stat), and the big names
 // (Gym Leaders, the rival, the Elite Four, the Champion) heal once with a Hyper Potion when they're in trouble.
-const FoeHealsAction = "*heal";
+export const FoeHealsAction = "*heal";
 Object.assign(GameManager.prototype, {
   FoeAction(foe, target) {
     const t = this.trainer;
@@ -132,6 +133,7 @@ Object.assign(GameManager.prototype, {
   UpdateBattle() {
     const e = this.Enemy;
     if (!e) return;
+    if (this.format && this.format !== BattleFormat.Single) this.UpdateMulti();
     this.UpdateLowHp();
     const dt = Time.deltaTime;
     this.dispEnemyHp = Mathf.MoveTowards(this.dispEnemyHp, e.hp, dt * 60);
@@ -183,7 +185,9 @@ Object.assign(GameManager.prototype, {
     this.rematchBattle = false;
     if (this.enemyTeam.length === 0) return;
     this.enemyIdx = 0; this.trainer = n;
+    this.format = FormatFor(n.D);
     this.BeginBattle(); this.encounterMethod = "trainer";
+    if (this.format !== BattleFormat.Single) { this.MultiBegin(); StartCoroutine(this.MultiIntro()); return; }
     StartCoroutine(this.Intro(n.D.name + " sent out " + this.Enemy.Name + "!"));
   },
   StartLegendBattle(n) {
@@ -234,8 +238,12 @@ Object.assign(GameManager.prototype, {
     const hold = this.save.textSpeed === 0 ? 2.3 : this.save.textSpeed === 2 ? 0.9 : 1.6;
     while (t < hold) { t += Time.deltaTime; if (t > 0.25 && AdvancePressed()) break; yield null; }
   },
-  EndTurn() { this.busy = false; this.menu = Menu.Main; this.turnCount++; this.battleText = "What will " + this.Active.Name + " do?"; },
+  EndTurn() {
+    if (this.multiActing) return;           // a Double/Triple/Rotation turn carries on by itself
+    if (this.format && this.format !== BattleFormat.Single) { this.MultiCommandStart(); return; }
+    this.busy = false; this.menu = Menu.Main; this.turnCount++; this.battleText = "What will " + this.Active.Name + " do?"; },
   EndBattle() {
+    this.format = BattleFormat.Single; this.multiActing = false; this.multiReplace = -1;
     if (this.legendFight && ((this.Enemy && this.Enemy.Fainted) || this.caughtThisBattle)) this.SetFlag(this.legendFight.setFlag);
     this.legendFight = null; this.caughtThisBattle = false; this.roaming = false;
     this.enemyTeam = []; this.trainer = null;
@@ -333,6 +341,7 @@ Object.assign(GameManager.prototype, {
     this.EndTurn();
   },
   *FoeTurn() {
+    if (this.multiActing) return;      // in a Double/Triple/Rotation battle every foe acts in the turn order
     if (this.RoamerFlees()) { yield this.RoamerRun(); return; }
     this.flinchP = this.flinchE = false;
     const act = this.FoeAction(this.Enemy, this.Active);
@@ -354,21 +363,23 @@ Object.assign(GameManager.prototype, {
     if (this.Active.Fainted) { this.turnStop = true; yield this.PlayerFainted(); }
   },
   *EndOfTurn() {
-    for (let side = 0; side < 2; side++) {
-      const player = side === 0, c = player ? this.Active : this.Enemy;
-      if (!c || c.Fainted) continue;
-      const who = this.SideName(player);
-      if (this.battleWeather === "hail" && !(c.Species.Type === ElementType.Ice || (c.Species.HasType2 && c.Species.Type2 === ElementType.Ice))) {
-        c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is buffeted by the hail!");
-        if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); continue; }
-      }
-      if (c.status === "brn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is hurt by its burn!"); }
-      else if (c.status === "psn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 8))); this.Shake(player); yield this.Say(who + " is hurt by poison!"); }
-      if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); continue; }
-      if (c.Ability === "regrow" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with Regrow!"); }
-      if (c.held === "snack_pouch" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with its Snack Pouch!"); }
-      yield this.CheckBerry(c, player);
+    for (let side = 0; side < 2; side++) yield this.EndOfTurnSide(side === 0);
+  },
+  // one side's end of turn: hail, burns and poison, Regrow, held items and berries
+  *EndOfTurnSide(player) {
+    const c = player ? this.Active : this.Enemy;
+    if (!c || c.Fainted) return;
+    const who = this.SideName(player);
+    if (this.battleWeather === "hail" && !(c.Species.Type === ElementType.Ice || (c.Species.HasType2 && c.Species.Type2 === ElementType.Ice))) {
+      c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is buffeted by the hail!");
+      if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); return; }
     }
+    if (c.status === "brn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 16))); this.Shake(player); yield this.Say(who + " is hurt by its burn!"); }
+    else if (c.status === "psn") { c.hp = Math.max(0, c.hp - Math.max(1, Math.trunc(c.MaxHp / 8))); this.Shake(player); yield this.Say(who + " is hurt by poison!"); }
+    if (c.Fainted) { if (this.BattleAnimsOn) yield this.Faint(!player); yield this.Say(who + " fainted!"); return; }
+    if (c.Ability === "regrow" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with Regrow!"); }
+    if (c.held === "snack_pouch" && c.hp < c.MaxHp) { c.hp = Math.min(c.MaxHp, c.hp + Math.max(1, Math.trunc(c.MaxHp / 16))); yield this.Say(who + " restored a little HP with its Snack Pouch!"); }
+    yield this.CheckBerry(c, player);
   },
   Shake(player) { if (player) this.playerShake = 0.4; else this.enemyShake = 0.4; },
   *CheckBerry(c, player) {
@@ -435,14 +446,16 @@ Object.assign(GameManager.prototype, {
     }
     if (playerSide ? this.flinchP : this.flinchE) { yield this.Say(an + " flinched and couldn't move!"); return; }
     if (atk.status === "par" && Random.value < 0.25) { yield this.Say(an + " is paralyzed! It can't move!"); return; }
-    this.battleText = an + " used " + mv.Name + "!";
-    yield new WaitForSeconds(this.BattleAnimsOn ? 0.45 : 0);
-    if (!this.BattleAnimsOn) yield this.Say(this.battleText);
+    if (!this.quietUse) {
+      this.battleText = an + " used " + mv.Name + "!";
+      yield new WaitForSeconds(this.BattleAnimsOn ? 0.45 : 0);
+      if (!this.BattleAnimsOn) yield this.Say(this.battleText);
+    }
     if (!mv.TargetsSelf) {
       const acc = mv.Accuracy + (atk.held === "wide_lens" ? 10 : 0) - (def.held === "haze_dust" ? 10 : 0);
       if (!(playerSide && this.aimOn) && Random.Range(0, 100) >= acc) { yield this.Say("But it missed!"); return; }
     }
-    yield this.PlayFx(mv, playerSide);
+    if (!this.quietUse) yield this.PlayFx(mv, playerSide);
     if (mv.IsStatus) { yield this.ApplyEffect(mv, atk, def, playerSide, 0); return; }
     let mult = Dex.Effectiveness(mv.Type, def.Species);
     if (mv.Type === ElementType.Ground && (def.held === "float_balloon" || def.Ability === "levitate")) mult = 0;
@@ -461,7 +474,7 @@ Object.assign(GameManager.prototype, {
       let d = (mv.Special ? def.SDef : def.Def) * Stage(this.GetStage(!playerSide, "def"));
       if (def.held === "growth_vest" && def.CanEvolveAtAll) d *= 1.5;
       const baseDmg = (((2 * atk.level) / 5 + 2) * mv.Power * a) / Math.max(1, d) / 50 + 2;
-      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult) * this.WeatherPower(mv.Type);
+      let mod = stab * mult * Random.RangeF(0.85, 1) * (crit ? 1.5 : 1) * AbilityPower(atk, def, mv, mult) * this.WeatherPower(mv.Type) * (this.spreadMult || 1);
       if (held) {
         if (held.Boost === tn) mod *= 1.2;
         if (held.Gem === tn) { mod *= 1.5; atk.held = ""; held = null; notes.push("The " + tn + " Gem strengthened " + an + "'s power!"); }
@@ -503,7 +516,24 @@ Object.assign(GameManager.prototype, {
     else yield this.CheckBerry(atk, playerSide);
   },
   *EnemyFainted() {
-    const foe = this.Enemy, gain = foe.level * (this.trainer ? 14 : 10) + 5;
+    const foe = this.Enemy;
+    yield this.GiveXp(foe);
+    if (this.trainer && this.enemyIdx + 1 < this.enemyTeam.length) {
+      this.enemyIdx++;
+      this.fought = [this.activeIdx];   // a new foe: only who fights it shares its XP
+      this.save.MarkSeen(this.Enemy.speciesId);
+      this.dispEnemyHp = this.Enemy.hp; this.enemyIntro = 0; this.faintE = 0;
+      this.ResetFoeBoosts();
+      yield this.Say(this.trainer.D.name + " sent out " + this.Enemy.Name + "!");
+      yield this.EntryAbility(false);
+      this.EndTurn();
+      return;
+    }
+    yield this.BattleWon();
+  },
+  // XP for beating a foe: the one out now, everyone else who fought it, and Share Ribbon holders
+  *GiveXp(foe) {
+    const gain = foe.level * (this.trainer ? 14 : 10) + 5;
     if (!this.Active.Fainted) {
       const g = this.Active.held === "lucky_charm" ? Math.trunc((gain * 3) / 2) : gain;
       yield this.Say(this.Active.Name + " gained " + g + " XP!");
@@ -532,17 +562,9 @@ Object.assign(GameManager.prototype, {
       yield this.Say(c.Name + " gained " + Math.trunc(gain / 2) + " XP from its Share Ribbon!");
       for (const msg of c.GainXp(Math.trunc(gain / 2))) yield this.Say(msg);
     }
-    if (this.trainer && this.enemyIdx + 1 < this.enemyTeam.length) {
-      this.enemyIdx++;
-      this.fought = [this.activeIdx];   // a new foe: only who fights it shares its XP
-      this.save.MarkSeen(this.Enemy.speciesId);
-      this.dispEnemyHp = this.Enemy.hp; this.enemyIntro = 0; this.faintE = 0;
-      this.ResetFoeBoosts();
-      yield this.Say(this.trainer.D.name + " sent out " + this.Enemy.Name + "!");
-      yield this.EntryAbility(false);
-      this.EndTurn();
-      return;
-    }
+  },
+  // the last foe is down: rewards, badges, the Champion's title, then back to the world
+  *BattleWon() {
     this.musicOverride = "victory";
     if (this.trainer) {
       const d = this.trainer.D;
@@ -680,6 +702,7 @@ Object.assign(GameManager.prototype, {
     yield this.FoeTurn();
   },
   *UseBattleItem(id, target) {
+    if (this.MultiItemPicked(id, target)) return;   // in a multi-battle it becomes this MonCub's action
     this.busy = true; this.menu = Menu.Main;
     const it = Items.Get(id), c = target >= 0 ? this.save.party[target] : this.Active;
     if (it.Kind === ItemKind.Battle && it.Stat === "escape") {
@@ -768,6 +791,7 @@ Object.assign(GameManager.prototype, {
     yield this.FoeTurn();
   },
   *SwapTo(idx) {
+    if (this.format && this.format !== BattleFormat.Single) { yield this.MultiSwapPicked(idx); return; }
     const wasForced = this.forcedSwap;
     this.forcedSwap = false; this.busy = true; this.menu = Menu.Main;
     if (!wasForced) yield this.Say("Come back, " + this.Active.Name + "!");
@@ -894,8 +918,9 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(area.x + 12, area.y + 6, area.width - 24, 28), head, this.label);
     for (let i = 0; i < this.save.party.length; i++) {
       const c = this.save.party[i], r = new Rect(area.x + 10, area.y + 40 + i * 52, area.width - 20, 48);
-      GUI.enabled = pickTarget || (!c.Fainted && i !== this.activeIdx);
-      const status = c.Fainted ? "fainted" : (!pickTarget && i === this.activeIdx ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
+      const multiOn = this.format && this.format !== BattleFormat.Single && this.OnField(i);
+      GUI.enabled = pickTarget || (!c.Fainted && i !== this.activeIdx && !multiOn);
+      const status = c.Fainted ? "fainted" : (!pickTarget && (i === this.activeIdx || multiOn) ? "in battle" : c.hp + "/" + c.MaxHp + " HP") + StatusTag(c.status);
       if (GUI.Button(r, "<b>" + c.Name + "</b>" + c.GenderTag + "  Lv " + c.level + "   <size=14>" + status + "</size>", this.button)) {
         if (pickTarget) StartCoroutine(this.UseBattleItem(this.bagSel, i)); else StartCoroutine(this.SwapTo(i));
       }
