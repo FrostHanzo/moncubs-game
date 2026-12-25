@@ -660,6 +660,9 @@ export const GUI = {
     if (scaleMode === ScaleMode.ScaleToFit) {
       const s = Math.min(r.width / tex.width, r.height / tex.height), w = tex.width * s, h = tex.height * s;
       ctx.drawImage(img, r.x + (r.width - w) / 2, r.y + (r.height - h) / 2, w, h);
+    } else if (r.width < 0 || r.height < 0) {   // a negative size mirrors the picture, as Unity's GUI.DrawTexture does
+      ctx.save(); ctx.translate(r.x, r.y); ctx.scale(r.width < 0 ? -1 : 1, r.height < 0 ? -1 : 1);
+      ctx.drawImage(img, 0, 0, Math.abs(r.width), Math.abs(r.height)); ctx.restore();
     } else ctx.drawImage(img, r.x, r.y, r.width, r.height);
     ctx.globalAlpha = 1;
   },

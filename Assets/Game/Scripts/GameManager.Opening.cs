@@ -18,8 +18,18 @@ namespace MonsterGame
         // where each world shot looks (map, focus as a fraction of the map from the top-left), and who passes by
         static readonly string[] ShotMap = { "town1", "route2", "town6" };
         static readonly float[,] ShotFocus = { { 0.5f, 0.45f }, { 0.5f, 0.5f }, { 0.5f, 0.78f } };
-        static readonly int[] ShotMon = { 5, 0, 1 };
-        const float TPresents = 2.6f, TShot = 3.8f, TCutStart = TPresents + 3 * TShot, TCut = 1.2f, TReveal = TCutStart + 3 * TCut, TEnd = TReveal + 2.0f;
+        // who passes by in each world shot: one on the ground, one in the air
+        static readonly string[,] ShotMons = { { "Chillling", "Soarbit" }, { "Acornbit", "Gustbud" }, { "Dojoling", "Tempestclaw" } };
+        // the parade of evolved MonCubs, three rows going opposite ways
+        static readonly string[][] Parade = {
+            new[] { "Chillcrest", "Tempestguard", "Soartitan", "Blightthrone", "Glimmertitan", "Quakefury", "Frosttitan", "Cobbleheart" },
+            new[] { "Briarmaw", "Humguard", "Dewdropstorm", "Petalstorm", "Geodethrone", "Claycrest", "Wishmaw", "Plumestorm" },
+            new[] { "Gustthrone", "Smolderroar", "Murmurhide", "Duskmaw", "Slytitan", "Snowyroar", "Dracothrone", "Anviltitan" } };
+        const float TPresents = 2.6f, TShot = 3.4f, TParadeStart = TPresents + 3 * TShot, TParade = 4.0f, TCutStart = TParadeStart + TParade, TCut = 1.4f,
+            TLineup = TCutStart + 3 * TCut, TLineupLen = 2.2f, TReveal = TLineup + TLineupLen, TEnd = TReveal + 2.0f;
+        readonly System.Collections.Generic.Dictionary<int, Texture2D> finalSil = new System.Collections.Generic.Dictionary<int, Texture2D>();
+        static int SpeciesId(string name) { int i = Dex.Species.FindIndex(s => s.Name == name); return i < 0 ? 0 : i; }
+        static int FinalForm(int i) { int k = i, guard = 0; while (Dex.Species[k].EvolvesTo >= 0 && guard++ < 4) k = Dex.Species[k].EvolvesTo; return k; }
 
         static readonly Color AmethystDeep = new Color(0.20f, 0.08f, 0.36f), Amethyst = new Color(0.62f, 0.40f, 0.95f), AmethystLight = new Color(0.86f, 0.74f, 1f);
 
@@ -82,14 +92,17 @@ namespace MonsterGame
                 GUI.Label(new Rect(0, 270, vw, 30), "<size=16><color=#D0C4FF>presents</color></size>", labelCenter);
                 GUI.color = old;
             }
-            else if (t < TCutStart) DrawShot(vw, Mathf.Min(2, (int)((t - TPresents) / TShot)), (t - TPresents) % TShot);
-            else if (t < TReveal) DrawCutIn(vw, Mathf.Min(2, (int)((t - TCutStart) / TCut)), (t - TCutStart) % TCut);
+            else if (t < TParadeStart) DrawShot(vw, Mathf.Min(2, (int)((t - TPresents) / TShot)), (t - TPresents) % TShot);
+            else if (t < TCutStart) DrawParade(vw, t - TParadeStart);
+            else if (t < TLineup) DrawCutIn(vw, Mathf.Min(2, (int)((t - TCutStart) / TCut)), (t - TCutStart) % TCut);
+            else if (t < TReveal) DrawLineup(vw, t - TLineup);
             else DrawReveal(vw, t - TReveal);
 
             // white flashes between scenes
             float f = 0;
             for (int i = 1; i <= 3; i++) f = Mathf.Max(f, Flash(t, TPresents + i * TShot, 0.18f));
             for (int i = 1; i <= 3; i++) f = Mathf.Max(f, Flash(t, TCutStart + i * TCut, 0.12f));
+            f = Mathf.Max(f, Mathf.Max(Flash(t, TLineup + 0.9f, 0.1f), Flash(t, TLineup + 1.25f, 0.08f)));   // lightning in the face-off
             if (f > 0) Fill(new Rect(0, 0, vw, 540), new Color(1, 1, 1, f));
             GUI.Label(new Rect(0, 518, vw - 12, 20), "<size=12><color=#FFFFFF88>Press any key to skip</color></size>", new GUIStyle(small) { alignment = TextAnchor.MiddleRight });
         }
@@ -108,9 +121,12 @@ namespace MonsterGame
                 GUI.DrawTexture(new Rect(vw / 2 - fx * S, 270 - fy * S, tex.width * S, tex.height * S), tex);
             }
             // a MonCub runs right to left
-            float mx = Mathf.Lerp(vw + 80, -80, Mathf.Clamp01((u - 0.4f) / 3.0f));
+            float mx = Mathf.Lerp(vw + 80, -80, Mathf.Clamp01((u - 0.3f) / 2.8f));
             float hop = Mathf.Abs(Mathf.Sin(u * 9f)) * 26f;
-            GUI.DrawTexture(new Rect(mx - 60, 330 - hop - 120 + 60, 120, 120), Front(ShotMon[i]));
+            GUI.DrawTexture(new Rect(mx - 60, 330 - hop - 120 + 60, 120, 120), Front(SpeciesId(ShotMons[i, 0])));
+            // the flier crosses the other way, higher up and a little later (a negative width mirrors it)
+            float fx2 = Mathf.Lerp(-120, vw + 120, Mathf.Clamp01((u - 0.9f) / 2.4f)), bob = Mathf.Sin(u * 5f) * 12f, big = i == 2 ? 170 : 110;
+            GUI.DrawTexture(new Rect(fx2 + big / 2, 150 + bob - big / 2, -big, big), Front(SpeciesId(ShotMons[i, 1])));
             // letterbox bars
             Fill(new Rect(0, 0, vw, 62), Color.black); Fill(new Rect(0, 478, vw, 62), Color.black);
             float fadeIn = 1f - Mathf.Clamp01(u / 0.4f);
@@ -133,10 +149,64 @@ namespace MonsterGame
                 float sx = vw - ((u * 2200 + s * 311) % (vw + len + 100));
                 Fill(new Rect(sx, sy, len, 3), new Color(1, 1, 1, 0.55f));
             }
+            // its final form looms behind as a glowing outline
+            int fin = FinalForm(i);
+            float ga = Mathf.Clamp01((u - 0.2f) / 0.4f);
+            if (!finalSil.ContainsKey(fin)) finalSil[fin] = SpriteFactory.Silhouette(Front(fin), new Color(0.05f, 0.03f, 0.1f), Color.Lerp(col, Color.white, 0.6f));
+            var old = GUI.color; GUI.color = new Color(1, 1, 1, 0.85f * ga);
+            GUI.DrawTexture(new Rect(vw / 2 - 330 - u * 20, 60, 400, 400), finalSil[fin]);
+            GUI.color = old;
             float k = Mathf.Clamp01(u / 0.25f);
-            float x = Mathf.Lerp(vw + 200, vw / 2 + 60, 1 - (1 - k) * (1 - k)) - (u - 0.25f) * 30f;
+            float x = Mathf.Lerp(vw + 200, vw / 2 + 140, 1 - (1 - k) * (1 - k)) - (u - 0.25f) * 30f;
             GUI.DrawTexture(new Rect(x - 125, 270 - 140, 250, 250), Front(i));
-            GUI.Label(new Rect(60, band.yMax - 58, 400, 50), "<size=34><b><i>" + Dex.Species[i].Name.ToUpper() + "</i></b></size>", label);
+            GUI.Label(new Rect(60, band.yMax - 58, 600, 50), "<size=34><b><i>" + Dex.Species[i].Name.ToUpper() + "</i></b></size>", label);
+            if (u > 0.45f) GUI.Label(new Rect(64, band.y + 10, 600, 30), "<size=16><color=#FFFFFFCC>grows into " + Dex.Species[fin].Name.ToUpper() + "</color></size>", label);
+        }
+
+        // a whole new world of MonCubs: rows of evolved forms streaming across an amethyst sky
+        void DrawParade(float vw, float u)
+        {
+            DrawAmethystSky(vw, 1);
+            const float size = 120, gap = 150;
+            for (int r = 0; r < 3; r++)
+            {
+                var row = Parade[r]; int dir = r % 2 == 1 ? 1 : -1; float speed = 230 + r * 30, span = row.Length * gap;
+                for (int j = 0; j < row.Length; j++)
+                {
+                    float x = (j * gap + u * speed + r * 60) % span; if (dir < 0) x = span - x;
+                    x -= gap;
+                    float y = 66 + r * 128 + Mathf.Sin(u * 4 + j) * 6;
+                    GUI.DrawTexture(dir > 0 ? new Rect(x + size, y, -size, size) : new Rect(x, y, size, size), Front(SpeciesId(row[j])));
+                }
+            }
+            float a = Mathf.Clamp01((u - 0.6f) / 0.5f) * Mathf.Clamp01((TParade - 0.2f - u) / 0.4f);
+            Fill(new Rect(0, 452, vw, 64), new Color(0.04f, 0.02f, 0.1f, 0.8f * a));
+            var old = GUI.color; GUI.color = new Color(1, 1, 1, a);
+            GUI.Label(new Rect(0, 459, vw, 50), "<size=32><b>A WHOLE NEW WORLD OF MONCUBS</b></size>", labelCenter);
+            GUI.color = old;
+            float fadeIn = 1 - Mathf.Clamp01(u / 0.3f);
+            if (fadeIn > 0) Fill(new Rect(0, 0, vw, 540), new Color(1, 1, 1, fadeIn));
+        }
+
+        // the three fully grown starters face off under a storm, lightning flashing
+        void DrawLineup(float vw, float u)
+        {
+            for (int i = 0; i < 18; i++) Fill(new Rect(0, i * 30, vw, 31), Color.Lerp(new Color(0.02f, 0.01f, 0.05f), new Color(0.12f, 0.05f, 0.22f), i / 17f));
+            Fill(new Rect(0, 430, vw, 110), new Color(0.06f, 0.03f, 0.1f));
+            var old = GUI.color;
+            int[] order = { 1, 0, 2 };
+            for (int k = 0; k < 3; k++)
+            {
+                int fin = FinalForm(order[k]); bool center = k == 1;
+                float appear = Smooth(Mathf.Clamp01((u - k * 0.18f) / 0.45f)), s = center ? 280 : 220;
+                float x = vw / 2 + (k - 1) * 270 - s / 2, y = 430 - s + 20 + (1 - appear) * 260;
+                GUI.color = new Color(1, 1, 1, 0.35f * appear);
+                GUI.DrawTexture(new Rect(x + s * 0.1f, 420, s * 0.8f, 26), spotTex);
+                GUI.color = new Color(1, 1, 1, appear);
+                GUI.DrawTexture(k == 2 ? new Rect(x + s, y, -s, s) : new Rect(x, y, s, s), Front(fin));
+            }
+            GUI.color = old;
+            if (u > 1.0f) GUI.Label(new Rect(0, 470, vw, 40), "<size=24><b><color=#E4D6FF>CHOOSE YOUR PARTNER</color></b></size>", labelCenter);
         }
 
         // the legendary appears as a glowing outline in the dark

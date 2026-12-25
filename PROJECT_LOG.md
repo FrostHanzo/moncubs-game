@@ -115,6 +115,11 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — New opening built around the redesigned MonCubs (Unity + web)
+- Opening timeline (~25 s): FrostHanzo presents → 3 world shots, each with one MonCub on the ground and a flier crossing the other way (Chillling + Soarbit, Acornbit + Gustbud, Dojoling + a big Tempestclaw) → NEW parade scene: three rows of 24 evolved MonCubs streaming across the amethyst sky, "A WHOLE NEW WORLD OF MONCUBS" → starter cut-ins with each final form looming behind as a glowing outline ("grows into ...") → NEW face-off: the three final starters rise into a storm with lightning flashes, "CHOOSE YOUR PARTNER" → Lumivale outline reveal → title.
+- engine.js: GUI.DrawTexture now mirrors on a negative width/height, like Unity.
+- `videoMode` flag hides the skip hint for recordings. A 1080p60 video of the opening with the theme is in the chat (MonCubs_Amethyst_Opening.mp4).
+
 ### 2026-12-24 — Hand-designed families, batch 7: every MonCub done (Unity + web)
 - Last 16 families (MonDex 262–304): yeti, winged psychic sphinx, gargoyle on its perch, will-o-wisp → grand wisp jellyfish, heart-spotted fawn → blossom-antlered fairy stag, haunted stump → great haunted tree, shadow froglet → scarfed ninja frog → twin-blade ninja toad, scorpion, champion-belt wrestling badger, mantis shrimp boxer, crane chick → one-legged crane master, kung-fu panda, crayfish → steel-clawed lobster, tarsier → floating oracle, nautilus → grand hypnotic nautilus, anvil pup → lightning-hammer forge golem.
 - Every one of the 312 MonCubs now uses hand-designed art (starters, all families, legends) plus the shading pass. The generic designer is only a fallback now. Sprites baked for Unity.
