@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 2 (Unity + web)
+- 16 more families (MonDex 46–96): acorn-cap squirrel, radish sprout → root giant, flytrap bud → great jawed plant, penguin chick → icicle-horned penguin → emperor with an ice crest, snow-leopard cub with a mind gem → mystic leopard, skunk kit → toxic-cloud skunk, bog slug → glowing sea-slug, mole pup → drill-nosed mole, sand gecko → frilled desert lizard, rhino calf → boulder-horned rhino, aura elephant → floating elephant sage, dragonfly nymph → four-winged storm dragonfly, grub → bumblebee → steel hornet knight, cricket → mantis, goat kid → slate-armoured ram, baby dragon → wyvern → storm dragon (Champion Aurora's lead). Sprites baked for Unity.
+
 ### 2026-12-24 — Hand-designed families, batch 1 + Unity uses the web sprites (Unity + web)
 - 15 more families hand-designed (FAMILY_ART in SpriteFactory.Design.js), MonDex 10–45 incl. Rook's team: koi → shark-fish, seal pup → narwhal-seal, seahorse → kelp knight, tadpole → horned frog → lily-pad bullfrog, duckling → swan-duck, coral polyp → coral hippo, axolotl → salamander → mud crocodile, jellyfish → jelly sea-dragon, ladybug → lightning stag beetle, pebble → rock armadillo → boulder titan, bunny → ribbon hare, mossy snail → hill-carrying tortoise, chick → rooster, ash ferret → fire weasel, leaf-eared bear cub → treant bear. Not every family changes posture.
 - **Unity now shows exactly the web art**: `Tools/export_sprites.py` bakes every MonCub's front and back sprite into `Assets/Game/Resources/moncub_sprites.txt`, and `SpriteFactory.Creature` loads from it (the C# drawing code is the fallback). Run it after any sprite change.
