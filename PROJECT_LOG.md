@@ -115,6 +115,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 7: every MonCub done (Unity + web)
+- Last 16 families (MonDex 262–304): yeti, winged psychic sphinx, gargoyle on its perch, will-o-wisp → grand wisp jellyfish, heart-spotted fawn → blossom-antlered fairy stag, haunted stump → great haunted tree, shadow froglet → scarfed ninja frog → twin-blade ninja toad, scorpion, champion-belt wrestling badger, mantis shrimp boxer, crane chick → one-legged crane master, kung-fu panda, crayfish → steel-clawed lobster, tarsier → floating oracle, nautilus → grand hypnotic nautilus, anvil pup → lightning-hammer forge golem.
+- Every one of the 312 MonCubs now uses hand-designed art (starters, all families, legends) plus the shading pass. The generic designer is only a fallback now. Sprites baked for Unity.
+
 ### 2026-12-24 — Hand-designed families, batch 6 (Unity + web)
 - 17 more families (MonDex 217–261): battery mouse → plug-tailed robot mouse, beaver → log-hauling beaver, elver → coiled thunder eel, tapir → floating dream tapir, glitter bunny → moon rabbit, walrus pup → tusked walrus on an ice floe, ice-drake hatchling → frost dragon, mud croc → rock-armoured croc, iron calf → forge-horned iron bull, dino hatchling → tyrant dragon, pterosaur → frost pterosaur, ice plesiosaur → loch serpent, snowflake sprite → hail crystal spirit, polar bear cub → ice-armoured bear, boxing joey → steel-gauntlet kangaroo titan, bell spirit → third-eye bell totem, iron bulldog → spiked steel mastiff. Sprites baked for Unity.
 
