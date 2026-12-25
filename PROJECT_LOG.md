@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 5 (Unity + web)
+- 17 more families (MonDex 174–216): swift → crowned swallow king, hippo calf with a bubble shield, spark bat → storm bat, meerkat lookout → armoured sentinel, shadow manta → great sky manta, plump pigeon → storm pigeon, sheet ghost with a lantern, haunted pumpkin → jack-o-lantern with vine arms, candle spirit → candelabra spirit, fire newt → magma salamander, fire chick → blazing rooster, coal tortoise → volcano tortoise, fire monkey → boxing ape → flaming gorilla, flame weasel, black kitten → winged shadow panther, jackal pup → standing jackal guardian, static spiderling → thunder tarantula on a glowing web. All get the new shading pass. Sprites baked for Unity.
+
 ### 2026-12-24 — Shading and shadows on every MonCub (Unity + web)
 - New detail pass in SpriteFactory.Design.js runs on every sprite after the big gradient: light from the top-left, a two-step cool purple core shadow on each part's bottom-right (inner step dithered), a warm highlight along top-left rims, and a contact shadow under overlapping parts (head over body, belly edges, shells, wings). Thin 1-pixel bits keep their colour. Eyes are drawn after, so they stay crisp. Unity sprites re-baked.
 
