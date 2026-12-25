@@ -67,7 +67,7 @@ namespace MonsterGame
             mode = Mode.Map;
         }
 
-        void UpdateMap(Keyboard kb)
+        void UpdateMap(GameKeys kb)
         {
             if (kb == null) return;
             int n = SpriteFactory.RegionSpots.Count;
@@ -154,11 +154,11 @@ namespace MonsterGame
         // you land in front of the town's Rest Center (Pebble Town: outside your house)
         Vector2Int FlyPoint(string town)
         {
-            if (town == World.StartMap) return new Vector2Int(World.StartX, World.StartY);
             MapData c;
             if (World.Maps.TryGetValue("center_" + town, out c))
                 foreach (var w in c.warps) if (w.to == town) return new Vector2Int(w.tx, w.ty);
             var m = World.Maps[town];
+            if (m.fly != null && m.fly.Length == 2) return new Vector2Int(m.fly[0], m.fly[1]);
             return m.warps.Length > 0 ? new Vector2Int(m.warps[0].x, m.warps[0].y) : new Vector2Int(1, 1);
         }
         void FlyTo(string town)

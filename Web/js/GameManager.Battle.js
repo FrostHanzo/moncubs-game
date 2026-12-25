@@ -625,13 +625,14 @@ Object.assign(GameManager.prototype, {
     const lost = Math.trunc(this.save.coins / 10);
     this.save.coins -= lost;
     yield this.Say("You have no MonCubs left that can fight!");
-    yield this.Say("You dropped " + lost + " Coins and hurried back to the Rest Center...");
+    const home = !this.save.healMap.startsWith("center_");   // before your first Rest Center, Mom looks after you, like Gen 3-5
+    yield this.Say("You dropped " + lost + " Coins and hurried back " + (home ? "home" : "to the Rest Center") + "...");
     for (const p of this.save.party) p.Heal();
     if (this.trainer) { this.trainer.Pos = new Vector2Int(this.trainer.D.x, this.trainer.D.y); this.trainer.T.position = TileCenter(this.trainer.Pos); }
     this.EndBattle();
     this.LoadMap(this.save.healMap, new Vector2Int(this.save.healX, this.save.healY), 0);
     this.Save();
-    this.Toast("Your team was healed at the Rest Center.");
+    this.Toast(home ? "Mom took care of your team. Everyone feels better!" : "Your team was healed at the Rest Center.");
   },
 
   // ---------------- items in battle ----------------

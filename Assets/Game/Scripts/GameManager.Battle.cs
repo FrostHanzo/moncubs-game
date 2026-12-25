@@ -882,7 +882,8 @@ namespace MonsterGame
             int lost = save.coins / 10;
             save.coins -= lost;
             yield return Say("You have no MonCubs left that can fight!");
-            yield return Say("You dropped " + lost + " Coins and hurried back to the Rest Center...");
+            bool home = !save.healMap.StartsWith("center_");   // before your first Rest Center, Mom looks after you, like Gen 3-5
+            yield return Say("You dropped " + lost + " Coins and hurried back " + (home ? "home" : "to the Rest Center") + "...");
             foreach (var p in save.party) p.Heal();
             if (trainer != null)
             {
@@ -892,7 +893,7 @@ namespace MonsterGame
             EndBattle();
             LoadMap(save.healMap, new Vector2Int(save.healX, save.healY), 0);
             Save();
-            Toast("Your team was healed at the Rest Center.");
+            Toast(home ? "Mom took care of your team. Everyone feels better!" : "Your team was healed at the Rest Center.");
         }
 
         // ---------------- items in battle ----------------

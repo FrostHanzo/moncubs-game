@@ -56,6 +56,7 @@ namespace MonsterGame
         public GrassData[] grass;
         public HiddenData[] hidden;   // items buried out of sight
         public PadData[] pads;        // warp pads: step on one, appear at tx,ty
+        public int[] fly;             // where Fly lands, for a town with no Rest Center (Pebble Town: in front of your house)
 
         [NonSerialized] public int W, H;
         [NonSerialized] public Dictionary<char, Zone> Zones;          // tall grass by tile

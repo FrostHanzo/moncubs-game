@@ -12,7 +12,7 @@ namespace MonsterGame
         int sumIdx;
         Mode sumBack;
         void OpenSummary(List<Creature> list, int idx, Mode back) { sumList = list; sumIdx = idx; sumBack = back; mode = Mode.Summary; }
-        void UpdateSummary(Keyboard kb)
+        void UpdateSummary(GameKeys kb)
         {
             if (kb == null || sumList == null || sumList.Count == 0) return;
             if (kb.escapeKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame) mode = sumBack;
@@ -90,7 +90,7 @@ namespace MonsterGame
         string pcMsg = "";
         const int PcPerPage = 24;
         void OpenPC() { pcTeamSel = pcBoxSel = -1; pcPage = 0; pcMsg = "Pick a MonCub from your team or the box."; Sfx("click"); mode = Mode.PC; }
-        void UpdatePC(Keyboard kb)
+        void UpdatePC(GameKeys kb)
         {
             if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame)) { mode = Mode.World; Save(); }
         }

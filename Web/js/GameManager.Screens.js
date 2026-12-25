@@ -156,10 +156,10 @@ Object.assign(GameManager.prototype, {
     return this.save.visited.includes(s.Id) && s.Id !== here && World.Maps.has(s.Id);
   },
   FlyPoint(town) {
-    if (town === World.StartMap) return new Vector2Int(World.StartX, World.StartY);
     const c = World.Maps.get("center_" + town);
     if (c) for (const w of c.warps) if (w.to === town) return new Vector2Int(w.tx, w.ty);
     const m = World.Maps.get(town);
+    if (m.fly && m.fly.length === 2) return new Vector2Int(m.fly[0], m.fly[1]);
     return m.warps.length ? new Vector2Int(m.warps[0].x, m.warps[0].y) : new Vector2Int(1, 1);
   },
   FlyTo(town) {

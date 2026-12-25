@@ -40,6 +40,7 @@ Newest entries go at the top of the **Change log**.
 - **Encounter rate:** `EncounterChance` in `GameManager.cs` (0.12 = 12% per step in tall grass).
 - **Tweak a MonCub:** edit its entry in `moncubs.json` (name, stats, colours, body, parts, moves, evolution level).
 - Re-running the Python generators would overwrite hand edits — edit the JSON directly instead, or change the generator and re-run.
+- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → sync_web_data, then `check_world.py` and `check_playthrough.py`.
 
 ## MonCubs (all original)
 **312 MonCubs**: the original 8 (ids 0–7, keep these ids — saves use them) + their evolutions (12) + 108 new evolution lines
@@ -113,6 +114,13 @@ Commit after each working session so every version can be restored.
 ---
 
 ## Change log
+
+### 2026-12-24 — Gen 3-5 style Pebble Town, faint coins HUD, controller support (Unity + web)
+- **Pebble Town rebuilt like Littleroot / Twinleaf / Nuvema**: your house and Rook's house side by side with mailboxes, Dr. Hazel's bigger lab with the road curving to its door, fenced flower gardens, a fishing pond, signs, and trees all round. No Rest Center or Mart (Mom heals you at home); the old Mart helper now says so.
+- **New game starts in your bedroom** upstairs (bed, PC, TV, GameBox), with stairs down to Mom. New map Rook's House (his mom and little brother). Fly to Pebble Town lands in front of your house. Blacking out before your first Rest Center sends you home to Mom.
+- **HUD**: the top-left box (team, coins, MonDex, badges) is gone; just a faint coin count is left (plus Repel steps while one is active).
+- **Controllers**: any gamepad works (Xbox, PlayStation, Switch Pro, 8BitDo and most USB/Bluetooth pads; Unity Input System and the browser Gamepad API). D-pad or stick move, A talk/confirm, B back or hold to run, X/Start menu, Y bike, Select map, L/R rotate. The hint bar switches to controller buttons when one is connected. Unity: new `GameKeys.cs` stands in for `Keyboard.current`.
+- Tools: new `Tools/gen_starter.py` (run right after gen_overworld.py); mapVersion 8 (old saves outside a Rest Center wake up in your room).
 
 ### 2026-12-23 — Tag battles: twins and two trainers at once (Unity + web)
 - **Twins**: five pairs (Routes 2, 5, 7, 14, 16) stand side by side and battle as a team. Each sends one MonCub; when one faints, only that twin sends a replacement. Beating them marks both as defeated. With just one able MonCub they tell you to come back with two, like Gen 5.

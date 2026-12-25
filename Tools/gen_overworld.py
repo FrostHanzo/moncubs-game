@@ -34,7 +34,7 @@ from gen_houses import TEMPLATES, SPOTS, NAMES, TIPS, FLAVOUR   # noqa: E402
 
 WALK = set('.,;:"=SBFHmGoEJDux%^$&+')
 GRASSY = set(',;:"')
-MAP_VERSION = 7
+MAP_VERSION = 8
 
 # ---------------------------------------------------------------- grid helpers
 class Grid:

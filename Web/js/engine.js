@@ -385,10 +385,69 @@ function installInput(canvas) {
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
 }
 
+// ---- controllers (the browser Gamepad API: Xbox, PlayStation, Switch Pro, 8BitDo and most USB/Bluetooth pads) ----
+// Buttons by position, like the Gen 3-5 games: bottom = A (talk / confirm), right = B (back, or hold to run),
+// left = X / Start (menu), top = Y (bike), Select = region map, L / R = Q / E, D-pad or left stick = move.
+// The game sets GamePad.context each frame: "world", "dialog" or "other".
+export const GamePad = { context: "other", connected: false, name: "" };
+function padButtons() {
+  const pads = navigator.getGamepads ? [...navigator.getGamepads()].filter((p) => p && p.connected) : [];
+  GamePad.connected = pads.length > 0; GamePad.name = pads.length ? pads[0].id : "";
+  const o = { up: false, down: false, left: false, right: false, a: false, b: false, x: false, y: false, start: false, select: false, l: false, r: false };
+  for (const p of pads) {
+    const btn = (i) => !!p.buttons[i] && (p.buttons[i].pressed || p.buttons[i].value > 0.5);
+    const ax = (i) => p.axes[i] || 0;
+    o.a = o.a || btn(0); o.b = o.b || btn(1); o.x = o.x || btn(2); o.y = o.y || btn(3);
+    o.l = o.l || btn(4); o.r = o.r || btn(5); o.select = o.select || btn(8); o.start = o.start || btn(9);
+    o.up = o.up || btn(12) || ax(1) < -0.5; o.down = o.down || btn(13) || ax(1) > 0.5;
+    o.left = o.left || btn(14) || ax(0) < -0.5; o.right = o.right || btn(15) || ax(0) > 0.5;
+    if (p.mapping !== "standard") {
+      // many non-standard pads report the D-pad as one "hat" axis (usually the last one): -1 up, then clockwise in steps of 2/7
+      const h = p.axes.length > 9 ? p.axes[9] : p.axes.length > 6 ? p.axes[p.axes.length - 1] : 2;
+      if (h >= -1.05 && h <= 1.05) {
+        const step = Math.round((h + 1) * 3.5);   // 0 up, 1 up-right, 2 right, ... 7 up-left
+        if (step === 7 || step <= 1) o.up = true;
+        if (step >= 1 && step <= 3) o.right = true;
+        if (step >= 3 && step <= 5) o.down = true;
+        if (step >= 5 && step <= 7) o.left = true;
+      }
+    }
+  }
+  if (o.a || o.b || o.x || o.y || o.start) resumeAudio();
+  return o;
+}
+let padPrev = {};
+function mapPad(o) {
+  const k = new Set();
+  if (o.up) k.add("ArrowUp"); if (o.down) k.add("ArrowDown"); if (o.left) k.add("ArrowLeft"); if (o.right) k.add("ArrowRight");
+  if (o.a) k.add("Space");
+  if (o.l) k.add("KeyQ"); if (o.r) k.add("KeyE");
+  if (GamePad.context === "world") {
+    if (o.b) k.add("ShiftLeft");                  // hold B to run
+    if (o.x || o.start) k.add("Escape");          // the menu
+    if (o.y) k.add("KeyR");                       // bike
+    if (o.select) k.add("KeyN");                  // region map
+  } else if (GamePad.context === "dialog") {
+    if (o.b) { k.add("KeyX"); if (!o.x) k.add("KeyZ"); }   // B: "no" on a question, otherwise moves the text on
+    if (o.start) k.add("Escape");
+  } else if (o.b || o.x || o.start) k.add("Escape");      // B backs out of menus and battle choices
+  return k;
+}
 function latchInput() {
   if (typingInHiddenInput() && Time.frameCount - fieldFrame > 3) hiddenInput.blur();
+  // a key counts as pressed only when a button was pressed this frame (not when the game's context changed under a held button)
+  const o = padButtons(), fresh = {};
+  for (const n in o) fresh[n] = o[n] && !padPrev[n];
+  padPrev = o;
+  const pk = mapPad(o), pf = mapPad(fresh);
+  for (const code in byCode) {
+    const b = byCode[code], on = pk.has(code);
+    if (on && !b._pad && pf.has(code)) b._pressed = true;
+    if (!on && b._pad && !b._down) b._released = true;
+    b._pad = on;
+  }
   for (const b of [...Object.values(keyboard), mouse.leftButton, mouse.rightButton]) {
-    b.wasPressedThisFrame = b._pressed; b.wasReleasedThisFrame = b._released; b.isPressed = b._down || b._pressed;
+    b.wasPressedThisFrame = b._pressed; b.wasReleasedThisFrame = b._released; b.isPressed = b._down || b._pressed || !!b._pad;
     b._pressed = false; b._released = false;
   }
 }

@@ -609,7 +609,7 @@ namespace MonsterGame
             foreach (var c in enemyTeam) { float d; if (!mDisp.TryGetValue(c, out d)) d = c.hp; mDisp[c] = Mathf.MoveTowards(d, c.hp, Time.deltaTime * 60f); }
             rotAnimP = Mathf.MoveTowards(rotAnimP, 0f, Time.deltaTime * 3f);
             rotAnimE = Mathf.MoveTowards(rotAnimE, 0f, Time.deltaTime * 3f);
-            var kb = Keyboard.current;
+            var kb = GameKeys.current;
             if (!busy && format == BattleFormat.Rotation && kb != null && mMenu == MultiMenu.Main && menu == Menu.Main)
             {
                 if (kb.qKey.wasPressedThisFrame) Rotate(-1);

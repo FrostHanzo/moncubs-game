@@ -1,8 +1,8 @@
 {
-"start": "pebble",
-"startX": 6,
-"startY": 4,
-"mapVersion": 7,
+"start": "house_pebble_up",
+"startX": 3,
+"startY": 3,
+"mapVersion": 8,
 "badges": [
 "Leaf Badge",
 "Tide Badge",
@@ -20,29 +20,33 @@
 "theme": "meadow",
 "kind": "outdoor",
 "rows": [
-"TTTTTTTTTTTTTTTTTTTTTTT",
-"T.....................T",
-"T.fffffffffffffffffff.T",
-"T.f......F=.....F...f.T",
-"T.f.LLLLL.=.MMMMM...f.T",
-"T.f.LLLLL.=.MMMMM...f.T",
-"T.f.llJll.=.NNmNN...f.T",
-"T.fs..=...=...=.....f.T",
-"T.f====================",
-"T.f..F....=.sCCXCC..f.T",
-"T.f.RRRRR.=..CCCCC..f.T",
-"T.f.RRRRR.=..QQHQQ..f.T",
-"T.f.WWDWW.======....f.T",
-"T.fs..=...=....=....f.T",
-"T.f.......=.........f.T",
-"T.ffffffff=ffffffffff.T",
-"T.....TT..=...........T",
-"TTTTTTTTTT=TTTTTTTTTTTT"
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+"TTTFF.......T............FFTTT",
+"TTT..RRRRR........RRRRR.....TT",
+"TT...RRRRR....F...RRRRR.....TT",
+"TT...WWDWW.....F..WWDWW.....TT",
+"TT..a..=............=..a....TT",
+"TT.....=..F.........=....F..TT",
+"TT.....=............=.....s.TT",
+"TT..==========================",
+"TT.......=..................TT",
+"TT.fffff.=..........ffffff..TT",
+"TT.fFFFf.=.LLLLLLL..fFFFFf..TT",
+"TT.fFFFf.=.LLLLLLL..fFFFFf..TT",
+"TT.fffff.=.LLLLLLL..ffffff..TT",
+"TT.......=.lllJlll..........TT",
+"TT\"~~~~~.==========s........TT",
+"TT\"~~~~~\".s.=..........FF...TT",
+"TT\"~~~~~\"...=....FF........TTT",
+"TTTT\"\"\"\"....=......T......TTTT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTT",
+"TTTTTTTTTTTT=TTTTTTTTTTTTTTTTT"
 ],
 "warps": [
 {
-"x": 22,
-"y": 9,
+"x": 29,
+"y": 12,
 "to": "route1",
 "tx": 24,
 "ty": 35,
@@ -50,7 +54,7 @@
 "edge": 1
 },
 {
-"x": 10,
+"x": 12,
 "y": 0,
 "to": "route1",
 "tx": 10,
@@ -59,33 +63,25 @@
 "edge": 1
 },
 {
-"x": 6,
-"y": 11,
-"to": "lab",
-"tx": 6,
-"ty": 2,
-"face": 1
-},
-{
-"x": 6,
-"y": 5,
+"x": 7,
+"y": 16,
 "to": "house_pebble_0",
 "tx": 5,
 "ty": 2,
 "face": 1
 },
 {
-"x": 15,
-"y": 6,
-"to": "center_pebble",
-"tx": 6,
+"x": 20,
+"y": 16,
+"to": "house_rook",
+"tx": 5,
 "ty": 2,
 "face": 1
 },
 {
 "x": 14,
-"y": 11,
-"to": "mart_pebble",
+"y": 6,
+"to": "lab",
 "tx": 6,
 "ty": 2,
 "face": 1
@@ -96,8 +92,8 @@
 "id": 0,
 "name": "Grandma Rose",
 "kind": "talker",
-"x": 11,
-"y": 10,
+"x": 16,
+"y": 14,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -118,18 +114,18 @@
 },
 {
 "id": 1,
-"name": "Mart Helper Finn",
+"name": "Neighbor Finn",
 "kind": "talker",
-"x": 4,
-"y": 3,
-"facing": 0,
+"x": 24,
+"y": 11,
+"facing": 3,
 "sight": 0,
 "cap": "#2E7D32",
 "shirt": "#81C784",
 "hair": "#5A3A1A",
 "lines": [
-"The Mart next door sells Catch Orbs and Potions.",
-"Earn Coins by beating trainers, then shop!"
+"No Rest Center or Mart here! Pebble Town's too small.",
+"Your mom will heal your MonCubs at home, and the next town has a Mart."
 ],
 "defeat": "",
 "after": "",
@@ -144,9 +140,9 @@
 "id": 2,
 "name": "Kid Theo",
 "kind": "talker",
-"x": 3,
-"y": 11,
-"facing": 2,
+"x": 8,
+"y": 8,
+"facing": 3,
 "sight": 0,
 "cap": "#1565C0",
 "shirt": "#FFB300",
@@ -168,9 +164,9 @@
 "id": 3,
 "name": "Mira",
 "kind": "talker",
-"x": 8,
-"y": 8,
-"facing": 3,
+"x": 11,
+"y": 15,
+"facing": 0,
 "sight": 0,
 "cap": "",
 "shirt": "#E91E63",
@@ -192,9 +188,9 @@
 "id": 100,
 "name": "Old Fisher Ray",
 "kind": "gift",
-"x": 19,
-"y": 6,
-"facing": 0,
+"x": 9,
+"y": 3,
+"facing": 3,
 "sight": 0,
 "cap": "#5D4037",
 "shirt": "#8D6E63",
@@ -216,8 +212,8 @@
 "id": 5001,
 "name": "Item",
 "kind": "pickup",
-"x": 2,
-"y": 16,
+"x": 26,
+"y": 18,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -238,8 +234,8 @@
 "id": 5002,
 "name": "Item",
 "kind": "pickup",
-"x": 16,
-"y": 1,
+"x": 8,
+"y": 5,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -260,8 +256,8 @@
 "id": 9046,
 "name": "Neighbor",
 "kind": "talker",
-"x": 9,
-"y": 8,
+"x": 22,
+"y": 13,
 "facing": 0,
 "sight": 0,
 "cap": "",
@@ -290,7 +286,7 @@
 "name": "Rival Rook",
 "kind": "trainer",
 "x": 6,
-"y": 8,
+"y": 11,
 "facing": 0,
 "sight": 0,
 "cap": "#2E7D32",
@@ -342,33 +338,89 @@
 ],
 "signs": [
 {
-"x": 12,
-"y": 8,
+"x": 26,
+"y": 13,
 "text": "PEBBLE TOWN - A quiet place where every journey begins."
 },
 {
-"x": 3,
-"y": 10,
+"x": 19,
+"y": 5,
 "text": "DR. HAZEL'S MONCUB LAB - Where every trainer's journey begins."
 },
 {
-"x": 3,
+"x": 10,
 "y": 4,
-"text": "YOUR HOUSE"
+"text": "PEBBLE POND - Old Fisher Ray says the big ones bite at dawn."
+},
+{
+"x": 4,
+"y": 15,
+"text": "It's your mailbox. The name on it is yours!"
+},
+{
+"x": 23,
+"y": 15,
+"text": "ROOK'S HOUSE"
 }
 ],
-"grass": [],
+"grass": [
+{
+"tile": "~",
+"method": "rod1",
+"types": [
+"Water"
+],
+"species": [
+7,
+49
+],
+"min": 2,
+"max": 3
+},
+{
+"tile": "~",
+"method": "rod2",
+"types": [
+"Water"
+],
+"species": [
+51,
+54,
+57
+],
+"min": 13,
+"max": 17
+},
+{
+"tile": "~",
+"method": "rod3",
+"types": [
+"Water"
+],
+"species": [
+59,
+61,
+141
+],
+"min": 25,
+"max": 30
+}
+],
+"fly": [
+7,
+15
+],
 "hidden": [
 {
-"x": 21,
-"y": 2,
-"item": "elixir",
+"x": 2,
+"y": 7,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 5,
-"y": 16,
-"item": "dusk_orb",
+"x": 7,
+"y": 6,
+"item": "sea_pearl",
 "count": 1
 }
 ],
@@ -397,8 +449,8 @@
 "x": 6,
 "y": 1,
 "to": "pebble",
-"tx": 6,
-"ty": 10,
+"tx": 14,
+"ty": 5,
 "face": 0
 }
 ],
@@ -514,8 +566,8 @@
 "x": 23,
 "y": 35,
 "to": "pebble",
-"tx": 21,
-"ty": 9,
+"tx": 28,
+"ty": 12,
 "face": 3,
 "edge": 1
 },
@@ -523,7 +575,7 @@
 "x": 10,
 "y": 26,
 "to": "pebble",
-"tx": 10,
+"tx": 12,
 "ty": 1,
 "face": 1,
 "edge": 1
@@ -1287,13 +1339,13 @@
 {
 "x": 31,
 "y": 4,
-"item": "repel",
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 31,
-"y": 18,
-"item": "hyper_potion",
+"x": 62,
+"y": 15,
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -1630,13 +1682,13 @@
 {
 "x": 4,
 "y": 13,
-"item": "level_treat",
+"item": "hyper_potion",
 "count": 1
 },
 {
-"x": 27,
-"y": 12,
-"item": "sapphire_shard",
+"x": 16,
+"y": 3,
+"item": "super_potion",
 "count": 1
 }
 ],
@@ -2182,15 +2234,15 @@
 ],
 "hidden": [
 {
-"x": 16,
-"y": 6,
-"item": "gold_nugget",
+"x": 41,
+"y": 2,
+"item": "star_chip",
 "count": 1
 },
 {
-"x": 39,
-"y": 25,
-"item": "revive",
+"x": 4,
+"y": 16,
+"item": "hyper_potion",
 "count": 1
 }
 ],
@@ -2708,15 +2760,15 @@
 ],
 "hidden": [
 {
-"x": 18,
-"y": 9,
-"item": "max_potion",
+"x": 26,
+"y": 4,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 18,
-"y": 25,
-"item": "max_repel",
+"x": 12,
+"y": 17,
+"item": "super_orb",
 "count": 1
 }
 ],
@@ -3033,15 +3085,15 @@
 "grass": [],
 "hidden": [
 {
-"x": 17,
+"x": 19,
 "y": 2,
-"item": "gold_nugget",
+"item": "repel",
 "count": 1
 },
 {
-"x": 23,
-"y": 24,
-"item": "gold_nugget",
+"x": 15,
+"y": 6,
+"item": "level_treat",
 "count": 1
 }
 ],
@@ -3487,13 +3539,13 @@
 {
 "x": 42,
 "y": 33,
-"item": "gold_nugget",
+"item": "ruby_shard",
 "count": 1
 },
 {
 "x": 29,
 "y": 33,
-"item": "hyper_potion",
+"item": "potion",
 "count": 1
 }
 ],
@@ -3950,15 +4002,15 @@
 ],
 "hidden": [
 {
-"x": 10,
-"y": 9,
-"item": "super_orb",
+"x": 25,
+"y": 10,
+"item": "elixir",
 "count": 1
 },
 {
-"x": 2,
-"y": 2,
-"item": "star_chip",
+"x": 10,
+"y": 9,
+"item": "ultra_orb",
 "count": 1
 }
 ],
@@ -4283,15 +4335,15 @@
 ],
 "hidden": [
 {
-"x": 10,
-"y": 9,
-"item": "super_orb",
+"x": 26,
+"y": 10,
+"item": "level_treat",
 "count": 1
 },
 {
-"x": 26,
-"y": 10,
-"item": "repel",
+"x": 10,
+"y": 9,
+"item": "ruby_shard",
 "count": 1
 }
 ],
@@ -4625,15 +4677,15 @@
 ],
 "hidden": [
 {
-"x": 27,
-"y": 24,
-"item": "repel",
+"x": 24,
+"y": 7,
+"item": "revive",
 "count": 1
 },
 {
-"x": 37,
-"y": 24,
-"item": "max_potion",
+"x": 18,
+"y": 2,
+"item": "super_potion",
 "count": 1
 }
 ],
@@ -5042,15 +5094,15 @@
 ],
 "hidden": [
 {
-"x": 18,
-"y": 2,
-"item": "hyper_potion",
+"x": 37,
+"y": 24,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 7,
-"y": 2,
-"item": "sapphire_shard",
+"x": 24,
+"y": 7,
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -5409,15 +5461,15 @@
 ],
 "hidden": [
 {
-"x": 26,
+"x": 13,
 "y": 10,
-"item": "repel",
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 13,
+"x": 26,
 "y": 10,
-"item": "revive",
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -5778,13 +5830,13 @@
 {
 "x": 37,
 "y": 33,
-"item": "gold_nugget",
+"item": "revive",
 "count": 1
 },
 {
-"x": 2,
-"y": 33,
-"item": "star_chip",
+"x": 49,
+"y": 30,
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -6463,15 +6515,15 @@
 ],
 "hidden": [
 {
-"x": 35,
-"y": 1,
-"item": "hyper_potion",
+"x": 4,
+"y": 20,
+"item": "ultra_orb",
 "count": 1
 },
 {
-"x": 20,
-"y": 20,
-"item": "super_orb",
+"x": 31,
+"y": 31,
+"item": "max_repel",
 "count": 1
 }
 ],
@@ -7089,15 +7141,15 @@
 ],
 "hidden": [
 {
-"x": 19,
-"y": 23,
-"item": "super_potion",
+"x": 8,
+"y": 25,
+"item": "star_chip",
 "count": 1
 },
 {
-"x": 37,
-"y": 21,
-"item": "ruby_shard",
+"x": 18,
+"y": 25,
+"item": "max_potion",
 "count": 1
 }
 ],
@@ -7677,15 +7729,15 @@
 ],
 "hidden": [
 {
-"x": 31,
-"y": 30,
-"item": "ultra_orb",
-"count": 1
-},
-{
 "x": 1,
 "y": 32,
 "item": "max_repel",
+"count": 1
+},
+{
+"x": 48,
+"y": 8,
+"item": "sea_pearl",
 "count": 1
 }
 ],
@@ -8226,13 +8278,13 @@
 {
 "x": 42,
 "y": 26,
-"item": "super_potion",
+"item": "super_orb",
 "count": 1
 },
 {
 "x": 25,
 "y": 5,
-"item": "elixir",
+"item": "super_potion",
 "count": 1
 }
 ],
@@ -8726,15 +8778,15 @@
 ],
 "hidden": [
 {
-"x": 31,
-"y": 48,
-"item": "hyper_potion",
+"x": 23,
+"y": 43,
+"item": "dusk_orb",
 "count": 1
 },
 {
 "x": 10,
 "y": 20,
-"item": "repel",
+"item": "max_potion",
 "count": 1
 }
 ],
@@ -9329,15 +9381,15 @@
 ],
 "hidden": [
 {
-"x": 29,
-"y": 39,
-"item": "super_potion",
+"x": 28,
+"y": 42,
+"item": "dusk_orb",
 "count": 1
 },
 {
-"x": 18,
-"y": 42,
-"item": "dusk_orb",
+"x": 5,
+"y": 11,
+"item": "super_potion",
 "count": 1
 }
 ],
@@ -9975,13 +10027,13 @@
 {
 "x": 22,
 "y": 9,
-"item": "super_potion",
+"item": "star_chip",
 "count": 1
 },
 {
-"x": 9,
-"y": 18,
-"item": "sapphire_shard",
+"x": 1,
+"y": 9,
+"item": "hyper_potion",
 "count": 1
 }
 ],
@@ -10671,12 +10723,12 @@
 {
 "x": 5,
 "y": 29,
-"item": "elixir",
+"item": "sea_pearl",
 "count": 1
 },
 {
-"x": 12,
-"y": 29,
+"x": 33,
+"y": 6,
 "item": "level_treat",
 "count": 1
 }
@@ -11275,15 +11327,15 @@
 ],
 "hidden": [
 {
-"x": 16,
-"y": 32,
-"item": "super_orb",
+"x": 26,
+"y": 47,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 26,
-"y": 47,
-"item": "repel",
+"x": 16,
+"y": 32,
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -11811,13 +11863,13 @@
 {
 "x": 6,
 "y": 48,
-"item": "potion",
+"item": "sea_pearl",
 "count": 1
 },
 {
-"x": 10,
-"y": 11,
-"item": "gold_nugget",
+"x": 8,
+"y": 19,
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -12646,15 +12698,15 @@
 ],
 "hidden": [
 {
-"x": 9,
-"y": 24,
-"item": "revive",
+"x": 10,
+"y": 23,
+"item": "hyper_potion",
 "count": 1
 },
 {
 "x": 61,
 "y": 21,
-"item": "max_repel",
+"item": "level_treat",
 "count": 1
 }
 ],
@@ -14004,7 +14056,7 @@
 "rows": [
 "wwwwwwwwwww",
 "wbbOwwwOKKw",
-"wooooooooow",
+"woooooooxow",
 "woAAAooooow",
 "wococooooUw",
 "wUoouuuooVw",
@@ -14017,9 +14069,17 @@
 "x": 5,
 "y": 1,
 "to": "pebble",
-"tx": 6,
-"ty": 4,
-"face": 0
+"tx": 7,
+"ty": 15,
+"face": 1
+},
+{
+"x": 8,
+"y": 6,
+"to": "house_pebble_up",
+"tx": 7,
+"ty": 5,
+"face": 3
 }
 ],
 "npcs": [
@@ -14028,15 +14088,15 @@
 "name": "Mom",
 "kind": "healer",
 "x": 7,
-"y": 6,
+"y": 5,
 "facing": 0,
 "sight": 0,
 "cap": "#388E3C",
 "shirt": "#FFB74D",
 "hair": "#8D6E63",
 "lines": [
-"Welcome home, sweetie! You look tired. Let me take care of your MonCubs.",
-"There! Everyone's feeling much better. Don't push yourself too hard out there!"
+"Good morning, sweetie! Dr. Hazel stopped by. She wants to see you at her lab, just past the road.",
+"And come home whenever your MonCubs need a rest. I'll take care of them!"
 ],
 "defeat": "",
 "after": "",
@@ -18051,15 +18111,15 @@
 ],
 "hidden": [
 {
-"x": 25,
-"y": 6,
-"item": "ultra_orb",
+"x": 24,
+"y": 3,
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 20,
-"y": 2,
-"item": "potion",
+"x": 4,
+"y": 12,
+"item": "elixir",
 "count": 1
 }
 ],
@@ -18288,12 +18348,12 @@
 {
 "x": 16,
 "y": 7,
-"item": "potion",
+"item": "gold_nugget",
 "count": 1
 },
 {
-"x": 6,
-"y": 22,
+"x": 25,
+"y": 20,
 "item": "elixir",
 "count": 1
 }
@@ -18629,15 +18689,15 @@
 ],
 "hidden": [
 {
-"x": 32,
-"y": 12,
-"item": "potion",
+"x": 5,
+"y": 2,
+"item": "super_potion",
 "count": 1
 },
 {
 "x": 46,
 "y": 6,
-"item": "sapphire_shard",
+"item": "dusk_orb",
 "count": 1
 }
 ],
@@ -19035,13 +19095,13 @@
 {
 "x": 35,
 "y": 27,
-"item": "sapphire_shard",
+"item": "hyper_potion",
 "count": 1
 },
 {
-"x": 35,
-"y": 6,
-"item": "dusk_orb",
+"x": 43,
+"y": 22,
+"item": "max_potion",
 "count": 1
 }
 ],
@@ -19307,13 +19367,13 @@
 {
 "x": 12,
 "y": 47,
-"item": "potion",
+"item": "super_potion",
 "count": 1
 },
 {
-"x": 24,
+"x": 22,
 "y": 6,
-"item": "sapphire_shard",
+"item": "max_potion",
 "count": 1
 }
 ],
@@ -19706,13 +19766,13 @@
 {
 "x": 26,
 "y": 7,
-"item": "super_orb",
+"item": "ultra_orb",
 "count": 1
 },
 {
 "x": 15,
 "y": 13,
-"item": "potion",
+"item": "gold_nugget",
 "count": 1
 }
 ],
@@ -20187,13 +20247,13 @@
 {
 "x": 18,
 "y": 16,
-"item": "level_treat",
+"item": "sea_pearl",
 "count": 1
 },
 {
 "x": 50,
 "y": 18,
-"item": "ultra_orb",
+"item": "revive",
 "count": 1
 }
 ],
@@ -20600,21 +20660,21 @@
 ],
 "hidden": [
 {
-"x": 37,
-"y": 12,
-"item": "hyper_potion",
-"count": 1
-},
-{
 "x": 30,
 "y": 21,
-"item": "shield_fossil",
+"item": "max_potion",
 "count": 1
 },
 {
-"x": 34,
-"y": 8,
-"item": "skull_fossil",
+"x": 37,
+"y": 12,
+"item": "super_potion",
+"count": 1
+},
+{
+"x": 27,
+"y": 15,
+"item": "ruby_shard",
 "count": 1
 }
 ],
@@ -20928,15 +20988,15 @@
 ],
 "hidden": [
 {
-"x": 22,
-"y": 1,
-"item": "dusk_orb",
+"x": 2,
+"y": 14,
+"item": "super_potion",
 "count": 1
 },
 {
 "x": 22,
-"y": 27,
-"item": "gold_nugget",
+"y": 1,
+"item": "super_potion",
 "count": 1
 }
 ],
@@ -21365,21 +21425,21 @@
 ],
 "hidden": [
 {
+"x": 4,
+"y": 9,
+"item": "shield_fossil",
+"count": 1
+},
+{
 "x": 19,
 "y": 18,
 "item": "ruby_shard",
 "count": 1
 },
 {
-"x": 4,
-"y": 9,
-"item": "repel",
-"count": 1
-},
-{
 "x": 25,
 "y": 18,
-"item": "potion",
+"item": "star_chip",
 "count": 1
 }
 ],
@@ -24277,8 +24337,131 @@
 "pads": []
 },
 {
-"id": "center_pebble",
-"name": "Pebble Town Rest Center",
+"id": "house_pebble_up",
+"kind": "indoor",
+"signs": [
+{
+"x": 9,
+"y": 2,
+"text": "It's a Game Cube... er, a GameBox! There's no time to play now."
+},
+{
+"x": 1,
+"y": 4,
+"text": "Your bed. It's all made, so you're ready to go!"
+}
+],
+"grass": [],
+"name": "Your Room",
+"theme": "house",
+"rows": [
+"wwwwwwwwwww",
+"wbbOwwOwwww",
+"woooooooxow",
+"wIooouuuoow",
+"wiooouuuoUw",
+"wpoooooooVw",
+"wUooAAoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 8,
+"y": 5,
+"to": "house_pebble_0",
+"tx": 7,
+"ty": 6,
+"face": 3
+}
+],
+"npcs": [],
+"hidden": [],
+"pads": []
+},
+{
+"id": "house_rook",
+"kind": "indoor",
+"signs": [],
+"grass": [],
+"name": "Rook's House",
+"theme": "house",
+"rows": [
+"wwwwwwwwwww",
+"wKKOwwwObbw",
+"wooooooooow",
+"woooooAAAow",
+"wUoooooocow",
+"wVoouuuooUw",
+"wooouuuooow",
+"wooooEoooow",
+"wwwwwwwwwww"
+],
+"warps": [
+{
+"x": 5,
+"y": 1,
+"to": "pebble",
+"tx": 20,
+"ty": 15,
+"face": 1
+}
+],
+"npcs": [
+{
+"id": 9047,
+"name": "Rook's Mom",
+"kind": "talker",
+"x": 6,
+"y": 4,
+"facing": 0,
+"sight": 0,
+"cap": "",
+"shirt": "#4FC3F7",
+"hair": "#5D4037",
+"lines": [
+"Oh, hello! Rook ran off to Route 1 the second Dr. Hazel gave him a MonCub.",
+"You two have been best friends since you were tiny. Keep an eye on him for me, okay?"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+},
+{
+"id": 9048,
+"name": "Little Brother Pip",
+"kind": "talker",
+"x": 3,
+"y": 2,
+"facing": 2,
+"sight": 0,
+"cap": "#FF7043",
+"shirt": "#FFF176",
+"hair": "#5D4037",
+"lines": [
+"My big brother says he's gonna be Champion!",
+"...But I think you'll get there first. Don't tell him I said that!"
+],
+"defeat": "",
+"after": "",
+"team": [],
+"reward": 0,
+"badge": -1,
+"needBadges": 0,
+"item": "",
+"count": 0
+}
+],
+"hidden": [],
+"pads": []
+},
+{
+"id": "center_town1",
+"name": "Willowmere Rest Center",
 "theme": "center",
 "kind": "indoor",
 "rows": [
@@ -24297,9 +24480,9 @@
 {
 "x": 6,
 "y": 1,
-"to": "pebble",
-"tx": 15,
-"ty": 5,
+"to": "town1",
+"tx": 7,
+"ty": 18,
 "face": 0
 }
 ],
@@ -24333,140 +24516,6 @@
 "id": 3002,
 "name": "Old Man",
 "kind": "talker",
-"x": 9,
-"y": 3,
-"facing": 2,
-"sight": 0,
-"cap": "#388E3C",
-"shirt": "#90A4AE",
-"hair": "#212121",
-"lines": [
-"Hold Shift to run! You'll get around twice as fast."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 3003,
-"name": "Hiker",
-"kind": "talker",
-"x": 3,
-"y": 3,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#F06292",
-"hair": "#F5D06F",
-"lines": [
-"Your MonDex keeps track of every MonCub you've seen and caught. Try to fill it up!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 3004,
-"name": "Hiker",
-"kind": "talker",
-"x": 1,
-"y": 3,
-"facing": 0,
-"sight": 0,
-"cap": "",
-"shirt": "#FFD54F",
-"hair": "#C62828",
-"lines": [
-"That PC over there is for the MonCub Storage System. Extra MonCubs you catch get sent there."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [
-{
-"x": 11,
-"y": 6,
-"text": "MonCub Storage System. Your extra MonCubs are kept safe here."
-}
-],
-"grass": [],
-"hidden": [],
-"pads": []
-},
-{
-"id": "center_town1",
-"name": "Willowmere Rest Center",
-"theme": "center",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwwwww",
-"wOwwwhwwwwOww",
-"wooooooooooow",
-"wUovvvvvvvopw",
-"wooooouooooow",
-"weeooouoooeew",
-"wooooouooooow",
-"wUoooouooooUw",
-"woooooEooooow",
-"wwwwwwwwwwwww"
-],
-"warps": [
-{
-"x": 6,
-"y": 1,
-"to": "town1",
-"tx": 7,
-"ty": 18,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 3005,
-"name": "Nurse Maple",
-"kind": "nurse",
-"x": 6,
-"y": 7,
-"facing": 0,
-"sight": 0,
-"cap": "#FFFFFF",
-"shirt": "#F8BBD0",
-"hair": "#F48FB1",
-"lines": [
-"Hello, and welcome to the Rest Center!",
-"We restore your tired MonCubs to full health.",
-"Would you like to rest your MonCubs?"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 3006,
-"name": "Old Man",
-"kind": "talker",
 "x": 1,
 "y": 3,
 "facing": 0,
@@ -24487,7 +24536,7 @@
 "count": 0
 },
 {
-"id": 3007,
+"id": 3003,
 "name": "Lady",
 "kind": "talker",
 "x": 2,
@@ -24550,7 +24599,7 @@
 ],
 "npcs": [
 {
-"id": 3008,
+"id": 3004,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -24575,7 +24624,7 @@
 "count": 0
 },
 {
-"id": 3009,
+"id": 3005,
 "name": "Hiker",
 "kind": "talker",
 "x": 10,
@@ -24598,7 +24647,7 @@
 "count": 0
 },
 {
-"id": 3010,
+"id": 3006,
 "name": "Lady",
 "kind": "talker",
 "x": 2,
@@ -24661,7 +24710,7 @@
 ],
 "npcs": [
 {
-"id": 3011,
+"id": 3007,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -24686,7 +24735,7 @@
 "count": 0
 },
 {
-"id": 3012,
+"id": 3008,
 "name": "Hiker",
 "kind": "talker",
 "x": 3,
@@ -24709,7 +24758,7 @@
 "count": 0
 },
 {
-"id": 3013,
+"id": 3009,
 "name": "Lass",
 "kind": "talker",
 "x": 2,
@@ -24772,7 +24821,7 @@
 ],
 "npcs": [
 {
-"id": 3014,
+"id": 3010,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -24797,7 +24846,7 @@
 "count": 0
 },
 {
-"id": 3015,
+"id": 3011,
 "name": "Trainer",
 "kind": "talker",
 "x": 1,
@@ -24820,7 +24869,7 @@
 "count": 0
 },
 {
-"id": 3016,
+"id": 3012,
 "name": "Lass",
 "kind": "talker",
 "x": 9,
@@ -24883,7 +24932,7 @@
 ],
 "npcs": [
 {
-"id": 3017,
+"id": 3013,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -24908,7 +24957,7 @@
 "count": 0
 },
 {
-"id": 3018,
+"id": 3014,
 "name": "Youngster",
 "kind": "talker",
 "x": 3,
@@ -24931,7 +24980,7 @@
 "count": 0
 },
 {
-"id": 3019,
+"id": 3015,
 "name": "Lady",
 "kind": "talker",
 "x": 9,
@@ -24954,7 +25003,7 @@
 "count": 0
 },
 {
-"id": 3020,
+"id": 3016,
 "name": "Camper",
 "kind": "talker",
 "x": 11,
@@ -25017,7 +25066,7 @@
 ],
 "npcs": [
 {
-"id": 3021,
+"id": 3017,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25042,7 +25091,7 @@
 "count": 0
 },
 {
-"id": 3022,
+"id": 3018,
 "name": "Old Man",
 "kind": "talker",
 "x": 11,
@@ -25065,7 +25114,7 @@
 "count": 0
 },
 {
-"id": 3023,
+"id": 3019,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 10,
@@ -25128,7 +25177,7 @@
 ],
 "npcs": [
 {
-"id": 3024,
+"id": 3020,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25153,7 +25202,7 @@
 "count": 0
 },
 {
-"id": 3025,
+"id": 3021,
 "name": "Lady",
 "kind": "talker",
 "x": 2,
@@ -25176,7 +25225,7 @@
 "count": 0
 },
 {
-"id": 3026,
+"id": 3022,
 "name": "Lass",
 "kind": "talker",
 "x": 10,
@@ -25239,7 +25288,7 @@
 ],
 "npcs": [
 {
-"id": 3027,
+"id": 3023,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25264,7 +25313,7 @@
 "count": 0
 },
 {
-"id": 3028,
+"id": 3024,
 "name": "Lady",
 "kind": "talker",
 "x": 9,
@@ -25287,7 +25336,7 @@
 "count": 0
 },
 {
-"id": 3029,
+"id": 3025,
 "name": "Hiker",
 "kind": "talker",
 "x": 1,
@@ -25350,7 +25399,7 @@
 ],
 "npcs": [
 {
-"id": 3030,
+"id": 3026,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25375,7 +25424,7 @@
 "count": 0
 },
 {
-"id": 3031,
+"id": 3027,
 "name": "Lass",
 "kind": "talker",
 "x": 11,
@@ -25398,7 +25447,7 @@
 "count": 0
 },
 {
-"id": 3032,
+"id": 3028,
 "name": "Camper",
 "kind": "talker",
 "x": 2,
@@ -25461,7 +25510,7 @@
 ],
 "npcs": [
 {
-"id": 3033,
+"id": 3029,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25486,7 +25535,7 @@
 "count": 0
 },
 {
-"id": 3034,
+"id": 3030,
 "name": "Youngster",
 "kind": "talker",
 "x": 1,
@@ -25509,7 +25558,7 @@
 "count": 0
 },
 {
-"id": 3035,
+"id": 3031,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 10,
@@ -25532,7 +25581,7 @@
 "count": 0
 },
 {
-"id": 3036,
+"id": 3032,
 "name": "Old Man",
 "kind": "talker",
 "x": 2,
@@ -25595,7 +25644,7 @@
 ],
 "npcs": [
 {
-"id": 3037,
+"id": 3033,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25620,7 +25669,7 @@
 "count": 0
 },
 {
-"id": 3038,
+"id": 3034,
 "name": "Trainer",
 "kind": "talker",
 "x": 1,
@@ -25643,7 +25692,7 @@
 "count": 0
 },
 {
-"id": 3039,
+"id": 3035,
 "name": "Lass",
 "kind": "talker",
 "x": 10,
@@ -25706,7 +25755,7 @@
 ],
 "npcs": [
 {
-"id": 3040,
+"id": 3036,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25731,7 +25780,7 @@
 "count": 0
 },
 {
-"id": 3041,
+"id": 3037,
 "name": "Lady",
 "kind": "talker",
 "x": 9,
@@ -25754,7 +25803,7 @@
 "count": 0
 },
 {
-"id": 3042,
+"id": 3038,
 "name": "Trainer",
 "kind": "talker",
 "x": 3,
@@ -25817,7 +25866,7 @@
 ],
 "npcs": [
 {
-"id": 3043,
+"id": 3039,
 "name": "Nurse Maple",
 "kind": "nurse",
 "x": 6,
@@ -25842,7 +25891,7 @@
 "count": 0
 },
 {
-"id": 3044,
+"id": 3040,
 "name": "Hiker",
 "kind": "talker",
 "x": 1,
@@ -25865,7 +25914,7 @@
 "count": 0
 },
 {
-"id": 3045,
+"id": 3041,
 "name": "Camper",
 "kind": "talker",
 "x": 10,
@@ -25888,7 +25937,7 @@
 "count": 0
 },
 {
-"id": 3046,
+"id": 3042,
 "name": "Hiker",
 "kind": "talker",
 "x": 3,
@@ -25923,134 +25972,6 @@
 "pads": []
 },
 {
-"id": "mart_pebble",
-"name": "Pebble Town Mart",
-"theme": "mart",
-"kind": "indoor",
-"rows": [
-"wwwwwwwwwwwww",
-"wbbbwwOwwbbbw",
-"wooooooooooow",
-"wvvvvvoZZoZZw",
-"wooooooooooow",
-"wUooooZZoZZow",
-"wooooooooooow",
-"wooooooooooUw",
-"woooooEooooow",
-"wwwwwwwwwwwww"
-],
-"warps": [
-{
-"x": 6,
-"y": 1,
-"to": "pebble",
-"tx": 14,
-"ty": 10,
-"face": 0
-}
-],
-"npcs": [
-{
-"id": 4001,
-"name": "Mart Clerk",
-"kind": "clerk",
-"x": 2,
-"y": 7,
-"facing": 0,
-"sight": 0,
-"cap": "#3F7EDC",
-"shirt": "#3F7EDC",
-"hair": "#212121",
-"lines": [
-"Hi there! Welcome to the Mart.",
-"May I help you?"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "main",
-"count": 0
-},
-{
-"id": 4002,
-"name": "Specialty Clerk",
-"kind": "clerk",
-"x": 4,
-"y": 7,
-"facing": 0,
-"sight": 0,
-"cap": "#3F7EDC",
-"shirt": "#5C9BEA",
-"hair": "#F5D06F",
-"lines": [
-"Welcome! At this counter we sell things you can only find here in Pebble Town.",
-"Would you like to take a look?"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "special",
-"count": 0
-},
-{
-"id": 4003,
-"name": "Lady",
-"kind": "talker",
-"x": 2,
-"y": 3,
-"facing": 1,
-"sight": 0,
-"cap": "",
-"shirt": "#BA68C8",
-"hair": "#F5D06F",
-"lines": [
-"The clerk on the right sells things you can't buy anywhere else. Every town is different!"
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-},
-{
-"id": 4004,
-"name": "Lass",
-"kind": "talker",
-"x": 8,
-"y": 5,
-"facing": 2,
-"sight": 0,
-"cap": "",
-"shirt": "#90A4AE",
-"hair": "#F5D06F",
-"lines": [
-"Every time you earn a Gym badge, all the Marts start selling more supplies."
-],
-"defeat": "",
-"after": "",
-"team": [],
-"reward": 0,
-"badge": -1,
-"needBadges": 0,
-"item": "",
-"count": 0
-}
-],
-"signs": [],
-"grass": [],
-"hidden": [],
-"pads": []
-},
-{
 "id": "mart_town1",
 "name": "Willowmere Mart",
 "theme": "mart",
@@ -26079,7 +26000,7 @@
 ],
 "npcs": [
 {
-"id": 4005,
+"id": 4001,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26103,7 +26024,7 @@
 "count": 0
 },
 {
-"id": 4006,
+"id": 4002,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26127,7 +26048,7 @@
 "count": 0
 },
 {
-"id": 4007,
+"id": 4003,
 "name": "Lass",
 "kind": "talker",
 "x": 8,
@@ -26150,7 +26071,7 @@
 "count": 0
 },
 {
-"id": 4008,
+"id": 4004,
 "name": "Hiker",
 "kind": "talker",
 "x": 11,
@@ -26207,7 +26128,7 @@
 ],
 "npcs": [
 {
-"id": 4009,
+"id": 4005,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26231,7 +26152,7 @@
 "count": 0
 },
 {
-"id": 4010,
+"id": 4006,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26255,7 +26176,7 @@
 "count": 0
 },
 {
-"id": 4011,
+"id": 4007,
 "name": "Youngster",
 "kind": "talker",
 "x": 9,
@@ -26278,7 +26199,7 @@
 "count": 0
 },
 {
-"id": 4012,
+"id": 4008,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 8,
@@ -26335,7 +26256,7 @@
 ],
 "npcs": [
 {
-"id": 4013,
+"id": 4009,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26359,7 +26280,7 @@
 "count": 0
 },
 {
-"id": 4014,
+"id": 4010,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26383,7 +26304,7 @@
 "count": 0
 },
 {
-"id": 4015,
+"id": 4011,
 "name": "Camper",
 "kind": "talker",
 "x": 11,
@@ -26440,7 +26361,7 @@
 ],
 "npcs": [
 {
-"id": 4016,
+"id": 4012,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26464,7 +26385,7 @@
 "count": 0
 },
 {
-"id": 4017,
+"id": 4013,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26488,7 +26409,7 @@
 "count": 0
 },
 {
-"id": 4018,
+"id": 4014,
 "name": "Shopper",
 "kind": "talker",
 "x": 2,
@@ -26511,7 +26432,7 @@
 "count": 0
 },
 {
-"id": 4019,
+"id": 4015,
 "name": "Camper",
 "kind": "talker",
 "x": 6,
@@ -26568,7 +26489,7 @@
 ],
 "npcs": [
 {
-"id": 4020,
+"id": 4016,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26592,7 +26513,7 @@
 "count": 0
 },
 {
-"id": 4021,
+"id": 4017,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26616,7 +26537,7 @@
 "count": 0
 },
 {
-"id": 4022,
+"id": 4018,
 "name": "Camper",
 "kind": "talker",
 "x": 8,
@@ -26639,7 +26560,7 @@
 "count": 0
 },
 {
-"id": 4023,
+"id": 4019,
 "name": "Old Man",
 "kind": "talker",
 "x": 9,
@@ -26696,7 +26617,7 @@
 ],
 "npcs": [
 {
-"id": 4024,
+"id": 4020,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26720,7 +26641,7 @@
 "count": 0
 },
 {
-"id": 4025,
+"id": 4021,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26744,7 +26665,7 @@
 "count": 0
 },
 {
-"id": 4026,
+"id": 4022,
 "name": "Lady",
 "kind": "talker",
 "x": 11,
@@ -26767,7 +26688,7 @@
 "count": 0
 },
 {
-"id": 4027,
+"id": 4023,
 "name": "Lady",
 "kind": "talker",
 "x": 8,
@@ -26824,7 +26745,7 @@
 ],
 "npcs": [
 {
-"id": 4028,
+"id": 4024,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26848,7 +26769,7 @@
 "count": 0
 },
 {
-"id": 4029,
+"id": 4025,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -26872,7 +26793,7 @@
 "count": 0
 },
 {
-"id": 4030,
+"id": 4026,
 "name": "Camper",
 "kind": "talker",
 "x": 7,
@@ -26895,7 +26816,7 @@
 "count": 0
 },
 {
-"id": 4031,
+"id": 4027,
 "name": "Shopper",
 "kind": "talker",
 "x": 2,
@@ -26952,7 +26873,7 @@
 ],
 "npcs": [
 {
-"id": 4032,
+"id": 4028,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -26976,7 +26897,7 @@
 "count": 0
 },
 {
-"id": 4033,
+"id": 4029,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27000,7 +26921,7 @@
 "count": 0
 },
 {
-"id": 4034,
+"id": 4030,
 "name": "Old Man",
 "kind": "talker",
 "x": 9,
@@ -27057,7 +26978,7 @@
 ],
 "npcs": [
 {
-"id": 4035,
+"id": 4031,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -27081,7 +27002,7 @@
 "count": 0
 },
 {
-"id": 4036,
+"id": 4032,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27105,7 +27026,7 @@
 "count": 0
 },
 {
-"id": 4037,
+"id": 4033,
 "name": "Old Man",
 "kind": "talker",
 "x": 8,
@@ -27162,7 +27083,7 @@
 ],
 "npcs": [
 {
-"id": 4038,
+"id": 4034,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -27186,7 +27107,7 @@
 "count": 0
 },
 {
-"id": 4039,
+"id": 4035,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27210,7 +27131,7 @@
 "count": 0
 },
 {
-"id": 4040,
+"id": 4036,
 "name": "Youngster",
 "kind": "talker",
 "x": 2,
@@ -27233,7 +27154,7 @@
 "count": 0
 },
 {
-"id": 4041,
+"id": 4037,
 "name": "Lady",
 "kind": "talker",
 "x": 9,
@@ -27290,7 +27211,7 @@
 ],
 "npcs": [
 {
-"id": 4042,
+"id": 4038,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -27314,7 +27235,7 @@
 "count": 0
 },
 {
-"id": 4043,
+"id": 4039,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27338,7 +27259,7 @@
 "count": 0
 },
 {
-"id": 4044,
+"id": 4040,
 "name": "Hiker",
 "kind": "talker",
 "x": 9,
@@ -27361,7 +27282,7 @@
 "count": 0
 },
 {
-"id": 4045,
+"id": 4041,
 "name": "Camper",
 "kind": "talker",
 "x": 11,
@@ -27418,7 +27339,7 @@
 ],
 "npcs": [
 {
-"id": 4046,
+"id": 4042,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -27442,7 +27363,7 @@
 "count": 0
 },
 {
-"id": 4047,
+"id": 4043,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27466,7 +27387,7 @@
 "count": 0
 },
 {
-"id": 4048,
+"id": 4044,
 "name": "Camper",
 "kind": "talker",
 "x": 7,
@@ -27489,7 +27410,7 @@
 "count": 0
 },
 {
-"id": 4049,
+"id": 4045,
 "name": "Ace Trainer",
 "kind": "talker",
 "x": 9,
@@ -27546,7 +27467,7 @@
 ],
 "npcs": [
 {
-"id": 4050,
+"id": 4046,
 "name": "Mart Clerk",
 "kind": "clerk",
 "x": 2,
@@ -27570,7 +27491,7 @@
 "count": 0
 },
 {
-"id": 4051,
+"id": 4047,
 "name": "Specialty Clerk",
 "kind": "clerk",
 "x": 4,
@@ -27594,7 +27515,7 @@
 "count": 0
 },
 {
-"id": 4052,
+"id": 4048,
 "name": "Shopper",
 "kind": "talker",
 "x": 9,

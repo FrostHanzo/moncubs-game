@@ -126,7 +126,7 @@ namespace MonsterGame
         IEnumerator ShowStatBox(int[] before, Creature c)
         {
             statOld = before; statNew = StatsOf(c); statBoxT = 0f;
-            var kb = Keyboard.current;
+            var kb = GameKeys.current;
             while (statBoxT < 3.2f)
             {
                 statBoxT += Time.deltaTime;
@@ -152,7 +152,7 @@ namespace MonsterGame
         // ---------------- evolution can be stopped with B ----------------
         static bool CancelPressed()
         {
-            var kb = Keyboard.current;
+            var kb = GameKeys.current;
             return kb != null && (kb.escapeKey.wasPressedThisFrame || kb.bKey.wasPressedThisFrame || kb.backspaceKey.wasPressedThisFrame);
         }
 
@@ -210,7 +210,7 @@ namespace MonsterGame
             musicOverride = "victory";
             mode = Mode.Ending;
         }
-        void UpdateEnding(Keyboard kb)
+        void UpdateEnding(GameKeys kb)
         {
             bool held = kb != null && (kb.spaceKey.isPressed || kb.enterKey.isPressed);
             endT += Time.deltaTime * (endPhase == 1 && held ? 4f : 1f);

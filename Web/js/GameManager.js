@@ -3,6 +3,7 @@
 import {
   Mathf, Random, Time, Screen, Application, Debug, Vector2, Vector3, Vector2Int, Color, Rect,
   GameObject, SpriteRenderer, Destroy, Keyboard, Mouse, StartCoroutine, WaitForSeconds, PlayerPrefs, engine,
+  GamePad,
 } from "./engine.js";
 import { Dex, Creature, SaveData } from "./GameData.js";
 import { World } from "./WorldData.js";
@@ -238,6 +239,7 @@ export class GameManager {
 
   // ---------------- update ----------------
   Update() {
+    GamePad.context = this.mode === Mode.World ? "world" : this.mode === Mode.Dialog ? "dialog" : "other";
     const kb = Keyboard.current;
     this.mapAnimT += Time.deltaTime;
     if (this.mapFrames && this.mapAnimT > 0.4) { this.mapAnimT = 0; this.mapFrame = (this.mapFrame + 1) % this.mapFrames.length; this.mapSr.sprite = this.mapFrames[this.mapFrame]; }

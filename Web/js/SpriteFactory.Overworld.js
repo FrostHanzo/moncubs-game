@@ -138,6 +138,7 @@ function drawTile(cv, rows, col, r, ox, oy, ch, rng, f) {
       else if (ch === "r") Boulder(cv, ox, oy);
       else if (ch === "f") Fence(cv, ox, oy, lf === "f", rt === "f", up === "f", dn === "f");
       else if (ch === "s") Sign(cv, ox, oy);
+      else if (ch === "a") Mailbox(cv, ox, oy);
       break;
     }
   }
@@ -355,6 +356,18 @@ function Sign(cv, ox, oy) {
   cv.Rect(ox + 6, oy + 1, ox + 9, oy + 7, Ink); cv.Rect(ox + 7, oy + 1, ox + 8, oy + 7, H("#7A4E2C"));
   cv.Rect(ox + 1, oy + 6, ox + 14, oy + 14, Ink); cv.Rect(ox + 2, oy + 7, ox + 13, oy + 13, H("#D6A86A")); cv.Rect(ox + 2, oy + 7, ox + 13, oy + 7, H("#A87A44")); cv.Rect(ox + 2, oy + 13, ox + 13, oy + 13, H("#ECC690"));
   cv.Rect(ox + 4, oy + 11, ox + 11, oy + 11, H("#7A4E2C")); cv.Rect(ox + 4, oy + 9, ox + 9, oy + 9, H("#7A4E2C"));
+}
+
+// a house's mailbox, like the ones outside every home in the Gen 3-5 starter towns
+function Mailbox(cv, ox, oy) {
+  cv.Ellipse(ox + 8, oy + 1.5, 4.5, 1.3, C32(20, 40, 20, 90));
+  cv.Rect(ox + 7, oy + 1, ox + 8, oy + 7, Ink); cv.Rect(ox + 7, oy + 1, ox + 7, oy + 7, H("#7A4E2C"));
+  cv.Rect(ox + 3, oy + 7, ox + 12, oy + 14, Ink);
+  cv.Rect(ox + 4, oy + 8, ox + 11, oy + 13, H("#E8EEF2"));
+  cv.Rect(ox + 4, oy + 13, ox + 11, oy + 13, H("#FFFFFF"));
+  cv.Rect(ox + 4, oy + 8, ox + 11, oy + 8, H("#A9B6C0"));
+  cv.Rect(ox + 5, oy + 10, ox + 9, oy + 10, H("#5A6A78"));
+  cv.Rect(ox + 12, oy + 10, ox + 13, oy + 14, Ink); cv.Rect(ox + 12, oy + 12, ox + 13, oy + 14, H("#E2504A"));
 }
 
 // ---------------- buildings ----------------

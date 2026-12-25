@@ -453,7 +453,8 @@ namespace MonsterGame
         // ======================= Update =======================
         void Update()
         {
-            var kb = Keyboard.current;
+            GameKeys.Context = mode == Mode.World ? GameKeys.Ctx.World : mode == Mode.Dialog ? GameKeys.Ctx.Dialog : GameKeys.Ctx.Other;
+            var kb = GameKeys.current;
 
             mapAnimT += Time.deltaTime;
             if (mapFrames != null && mapAnimT > 0.4f) { mapAnimT = 0; mapFrame = (mapFrame + 1) % mapFrames.Length; mapSr.sprite = mapFrames[mapFrame]; }
@@ -532,7 +533,7 @@ namespace MonsterGame
         readonly List<Vector2Int> heldOrder = new List<Vector2Int>();
         Vector2Int tapDuringStep;   // a direction tapped (and let go) in the middle of a step
 
-        static bool DirHeld(Keyboard kb, int i)
+        static bool DirHeld(GameKeys kb, int i)
         {
             switch (i)
             {
@@ -543,7 +544,7 @@ namespace MonsterGame
             }
         }
 
-        static bool DirPressed(Keyboard kb, int i)
+        static bool DirPressed(GameKeys kb, int i)
         {
             switch (i)
             {
@@ -555,7 +556,7 @@ namespace MonsterGame
         }
 
         // Called every frame, in every mode, so the order is always right.
-        void TrackDirections(Keyboard kb)
+        void TrackDirections(GameKeys kb)
         {
             // If the window isn't focused we can't hear keys being let go (a Windows Sticky/Filter Keys
             // pop-up, alt-tab, or clicking out of Unity's Game view), so forget anything "held".
@@ -572,7 +573,7 @@ namespace MonsterGame
             }
         }
 
-        Vector2Int HeldDir(Keyboard kb)
+        Vector2Int HeldDir(GameKeys kb)
         {
             // double-check against the keyboard right now, so a missed key-up can never keep you walking
             for (int i = heldOrder.Count - 1; i >= 0; i--)
@@ -585,9 +586,9 @@ namespace MonsterGame
             if (!focused) { heldOrder.Clear(); tapDuringStep = Vector2Int.zero; }
         }
 
-        bool Running(Keyboard kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !save.surfing && !save.biking && !sliding; }
+        bool Running(GameKeys kb) { return (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed) && !save.surfing && !save.biking && !sliding; }
 
-        void UpdateWorld(Keyboard kb)
+        void UpdateWorld(GameKeys kb)
         {
             if (kb == null) return;
 
@@ -1152,7 +1153,7 @@ namespace MonsterGame
 
         static bool AdvancePressed()
         {
-            var kb = Keyboard.current;
+            var kb = GameKeys.current;
             var m = Mouse.current;
             return (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame))
                    || (m != null && m.leftButton.wasPressedThisFrame);

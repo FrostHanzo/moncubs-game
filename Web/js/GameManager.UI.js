@@ -2,6 +2,7 @@
 import {
   Mathf, Time, Screen, Vector2, Vector3, Vector2Int, Color, Rect, Matrix4x4, Quaternion, GUI, GUIStyle, TextAnchor, FontStyle,
   GameObject, SpriteRenderer, Destroy, Keyboard, StartCoroutine, WaitForSeconds, AudioState,
+  GamePad,
 } from "./engine.js";
 import { BattleFormat } from "./GameManager.Multi.js";
 import { Dex, ElementTypeNames } from "./GameData.js";
@@ -165,12 +166,14 @@ Object.assign(GameManager.prototype, {
   DrawWorldHud(vw) {
     if (!this.save) return;
     this.DrawWorldAtmosphere(vw);   // day/night colour and rain (GameManager.Scene.js)
-    const r = new Rect(12, 12, 290, 80);
-    this.Panel(r);
-    GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + this.save.party.length + "/6    Coins " + this.save.coins, this.small);
-    GUI.Label(new Rect(r.x + 10, r.y + 26, r.width - 20, 24), "MonDex: " + this.save.caughtIds.length + " caught / " + this.save.seenIds.length + " seen", this.small);
-    this.BadgeRow(r.x + 10, r.y + 54, 16);
-    if (this.mode === Mode.World && !document.body.classList.contains("touch")) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   N map   R bike</size>", this.small);
+    // just the coins, faint in the corner (team, MonDex and badges live in the menu, like Gen 3-5)
+    const oldC = GUI.color;
+    GUI.color = new Color(1, 1, 1, 0.45);
+    GUI.Label(new Rect(14, 8, 240, 24), "<size=14>Coins  " + this.save.coins.toLocaleString("en-US") + "</size>", this.small);
+    if (this.save.repelSteps > 0) GUI.Label(new Rect(14, 28, 240, 22), "<size=12>Repel: " + this.save.repelSteps + "</size>", this.small);
+    GUI.color = oldC;
+    if (this.mode === Mode.World && GamePad.connected) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>Stick move   B run   A talk   X/Start menu   Y bike   Select map</size>", this.small);
+    else if (this.mode === Mode.World && !document.body.classList.contains("touch")) GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   N map   R bike</size>", this.small);
     if (this.banner && Time.time < this.bannerUntil) { const b = new Rect(vw / 2 - 170, 14, 340, 40); this.Panel(b); GUI.Label(b, "<b>" + this.banner + "</b>", this.labelCenter); }
     if (this.mode === Mode.World && this.toast && Time.time < this.toastUntil) {
       const t = new Rect(vw / 2 - 330, 420, 660, 70);

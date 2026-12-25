@@ -32,7 +32,7 @@ namespace MonsterGame
 
         bool YesNoShowing { get { return askYesNo && dialog.Count == 0; } }
 
-        void UpdateDialog(Keyboard kb)
+        void UpdateDialog(GameKeys kb)
         {
             if (cutscene) return;
             if (YesNoShowing)

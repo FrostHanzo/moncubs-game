@@ -38,14 +38,14 @@ namespace MonsterGame
             if (gemTex == null) gemTex = SpriteFactory.Gem();
         }
 
-        static bool AnyPress(Keyboard kb)
+        static bool AnyPress(GameKeys kb)
         {
             var m = Mouse.current;
             return (m != null && m.leftButton.wasPressedThisFrame) ||
                    (kb != null && (kb.spaceKey.wasPressedThisFrame || kb.enterKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame || kb.zKey.wasPressedThisFrame));
         }
 
-        void UpdateOpening(Keyboard kb)
+        void UpdateOpening(GameKeys kb)
         {
             openT += Time.deltaTime;
             // build the world shots one per frame while "presents" is on screen
@@ -62,7 +62,7 @@ namespace MonsterGame
             shotTex = null;
         }
 
-        void UpdateTitle(Keyboard kb)
+        void UpdateTitle(GameKeys kb)
         {
             if (!titlePressed && AnyPress(kb)) { titlePressed = true; Sfx("click"); }
         }

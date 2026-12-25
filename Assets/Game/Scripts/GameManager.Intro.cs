@@ -70,7 +70,7 @@ namespace MonsterGame
             IntroNext(introStep + 1);
         }
 
-        void UpdateIntro(Keyboard kb)
+        void UpdateIntro(GameKeys kb)
         {
             introT += Time.deltaTime; introStepT += Time.deltaTime;
             introChars += Time.deltaTime * (save != null && save.textSpeed == 0 ? 30f : save != null && save.textSpeed == 2 ? 120f : 55f);

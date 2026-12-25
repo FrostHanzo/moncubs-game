@@ -231,15 +231,17 @@ namespace MonsterGame
         {
             if (save == null) return;
             DrawWorldAtmosphere(vw);   // day/night colour and rain (GameManager.Scene.cs)
-            var r = new Rect(12, 12, 290, 80);
-            Panel(r);
-            GUI.Label(new Rect(r.x + 10, r.y + 4, r.width - 20, 24), "Team " + save.party.Count + "/6    Coins " + save.coins, small);
-            GUI.Label(new Rect(r.x + 10, r.y + 26, r.width - 20, 24), "MonDex: " + save.caughtIds.Count + " caught / " + save.seenIds.Count + " seen", small);
-            BadgeRow(r.x + 10, r.y + 54, 16);
-            if (save.repelSteps > 0) GUI.Label(new Rect(r.x + 170, r.y + 52, 120, 22), "<size=12>Repel: " + save.repelSteps + "</size>", small);
+            // just the coins, faint in the corner (team, MonDex and badges live in the menu, like Gen 3-5)
+            var oldC = GUI.color;
+            GUI.color = new Color(1, 1, 1, 0.45f);
+            GUI.Label(new Rect(14, 8, 240, 24), "<size=14>Coins  " + save.coins.ToString("N0") + "</size>", small);
+            if (save.repelSteps > 0) GUI.Label(new Rect(14, 28, 240, 22), "<size=12>Repel: " + save.repelSteps + "</size>", small);
+            GUI.color = oldC;
 
             if (mode == Mode.World)
-                GUI.Label(new Rect(14, 512, vw - 28, 26), "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   R bike</size>", small);
+                GUI.Label(new Rect(14, 512, vw - 28, 26), GameKeys.PadConnected
+                    ? "<size=13>Stick move   B run   A talk   X/Start menu   Y bike   Select map</size>"
+                    : "<size=13>WASD move   Shift run   Space talk   F fish   Esc menu   B Satchel   P team   M MonDex   R bike</size>", small);
 
             if (!string.IsNullOrEmpty(banner) && Time.time < bannerUntil)
             {
@@ -895,7 +897,7 @@ namespace MonsterGame
             fromMenu = false;
         }
 
-        void UpdateMenu(Keyboard kb)
+        void UpdateMenu(GameKeys kb)
         {
             if (kb == null) return;
             if (menuView != MenuView.List)
@@ -1077,7 +1079,7 @@ namespace MonsterGame
             if (dexSel < 0) dexSel = 0;
         }
 
-        void UpdateDex(Keyboard kb)
+        void UpdateDex(GameKeys kb)
         {
             if (kb == null) return;
             int pages = Mathf.CeilToInt(Dex.Count / (float)(DexCols * DexRows));
