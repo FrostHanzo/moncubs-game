@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 3 (Unity + web)
+- 16 more families (MonDex 88–130): shadow pup → smoky-maned hellhound, pangolin → steel pangolin, magnet nut → winged satellite → ringed psychic orb, dewdrop sprite → butterfly fairy, sea-dragon pup → comet dragon, cloud-wool lamb → woolly cloud dragon, petal foal → golden-horned blossom stallion, sparrow → hawk → great eagle, flying squirrel → colugo glider, owl chick → horned owl, peacock chick → storm peacock with an eyed fan, weevil → rhinoceros beetle, firefly → crowned firefly queen, fern chameleon → leafy dragon, cicada → horned thunder cicada, spiny caterpillar → spiked cocoon → eyespot poison moth. Sprites baked for Unity.
+
 ### 2026-12-24 — Hand-designed families, batch 2 (Unity + web)
 - 16 more families (MonDex 46–96): acorn-cap squirrel, radish sprout → root giant, flytrap bud → great jawed plant, penguin chick → icicle-horned penguin → emperor with an ice crest, snow-leopard cub with a mind gem → mystic leopard, skunk kit → toxic-cloud skunk, bog slug → glowing sea-slug, mole pup → drill-nosed mole, sand gecko → frilled desert lizard, rhino calf → boulder-horned rhino, aura elephant → floating elephant sage, dragonfly nymph → four-winged storm dragonfly, grub → bumblebee → steel hornet knight, cricket → mantis, goat kid → slate-armoured ram, baby dragon → wyvern → storm dragon (Champion Aurora's lead). Sprites baked for Unity.
 
