@@ -1405,16 +1405,44 @@ function familyOf(s) {
 }
 
 // ---------------- the whole MonCub ----------------
+
+// ---------------- detail pass: form shading on every part ----------------
+// Light comes from the top-left. Each colour region gets a cool, purple-ish core shadow on its
+// bottom-right side (two steps, the inner one dithered) and a warm highlight along its top-left rim.
+// Regions come from the drawing BEFORE the big gradient shade, so that shade's bands don't count as edges.
+const SHADOW_TINT = [42, 30, 78], LIGHT_TINT = [255, 246, 214];
+function mixTo(c, t, a) { return new Color32(T(c.r + (t[0] - c.r) * a), T(c.g + (t[1] - c.g) * a), T(c.b + (t[2] - c.b) * a), c.a); }
+function snapshot(cv) { const px = []; for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) { const c = cv.Get(x, y); px.push(c.a > 0 ? (c.r << 16) | (c.g << 8) | c.b : -1); } return px; }
+function detail(cv, snap) {
+  const at = (x, y) => (x < 0 || y < 0 || x > 47 || y > 47) ? -1 : snap[y * 48 + x];
+  const out = [];
+  for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) {
+    const c = at(x, y); if (c < 0) continue;
+    const step = (dx, dy) => { for (let k = 1; k <= 3; k++) { const a = at(x + dx * k, y), b = at(x, y + dy * k), d = at(x + dx * k, y + dy * k); if (a !== c || b !== c || d !== c) return [k, a < 0 || b < 0 || d < 0]; } return [9, false]; };
+    const [dS] = step(1, -1), [dL, rim] = step(-1, 1);
+    if (dS === 1 && dL === 1) continue;            // thin bits keep their colour
+    const cur = cv.Get(x, y);
+    let n = null;
+    if (dS === 1) n = mixTo(cur, SHADOW_TINT, 0.34);
+    else if (dS === 2) n = mixTo(cur, SHADOW_TINT, (x + y) % 2 ? 0.22 : 0.12);
+    else if (dL === 1) n = mixTo(cur, LIGHT_TINT, rim ? 0.32 : 0.16);
+    else if (dL === 2 && rim && (x + y) % 2) n = mixTo(cur, LIGHT_TINT, 0.12);
+    else { const up = at(x, y + 1); if (up >= 0 && up !== c && dL > 1) n = mixTo(cur, SHADOW_TINT, 0.2); }   // contact shadow under the part above
+    if (n) out.push([x, y, n]);
+  }
+  for (const [x, y, n] of out) cv.Set(x, y, n);
+}
+
 export function designCreature(cv, s, back) {
   const d = s.Design, k = [0.9, 1.7, 2.4][Math.min(3, Math.max(1, d.stage || 1)) - 1];
   const M = toC32(s.Main), AC = toC32(s.Accent);
   const dk = shadeOf(M, 0.55), lt = lightOf(M, 0.5);
   const [fr, fst, fn] = familyOf(s), fart = FAMILY_ART[fr];
-  if (fart) { const eyes = fart(cv, M, AC, dk, lt, fst, fn); shade(cv, M, dk, lt); if (!back) bespokeEyes(cv, eyes, shadeOf(AC, 0.6)); return; }
+  if (fart) { const eyes = fart(cv, M, AC, dk, lt, fst, fn); const sn = snapshot(cv); shade(cv, M, dk, lt); detail(cv, sn); if (!back) bespokeEyes(cv, eyes, shadeOf(AC, 0.6)); return; }
   const sart = STARTER_ART[s.Name];
-  if (sart) { const eyes = sart(cv, M, AC, dk, lt); shade(cv, M, dk, lt); if (!back) bespokeEyes(cv, eyes, shadeOf(AC, 0.6)); return; }
+  if (sart) { const eyes = sart(cv, M, AC, dk, lt); const sn = snapshot(cv); shade(cv, M, dk, lt); detail(cv, sn); if (!back) bespokeEyes(cv, eyes, shadeOf(AC, 0.6)); return; }
   const art = d.legend && LEGEND_ART[s.Name];
-  if (art) { const info = art(cv, M, AC, dk, lt); shade(cv, M, dk, lt); if (!back) legendEyes(cv, info); return; }
+  if (art) { const info = art(cv, M, AC, dk, lt); const sn = snapshot(cv); shade(cv, M, dk, lt); detail(cv, sn); if (!back) legendEyes(cv, info); return; }
   const probe = new Canvas(48, 48);
   probe.acc = AC; cv.acc = AC;
   const A = body(probe, d, M, dk, k);          // where things go, so wings and tails can be drawn first, behind the body
@@ -1430,9 +1458,10 @@ export function designCreature(cv, s, back) {
     cv.Ellipse(sx - rx * 0.35, sy + ry * 0.45, 2.5, 1.5, lightOf(AC, 0.5));
   }
   if (A2.wingSpots) for (const [x, y] of A2.wingSpots) { cv.Ellipse(x, y, 3, 3, lt); cv.Ellipse(x, y, 1.5, 1.5, dk); }
-  const box = shade(cv, M, dk, lt);
+  const sn0 = snapshot(cv), box = shade(cv, M, dk, lt);
   pattern(cv, d, A2, M, AC, dk, lt, box, back);
   crown(cv, d, A2, M, AC, dk, lt, k);
+  detail(cv, sn0);
   if (!back) face(cv, d, A2, dk, shadeOf(AC, 0.6));
   if (d.legend) for (let i = 0; i < 6; i++) cv.Set(T(6 + i * 7), T(42 - (i % 2) * 3), H("#FFE27A"));
 }

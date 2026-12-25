@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Shading and shadows on every MonCub (Unity + web)
+- New detail pass in SpriteFactory.Design.js runs on every sprite after the big gradient: light from the top-left, a two-step cool purple core shadow on each part's bottom-right (inner step dithered), a warm highlight along top-left rims, and a contact shadow under overlapping parts (head over body, belly edges, shells, wings). Thin 1-pixel bits keep their colour. Eyes are drawn after, so they stay crisp. Unity sprites re-baked.
+
 ### 2026-12-24 — Hand-designed families, batch 4 (Unity + web)
 - 16 more families (MonDex 131–173): sludge blob → smokestack hermit snail, stag beetle, crystal fox with gem tails, clockwork scarab, pebble hedgehog → crystal-spined boulderhog, trilobite, bandit raccoon with a stolen coin, gear sprite → gear golem, boulder armadillo, geode → crystal king crab, clay pup → ancient clay guardian lion, flint spear-beak bird, duckling → bow-tied fairy goose, crow → storm crow, lantern puppy with a tail lamp, shooting-star sprite → haloed wish star. Sprites baked for Unity.
 
