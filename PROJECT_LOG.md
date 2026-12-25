@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 4 (Unity + web)
+- 16 more families (MonDex 131–173): sludge blob → smokestack hermit snail, stag beetle, crystal fox with gem tails, clockwork scarab, pebble hedgehog → crystal-spined boulderhog, trilobite, bandit raccoon with a stolen coin, gear sprite → gear golem, boulder armadillo, geode → crystal king crab, clay pup → ancient clay guardian lion, flint spear-beak bird, duckling → bow-tied fairy goose, crow → storm crow, lantern puppy with a tail lamp, shooting-star sprite → haloed wish star. Sprites baked for Unity.
+
 ### 2026-12-24 — Hand-designed families, batch 3 (Unity + web)
 - 16 more families (MonDex 88–130): shadow pup → smoky-maned hellhound, pangolin → steel pangolin, magnet nut → winged satellite → ringed psychic orb, dewdrop sprite → butterfly fairy, sea-dragon pup → comet dragon, cloud-wool lamb → woolly cloud dragon, petal foal → golden-horned blossom stallion, sparrow → hawk → great eagle, flying squirrel → colugo glider, owl chick → horned owl, peacock chick → storm peacock with an eyed fan, weevil → rhinoceros beetle, firefly → crowned firefly queen, fern chameleon → leafy dragon, cicada → horned thunder cicada, spiny caterpillar → spiked cocoon → eyespot poison moth. Sprites baked for Unity.
 

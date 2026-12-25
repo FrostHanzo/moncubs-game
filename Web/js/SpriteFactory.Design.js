@@ -1218,6 +1218,183 @@ Object.assign(FAMILY_ART, {
   },
 });
 
+
+// ---------------- hand-designed families, batch 4 ----------------
+Object.assign(FAMILY_ART, {
+  Sludgelet(cv, M, AC, dk, lt, st, n) {   // a sludge blob -> a sludge snail with a bug shell -> a toxic hermit with a smokestack shell
+    const f = g3(st, n, 0.75, 1, 1.18);
+    if (st > 1) { cv.Ellipse(29, 14 * f, 9 * f, 9 * f, AC); cv.Ring(29, 14 * f, 5 * f, 5 * f, shadeOf(AC, 0.7)); cv.Ring(29, 14 * f, 2 * f, 2 * f, shadeOf(AC, 0.7)); }
+    if (st === 3) { cv.Rect(31, 22, 35, 32, H("#6D6D7A")); cv.Ellipse(33, 36, 4, 3, new Color32(170, 230, 90, 180)); cv.Ellipse(36, 40, 3, 2.5, new Color32(170, 230, 90, 140)); }
+    cv.Ellipse(22, 6, 14 * f, 4, M);
+    for (const [x, h] of [[12, 3], [18, 5], [26, 4], [33, 2]]) cv.Ellipse(x, 4 - h * 0.3, 2, h * 0.5, M);   // drips
+    cv.Ellipse(st === 1 ? 24 : 16, 10 * f, 8 * f, 8 * f, M); cv.Ellipse((st === 1 ? 24 : 16) - 3, 12 * f, 2.5, 1.8, lightOf(M, 0.5));
+    for (const [x, y] of [[st === 1 ? 30 : 10, 4], [st === 1 ? 17 : 22, 8]]) cv.Ring(x, y, 1.6, 1.6, lightOf(M, 0.4));   // bubbles
+    const ex = st === 1 ? 24 : 16;
+    return [[ex - 3, 11 * f, st === 1 ? "big" : "sleepy"], [ex + 3, 11 * f, st === 1 ? "big" : "sleepy"]];
+  },
+  Mandipip(cv, M, AC, dk, lt, st, n) {   // a stag beetle larva -> a stag beetle with huge mandibles
+    const big = st > 1, f = big ? 1.15 : 0.85, cy = 10 * f + 2;
+    for (const lx of [-6, 0, 6]) { cv.Line(26 + lx - 2, cy - 4, 26 + lx - 4, 2, dk); cv.Line(26 + lx + 2, cy - 4, 26 + lx + 4, 2, dk); }
+    cv.Ellipse(28, cy, 11 * f, 8 * f, M); cv.Line(28, cy - 8 * f, 28, cy + 8 * f, dk); cv.Ellipse(24, cy + 3, 3 * f, 2, lightOf(M, 0.45));
+    const hx = 28 - 11 * f - 2, hy = cy + 1;
+    if (big) for (const s2 of [-1, 1]) { cv.Line(hx - 3, hy + s2 * 2, hx - 12, hy + s2 * 7, AC); cv.Line(hx - 3, hy + s2 * 2 + 1, hx - 12, hy + s2 * 7 + 1, AC); cv.Line(hx - 12, hy + s2 * 7, hx - 15, hy + s2 * 3, AC); cv.Line(hx - 8, hy + s2 * 5, hx - 8, hy + s2 * 8, AC); }
+    else for (const s2 of [-1, 1]) cv.Tri(hx - 3, hy + s2 * 2, hx - 3, hy + s2 * 3, hx - 7, hy + s2 * 4, AC);
+    cv.Ellipse(hx, hy, 5 * f, 4.5 * f, M);
+    return [[hx - 1, hy + 1, big ? "fierce" : "big"]];
+  },
+  Glimmerkit(cv, M, AC, dk, lt, st, n) {   // a crystal fox kit -> a gem fox -> a nine-gem prism fox
+    const f = g3(st, n, 0.78, 1, 1.15), by = 9 * f + 2, rx = 9 * f;
+    const tails = st === 1 ? 1 : st === 2 ? 3 : 5;
+    for (let i = 0; i < tails; i++) { const a = Math.PI * (0.12 + i * 0.32 / Math.max(1, tails - 1)) ; const tx = 26 + rx + Math.cos(a) * 10 * f, ty = by + 2 + Math.sin(a) * 12 * f; cv.Line(26 + rx - 2, by + 1, tx, ty, M); cv.Line(26 + rx - 2, by + 2, tx, ty + 1, M); cv.Tri(tx - 2, ty, tx + 2, ty, tx, ty + 5, AC); }
+    quad(cv, 26, by, rx, 5 * f, M, dk, 1);
+    cv.Ellipse(24, by + 1, 5 * f, 3 * f, CREAM());
+    const hx = 26 - rx + 1, hy = by + 6 * f;
+    cv.Ellipse(hx, hy, 6 * f, 5 * f, M); cv.Tri(hx - 4, hy - 2, hx - 4, hy + 1, hx - 9 * f, hy - 1, M); cv.Ellipse(hx - 2, hy - 2, 3, 2, CREAM());
+    for (const s2 of [-1, 1]) cv.Tri(hx + s2 * 2, hy + 3 * f, hx + s2 * 6 * f, hy + 3 * f, hx + s2 * 5 * f, hy + 10 * f, M);
+    cv.Tri(hx - 1.5, hy + 3, hx + 1.5, hy + 3, hx, hy + 6, H("#BFF0FF"));
+    return [[hx - 1, hy + 1, st === 1 ? "big" : "normal"]];
+  },
+  Thrumpip(cv, M, AC, dk, lt, st, n) {   // a wind-up tin beetle -> a clockwork scarab with a big key
+    const big = st > 1, f = big ? 1.15 : 0.85, cy = 10 * f + 2;
+    for (const lx of [-6, 0, 6]) { cv.Line(24 + lx - 2, cy - 4, 24 + lx - 4, 2, dk); cv.Line(24 + lx + 2, cy - 4, 24 + lx + 4, 2, dk); }
+    cv.Ellipse(24, cy, 12 * f, 9 * f, M); cv.Ellipse(24, cy, 8 * f, 6 * f, lightOf(M, 0.3));
+    for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; cv.Ellipse(24 + Math.cos(a) * 9 * f, cy + Math.sin(a) * 7 * f, 1.4, 1.4, dk); }   // rivets
+    cv.Rect(23, cy + 9 * f, 25, cy + 13 * f, AC); cv.Ellipse(20, cy + 15 * f, 3.5, 2.5, AC); cv.Ellipse(28, cy + 15 * f, 3.5, 2.5, AC);   // wind-up key
+    if (big) { cv.Ellipse(24, cy, 3, 3, H("#FFD54F")); for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; cv.Set(24 + Math.cos(a) * 4, cy + Math.sin(a) * 4, H("#FFD54F")); } }
+    cv.Ellipse(24 - 12 * f, cy - 1, 4 * f, 4 * f, M);
+    return [[24 - 13 * f, cy, big ? "visor" : "big"]];
+  },
+  Cobblelet(cv, M, AC, dk, lt, st, n) {   // a pebble hedgehog -> a cobble hedgehog -> a crystal-spined boulderhog
+    const f = g3(st, n, 0.75, 1, 1.2), by = 10 * f + 2;
+    for (const lx of [17, 30]) cv.Rect(lx - 1.5, 2, lx + 1.5, 5, dk);
+    for (let i = 0; i < 7; i++) { const a = Math.PI * (0.05 + i * 0.15); const r = 11 * f; cv.Tri(24 + Math.cos(a) * r * 0.5 - 2, by + Math.sin(a) * r * 0.5, 24 + Math.cos(a) * r * 0.5 + 2, by + Math.sin(a) * r * 0.5, 24 + Math.cos(a) * (r + 3 + st * 2), by + Math.sin(a) * (r + 3 + st * 2), st === 3 ? (i % 2 ? AC : H("#BFF0FF")) : shadeOf(M, 0.75)); }
+    cv.Ellipse(24, by, 11 * f, 8 * f, M);
+    for (const [x, y] of [[20, by + 3], [28, by + 4], [25, by - 2]]) cv.Ellipse(x, y, 2.6 * f, 2 * f, lightOf(M, 0.3));   // pebbles
+    const hx = 24 - 11 * f, hy = by;
+    cv.Ellipse(hx, hy, 5 * f, 4.5 * f, CREAM()); cv.Ellipse(hx - 4 * f, hy, 1.4, 1.2, dk);
+    return [[hx, hy + 1, st === 1 ? "big" : "normal"]];
+  },
+  Shalebud(cv, M, AC, dk, lt, st, n) {   // a slate-shell trilobite -> a great armoured trilobite
+    const big = st > 1, f = big ? 1.2 : 0.85, cy = 8 * f + 2;
+    for (let i = 0; i < 7; i++) { cv.Line(14 + i * 4 * f, cy - 2, 12 + i * 4 * f, 2, dk); }
+    cv.Ellipse(24, cy, 14 * f, 6 * f, M);
+    for (let i = 0; i < 6; i++) cv.Line(14 + i * 4 * f, cy - 5 * f, 14 + i * 4 * f, cy + 5 * f, shadeOf(M, 0.7));   // segments
+    cv.Ellipse(24, cy, 3 * f, 6 * f, lightOf(M, 0.25));
+    cv.Ellipse(24 - 13 * f, cy + 1, 6 * f, 5 * f, M);
+    if (big) for (const s2 of [-1, 1]) cv.Tri(24 - 13 * f, cy + s2 * 3, 24 - 11 * f, cy + s2 * 3, 24 - 20 * f, cy + s2 * 9, AC);   // cheek spines
+    return [[24 - 15 * f, cy + 2, big ? "visor" : "big"], [24 - 11 * f, cy + 2, big ? "visor" : "big"]];
+  },
+  Murkling(cv, M, AC, dk, lt, st, n) {   // a sneaky raccoon kit -> a masked raccoon -> a shadow-cloaked bandit raccoon
+    const f = g3(st, n, 0.78, 1, 1.18), by = 11 * f + 2;
+    cv.Ellipse(33, by + 4, 5 * f, 10 * f, M); for (let i = 0; i < 4; i++) cv.Rect(33 - 5 * f, by - 3 + i * 4 * f, 33 + 5 * f, by - 2 + i * 4 * f, dk);   // ringed tail
+    if (st === 3) cv.Tri(24, by + 9 * f, 12, 2, 36, 2, new Color32(50, 40, 80, 230));   // cloak
+    cv.Rect(19, 2, 22, by - 5, dk); cv.Rect(26, 2, 29, by - 5, dk);
+    cv.Ellipse(24, by, 8 * f, 9 * f, M); cv.Ellipse(24, by - 1, 5 * f, 7 * f, CREAM());
+    const hy = by + 9 * f + 3 * f;
+    cv.Ellipse(24, hy, 7 * f, 6 * f, M); cv.Ellipse(24, hy - 2.5 * f, 4 * f, 2.5 * f, CREAM());
+    cv.Rect(24 - 6 * f, hy, 24 + 6 * f, hy + 2.5 * f, dk);                  // bandit mask
+    for (const s2 of [-1, 1]) cv.Tri(24 + s2 * 2 * f, hy + 4 * f, 24 + s2 * 6 * f, hy + 4 * f, 24 + s2 * 5 * f, hy + 8 * f, M);
+    if (st > 1) cv.Ellipse(24 - 8 * f - 2, by + 2, 2.5, 2.5, H("#FFD54F"));   // a stolen coin
+    return [[24 - 3 * f, hy + 1, st === 1 ? "big" : "fierce"], [24 + 3 * f, hy + 1, st === 1 ? "big" : "fierce"]];
+  },
+  Coglet(cv, M, AC, dk, lt, st, n) {   // a gear sprite -> two meshed gears -> a gear golem
+    const gear = (x, y, r, c) => { for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; cv.Ellipse(x + Math.cos(a) * r, y + Math.sin(a) * r, r * 0.28, r * 0.28, c); } cv.Ellipse(x, y, r, r, c); cv.Ellipse(x, y, r * 0.35, r * 0.35, dk); };
+    if (st === 1) { gear(24, 20, 9, M); cv.Ellipse(24, 20, 3, 3, AC); return [[21, 23, "big"], [27, 23, "big"]]; }
+    if (st === 2) { gear(18, 22, 9, M); gear(31, 16, 7, lightOf(M, 0.2)); return [[15, 25, "normal"], [21, 25, "normal"]]; }
+    for (const lx of [18, 30]) cv.Rect(lx - 3, 2, lx + 3, 12, shadeOf(M, 0.8));
+    gear(24, 20, 10, M); cv.Ellipse(24, 20, 4, 4, AC);
+    for (const s2 of [-1, 1]) gear(24 + s2 * 14, 22, 5, lightOf(M, 0.2));
+    cv.Rect(19, 31, 29, 39, M); cv.Rect(20, 34, 28, 36, dk);
+    return [[22, 35, "visor"], [26, 35, "visor"]];
+  },
+  Boulderkin(cv, M, AC, dk, lt, st, n) {   // a rolling boulder armadillo -> rolled up with spikes -> a mountain armadillo
+    const f = g3(st, n, 0.78, 1, 1.18), by = 11 * f + 2;
+    for (const lx of [16, 22, 28, 34]) cv.Rect(lx - 2, 2, lx + 2, 7, dk);
+    cv.Ellipse(25, by, 12 * f, 10 * f, M);
+    for (let i = 0; i < 4; i++) cv.Line(17 + i * 5 * f, by - 9 * f, 15 + i * 5 * f, by + 9 * f, shadeOf(M, 0.7));   // bands
+    if (st > 1) for (let i = 0; i < 5; i++) { const a = Math.PI * (0.15 + i * 0.17); cv.Tri(25 + Math.cos(a) * 9 * f - 1.5, by + Math.sin(a) * 9 * f, 25 + Math.cos(a) * 9 * f + 1.5, by + Math.sin(a) * 9 * f, 25 + Math.cos(a) * 14 * f, by + Math.sin(a) * 14 * f, AC); }
+    const hx = 25 - 12 * f, hy = by - 1;
+    cv.Ellipse(hx, hy, 4.5 * f, 4 * f, lightOf(M, 0.2)); cv.Tri(hx - 3, hy - 1, hx - 3, hy + 1, hx - 7 * f, hy - 1, lightOf(M, 0.2));
+    for (const s2 of [-1, 1]) cv.Ellipse(hx + 2 + s2 * 2, hy + 4 * f, 1.6, 2.5, lightOf(M, 0.2));
+    return [[hx, hy + 1, st === 1 ? "big" : st === n ? "fierce" : "normal"]];
+  },
+  Geodetot(cv, M, AC, dk, lt, st, n) {   // a closed geode -> a cracked geode crab -> a crystal king crab
+    const f = g3(st, n, 0.75, 1, 1.18), cy = 10 * f + 3;
+    if (st > 1) for (const s2 of [-1, 1]) { for (let i = 0; i < 3; i++) cv.Line(24 + s2 * (6 + i * 3), cy - 3, 24 + s2 * (8 + i * 3), 2, dk); cv.Line(24 + s2 * 10 * f, cy + 2, 24 + s2 * 15 * f, cy + 8 * f, M); cv.Ellipse(24 + s2 * 16 * f, cy + 10 * f, 4 * f, 3.5 * f, M); cv.Tri(24 + s2 * 15 * f, cy + 12 * f, 24 + s2 * 18 * f, cy + 12 * f, 24 + s2 * 17 * f, cy + 15 * f, M); }
+    cv.Ellipse(24, cy, 11 * f, 9 * f, M);
+    if (st > 1) { cv.Ellipse(24, cy + 4 * f, 7 * f, 5 * f, shadeOf(M, 0.6)); for (let i = 0; i < 4 + st; i++) { const x = 19 + i * (10 * f / (3 + st)); cv.Tri(x - 1.5, cy + 2 * f, x + 1.5, cy + 2 * f, x, cy + (5 + (i % 2) * 3) * f + (st === 3 ? 3 : 0), i % 2 ? AC : lightOf(AC, 0.4)); } }
+    else { cv.Line(16, cy + 2, 22, cy + 5, dk); cv.Line(22, cy + 5, 27, cy + 2, dk); }
+    return [[24 - 4 * f, cy - 2, st === 1 ? "big" : "normal"], [24 + 4 * f, cy - 2, st === 1 ? "big" : "normal"]];
+  },
+  Claypup(cv, M, AC, dk, lt, st, n) {   // a clay pot pup -> a pottery hound with glaze stripes -> an ancient clay guardian lion
+    const f = g3(st, n, 0.78, 1, 1.18), by = 11 * f + 2;
+    if (st === 3) { cv.Rect(17, 2, 33, 6, shadeOf(M, 0.75)); cv.Rect(15, 5, 35, 7, shadeOf(M, 0.85)); }   // a plinth
+    for (const lx of [18, 30]) cv.Rect(lx - 2.5, st === 3 ? 7 : 2, lx + 2.5, by - 5, M);
+    cv.Ellipse(24, by, 10 * f, 8 * f, M);
+    for (let i = 0; i < 2; i++) cv.Rect(24 - 9 * f, by - 2 + i * 4, 24 + 9 * f, by - 1 + i * 4, AC);   // glaze stripes
+    const hy = by + 10 * f;
+    if (st === 3) for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; cv.Ellipse(24 + Math.cos(a) * 9, hy + Math.sin(a) * 8, 3.5, 3.5, AC); }   // mane of curls
+    cv.Ellipse(24, hy, 7 * f, 6 * f, M); cv.Ellipse(24, hy - 2.5, 4 * f, 2.5 * f, lightOf(M, 0.3));
+    for (const s2 of [-1, 1]) cv.Ellipse(24 + s2 * 6 * f, hy + 4 * f, 2.5, 2.5, M);
+    cv.Line(19, hy + 5 * f, 29, hy + 5 * f, shadeOf(M, 0.6));                 // a crack line across the brow
+    return [[24 - 3 * f, hy + 1, st === 1 ? "big" : st === n ? "glowy" : "normal"], [24 + 3 * f, hy + 1, st === 1 ? "big" : st === n ? "glowy" : "normal"]];
+  },
+  Flinttot(cv, M, AC, dk, lt, st, n) {   // a flint arrowhead bird -> a spearhead-beaked flint bird
+    const big = st > 1, f = big ? 1.15 : 0.85, by = 12 * f + 2;
+    birdBody(cv, M, AC, dk, 26, by, 8 * f, 8 * f);
+    for (let i = 0; i < 3; i++) cv.Tri(30 + i * 2, by + 2 - i * 3, 32 + i * 2, by - i * 3, 38 + i * 2 + st * 2, by - 2 - i * 3, shadeOf(M, 0.8));   // flint wing chips
+    const hy = by + 9 * f;
+    cv.Ellipse(24, hy, 6 * f, 5.5 * f, M);
+    cv.Tri(19, hy - 2, 19, hy + 2, 19 - (big ? 13 : 7), hy, AC); cv.Line(19, hy, 19 - (big ? 12 : 6), hy, shadeOf(AC, 0.6));   // stone spear beak
+    if (big) cv.Tri(24, hy + 5, 28, hy + 5, 30, hy + 11, AC);
+    return [[22, hy + 1, big ? "fierce" : "big"]];
+  },
+  Waddlekit(cv, M, AC, dk, lt, st, n) {   // a duckling -> a bonnet duck -> a fluffy fairy goose with a ribbon
+    const f = g3(st, n, 0.75, 1, 1.18), by = 10 * f + 2;
+    for (const x of [20, 28]) cv.Ellipse(x, 3, 3.5, 1.6, BEAK());
+    cv.Ellipse(24, by, 10 * f, 8 * f, M); cv.Tri(32, by + 2, 32, by + 5, 38, by + 6, M);
+    cv.Ellipse(26, by + 1, 5 * f, 4 * f, lightOf(M, 0.3));
+    const hx = 19, hy = by + 6 * f + (st === 3 ? 6 : 2);
+    if (st === 3) { cv.Rect(18, by + 4, 21, hy - 3, M); cv.Line(hx + 2, by + 8, hx + 10, by + 4, AC); cv.Line(hx + 2, by + 9, hx + 9, by + 2, AC); }
+    cv.Ellipse(hx, hy, 5.5 * f, 5 * f, M); cv.Ellipse(hx - 5 * f, hy - 1, 3.5 * f, 1.8 * f, BEAK());
+    if (st === 1) for (let i = 0; i < 3; i++) cv.Line(hx - 1 + i, hy + 4, hx - 2 + i * 2, hy + 7, M);
+    if (st >= 2) { cv.Ellipse(hx + 3, hy + 4, 4, 2.5, AC); cv.Ellipse(hx + 7, hy + 4, 2.5, 2, AC); }   // bow
+    return [[hx - 1, hy + 1, st === 1 ? "big" : "normal"]];
+  },
+  Breezetot(cv, M, AC, dk, lt, st, n) {   // a crow chick -> a crow -> a shadow crow with a storm cloak
+    const f = g3(st, n, 0.75, 1, 1.2), by = 12 * f + 2;
+    if (st > 1) for (const s2 of [-1, 1]) { cv.Tri(24, by + 4, 24 + s2 * (10 + st * 5), by + 2 + st * 2, 24 + s2 * 6, by - 4, M); for (let i = 0; i < 3; i++) cv.Tri(24 + s2 * (8 + i * 3), by - 1, 24 + s2 * (10 + i * 3), by - 1, 24 + s2 * (9 + i * 3), by - 5 - i, M); }
+    cv.Tri(28, by - 4, 31, by - 4, 36, by - 9 * f, M);
+    birdBody(cv, M, AC, dk, 24, by, 7 * f, 8 * f);
+    if (st === 3) cv.Ellipse(24, by + 2, 4, 3, AC);   // a sickle-moon mark
+    const hy = by + 9 * f;
+    cv.Ellipse(23, hy, 6 * f, 5.5 * f, M); cv.Tri(18, hy - 1, 18, hy + 2, 12 - st, hy, H("#4A4A55"));
+    if (st > 1) for (let i = 0; i < 3; i++) cv.Tri(24 + i * 2, hy + 4, 26 + i * 2, hy + 4, 27 + i * 3, hy + 8 + i, M);   // swept crest
+    return [[21, hy + 1, st === 1 ? "big" : "glowy"]];
+  },
+  Lumipup(cv, M, AC, dk, lt, st, n) {   // a lantern puppy -> a starlight hound with a glowing tail lamp
+    const big = st > 1, f = big ? 1.15 : 0.85, by = 9 * f + 2, rx = 9 * f;
+    cv.Line(26 + rx - 1, by + 2, 26 + rx + 5, by + 8 * f, M); cv.Ellipse(26 + rx + 5, by + 9 * f + 1, 4 * f, 4 * f, new Color32(255, 241, 150, 110)); cv.Ellipse(26 + rx + 5, by + 9 * f + 1, 2.5 * f, 2.5 * f, H("#FFF59D"));   // lamp tail
+    quad(cv, 26, by, rx, 5 * f, M, dk, 1);
+    for (const [x, y] of [[22, by + 2], [29, by + 1]]) cv.Set(x, y, H("#FFF59D"));
+    const hx = 26 - rx + 1, hy = by + 6 * f;
+    cv.Ellipse(hx, hy, 6.5 * f, 5.5 * f, M); cv.Ellipse(hx - 2, hy - 2, 3.5, 2, CREAM());
+    for (const s2 of [-1, 1]) cv.Ellipse(hx + s2 * 6 * f, hy - 1, 2.5, 5 * f, shadeOf(M, 0.85));   // floppy ears
+    if (big) for (let i = 0; i < 3; i++) cv.Set(hx - 3 + i * 3, hy + 6, H("#FFF59D"));
+    return [[hx - 2.5 * f, hy + 1, "big"], [hx + 2.5 * f, hy + 1, "big"]];
+  },
+  Wishbit(cv, M, AC, dk, lt, st, n) {   // a shooting-star sprite -> a star with ribbon wings -> a wish-granting star fairy
+    const f = g3(st, n, 0.75, 1, 1.18), cy = 22;
+    if (st > 1) for (const s2 of [-1, 1]) { cv.Line(24 + s2 * 6, cy, 24 + s2 * 18 * f, cy - 8, AC); cv.Line(24 + s2 * 6, cy + 1, 24 + s2 * 18 * f, cy - 7, AC); cv.Line(24 + s2 * 18 * f, cy - 8, 24 + s2 * 15 * f, cy - 14, AC); }
+    for (let i = 0; i < 4; i++) cv.Ellipse(30 + i * 3, cy - 6 - i * 3, 2.5 - i * 0.4, 2.5 - i * 0.4, lightOf(AC, 0.4));   // sparkle trail
+    const pts = []; for (let i = 0; i < 10; i++) { const a = Math.PI / 2 + i * Math.PI / 5, r = (i % 2 ? 4.5 : 11) * f; pts.push([24 + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    for (let i = 0; i < 10; i += 2) cv.Tri(24, cy, pts[i][0], pts[i][1], pts[(i + 1) % 10][0], pts[(i + 1) % 10][1], M), cv.Tri(24, cy, pts[i][0], pts[i][1], pts[(i + 9) % 10][0], pts[(i + 9) % 10][1], M);
+    cv.Ellipse(24, cy, 5 * f, 5 * f, lightOf(M, 0.3));
+    if (st === 3) { cv.Ring(24, cy + 14, 5, 1.5, H("#FFE27A")); }               // halo
+    return [[22, cy + 1, "big"], [26, cy + 1, "big"]];
+  },
+});
+
 const FAMILY_ROOT = {};   // species name -> [root name, stage, family size]
 function familyOf(s) {
   if (FAMILY_ROOT[s.Name]) return FAMILY_ROOT[s.Name];
