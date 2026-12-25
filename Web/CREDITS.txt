@@ -1,0 +1,59 @@
+MONCUBS AMETHYST - CREDITS
+
+Created by Matthew Dornick (FrostHanzo)
+(c) 2026 Matthew Dornick
+
+
+GAME DESIGN
+  Matthew Dornick (FrostHanzo)
+
+PROGRAMMING, ART AND MUSIC
+  Made with Claude, by Anthropic
+
+MONCUBS
+  312 original MonCubs, drawn in code
+
+ART
+  Every MonCub, person, building, map, battle scene and menu is pixel art drawn by the game's own code.
+  The icons and cover picture are made from that same art.
+
+MUSIC AND SOUND
+  All music, cries and sound effects are 8-bit audio the game makes itself while you play.
+  There are no recordings, samples or songs from anyone else.
+
+LETTERING
+  The logo and cover titles are drawn with Poppins Bold, (c) The Poppins Project Authors, SIL Open Font License 1.1
+  https://github.com/itfoundry/Poppins
+  Words in the browser and Windows versions use a font already on your device (Arial or similar).
+  No font files are included in them.
+
+INSPIRED BY
+  The Pokemon games, Gen 1 to 5.
+  MonCubs is a separate game, not an official one. It isn't made, approved or supported by Nintendo,
+  Creatures Inc., GAME FREAK or The Pokemon Company. Pokemon is their trademark. No art, music or code
+  from their games is used here.
+
+SPECIAL THANKS
+  Dr. Hazel, Ranger Cass, Rival Rook, Nurse Maple and every Rest Center, and you, for playing!
+
+
+SOFTWARE MADE BY OTHERS
+
+Browser version
+  Uses no outside code libraries.
+  Its random numbers follow the same method as .NET's System.Random, so both versions of the game match.
+  .NET is (c) .NET Foundation and Contributors, MIT License.
+
+Windows app
+  Electron, (c) Electron contributors and GitHub Inc., MIT License - https://www.electronjs.org
+  electron-updater, (c) Loopline Systems and contributors, MIT License - https://www.electron.build
+  Small packages electron-updater uses:
+    MIT License: fs-extra, jsonfile, universalify, js-yaml, lazy-val, lodash.escaperegexp, lodash.isequal,
+      tiny-typed-emitter, builder-util-runtime, debug, ms
+    ISC License: semver    Python-2.0 License: argparse    Blue Oak Model License 1.0.0: graceful-fs, sax
+  Electron includes Chromium and Node.js. Their full license list is in LICENSES.chromium.html,
+  in the folder where the game is installed.
+
+Unity version
+  Made with Unity 6.7 LTS and Unity's own packages, under Unity's terms - https://unity.com/legal
+  Unity is a trademark of Unity Technologies.

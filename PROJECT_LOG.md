@@ -115,6 +115,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Credits file and Windows app
+- **`Web/CREDITS.txt`**: who made the game, where the art, music and lettering come from, what inspired it, and the software it uses. It ships with the website and the Windows app. Add to it whenever something made by someone else goes in the game.
+- **Windows app** (`desktop/`, `.github/workflows/windows-app.yml`): each change to `Web/` makes GitHub build `MonCubs-Amethyst-Setup.exe`. Installed copies update themselves.
+
 ### 2026-12-24 — Gen 3-5 style Pebble Town, faint coins HUD, controller support (Unity + web)
 - **Pebble Town rebuilt like Littleroot / Twinleaf / Nuvema**: your house and Rook's house side by side with mailboxes, Dr. Hazel's bigger lab with the road curving to its door, fenced flower gardens, a fishing pond, signs, and trees all round. No Rest Center or Mart (Mom heals you at home); the old Mart helper now says so.
 - **New game starts in your bedroom** upstairs (bed, PC, TV, GameBox), with stairs down to Mom. New map Rook's House (his mom and little brother). Fly to Pebble Town lands in front of your house. Blacking out before your first Rest Center sends you home to Mom.

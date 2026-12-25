@@ -37,5 +37,8 @@ Music starts after your first click or key press.
 - `Web/` — the browser version that the link above plays. It updates automatically whenever it changes.
 - `Assets/` — the original Unity version (Unity 6.7 LTS).
 - `PROJECT_LOG.md` — a log of every change.
+- [`Web/CREDITS.txt`](Web/CREDITS.txt) — who made the game, and the software and font it uses.
 
 All MonCubs, characters, places and art are original.
+
+© 2026 Matthew Dornick. See the [credits](Web/CREDITS.txt).
