@@ -30,8 +30,14 @@ jobs:
       - name: Install the build tools
         working-directory: desktop
         run: npm ci --no-audit --no-fund
-      - name: Build and release
+      - name: Build
         working-directory: desktop
-        run: npx electron-builder --win --publish always
+        run: npx electron-builder --win --publish never
+      - name: Release it once every file is ready
+        working-directory: desktop/dist
+        shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=1.0.${{ github.run_number }}
+          gh release create "v$V" MonCubs-Amethyst-Setup.exe MonCubs-Amethyst-Setup.exe.blockmap latest.yml --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "MonCubs Amethyst $V" --notes "Windows app. Download **MonCubs-Amethyst-Setup.exe** and open it. If Windows says it protected your PC, click More info, then Run anyway. After that it updates itself."
