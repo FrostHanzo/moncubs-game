@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 6 (Unity + web)
+- 17 more families (MonDex 217–261): battery mouse → plug-tailed robot mouse, beaver → log-hauling beaver, elver → coiled thunder eel, tapir → floating dream tapir, glitter bunny → moon rabbit, walrus pup → tusked walrus on an ice floe, ice-drake hatchling → frost dragon, mud croc → rock-armoured croc, iron calf → forge-horned iron bull, dino hatchling → tyrant dragon, pterosaur → frost pterosaur, ice plesiosaur → loch serpent, snowflake sprite → hail crystal spirit, polar bear cub → ice-armoured bear, boxing joey → steel-gauntlet kangaroo titan, bell spirit → third-eye bell totem, iron bulldog → spiked steel mastiff. Sprites baked for Unity.
+
 ### 2026-12-24 — Hand-designed families, batch 5 (Unity + web)
 - 17 more families (MonDex 174–216): swift → crowned swallow king, hippo calf with a bubble shield, spark bat → storm bat, meerkat lookout → armoured sentinel, shadow manta → great sky manta, plump pigeon → storm pigeon, sheet ghost with a lantern, haunted pumpkin → jack-o-lantern with vine arms, candle spirit → candelabra spirit, fire newt → magma salamander, fire chick → blazing rooster, coal tortoise → volcano tortoise, fire monkey → boxing ape → flaming gorilla, flame weasel, black kitten → winged shadow panther, jackal pup → standing jackal guardian, static spiderling → thunder tarantula on a glowing web. All get the new shading pass. Sprites baked for Unity.
 
