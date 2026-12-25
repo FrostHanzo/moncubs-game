@@ -2052,7 +2052,21 @@
 81,
 93
 ],
-"dexNo": 4
+"dexNo": 4,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_pointy",
+"back": "",
+"tail": 3,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 1,
@@ -2143,7 +2157,21 @@
 84,
 93
 ],
-"dexNo": 7
+"dexNo": 7,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "fin",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 2,
@@ -2232,7 +2260,21 @@
 85,
 95
 ],
-"dexNo": 1
+"dexNo": 1,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "sprout",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 3,
@@ -2322,7 +2364,21 @@
 67,
 79
 ],
-"dexNo": 30
+"dexNo": 30,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "bug",
+"tail": 7,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 4,
@@ -2414,7 +2470,21 @@
 91,
 95
 ],
-"dexNo": 32
+"dexNo": 32,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 5,
@@ -2496,7 +2566,21 @@
 73,
 88
 ],
-"dexNo": 35
+"dexNo": 35,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "ears_long",
+"back": "",
+"tail": 2,
+"pat": "belly",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 6,
@@ -2583,7 +2667,21 @@
 91,
 95
 ],
-"dexNo": 37
+"dexNo": 37,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 0,
+"pat": "none",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 7,
@@ -2670,7 +2768,21 @@
 70,
 81
 ],
-"dexNo": 10
+"dexNo": 10,
+"design": {
+"arch": "fish",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "fin",
+"back": "fins",
+"tail": 5,
+"pat": "bands",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 8,
@@ -2768,7 +2880,21 @@
 81,
 93
 ],
-"dexNo": 5
+"dexNo": 5,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_pointy",
+"back": "",
+"tail": 3,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 9,
@@ -2877,7 +3003,21 @@
 77,
 86
 ],
-"dexNo": 6
+"dexNo": 6,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_pointy",
+"back": "",
+"tail": 3,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 10,
@@ -2972,7 +3112,21 @@
 84,
 93
 ],
-"dexNo": 8
+"dexNo": 8,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "fin",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 11,
@@ -3078,7 +3232,21 @@
 84,
 89
 ],
-"dexNo": 9
+"dexNo": 9,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "fin",
+"back": "crystal",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 12,
@@ -3171,7 +3339,21 @@
 85,
 95
 ],
-"dexNo": 2
+"dexNo": 2,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "sprout",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 13,
@@ -3276,7 +3458,21 @@
 90,
 95
 ],
-"dexNo": 3
+"dexNo": 3,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "sprout",
+"back": "cloud",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 14,
@@ -3389,7 +3585,21 @@
 72,
 84
 ],
-"dexNo": 31
+"dexNo": 31,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "bug",
+"tail": 7,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 15,
@@ -3503,7 +3713,21 @@
 91,
 92
 ],
-"dexNo": 33
+"dexNo": 33,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 16,
@@ -3618,7 +3842,21 @@
 91,
 92
 ],
-"dexNo": 34
+"dexNo": 34,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "plates",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 17,
@@ -3719,7 +3957,21 @@
 90,
 93
 ],
-"dexNo": 36
+"dexNo": 36,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "ears_long",
+"back": "cloud",
+"tail": 2,
+"pat": "belly",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 18,
@@ -3829,7 +4081,21 @@
 92,
 95
 ],
-"dexNo": 38
+"dexNo": 38,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 19,
@@ -3939,7 +4205,21 @@
 80,
 86
 ],
-"dexNo": 11
+"dexNo": 11,
+"design": {
+"arch": "fish",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "fin",
+"back": "fins",
+"tail": 5,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 20,
@@ -4016,7 +4296,21 @@
 69,
 85
 ],
-"dexNo": 219
+"dexNo": 219,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 21,
@@ -4094,7 +4388,21 @@
 69,
 85
 ],
-"dexNo": 220
+"dexNo": 220,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 22,
@@ -4174,7 +4482,21 @@
 69,
 85
 ],
-"dexNo": 221
+"dexNo": 221,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 23,
@@ -4275,7 +4597,21 @@
 89,
 90
 ],
-"dexNo": 163
+"dexNo": 163,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "sprout",
+"back": "feather",
+"tail": 0,
+"pat": "rings",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 24,
@@ -4377,7 +4713,21 @@
 89,
 90
 ],
-"dexNo": 164
+"dexNo": 164,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "sprout",
+"back": "feather",
+"tail": 0,
+"pat": "rings",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 25,
@@ -4481,7 +4831,21 @@
 89,
 90
 ],
-"dexNo": 165
+"dexNo": 165,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "sprout",
+"back": "feather",
+"tail": 0,
+"pat": "rings",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 26,
@@ -4582,7 +4946,21 @@
 90,
 95
 ],
-"dexNo": 101
+"dexNo": 101,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "sprout",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 27,
@@ -4684,7 +5062,21 @@
 90,
 95
 ],
-"dexNo": 102
+"dexNo": 102,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "sprout",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 28,
@@ -4788,7 +5180,21 @@
 90,
 95
 ],
-"dexNo": 103
+"dexNo": 103,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "sprout",
+"back": "cloud",
+"tail": 0,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 29,
@@ -4872,7 +5278,21 @@
 89,
 92
 ],
-"dexNo": 39
+"dexNo": 39,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 0,
+"pat": "none",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 30,
@@ -4957,7 +5377,21 @@
 89,
 92
 ],
-"dexNo": 40
+"dexNo": 40,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 31,
@@ -5058,7 +5492,21 @@
 93,
 94
 ],
-"dexNo": 188
+"dexNo": 188,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_long",
+"back": "spread",
+"tail": 0,
+"pat": "bands",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 32,
@@ -5160,7 +5608,21 @@
 93,
 94
 ],
-"dexNo": 189
+"dexNo": 189,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_long",
+"back": "spread",
+"tail": 0,
+"pat": "bands",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 33,
@@ -5264,7 +5726,21 @@
 93,
 94
 ],
-"dexNo": 190
+"dexNo": 190,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_long",
+"back": "spread",
+"tail": 0,
+"pat": "bands",
+"eyes": "sleepy",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 34,
@@ -5343,7 +5819,21 @@
 78,
 83
 ],
-"dexNo": 177
+"dexNo": 177,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 35,
@@ -5423,7 +5913,21 @@
 78,
 83
 ],
-"dexNo": 178
+"dexNo": 178,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "ears_round",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 36,
@@ -5521,7 +6025,21 @@
 93,
 95
 ],
-"dexNo": 199
+"dexNo": 199,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 3,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 37,
@@ -5620,7 +6138,21 @@
 93,
 95
 ],
-"dexNo": 200
+"dexNo": 200,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "flame",
+"back": "",
+"tail": 3,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 38,
@@ -5717,7 +6249,21 @@
 78,
 89
 ],
-"dexNo": 197
+"dexNo": 197,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_round",
+"back": "spikes",
+"tail": 3,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 39,
@@ -5815,7 +6361,21 @@
 78,
 89
 ],
-"dexNo": 198
+"dexNo": 198,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_pointy",
+"back": "spikes",
+"tail": 3,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 40,
@@ -5909,7 +6469,21 @@
 84,
 93
 ],
-"dexNo": 201
+"dexNo": 201,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "horns_small",
+"back": "",
+"tail": 3,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 41,
@@ -6004,7 +6578,21 @@
 84,
 93
 ],
-"dexNo": 202
+"dexNo": 202,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "horns_big",
+"back": "",
+"tail": 3,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 42,
@@ -6100,7 +6688,21 @@
 80,
 91
 ],
-"dexNo": 41
+"dexNo": 41,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "spikes",
+"tail": 2,
+"pat": "rings",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 43,
@@ -6197,7 +6799,21 @@
 80,
 91
 ],
-"dexNo": 42
+"dexNo": 42,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "spikes",
+"tail": 2,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 44,
@@ -6312,7 +6928,21 @@
 92,
 94
 ],
-"dexNo": 203
+"dexNo": 203,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 2,
+"head": 4,
+"crown": "flame",
+"back": "spikes",
+"tail": 3,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 45,
@@ -6428,7 +7058,21 @@
 92,
 94
 ],
-"dexNo": 204
+"dexNo": 204,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 2,
+"head": 4,
+"crown": "flame",
+"back": "spikes",
+"tail": 3,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 46,
@@ -6546,7 +7190,21 @@
 92,
 94
 ],
-"dexNo": 205
+"dexNo": 205,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 2,
+"head": 4,
+"crown": "flame",
+"back": "spikes",
+"tail": 3,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 47,
@@ -6644,7 +7302,21 @@
 74,
 76
 ],
-"dexNo": 206
+"dexNo": 206,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "horns_small",
+"back": "",
+"tail": 3,
+"pat": "none",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 48,
@@ -6743,7 +7415,21 @@
 74,
 76
 ],
-"dexNo": 207
+"dexNo": 207,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "horns_big",
+"back": "flames",
+"tail": 3,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 49,
@@ -6835,7 +7521,21 @@
 87,
 88
 ],
-"dexNo": 12
+"dexNo": 12,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "fins",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 50,
@@ -6928,7 +7628,21 @@
 87,
 88
 ],
-"dexNo": 13
+"dexNo": 13,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "fins",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 51,
@@ -7022,7 +7736,21 @@
 82,
 91
 ],
-"dexNo": 14
+"dexNo": 14,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 52,
@@ -7117,7 +7845,21 @@
 82,
 91
 ],
-"dexNo": 15
+"dexNo": 15,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 53,
@@ -7214,7 +7956,21 @@
 82,
 91
 ],
-"dexNo": 16
+"dexNo": 16,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 54,
@@ -7306,7 +8062,21 @@
 75,
 86
 ],
-"dexNo": 17
+"dexNo": 17,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "crest",
+"back": "fins",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 55,
@@ -7399,7 +8169,21 @@
 75,
 86
 ],
-"dexNo": 18
+"dexNo": 18,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "crest",
+"back": "fins",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 56,
@@ -7494,7 +8278,21 @@
 75,
 86
 ],
-"dexNo": 19
+"dexNo": 19,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "crest",
+"back": "fins",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 57,
@@ -7589,7 +8387,21 @@
 63,
 90
 ],
-"dexNo": 20
+"dexNo": 20,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 58,
@@ -7685,7 +8497,21 @@
 63,
 90
 ],
-"dexNo": 21
+"dexNo": 21,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 59,
@@ -7773,7 +8599,21 @@
 59,
 82
 ],
-"dexNo": 22
+"dexNo": 22,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "horns_big",
+"back": "fins",
+"tail": 0,
+"pat": "bands",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 60,
@@ -7878,7 +8718,21 @@
 87,
 92
 ],
-"dexNo": 23
+"dexNo": 23,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "horns_big",
+"back": "fins",
+"tail": 0,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 61,
@@ -7993,7 +8847,21 @@
 92,
 93
 ],
-"dexNo": 24
+"dexNo": 24,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "ears_round",
+"back": "plates",
+"tail": 9,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 62,
@@ -8109,7 +8977,21 @@
 92,
 93
 ],
-"dexNo": 25
+"dexNo": 25,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "ears_round",
+"back": "plates",
+"tail": 9,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 63,
@@ -8227,7 +9109,21 @@
 92,
 93
 ],
-"dexNo": 26
+"dexNo": 26,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "ears_pointy",
+"back": "plates",
+"tail": 9,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 64,
@@ -8335,7 +9231,21 @@
 91,
 95
 ],
-"dexNo": 43
+"dexNo": 43,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "",
+"tail": 4,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 65,
@@ -8444,7 +9354,21 @@
 91,
 95
 ],
-"dexNo": 44
+"dexNo": 44,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "",
+"tail": 4,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 66,
@@ -8554,7 +9478,21 @@
 91,
 95
 ],
-"dexNo": 45
+"dexNo": 45,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "",
+"tail": 4,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 67,
@@ -8646,7 +9584,21 @@
 79,
 95
 ],
-"dexNo": 46
+"dexNo": 46,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "sprout",
+"back": "",
+"tail": 4,
+"pat": "none",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 68,
@@ -8739,7 +9691,21 @@
 79,
 95
 ],
-"dexNo": 47
+"dexNo": 47,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "sprout",
+"back": "leaves",
+"tail": 4,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 69,
@@ -8828,7 +9794,21 @@
 77,
 95
 ],
-"dexNo": 123
+"dexNo": 123,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "sprout",
+"back": "leaves",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 70,
@@ -8918,7 +9898,21 @@
 77,
 95
 ],
-"dexNo": 124
+"dexNo": 124,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "sprout",
+"back": "leaves",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 71,
@@ -9010,7 +10004,21 @@
 77,
 95
 ],
-"dexNo": 125
+"dexNo": 125,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "sprout",
+"back": "leaves",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 72,
@@ -9104,7 +10112,21 @@
 82,
 95
 ],
-"dexNo": 48
+"dexNo": 48,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 73,
@@ -9199,7 +10221,21 @@
 82,
 95
 ],
-"dexNo": 49
+"dexNo": 49,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 74,
@@ -9296,7 +10332,21 @@
 82,
 95
 ],
-"dexNo": 50
+"dexNo": 50,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "tuft",
+"back": "leaves",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 75,
@@ -9388,7 +10438,21 @@
 93,
 95
 ],
-"dexNo": 104
+"dexNo": 104,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 1,
+"pat": "none",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 76,
@@ -9481,7 +10545,21 @@
 93,
 95
 ],
-"dexNo": 105
+"dexNo": 105,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 1,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 77,
@@ -9576,7 +10654,21 @@
 93,
 95
 ],
-"dexNo": 106
+"dexNo": 106,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "sprout",
+"back": "leaves",
+"tail": 1,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 78,
@@ -9686,7 +10778,21 @@
 94,
 95
 ],
-"dexNo": 51
+"dexNo": 51,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "sprout",
+"back": "leaves",
+"tail": 4,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 79,
@@ -9797,7 +10903,21 @@
 94,
 95
 ],
-"dexNo": 52
+"dexNo": 52,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "sprout",
+"back": "leaves",
+"tail": 4,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 80,
@@ -9910,7 +11030,21 @@
 94,
 95
 ],
-"dexNo": 53
+"dexNo": 53,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "sprout",
+"back": "leaves",
+"tail": 4,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 81,
@@ -10020,7 +11154,21 @@
 91,
 93
 ],
-"dexNo": 179
+"dexNo": 179,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crest",
+"back": "spread",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 82,
@@ -10131,7 +11279,21 @@
 91,
 93
 ],
-"dexNo": 180
+"dexNo": 180,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crest",
+"back": "spread",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 83,
@@ -10244,7 +11406,21 @@
 91,
 93
 ],
-"dexNo": 181
+"dexNo": 181,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crest",
+"back": "spread",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 84,
@@ -10339,7 +11515,21 @@
 68,
 88
 ],
-"dexNo": 214
+"dexNo": 214,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "",
+"back": "",
+"tail": 9,
+"pat": "split",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 85,
@@ -10450,7 +11640,21 @@
 73,
 93
 ],
-"dexNo": 215
+"dexNo": 215,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "",
+"back": "",
+"tail": 9,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 86,
@@ -10563,7 +11767,21 @@
 73,
 93
 ],
-"dexNo": 216
+"dexNo": 216,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "bolt",
+"back": "bug",
+"tail": 9,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 87,
@@ -10670,7 +11888,21 @@
 87,
 91
 ],
-"dexNo": 126
+"dexNo": 126,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 88,
@@ -10778,7 +12010,21 @@
 87,
 91
 ],
-"dexNo": 127
+"dexNo": 127,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "ears_pointy",
+"back": "bug",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 89,
@@ -10877,7 +12123,21 @@
 83,
 86
 ],
-"dexNo": 217
+"dexNo": 217,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "crest",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 90,
@@ -10992,7 +12252,21 @@
 88,
 91
 ],
-"dexNo": 218
+"dexNo": 218,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "crest",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 91,
@@ -11085,7 +12359,21 @@
 89,
 92
 ],
-"dexNo": 222
+"dexNo": 222,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_round",
+"back": "",
+"tail": 7,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 92,
@@ -11179,7 +12467,21 @@
 89,
 92
 ],
-"dexNo": 223
+"dexNo": 223,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_round",
+"back": "",
+"tail": 7,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 93,
@@ -11275,7 +12577,21 @@
 89,
 92
 ],
-"dexNo": 224
+"dexNo": 224,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_pointy",
+"back": "spikes",
+"tail": 7,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 94,
@@ -11383,7 +12699,21 @@
 90,
 92
 ],
-"dexNo": 121
+"dexNo": 121,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horn_one",
+"back": "bug",
+"tail": 7,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 95,
@@ -11492,7 +12822,21 @@
 90,
 92
 ],
-"dexNo": 122
+"dexNo": 122,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horn_one",
+"back": "bug",
+"tail": 7,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 96,
@@ -11587,7 +12931,21 @@
 72,
 74
 ],
-"dexNo": 54
+"dexNo": 54,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "feather",
+"tail": 9,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 97,
@@ -11683,7 +13041,21 @@
 72,
 74
 ],
-"dexNo": 55
+"dexNo": 55,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_round",
+"back": "feather",
+"tail": 9,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 98,
@@ -11781,7 +13153,21 @@
 72,
 74
 ],
-"dexNo": 56
+"dexNo": 56,
+"design": {
+"arch": "perch",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_pointy",
+"back": "feather",
+"tail": 9,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 99,
@@ -11896,7 +13282,21 @@
 93,
 95
 ],
-"dexNo": 57
+"dexNo": 57,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "spikes",
+"tail": 9,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 100,
@@ -12012,7 +13412,21 @@
 93,
 95
 ],
-"dexNo": 58
+"dexNo": 58,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "spikes",
+"tail": 9,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 101,
@@ -12130,7 +13544,21 @@
 93,
 95
 ],
-"dexNo": 59
+"dexNo": 59,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "spikes",
+"back": "spikes",
+"tail": 9,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 102,
@@ -12229,7 +13657,21 @@
 72,
 74
 ],
-"dexNo": 262
+"dexNo": 262,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "crystal",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 103,
@@ -12329,7 +13771,21 @@
 72,
 74
 ],
-"dexNo": 263
+"dexNo": 263,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "crystal",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 104,
@@ -12425,7 +13881,21 @@
 73,
 94
 ],
-"dexNo": 249
+"dexNo": 249,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 105,
@@ -12522,7 +13992,21 @@
 73,
 94
 ],
-"dexNo": 250
+"dexNo": 250,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horn_one",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 106,
@@ -12620,7 +14104,21 @@
 92,
 93
 ],
-"dexNo": 251
+"dexNo": 251,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "tuft",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 107,
@@ -12719,7 +14217,21 @@
 92,
 93
 ],
-"dexNo": 252
+"dexNo": 252,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "tuft",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 108,
@@ -12820,7 +14332,21 @@
 92,
 93
 ],
-"dexNo": 253
+"dexNo": 253,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "tuft",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 109,
@@ -12916,7 +14442,21 @@
 93,
 94
 ],
-"dexNo": 231
+"dexNo": 231,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_round",
+"back": "crystal",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 110,
@@ -13013,7 +14553,21 @@
 93,
 94
 ],
-"dexNo": 232
+"dexNo": 232,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_round",
+"back": "crystal",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 111,
@@ -13112,7 +14666,21 @@
 93,
 94
 ],
-"dexNo": 233
+"dexNo": 233,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "ears_pointy",
+"back": "crystal",
+"tail": 0,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 112,
@@ -13217,7 +14785,21 @@
 84,
 85
 ],
-"dexNo": 254
+"dexNo": 254,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "plates",
+"tail": 9,
+"pat": "split",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 113,
@@ -13323,7 +14905,21 @@
 84,
 85
 ],
-"dexNo": 255
+"dexNo": 255,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "plates",
+"tail": 9,
+"pat": "split",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 114,
@@ -13431,7 +15027,21 @@
 84,
 85
 ],
-"dexNo": 256
+"dexNo": 256,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "plates",
+"tail": 9,
+"pat": "split",
+"eyes": "visor",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 115,
@@ -13521,7 +15131,21 @@
 59,
 62
 ],
-"dexNo": 284
+"dexNo": 284,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 2,
+"head": 3,
+"crown": "ears_round",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 116,
@@ -13628,7 +15252,21 @@
 67,
 92
 ],
-"dexNo": 285
+"dexNo": 285,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 2,
+"head": 3,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 117,
@@ -13726,7 +15364,21 @@
 87,
 95
 ],
-"dexNo": 286
+"dexNo": 286,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "crest",
+"back": "plates",
+"tail": 6,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 118,
@@ -13825,7 +15477,21 @@
 87,
 95
 ],
-"dexNo": 287
+"dexNo": 287,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "crest",
+"back": "plates",
+"tail": 6,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 119,
@@ -13917,7 +15583,21 @@
 79,
 83
 ],
-"dexNo": 288
+"dexNo": 288,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 120,
@@ -14010,7 +15690,21 @@
 79,
 83
 ],
-"dexNo": 289
+"dexNo": 289,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 121,
@@ -14105,7 +15799,21 @@
 79,
 83
 ],
-"dexNo": 290
+"dexNo": 290,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_big",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 122,
@@ -14201,7 +15909,21 @@
 84,
 85
 ],
-"dexNo": 293
+"dexNo": 293,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "shell",
+"tail": 9,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 123,
@@ -14313,7 +16035,21 @@
 89,
 90
 ],
-"dexNo": 294
+"dexNo": 294,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "shell",
+"tail": 9,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 124,
@@ -14427,7 +16163,21 @@
 89,
 90
 ],
-"dexNo": 295
+"dexNo": 295,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "shell",
+"tail": 9,
+"pat": "stripes",
+"eyes": "visor",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 125,
@@ -14521,7 +16271,21 @@
 85,
 90
 ],
-"dexNo": 291
+"dexNo": 291,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "",
+"back": "plates",
+"tail": 0,
+"pat": "bands",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 126,
@@ -14616,7 +16380,21 @@
 85,
 90
 ],
-"dexNo": 292
+"dexNo": 292,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "tuft",
+"back": "plates",
+"tail": 0,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 127,
@@ -14726,7 +16504,21 @@
 88,
 92
 ],
-"dexNo": 128
+"dexNo": 128,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "antennae",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 128,
@@ -14837,7 +16629,21 @@
 88,
 92
 ],
-"dexNo": 129
+"dexNo": 129,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "antennae",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 129,
@@ -14950,7 +16756,21 @@
 88,
 92
 ],
-"dexNo": 130
+"dexNo": 130,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "antennae",
+"back": "bug",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 130,
@@ -15059,7 +16879,21 @@
 80,
 95
 ],
-"dexNo": 281
+"dexNo": 281,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "horns_small",
+"back": "bat",
+"tail": 8,
+"pat": "bands",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 131,
@@ -15169,7 +17003,21 @@
 80,
 95
 ],
-"dexNo": 282
+"dexNo": 282,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "horns_small",
+"back": "bat",
+"tail": 8,
+"pat": "bands",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 132,
@@ -15281,7 +17129,21 @@
 80,
 95
 ],
-"dexNo": 283
+"dexNo": 283,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "horns_big",
+"back": "bat",
+"tail": 8,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 133,
@@ -15379,7 +17241,21 @@
 94,
 95
 ],
-"dexNo": 60
+"dexNo": 60,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "",
+"back": "",
+"tail": 8,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 134,
@@ -15478,7 +17354,21 @@
 94,
 95
 ],
-"dexNo": 61
+"dexNo": 61,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "antennae",
+"back": "spikes",
+"tail": 8,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 135,
@@ -15574,7 +17464,21 @@
 92,
 94
 ],
-"dexNo": 62
+"dexNo": 62,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "fin",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 136,
@@ -15684,7 +17588,21 @@
 71,
 82
 ],
-"dexNo": 63
+"dexNo": 63,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "fin",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 137,
@@ -15796,7 +17714,21 @@
 71,
 82
 ],
-"dexNo": 64
+"dexNo": 64,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "fin",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 138,
@@ -15883,7 +17815,21 @@
 76,
 95
 ],
-"dexNo": 131
+"dexNo": 131,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horns_small",
+"back": "spikes",
+"tail": 0,
+"pat": "none",
+"eyes": "dot",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 139,
@@ -15985,7 +17931,21 @@
 60,
 81
 ],
-"dexNo": 132
+"dexNo": 132,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horns_small",
+"back": "spikes",
+"tail": 0,
+"pat": "belly",
+"eyes": "dot",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 140,
@@ -16089,7 +18049,21 @@
 60,
 81
 ],
-"dexNo": 133
+"dexNo": 133,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horns_big",
+"back": "spikes",
+"tail": 0,
+"pat": "belly",
+"eyes": "dot",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 141,
@@ -16196,7 +18170,21 @@
 73,
 79
 ],
-"dexNo": 27
+"dexNo": 27,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 8,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 142,
@@ -16304,7 +18292,21 @@
 73,
 79
 ],
-"dexNo": 28
+"dexNo": 28,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 8,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 143,
@@ -16414,7 +18416,21 @@
 73,
 79
 ],
-"dexNo": 29
+"dexNo": 29,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 0,
+"head": 0,
+"crown": "antennae",
+"back": "fins",
+"tail": 8,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 144,
@@ -16526,7 +18542,21 @@
 91,
 92
 ],
-"dexNo": 158
+"dexNo": 158,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "ears_round",
+"back": "shell",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 145,
@@ -16639,7 +18669,21 @@
 91,
 92
 ],
-"dexNo": 159
+"dexNo": 159,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "ears_round",
+"back": "shell",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 146,
@@ -16754,7 +18798,21 @@
 91,
 92
 ],
-"dexNo": 160
+"dexNo": 160,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "ears_pointy",
+"back": "shell",
+"tail": 0,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 147,
@@ -16854,7 +18912,21 @@
 92,
 94
 ],
-"dexNo": 236
+"dexNo": 236,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 148,
@@ -16969,7 +19041,21 @@
 92,
 94
 ],
-"dexNo": 237
+"dexNo": 237,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 149,
@@ -17086,7 +19172,21 @@
 92,
 94
 ],
-"dexNo": 238
+"dexNo": 238,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 150,
@@ -17182,7 +19282,21 @@
 80,
 92
 ],
-"dexNo": 182
+"dexNo": 182,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "spikes",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 151,
@@ -17279,7 +19393,21 @@
 80,
 92
 ],
-"dexNo": 183
+"dexNo": 183,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "spikes",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 152,
@@ -17378,7 +19506,21 @@
 80,
 92
 ],
-"dexNo": 184
+"dexNo": 184,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "spikes",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 153,
@@ -17480,7 +19622,21 @@
 92,
 93
 ],
-"dexNo": 65
+"dexNo": 65,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "",
+"back": "plates",
+"tail": 6,
+"pat": "socks",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 154,
@@ -17583,7 +19739,21 @@
 92,
 93
 ],
-"dexNo": 66
+"dexNo": 66,
+"design": {
+"arch": "golem",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "horns_big",
+"back": "plates",
+"tail": 6,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 155,
@@ -17677,7 +19847,21 @@
 85,
 92
 ],
-"dexNo": 67
+"dexNo": 67,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "horns_big",
+"back": "",
+"tail": 6,
+"pat": "none",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 156,
@@ -17772,7 +19956,21 @@
 85,
 92
 ],
-"dexNo": 68
+"dexNo": 68,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "horns_big",
+"back": "plates",
+"tail": 6,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 157,
@@ -17880,7 +20078,21 @@
 91,
 92
 ],
-"dexNo": 69
+"dexNo": 69,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 158,
@@ -17989,7 +20201,21 @@
 91,
 92
 ],
-"dexNo": 70
+"dexNo": 70,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 159,
@@ -18100,7 +20326,21 @@
 91,
 92
 ],
-"dexNo": 71
+"dexNo": 71,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "tuft",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 160,
@@ -18198,7 +20438,21 @@
 93,
 95
 ],
-"dexNo": 174
+"dexNo": 174,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "crest",
+"back": "",
+"tail": 5,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 161,
@@ -18297,7 +20551,21 @@
 93,
 95
 ],
-"dexNo": 175
+"dexNo": 175,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "crest",
+"back": "",
+"tail": 5,
+"pat": "spots",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 162,
@@ -18398,7 +20666,21 @@
 93,
 95
 ],
-"dexNo": 176
+"dexNo": 176,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "crest",
+"back": "",
+"tail": 5,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 163,
@@ -18496,7 +20778,21 @@
 87,
 93
 ],
-"dexNo": 107
+"dexNo": 107,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "ears_round",
+"back": "",
+"tail": 1,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 164,
@@ -18595,7 +20891,21 @@
 87,
 93
 ],
-"dexNo": 108
+"dexNo": 108,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "ears_round",
+"back": "",
+"tail": 1,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 165,
@@ -18696,7 +21006,21 @@
 87,
 93
 ],
-"dexNo": 109
+"dexNo": 109,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "ears_pointy",
+"back": "",
+"tail": 1,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 166,
@@ -18794,7 +21118,21 @@
 93,
 94
 ],
-"dexNo": 110
+"dexNo": 110,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "crest",
+"back": "feather",
+"tail": 2,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 167,
@@ -18893,7 +21231,21 @@
 93,
 94
 ],
-"dexNo": 111
+"dexNo": 111,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "crest",
+"back": "feather",
+"tail": 2,
+"pat": "rings",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 168,
@@ -18994,7 +21346,21 @@
 93,
 94
 ],
-"dexNo": 112
+"dexNo": 112,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "crest",
+"back": "feather",
+"tail": 2,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 169,
@@ -19107,7 +21473,21 @@
 88,
 93
 ],
-"dexNo": 166
+"dexNo": 166,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 170,
@@ -19221,7 +21601,21 @@
 88,
 93
 ],
-"dexNo": 167
+"dexNo": 167,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 171,
@@ -19337,7 +21731,21 @@
 88,
 93
 ],
-"dexNo": 168
+"dexNo": 168,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "horns_big",
+"back": "bat",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 172,
@@ -19433,7 +21841,21 @@
 93,
 94
 ],
-"dexNo": 113
+"dexNo": 113,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "crest",
+"back": "",
+"tail": 2,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 173,
@@ -19530,7 +21952,21 @@
 93,
 94
 ],
-"dexNo": 114
+"dexNo": 114,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "crest",
+"back": "",
+"tail": 2,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 174,
@@ -19627,7 +22063,21 @@
 83,
 93
 ],
-"dexNo": 115
+"dexNo": 115,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 175,
@@ -19725,7 +22175,21 @@
 83,
 93
 ],
-"dexNo": 116
+"dexNo": 116,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 176,
@@ -19825,7 +22289,21 @@
 83,
 93
 ],
-"dexNo": 117
+"dexNo": 117,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 177,
@@ -19931,7 +22409,21 @@
 84,
 85
 ],
-"dexNo": 225
+"dexNo": 225,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "crest",
+"back": "",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 178,
@@ -20038,7 +22530,21 @@
 84,
 85
 ],
-"dexNo": 226
+"dexNo": 226,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "crest",
+"back": "",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 179,
@@ -20147,7 +22653,21 @@
 84,
 85
 ],
-"dexNo": 227
+"dexNo": 227,
+"design": {
+"arch": "jelly",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "crest",
+"back": "",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 180,
@@ -20241,7 +22761,21 @@
 80,
 91
 ],
-"dexNo": 296
+"dexNo": 296,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 181,
@@ -20336,7 +22870,21 @@
 80,
 91
 ],
-"dexNo": 297
+"dexNo": 297,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 182,
@@ -20433,7 +22981,21 @@
 80,
 91
 ],
-"dexNo": 298
+"dexNo": 298,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "halo",
+"back": "",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 183,
@@ -20545,7 +23107,21 @@
 84,
 85
 ],
-"dexNo": 257
+"dexNo": 257,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "",
+"back": "shell",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 184,
@@ -20658,7 +23234,21 @@
 84,
 85
 ],
-"dexNo": 258
+"dexNo": 258,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 2,
+"head": 0,
+"crown": "halo",
+"back": "shell",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 185,
@@ -20755,7 +23345,21 @@
 92,
 95
 ],
-"dexNo": 72
+"dexNo": 72,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "halo",
+"back": "cloud",
+"tail": 1,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 186,
@@ -20853,7 +23457,21 @@
 92,
 95
 ],
-"dexNo": 73
+"dexNo": 73,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "halo",
+"back": "cloud",
+"tail": 1,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 187,
@@ -20950,7 +23568,21 @@
 82,
 90
 ],
-"dexNo": 299
+"dexNo": 299,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_round",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 188,
@@ -21048,7 +23680,21 @@
 82,
 90
 ],
-"dexNo": 300
+"dexNo": 300,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_round",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 189,
@@ -21148,7 +23794,21 @@
 82,
 90
 ],
-"dexNo": 301
+"dexNo": 301,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_round",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 190,
@@ -21241,7 +23901,21 @@
 82,
 90
 ],
-"dexNo": 264
+"dexNo": 264,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 191,
@@ -21335,7 +24009,21 @@
 82,
 90
 ],
-"dexNo": 265
+"dexNo": 265,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 192,
@@ -21431,7 +24119,21 @@
 82,
 90
 ],
-"dexNo": 266
+"dexNo": 266,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "crystal",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 193,
@@ -21546,7 +24248,21 @@
 93,
 94
 ],
-"dexNo": 74
+"dexNo": 74,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "ears_round",
+"back": "",
+"tail": 9,
+"pat": "none",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 194,
@@ -21662,7 +24378,21 @@
 93,
 94
 ],
-"dexNo": 75
+"dexNo": 75,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "ears_round",
+"back": "",
+"tail": 9,
+"pat": "belly",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 195,
@@ -21780,7 +24510,21 @@
 93,
 94
 ],
-"dexNo": 76
+"dexNo": 76,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "ears_pointy",
+"back": "",
+"tail": 9,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 196,
@@ -21890,7 +24634,21 @@
 85,
 87
 ],
-"dexNo": 139
+"dexNo": 139,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "",
+"back": "",
+"tail": 1,
+"pat": "none",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 197,
@@ -22001,7 +24759,21 @@
 85,
 87
 ],
-"dexNo": 140
+"dexNo": 140,
+"design": {
+"arch": "golem",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "antennae",
+"back": "plates",
+"tail": 1,
+"pat": "belly",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 198,
@@ -22090,7 +24862,21 @@
 70,
 91
 ],
-"dexNo": 118
+"dexNo": 118,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "bug",
+"tail": 1,
+"pat": "split",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 199,
@@ -22180,7 +24966,21 @@
 70,
 91
 ],
-"dexNo": 119
+"dexNo": 119,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "bug",
+"tail": 1,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 200,
@@ -22272,7 +25072,21 @@
 70,
 91
 ],
-"dexNo": 120
+"dexNo": 120,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "bug",
+"tail": 1,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 201,
@@ -22371,7 +25185,21 @@
 86,
 93
 ],
-"dexNo": 77
+"dexNo": 77,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 202,
@@ -22485,7 +25313,21 @@
 89,
 91
 ],
-"dexNo": 78
+"dexNo": 78,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 203,
@@ -22601,7 +25443,21 @@
 89,
 91
 ],
-"dexNo": 79
+"dexNo": 79,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "horns_big",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 204,
@@ -22694,7 +25550,21 @@
 63,
 93
 ],
-"dexNo": 134
+"dexNo": 134,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "horns_small",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "dot",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 205,
@@ -22788,7 +25658,21 @@
 63,
 93
 ],
-"dexNo": 135
+"dexNo": 135,
+"design": {
+"arch": "crab",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "horns_big",
+"back": "bug",
+"tail": 0,
+"pat": "split",
+"eyes": "dot",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 206,
@@ -22880,7 +25764,21 @@
 75,
 83
 ],
-"dexNo": 80
+"dexNo": 80,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 9,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 207,
@@ -22973,7 +25871,21 @@
 75,
 83
 ],
-"dexNo": 81
+"dexNo": 81,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "antennae",
+"back": "",
+"tail": 9,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 208,
@@ -23066,7 +25978,21 @@
 65,
 91
 ],
-"dexNo": 152
+"dexNo": 152,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "spikes",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 209,
@@ -23160,7 +26086,21 @@
 65,
 91
 ],
-"dexNo": 153
+"dexNo": 153,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "spikes",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 210,
@@ -23256,7 +26196,21 @@
 65,
 91
 ],
-"dexNo": 154
+"dexNo": 154,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 1,
+"head": 4,
+"crown": "spikes",
+"back": "crystal",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 211,
@@ -23354,7 +26308,21 @@
 83,
 91
 ],
-"dexNo": 155
+"dexNo": 155,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "",
+"back": "shell",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 212,
@@ -23453,7 +26421,21 @@
 83,
 91
 ],
-"dexNo": 156
+"dexNo": 156,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "",
+"back": "shell",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 213,
@@ -23554,7 +26536,21 @@
 83,
 91
 ],
-"dexNo": 157
+"dexNo": 157,
+"design": {
+"arch": "lizard",
+"v": 1,
+"sk": 2,
+"head": 3,
+"crown": "horns_big",
+"back": "shell",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 214,
@@ -23657,7 +26653,21 @@
 91,
 93
 ],
-"dexNo": 82
+"dexNo": 82,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "horns_big",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 215,
@@ -23761,7 +26771,21 @@
 91,
 93
 ],
-"dexNo": 83
+"dexNo": 83,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "horns_big",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 216,
@@ -23867,7 +26891,21 @@
 91,
 93
 ],
-"dexNo": 84
+"dexNo": 84,
+"design": {
+"arch": "ball",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "horns_big",
+"back": "crystal",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 217,
@@ -23959,7 +26997,21 @@
 86,
 91
 ],
-"dexNo": 141
+"dexNo": 141,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 1,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 218,
@@ -24052,7 +27104,21 @@
 86,
 91
 ],
-"dexNo": 142
+"dexNo": 142,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "ears_round",
+"back": "",
+"tail": 1,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 219,
@@ -24147,7 +27213,21 @@
 86,
 91
 ],
-"dexNo": 143
+"dexNo": 143,
+"design": {
+"arch": "shell",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "ears_pointy",
+"back": "",
+"tail": 1,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 220,
@@ -24241,7 +27321,21 @@
 67,
 91
 ],
-"dexNo": 161
+"dexNo": 161,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "horns_big",
+"back": "plates",
+"tail": 0,
+"pat": "bands",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 221,
@@ -24336,7 +27430,21 @@
 67,
 91
 ],
-"dexNo": 162
+"dexNo": 162,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "horns_big",
+"back": "plates",
+"tail": 0,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 222,
@@ -24427,7 +27535,21 @@
 71,
 91
 ],
-"dexNo": 144
+"dexNo": 144,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "crystal",
+"back": "plates",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 223,
@@ -24519,7 +27641,21 @@
 71,
 91
 ],
-"dexNo": 145
+"dexNo": 145,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 1,
+"head": 1,
+"crown": "crystal",
+"back": "plates",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 224,
@@ -24631,7 +27767,21 @@
 89,
 90
 ],
-"dexNo": 267
+"dexNo": 267,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 225,
@@ -24744,7 +27894,21 @@
 89,
 90
 ],
-"dexNo": 268
+"dexNo": 268,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 226,
@@ -24859,7 +28023,21 @@
 89,
 90
 ],
-"dexNo": 269
+"dexNo": 269,
+"design": {
+"arch": "bat",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 227,
@@ -24965,7 +28143,21 @@
 83,
 93
 ],
-"dexNo": 275
+"dexNo": 275,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 228,
@@ -25072,7 +28264,21 @@
 83,
 93
 ],
-"dexNo": 276
+"dexNo": 276,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 229,
@@ -25181,7 +28387,21 @@
 83,
 93
 ],
-"dexNo": 277
+"dexNo": 277,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 0,
+"head": 2,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 230,
@@ -25283,7 +28503,21 @@
 84,
 94
 ],
-"dexNo": 191
+"dexNo": 191,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "halo",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 231,
@@ -25386,7 +28620,21 @@
 84,
 94
 ],
-"dexNo": 192
+"dexNo": 192,
+"design": {
+"arch": "jelly",
+"v": 0,
+"sk": 1,
+"head": 0,
+"crown": "halo",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 232,
@@ -25485,7 +28733,21 @@
 91,
 92
 ],
-"dexNo": 193
+"dexNo": 193,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "halo",
+"back": "bat",
+"tail": 0,
+"pat": "none",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 233,
@@ -25585,7 +28847,21 @@
 91,
 92
 ],
-"dexNo": 194
+"dexNo": 194,
+"design": {
+"arch": "slime",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "halo",
+"back": "bat",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 234,
@@ -25681,7 +28957,21 @@
 77,
 94
 ],
-"dexNo": 270
+"dexNo": 270,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "halo",
+"back": "",
+"tail": 0,
+"pat": "none",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 235,
@@ -25778,7 +29068,21 @@
 77,
 94
 ],
-"dexNo": 271
+"dexNo": 271,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "halo",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 236,
@@ -25877,7 +29181,21 @@
 77,
 94
 ],
-"dexNo": 272
+"dexNo": 272,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "halo",
+"back": "",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 237,
@@ -25972,7 +29290,21 @@
 73,
 88
 ],
-"dexNo": 195
+"dexNo": 195,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "",
+"back": "cloud",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 238,
@@ -26068,7 +29400,21 @@
 73,
 88
 ],
-"dexNo": 196
+"dexNo": 196,
+"design": {
+"arch": "slime",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "halo",
+"back": "cloud",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 239,
@@ -26176,7 +29522,21 @@
 75,
 94
 ],
-"dexNo": 234
+"dexNo": 234,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horns_big",
+"back": "crystal",
+"tail": 1,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 240,
@@ -26285,7 +29645,21 @@
 75,
 94
 ],
-"dexNo": 235
+"dexNo": 235,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 1,
+"head": 1,
+"crown": "horns_big",
+"back": "crystal",
+"tail": 1,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 241,
@@ -26400,7 +29774,21 @@
 93,
 94
 ],
-"dexNo": 99
+"dexNo": 99,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "horn_one",
+"back": "spread",
+"tail": 1,
+"pat": "bands",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 242,
@@ -26516,7 +29904,21 @@
 93,
 94
 ],
-"dexNo": 100
+"dexNo": 100,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "horn_one",
+"back": "spread",
+"tail": 1,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 243,
@@ -26617,7 +30019,21 @@
 92,
 94
 ],
-"dexNo": 245
+"dexNo": 245,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "horn_one",
+"back": "spread",
+"tail": 6,
+"pat": "rings",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 244,
@@ -26733,7 +30149,21 @@
 94,
 95
 ],
-"dexNo": 246
+"dexNo": 246,
+"design": {
+"arch": "lizard",
+"v": 0,
+"sk": 2,
+"head": 2,
+"crown": "horn_one",
+"back": "spread",
+"tail": 6,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 245,
@@ -26828,7 +30258,21 @@
 82,
 94
 ],
-"dexNo": 85
+"dexNo": 85,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spread",
+"tail": 1,
+"pat": "bands",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 246,
@@ -26924,7 +30368,21 @@
 82,
 94
 ],
-"dexNo": 86
+"dexNo": 86,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spread",
+"tail": 1,
+"pat": "bands",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 247,
@@ -27022,7 +30480,21 @@
 82,
 94
 ],
-"dexNo": 87
+"dexNo": 87,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spread",
+"tail": 1,
+"pat": "bands",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 248,
@@ -27134,7 +30606,21 @@
 94,
 95
 ],
-"dexNo": 247
+"dexNo": 247,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 2,
+"head": 4,
+"crown": "horn_one",
+"back": "crystal",
+"tail": 1,
+"pat": "none",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 249,
@@ -27247,7 +30733,21 @@
 94,
 95
 ],
-"dexNo": 248
+"dexNo": 248,
+"design": {
+"arch": "serpent",
+"v": 1,
+"sk": 2,
+"head": 4,
+"crown": "horn_one",
+"back": "crystal",
+"tail": 1,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 250,
@@ -27346,7 +30846,21 @@
 86,
 94
 ],
-"dexNo": 242
+"dexNo": 242,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "plates",
+"tail": 8,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 251,
@@ -27446,7 +30960,21 @@
 86,
 94
 ],
-"dexNo": 243
+"dexNo": 243,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "plates",
+"tail": 8,
+"pat": "spots",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 252,
@@ -27548,7 +31076,21 @@
 86,
 94
 ],
-"dexNo": 244
+"dexNo": 244,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "tuft",
+"back": "plates",
+"tail": 8,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 253,
@@ -27644,7 +31186,21 @@
 89,
 94
 ],
-"dexNo": 208
+"dexNo": 208,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "",
+"tail": 1,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 254,
@@ -27741,7 +31297,21 @@
 89,
 94
 ],
-"dexNo": 209
+"dexNo": 209,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "",
+"tail": 1,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 255,
@@ -27840,7 +31410,21 @@
 89,
 94
 ],
-"dexNo": 210
+"dexNo": 210,
+"design": {
+"arch": "fox",
+"v": 1,
+"sk": 2,
+"head": 2,
+"crown": "tuft",
+"back": "bat",
+"tail": 1,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 256,
@@ -27937,7 +31521,21 @@
 91,
 94
 ],
-"dexNo": 211
+"dexNo": 211,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_pointy",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 257,
@@ -28035,7 +31633,21 @@
 91,
 94
 ],
-"dexNo": 212
+"dexNo": 212,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_pointy",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 258,
@@ -28135,7 +31747,21 @@
 91,
 94
 ],
-"dexNo": 213
+"dexNo": 213,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 2,
+"head": 1,
+"crown": "ears_pointy",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 259,
@@ -28232,7 +31858,21 @@
 79,
 80
 ],
-"dexNo": 278
+"dexNo": 278,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 1,
+"pat": "socks",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 260,
@@ -28330,7 +31970,21 @@
 79,
 80
 ],
-"dexNo": 279
+"dexNo": 279,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 1,
+"pat": "socks",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 261,
@@ -28430,7 +32084,21 @@
 79,
 80
 ],
-"dexNo": 280
+"dexNo": 280,
+"design": {
+"arch": "perch",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_big",
+"back": "",
+"tail": 1,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 262,
@@ -28536,7 +32204,21 @@
 87,
 93
 ],
-"dexNo": 185
+"dexNo": 185,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 2,
+"head": 3,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 263,
@@ -28643,7 +32325,21 @@
 87,
 93
 ],
-"dexNo": 186
+"dexNo": 186,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 2,
+"head": 3,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "stripes",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 264,
@@ -28752,7 +32448,21 @@
 87,
 93
 ],
-"dexNo": 187
+"dexNo": 187,
+"design": {
+"arch": "biped",
+"v": 0,
+"sk": 2,
+"head": 3,
+"crown": "ears_big",
+"back": "spikes",
+"tail": 0,
+"pat": "stripes",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 265,
@@ -28847,7 +32557,21 @@
 80,
 86
 ],
-"dexNo": 88
+"dexNo": 88,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 266,
@@ -28943,7 +32667,21 @@
 80,
 86
 ],
-"dexNo": 89
+"dexNo": 89,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "normal",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 267,
@@ -29041,7 +32779,21 @@
 80,
 86
 ],
-"dexNo": 90
+"dexNo": 90,
+"design": {
+"arch": "bat",
+"v": 0,
+"sk": 0,
+"head": 4,
+"crown": "ears_pointy",
+"back": "",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 268,
@@ -29139,7 +32891,21 @@
 79,
 80
 ],
-"dexNo": 146
+"dexNo": 146,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "tuft",
+"back": "bat",
+"tail": 0,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 269,
@@ -29238,7 +33004,21 @@
 79,
 80
 ],
-"dexNo": 147
+"dexNo": 147,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "tuft",
+"back": "bat",
+"tail": 0,
+"pat": "split",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 270,
@@ -29339,7 +33119,21 @@
 79,
 80
 ],
-"dexNo": 148
+"dexNo": 148,
+"design": {
+"arch": "ghost",
+"v": 1,
+"sk": 1,
+"head": 0,
+"crown": "tuft",
+"back": "bat",
+"tail": 0,
+"pat": "split",
+"eyes": "fierce",
+"mouth": 1,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 271,
@@ -29430,7 +33224,21 @@
 84,
 85
 ],
-"dexNo": 239
+"dexNo": 239,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "antennae",
+"back": "",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 272,
@@ -29522,7 +33330,21 @@
 84,
 85
 ],
-"dexNo": 240
+"dexNo": 240,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "antennae",
+"back": "",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 273,
@@ -29616,7 +33438,21 @@
 84,
 85
 ],
-"dexNo": 241
+"dexNo": 241,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 2,
+"head": 4,
+"crown": "antennae",
+"back": "plates",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 274,
@@ -29717,7 +33553,21 @@
 93,
 94
 ],
-"dexNo": 302
+"dexNo": 302,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "antennae",
+"back": "spikes",
+"tail": 1,
+"pat": "bands",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 275,
@@ -29832,7 +33682,21 @@
 91,
 93
 ],
-"dexNo": 303
+"dexNo": 303,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "antennae",
+"back": "spikes",
+"tail": 1,
+"pat": "bands",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 276,
@@ -29949,7 +33813,21 @@
 91,
 93
 ],
-"dexNo": 304
+"dexNo": 304,
+"design": {
+"arch": "insect",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "antennae",
+"back": "spikes",
+"tail": 1,
+"pat": "bands",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 277,
@@ -30045,7 +33923,21 @@
 84,
 85
 ],
-"dexNo": 259
+"dexNo": 259,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "spikes",
+"back": "spikes",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 278,
@@ -30142,7 +34034,21 @@
 84,
 85
 ],
-"dexNo": 260
+"dexNo": 260,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "spikes",
+"back": "spikes",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 279,
@@ -30241,7 +34147,21 @@
 84,
 85
 ],
-"dexNo": 261
+"dexNo": 261,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 0,
+"head": 3,
+"crown": "spikes",
+"back": "spikes",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 280,
@@ -30339,7 +34259,21 @@
 85,
 86
 ],
-"dexNo": 149
+"dexNo": 149,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "horn_one",
+"back": "spikes",
+"tail": 9,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 281,
@@ -30438,7 +34372,21 @@
 85,
 86
 ],
-"dexNo": 150
+"dexNo": 150,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "horn_one",
+"back": "spikes",
+"tail": 9,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 282,
@@ -30539,7 +34487,21 @@
 85,
 86
 ],
-"dexNo": 151
+"dexNo": 151,
+"design": {
+"arch": "biped",
+"v": 1,
+"sk": 1,
+"head": 2,
+"crown": "horn_one",
+"back": "spikes",
+"tail": 9,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 283,
@@ -30635,7 +34597,21 @@
 84,
 85
 ],
-"dexNo": 91
+"dexNo": 91,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 284,
@@ -30732,7 +34708,21 @@
 84,
 85
 ],
-"dexNo": 92
+"dexNo": 92,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "big",
+"mouth": 2,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 285,
@@ -30831,7 +34821,21 @@
 84,
 85
 ],
-"dexNo": 93
+"dexNo": 93,
+"design": {
+"arch": "insect",
+"v": 0,
+"sk": 1,
+"head": 2,
+"crown": "horn_one",
+"back": "shell",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 286,
@@ -30935,7 +34939,21 @@
 88,
 91
 ],
-"dexNo": 94
+"dexNo": 94,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "visor",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 287,
@@ -31054,7 +35072,21 @@
 85,
 93
 ],
-"dexNo": 95
+"dexNo": 95,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "visor",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 288,
@@ -31175,7 +35207,21 @@
 85,
 93
 ],
-"dexNo": 96
+"dexNo": 96,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "crest",
+"back": "spikes",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "visor",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 289,
@@ -31269,7 +35315,21 @@
 89,
 90
 ],
-"dexNo": 273
+"dexNo": 273,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "ears_long",
+"back": "bug",
+"tail": 0,
+"pat": "rings",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 290,
@@ -31364,7 +35424,21 @@
 89,
 90
 ],
-"dexNo": 274
+"dexNo": 274,
+"design": {
+"arch": "ball",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "ears_long",
+"back": "bug",
+"tail": 0,
+"pat": "rings",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 291,
@@ -31455,7 +35529,21 @@
 89,
 90
 ],
-"dexNo": 228
+"dexNo": 228,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "sprout",
+"back": "cloud",
+"tail": 0,
+"pat": "none",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 292,
@@ -31547,7 +35635,21 @@
 89,
 90
 ],
-"dexNo": 229
+"dexNo": 229,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "sprout",
+"back": "cloud",
+"tail": 0,
+"pat": "belly",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 293,
@@ -31641,7 +35743,21 @@
 89,
 90
 ],
-"dexNo": 230
+"dexNo": 230,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 2,
+"head": 1,
+"crown": "sprout",
+"back": "cloud",
+"tail": 0,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 294,
@@ -31750,7 +35866,21 @@
 90,
 93
 ],
-"dexNo": 171
+"dexNo": 171,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "ears_round",
+"back": "feather",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 295,
@@ -31860,7 +35990,21 @@
 90,
 93
 ],
-"dexNo": 172
+"dexNo": 172,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "ears_round",
+"back": "feather",
+"tail": 0,
+"pat": "spots",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 296,
@@ -31972,7 +36116,21 @@
 90,
 93
 ],
-"dexNo": 173
+"dexNo": 173,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 2,
+"head": 0,
+"crown": "ears_pointy",
+"back": "feather",
+"tail": 0,
+"pat": "spots",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 297,
@@ -32063,7 +36221,21 @@
 89,
 90
 ],
-"dexNo": 169
+"dexNo": 169,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "ears_round",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 298,
@@ -32155,7 +36327,21 @@
 89,
 90
 ],
-"dexNo": 170
+"dexNo": 170,
+"design": {
+"arch": "bulb",
+"v": 0,
+"sk": 1,
+"head": 4,
+"crown": "ears_pointy",
+"back": "cloud",
+"tail": 0,
+"pat": "chevrons",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 299,
@@ -32251,7 +36437,21 @@
 91,
 92
 ],
-"dexNo": 136
+"dexNo": 136,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "sprout",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 2,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 300,
@@ -32348,7 +36548,21 @@
 91,
 92
 ],
-"dexNo": 137
+"dexNo": 137,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "sprout",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "big",
+"mouth": 0,
+"stage": 2,
+"legend": false
+}
 },
 {
 "id": 301,
@@ -32447,7 +36661,21 @@
 91,
 92
 ],
-"dexNo": 138
+"dexNo": 138,
+"design": {
+"arch": "hopper",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "sprout",
+"back": "bug",
+"tail": 0,
+"pat": "socks",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 302,
@@ -32544,7 +36772,21 @@
 89,
 90
 ],
-"dexNo": 97
+"dexNo": 97,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "crest",
+"back": "bug",
+"tail": 2,
+"pat": "belly",
+"eyes": "normal",
+"mouth": 0,
+"stage": 1,
+"legend": false
+}
 },
 {
 "id": 303,
@@ -32658,7 +36900,21 @@
 92,
 93
 ],
-"dexNo": 98
+"dexNo": 98,
+"design": {
+"arch": "hopper",
+"v": 1,
+"sk": 0,
+"head": 0,
+"crown": "crest",
+"back": "bug",
+"tail": 2,
+"pat": "belly",
+"eyes": "fierce",
+"mouth": 0,
+"stage": 3,
+"legend": false
+}
 },
 {
 "id": 304,
@@ -32672,8 +36928,8 @@
 "atk": 150,
 "def": 153,
 "spd": 147,
-"main": "#AD6930",
-"accent": "#E6E185",
+"main": "#D9743A",
+"accent": "#FFD54F",
 "feature": "",
 "body": "serpent",
 "parts": [
@@ -32727,7 +36983,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "A lion of the sunrise. Its blazing mane is said to be the sun's first light, kept alive since the Long Night ended.",
 "baseMoves": [
 "Tackle",
 "Ember",
@@ -32769,7 +37025,21 @@
 94,
 95
 ],
-"dexNo": 310
+"dexNo": 310,
+"design": {
+"arch": "serpent",
+"v": 0,
+"sk": 0,
+"head": 2,
+"crown": "spikes",
+"back": "plates",
+"tail": 1,
+"pat": "chevrons",
+"eyes": "glow",
+"mouth": 1,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 305,
@@ -32783,8 +37053,8 @@
 "atk": 147,
 "def": 147,
 "spd": 149,
-"main": "#2E6BB3",
-"accent": "#49C7CF",
+"main": "#1D3E78",
+"accent": "#3FD3C8",
 "feature": "",
 "body": "serpent",
 "parts": [
@@ -32838,7 +37108,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "A leviathan of the midnight sea. The glowing lures on its chin lead lost sailors safely home.",
 "baseMoves": [
 "Tackle",
 "Bubble Jet",
@@ -32880,7 +37150,21 @@
 87,
 91
 ],
-"dexNo": 312
+"dexNo": 312,
+"design": {
+"arch": "fish",
+"v": 0,
+"sk": 1,
+"head": 3,
+"crown": "crest",
+"back": "",
+"tail": 5,
+"pat": "rings",
+"eyes": "glow",
+"mouth": 1,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 306,
@@ -32894,8 +37178,8 @@
 "atk": 148,
 "def": 151,
 "spd": 155,
-"main": "#5AC532",
-"accent": "#C1D97A",
+"main": "#6FC24A",
+"accent": "#F7A8D0",
 "feature": "",
 "body": "bird",
 "parts": [
@@ -32949,7 +37233,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "A forest stag whose antlers bloom in every season. Wherever it rests, a meadow grows overnight.",
 "baseMoves": [
 "Tackle",
 "Vine Lash",
@@ -32996,7 +37280,21 @@
 91,
 95
 ],
-"dexNo": 309
+"dexNo": 309,
+"design": {
+"arch": "bulb",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "",
+"back": "bug",
+"tail": 0,
+"pat": "spots",
+"eyes": "glow",
+"mouth": 0,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 307,
@@ -33010,8 +37308,8 @@
 "atk": 149,
 "def": 146,
 "spd": 155,
-"main": "#D1CD16",
-"accent": "#4345C9",
+"main": "#F2D33A",
+"accent": "#3C3FB8",
 "feature": "",
 "body": "tall",
 "parts": [
@@ -33065,7 +37363,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "A thunderbird that rides the storm front. Every beat of its jagged wings throws down a bolt of lightning.",
 "baseMoves": [
 "Tackle",
 "Spark",
@@ -33118,7 +37416,21 @@
 92,
 93
 ],
-"dexNo": 305
+"dexNo": 305,
+"design": {
+"arch": "flyer",
+"v": 0,
+"sk": 0,
+"head": 1,
+"crown": "bolt",
+"back": "",
+"tail": 0,
+"pat": "rings",
+"eyes": "glow",
+"mouth": 0,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 308,
@@ -33132,8 +37444,8 @@
 "atk": 145,
 "def": 151,
 "spd": 154,
-"main": "#1CBCBA",
-"accent": "#3546D4",
+"main": "#7FD6E6",
+"accent": "#2F4FD8",
 "feature": "",
 "body": "bird",
 "parts": [
@@ -33187,7 +37499,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "An ancient titan of ice and steel. The lights in its body have glowed, unblinking, since before the mountains rose.",
 "baseMoves": [
 "Tackle",
 "Frost Nip",
@@ -33230,7 +37542,21 @@
 84,
 85
 ],
-"dexNo": 306
+"dexNo": 306,
+"design": {
+"arch": "crab",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "crest",
+"back": "crystal",
+"tail": 0,
+"pat": "belly",
+"eyes": "glow",
+"mouth": 0,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 309,
@@ -33244,8 +37570,8 @@
 "atk": 147,
 "def": 149,
 "spd": 145,
-"main": "#B96B4F",
-"accent": "#DFB333",
+"main": "#8C5A3C",
+"accent": "#E0B33A",
 "feature": "",
 "body": "tall",
 "parts": [
@@ -33299,7 +37625,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "An armoured earth dragon. Molten rock runs through the seams of its plates, and it sleeps beneath Ember Cavern.",
 "baseMoves": [
 "Tackle",
 "Mud Slap",
@@ -33348,7 +37674,21 @@
 92,
 94
 ],
-"dexNo": 308
+"dexNo": 308,
+"design": {
+"arch": "shell",
+"v": 1,
+"sk": 0,
+"head": 4,
+"crown": "horns_big",
+"back": "",
+"tail": 8,
+"pat": "belly",
+"eyes": "glow",
+"mouth": 1,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 310,
@@ -33362,8 +37702,8 @@
 "atk": 148,
 "def": 156,
 "spd": 152,
-"main": "#AE3278",
-"accent": "#DD8188",
+"main": "#8F5BD6",
+"accent": "#E4E0F7",
 "feature": "",
 "body": "serpent",
 "parts": [
@@ -33417,7 +37757,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "A sky serpent of amethyst and moonlight. It circles high above the clouds, and its crystal horns are said to call the dawn.",
 "baseMoves": [
 "Tackle",
 "Mind Poke",
@@ -33460,7 +37800,21 @@
 89,
 90
 ],
-"dexNo": 311
+"dexNo": 311,
+"design": {
+"arch": "ghost",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "ears_pointy",
+"back": "bug",
+"tail": 0,
+"pat": "bands",
+"eyes": "glow",
+"mouth": 0,
+"stage": 3,
+"legend": true
+}
 },
 {
 "id": 311,
@@ -33474,8 +37828,8 @@
 "atk": 149,
 "def": 145,
 "spd": 150,
-"main": "#4F346D",
-"accent": "#D681DB",
+"main": "#3B2A55",
+"accent": "#B04FD9",
 "feature": "",
 "body": "bird",
 "parts": [
@@ -33529,7 +37883,7 @@
 "catchRate": 0.05,
 "rarity": 0,
 "legendary": true,
-"blurb": "A legendary MonCub spoken of only in old stories.",
+"blurb": "The shadow of the Long Night. Legends say its black ring once swallowed the sun for a hundred days.",
 "baseMoves": [
 "Tackle",
 "Spook",
@@ -33574,7 +37928,21 @@
 80,
 84
 ],
-"dexNo": 307
+"dexNo": 307,
+"design": {
+"arch": "fox",
+"v": 0,
+"sk": 0,
+"head": 3,
+"crown": "halo",
+"back": "",
+"tail": 1,
+"pat": "split",
+"eyes": "glow",
+"mouth": 1,
+"stage": 3,
+"legend": true
+}
 }
 ]
 }

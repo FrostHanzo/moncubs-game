@@ -1,0 +1,558 @@
+// MonCub designs, version 3: every evolution family has its own body plan, so no two families look alike.
+// A species' "design" (moncubs.json, made by Tools/gen_designs.py) picks:
+//   arch  - the body plan (18 kinds, below)          head  - head shape (0 round, 1 wide, 2 snout, 3 pointed, 4 square)
+//   crown - what sits on the head (ears, horns...)   tail  - tail kind          back - wings, shell, fins...
+//   pat   - pattern            eyes - eye style      stage - 1, 2 or 3 (bigger and fancier as it evolves)
+// The canvas is 48x48 with y counting UP from the bottom (like the rest of SpriteFactory). Port: SpriteFactory.Design.cs.
+import { Color, Color32, Mathf } from "./engine.js";
+import { Canvas, H, Mix } from "./SpriteFactory.js";
+
+const T = (v) => Math.trunc(v);
+export const ARCHES = ["fox", "lizard", "biped", "ball", "perch", "flyer", "serpent", "fish", "insect", "jelly", "golem", "bulb", "slime", "crab", "shell", "bat", "hopper", "ghost"];
+
+function rgb(c) { return new Color32(c.r, c.g, c.b, 255); }
+function shadeOf(c, k) { return new Color32(T(c.r * k), T(c.g * k), T(c.b * k), 255); }
+function lightOf(c, k) { return new Color32(T(c.r + (255 - c.r) * k), T(c.g + (255 - c.g) * k), T(c.b + (255 - c.b) * k), 255); }
+function same(a, b) { return a.a > 0 && a.r === b.r && a.g === b.g && a.b === b.b; }
+
+// ---------------- the body plans ----------------
+// Each draws the body in the main colour and returns where the head, tail and back pieces go.
+function body(cv, d, m, dk, k) {
+  const A = { acc: cv.acc, hx: 24, hy: 30, hrx: 9, hry: 8, tailX: 36, tailY: 12, backX: 24, backY: 22, side: false, legs: true, floats: false };
+  if (d.v === 1 && variant(cv, d, m, dk, k, A)) return A;
+  switch (d.arch) {
+    case "fox": {   // four legs, body sideways, head up front
+      const bx = 27, by = 13 + k, brx = 11 + k * 2, bry = 6 + k;
+      for (const lx of [bx - brx + 4, bx - brx + 8, bx + brx - 7, bx + brx - 3]) cv.Rect(lx - 1, 2, lx + 1, by - 2, dk);
+      cv.Ellipse(bx, by, brx, bry, m);
+      Object.assign(A, { hx: bx - brx + 1, hy: by + bry + 5, hrx: 7 + k, hry: 6 + k, tailX: bx + brx, tailY: by + 2, backX: bx + 2, backY: by + bry - 1 });
+      cv.Ellipse(A.hx + 2, by + bry - 1, 4, 5, m);   // neck
+      break;
+    }
+    case "lizard": {   // long and low
+      const bx = 26, by = 9 + k, brx = 13 + k * 2, bry = 5 + k;
+      for (const lx of [bx - brx + 5, bx - 2, bx + 4, bx + brx - 5]) { cv.Rect(lx - 1, 2, lx + 1, by - 2, dk); cv.Rect(lx - 2, 2, lx + 2, 3, dk); }
+      cv.Ellipse(bx, by, brx, bry, m);
+      Object.assign(A, { hx: bx - brx - 1, hy: by + 4, hrx: 7 + k, hry: 5 + k, tailX: bx + brx - 1, tailY: by, backX: bx, backY: by + bry });
+      break;
+    }
+    case "biped": {   // stands up, arms out
+      const bx = 24, by = 15 + k, brx = 8 + k, bry = 10 + k * 2;
+      cv.Rect(bx - 6, 2, bx - 3, by - bry + 4, dk); cv.Rect(bx + 3, 2, bx + 6, by - bry + 4, dk);
+      cv.Rect(bx - 8, 2, bx - 2, 4, dk); cv.Rect(bx + 2, 2, bx + 8, 4, dk);
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Ellipse(bx - brx - 1, by + 1, 3, 6, m); cv.Ellipse(bx + brx + 1, by + 1, 3, 6, m);
+      Object.assign(A, { hx: bx, hy: by + bry + 6, hrx: 8 + k, hry: 7 + k, tailX: bx + brx - 1, tailY: by - 5, backX: bx, backY: by + 4 });
+      break;
+    }
+    case "ball": {   // round, tiny feet; the face is on the body
+      const r = 12 + k * 2;
+      cv.Ellipse(16, 3, 4, 2.5, dk); cv.Ellipse(32, 3, 4, 2.5, dk);
+      cv.Ellipse(24, 3 + r, r, r - 1, m);
+      Object.assign(A, { hx: 24, hy: 5 + r, hrx: r - 2, hry: r - 3, tailX: 24 + r - 2, tailY: r, backX: 24, backY: 3 + r, faceOnBody: true });
+      break;
+    }
+    case "perch": {   // a bird standing
+      const bx = 24, by = 14 + k, brx = 10 + k, bry = 9 + k;
+      cv.Line(21, 2, 21, by - bry + 2, H("#E08A2E")); cv.Line(27, 2, 27, by - bry + 2, H("#E08A2E")); cv.Rect(18, 2, 23, 2, H("#E08A2E")); cv.Rect(25, 2, 30, 2, H("#E08A2E"));
+      cv.Ellipse(bx, by, brx, bry, m);
+      Object.assign(A, { hx: bx - 1, hy: by + bry + 4, hrx: 7 + k, hry: 6 + k, tailX: bx + brx - 1, tailY: by - 3, backX: bx, backY: by + 2, beak: true, wingsDefault: "feather" });
+      break;
+    }
+    case "flyer": {   // a bird with its wings spread, in the air
+      const bx = 24, by = 18 + k, brx = 7 + k, bry = 8 + k;
+      Object.assign(A, { hx: bx, hy: by + bry + 3, hrx: 6 + k, hry: 6 + k, tailX: bx, tailY: by - bry, backX: bx, backY: by + 2, beak: true, wingsDefault: "spread", floats: true, legs: false });
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Line(bx - 3, by - bry, bx - 4, by - bry - 4, H("#E08A2E")); cv.Line(bx + 3, by - bry, bx + 4, by - bry - 4, H("#E08A2E"));
+      break;
+    }
+    case "serpent": {   // an S-shaped coil
+      const w = 5 + k;
+      cv.Ellipse(10, 6, w + 1, w - 1, m); cv.Ellipse(17, 8, w + 2, w, m); cv.Ellipse(25, 11, w + 2, w, m); cv.Ellipse(31, 16, w + 1, w, m); cv.Ellipse(32, 22, w, w, m);
+      Object.assign(A, { hx: 30, hy: 29 + k, hrx: 7 + k, hry: 6 + k, tailX: 5, tailY: 6, backX: 25, backY: 15, legs: false });
+      break;
+    }
+    case "fish": {   // floats, fins and a tail fin
+      const bx = 23, by = 20 + k, brx = 13 + k * 2, bry = 9 + k;
+      cv.Ellipse(bx, by, brx, bry, m);
+      Object.assign(A, { hx: bx - brx + 7, hy: by + 1, hrx: 7, hry: 6, tailX: bx + brx, tailY: by, backX: bx, backY: by + bry - 1, faceOnBody: true, floats: true, legs: false, finsDefault: true });
+      break;
+    }
+    case "insect": {   // head, thorax, big abdomen, six thin legs
+      const ax = 30, ay = 13 + k;
+      for (const [x0, x1] of [[16, 11], [21, 18], [27, 27]]) { cv.Line(x0, 10, x1, 2, dk); cv.Line(x0 + 4, 10, x1 + 6, 2, dk); }
+      cv.Ellipse(ax, ay, 10 + k, 8 + k, m); cv.Ellipse(19, 14 + k, 6, 5 + k, m);
+      Object.assign(A, { hx: 14, hy: 22 + k * 2, hrx: 7 + k, hry: 6 + k, tailX: ax + 9, tailY: ay - 2, backX: 24, backY: 20 + k, antennaDefault: true });
+      break;
+    }
+    case "jelly": {   // a dome with tentacles hanging down
+      const r = 11 + k * 2, cy = 27 + k;
+      for (let i = 0; i < 5; i++) { const x = 24 - r + 4 + i * ((r * 2 - 8) / 4); for (let y = 4; y < cy - 4; y++) cv.Set(T(x + Math.sin(y * 0.6 + i) * 1.6), y, dk), cv.Set(T(x + 1 + Math.sin(y * 0.6 + i) * 1.6), y, dk); }
+      cv.Ellipse(24, cy, r, r * 0.8, m); cv.Rect(24 - r + 1, cy - 3, 24 + r - 1, cy - 1, m);
+      Object.assign(A, { hx: 24, hy: cy, hrx: r - 3, hry: r * 0.6, tailX: 24, tailY: 6, backX: 24, backY: cy + 2, faceOnBody: true, floats: true, legs: false });
+      break;
+    }
+    case "golem": {   // a blocky stone or metal body with big arms
+      const bx = 24, by = 14 + k, bw = 9 + k * 2, bh = 10 + k * 2;
+      cv.Rect(bx - 7, 2, bx - 3, 6, dk); cv.Rect(bx + 3, 2, bx + 7, 6, dk);
+      cv.Rect(bx - bw, by - bh + 4, bx + bw, by + bh - 4, m);
+      cv.Ellipse(bx - bw - 3, by - 1, 4 + k, 6 + k, m); cv.Ellipse(bx + bw + 3, by - 1, 4 + k, 6 + k, m);
+      Object.assign(A, { hx: bx, hy: by + bh - 1, hrx: 7 + k, hry: 6, tailX: bx + bw, tailY: by - 6, backX: bx, backY: by + 4, square: true });
+      break;
+    }
+    case "bulb": {   // a plant bulb with leaves on top
+      const r = 11 + k * 2;
+      cv.Ellipse(17, 3, 4, 2.5, dk); cv.Ellipse(31, 3, 4, 2.5, dk);
+      cv.Ellipse(24, 3 + r * 0.9, r, r * 0.9, m);
+      Object.assign(A, { hx: 24, hy: 4 + r * 0.8, hrx: r - 3, hry: r - 4, tailX: 24 + r, tailY: r * 0.6, backX: 24, backY: 3 + r * 1.75, faceOnBody: true, leafTop: true });
+      break;
+    }
+    case "slime": {   // a drippy blob
+      const r = 13 + k * 2;
+      cv.Ellipse(24, 4 + r * 0.6, r, r * 0.65, m); cv.Rect(24 - r + 1, 2, 24 + r - 1, 6, m);
+      cv.Ellipse(24 - r + 2, 3, 3, 2, m); cv.Ellipse(24 + r - 3, 3, 3, 2, m); cv.Ellipse(24, 4 + r * 1.15, 4, 4, m);
+      Object.assign(A, { hx: 24, hy: 6 + r * 0.55, hrx: r - 4, hry: r * 0.45, tailX: 24 + r, tailY: 6, backX: 24, backY: 4 + r * 1.1, faceOnBody: true, legs: false });
+      break;
+    }
+    case "crab": {   // a wide shell, two big claws, little legs
+      const bx = 24, by = 11 + k, brx = 12 + k * 2, bry = 6 + k;
+      for (const lx of [-9, -5, 5, 9]) cv.Line(bx + lx, by - 2, bx + lx + (lx < 0 ? -3 : 3), 2, dk);
+      cv.Ellipse(bx, by, brx, bry, m);
+      for (const s of [-1, 1]) { const cx = bx + s * (brx + 3); cv.Ellipse(cx, by + 8 + k, 5 + k, 4 + k, m); cv.Tri(cx - 2, by + 10 + k, cx + 2, by + 10 + k, cx + s * 3, by + 15 + k, m); cv.Line(bx + s * (brx - 2), by + 2, cx, by + 6, m); }
+      Object.assign(A, { hx: bx, hy: by + 3, hrx: 7, hry: 4, tailX: bx + brx, tailY: by, backX: bx, backY: by + bry, faceOnBody: true, stalkEyes: true });
+      break;
+    }
+    case "shell": {   // a snail or turtle: a shell on the back, head out front
+      const bx = 27, by = 9 + k;
+      cv.Rect(10, 2, 40, 5, dk); cv.Ellipse(14, 6, 5, 4, m);
+      Object.assign(A, { hx: 11, hy: 15 + k, hrx: 6 + k, hry: 5 + k, tailX: 40, tailY: 4, backX: bx, backY: by + 4, shellAt: [bx, by + 4, 12 + k * 2, 10 + k * 2], legs: false });
+      cv.Ellipse(12, 11 + k, 4, 5, m);
+      break;
+    }
+    case "bat": {   // small furry body, huge ears, membrane wings
+      const bx = 24, by = 18 + k;
+      Object.assign(A, { hx: bx, hy: by + 9, hrx: 8 + k, hry: 7 + k, tailX: bx, tailY: by - 9, backX: bx, backY: by, wingsDefault: "bat", floats: true, legs: false, crownDefault: "ears_big" });
+      cv.Ellipse(bx, by, 7 + k, 8 + k, m);
+      cv.Rect(bx - 4, by - 10 - k, bx - 2, by - 7, dk); cv.Rect(bx + 2, by - 10 - k, bx + 4, by - 7, dk);
+      break;
+    }
+    case "hopper": {   // upright with big feet and a long tail, like a kangaroo or rabbit
+      const bx = 23, by = 15 + k, brx = 8 + k, bry = 9 + k;
+      cv.Ellipse(bx - 5, 4, 7, 3, dk); cv.Ellipse(bx + 6, 4, 7, 3, dk);
+      cv.Ellipse(bx - 5, 8, 4, 5, m); cv.Ellipse(bx + 6, 8, 4, 5, m);
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Ellipse(bx - brx, by + 3, 2.5, 4, m); cv.Ellipse(bx + brx, by + 3, 2.5, 4, m);
+      Object.assign(A, { hx: bx, hy: by + bry + 5, hrx: 7 + k, hry: 6 + k, tailX: bx + brx, tailY: 7, backX: bx, backY: by + 3 });
+      break;
+    }
+    case "ghost": {   // a floating teardrop with a wavy hem
+      const r = 11 + k * 2, cy = 20 + k;
+      cv.Ellipse(24, cy, r, r, m); cv.Rect(24 - r + 1, cy - r + 4, 24 + r - 1, cy, m);
+      for (let i = 0; i < 4; i++) cv.Ellipse(24 - r + 3 + i * ((r * 2 - 6) / 3), cy - r + 4, 3, 3, i % 2 ? rgb({ r: 0, g: 0, b: 0 }) : m);
+      for (let x = 0; x < 48; x++) for (let y = 0; y < 48; y++) { const p = cv.Get(x, y); if (p.a && p.r === 0 && p.g === 0 && p.b === 0) cv.Px[(y * 48 + x) * 4 + 3] = 0; }
+      cv.Ellipse(24 - r - 1, cy + 1, 3, 5, m); cv.Ellipse(24 + r + 1, cy + 1, 3, 5, m);
+      Object.assign(A, { hx: 24, hy: cy + 2, hrx: r - 3, hry: r - 4, tailX: 24 + r - 2, tailY: cy - r + 3, backX: 24, backY: cy + 4, faceOnBody: true, floats: true, legs: false });
+      break;
+    }
+  }
+  return A;
+}
+
+
+// ---------------- second versions of twelve body plans (design.v = 1) ----------------
+function variant(cv, d, m, dk, k, A) {
+  switch (d.arch) {
+    case "bat": {   // a moth: small body, four big round wings with eye spots
+      const bx = 24, by = 18 + k;
+      for (const sx of [-1, 1]) { cv.Ellipse(bx + sx * (9 + k), by + 6 + k, 8 + k, 7 + k, A.acc || m); cv.Ellipse(bx + sx * (7 + k), by - 6, 5 + k * 0.5, 5, A.acc || m); }
+      cv.Ellipse(bx, by, 4 + k * 0.5, 9 + k, m);
+      Object.assign(A, { hx: bx, hy: by + 10 + k, hrx: 5 + k * 0.5, hry: 4 + k * 0.5, tailX: bx, tailY: by - 9, backX: bx, backY: by, floats: true, legs: false, antennaDefault: true, wingSpots: [[bx - 9 - k, by + 6 + k], [bx + 9 + k, by + 6 + k]] });
+      return true;
+    }
+    case "fox": {   // a deer: long thin legs, slim body, head held high
+      const bx = 26, by = 18 + k, brx = 10 + k * 1.5, bry = 5 + k * 0.6;
+      for (const lx of [bx - brx + 3, bx - brx + 6, bx + brx - 6, bx + brx - 3]) { cv.Line(lx, 2, lx, by - 3, dk); cv.Line(lx + 1, 2, lx + 1, by - 3, dk); }
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Ellipse(bx - brx + 3, by + bry + 3, 2.5, 5, m);
+      Object.assign(A, { hx: bx - brx + 1, hy: by + bry + 9, hrx: 6 + k * 0.5, hry: 5 + k * 0.5, tailX: bx + brx, tailY: by + 2, backX: bx + 2, backY: by + bry - 1 });
+      return true;
+    }
+    case "crab": {   // a scorpion: low body, pincers in front, tail curled over the back
+      const bx = 26, by = 8 + k;
+      for (const lx of [-6, -1, 4, 9]) cv.Line(bx + lx, by - 2, bx + lx - 2, 2, dk);
+      cv.Ellipse(bx, by, 11 + k * 1.5, 4 + k * 0.6, m);
+      cv.Ellipse(bx - 15 - k, by + 3, 4 + k * 0.5, 3, m); cv.Tri(bx - 18 - k, by + 4, bx - 14 - k, by + 6, bx - 21 - k, by + 8, m);
+      const segs = [[bx + 10, by + 4], [bx + 13, by + 9], [bx + 13, by + 14], [bx + 10, by + 18], [bx + 6, by + 19]];
+      for (const [sx, sy] of segs) cv.Ellipse(sx, sy + k, 3, 3, m);
+      cv.Tri(bx + 4, by + 20 + k, bx + 6, by + 22 + k, bx + 1, by + 17 + k, A.acc || dk);
+      Object.assign(A, { hx: bx - 8, hy: by + 2, hrx: 6, hry: 4, tailX: bx + 12, tailY: by, backX: bx, backY: by + 4, faceOnBody: true });
+      return true;
+    }
+    case "hopper": {   // a monkey: round body, long dangling arms, curly tail
+      const bx = 24, by = 16 + k, r = 8 + k;
+      cv.Ellipse(bx - 5, 4, 4, 3, dk); cv.Ellipse(bx + 5, 4, 4, 3, dk); cv.Rect(bx - 6, 4, bx - 4, by - 5, m); cv.Rect(bx + 4, 4, bx + 6, by - 5, m);
+      cv.Ellipse(bx, by, r, r + 1, m);
+      cv.Line(bx - r, by + 3, bx - r - 4, by - 9, m); cv.Line(bx - r + 1, by + 3, bx - r - 3, by - 9, m); cv.Line(bx + r, by + 3, bx + r + 4, by - 9, m); cv.Line(bx + r - 1, by + 3, bx + r + 3, by - 9, m);
+      cv.Ellipse(bx - r - 4, by - 10, 2, 2, dk); cv.Ellipse(bx + r + 4, by - 10, 2, 2, dk);
+      Object.assign(A, { hx: bx, hy: by + r + 6, hrx: 7 + k, hry: 6 + k, tailX: bx + r - 1, tailY: by - 4, backX: bx, backY: by + 3, crownDefault: "ears_round" });
+      return true;
+    }
+    case "shell": {   // a turtle: a domed shell on four stubby legs, head out front
+      const bx = 26, by = 12 + k;
+      for (const lx of [17, 22, 31, 36]) cv.Rect(lx - 2, 2, lx + 1, 7, dk);
+      cv.Ellipse(bx, by - 2, 13 + k * 2, 5, m);
+      cv.Ellipse(11, 12 + k, 5, 4, m);
+      Object.assign(A, { hx: 9, hy: 16 + k, hrx: 6 + k, hry: 5 + k, tailX: 39 + k, tailY: 8, backX: bx, backY: by + 3, shellAt: [bx, by + 3, 12 + k * 2, 8 + k * 1.5], legs: true, dome: true });
+      return true;
+    }
+    case "insect": {   // a ladybird-style beetle: one big round shell, little head
+      const bx = 26, by = 14 + k;
+      for (const lx of [-7, 0, 7]) { cv.Line(bx + lx - 2, by - 4, bx + lx - 5, 2, dk); cv.Line(bx + lx + 2, by - 4, bx + lx + 5, 2, dk); }
+      cv.Ellipse(bx, by, 13 + k * 2, 10 + k * 1.5, m);
+      cv.Line(bx, by - 9 - k, bx, by + 9 + k, dk);
+      Object.assign(A, { hx: 12, hy: by + 3, hrx: 6 + k, hry: 5 + k, tailX: bx + 12, tailY: by - 3, backX: bx, backY: by + 6, antennaDefault: true });
+      return true;
+    }
+    case "jelly": {   // an octopus: round head, thick curling arms
+      const cy = 24 + k, r = 10 + k * 2;
+      for (let i = 0; i < 4; i++) { const x0 = 24 - 9 + i * 6; cv.Ellipse(x0, 9, 2.5, 6, m); cv.Ellipse(x0 + (i < 2 ? -2 : 2), 4, 3, 2, m); }
+      cv.Ellipse(24, cy, r, r, m);
+      Object.assign(A, { hx: 24, hy: cy - 2, hrx: r - 3, hry: r - 4, tailX: 24, tailY: 4, backX: 24, backY: cy + 4, faceOnBody: true, legs: false });
+      return true;
+    }
+    case "golem": {   // a boulder golem: round rocky body, small stubby arms
+      const r = 12 + k * 2;
+      cv.Ellipse(16, 4, 5, 3, dk); cv.Ellipse(32, 4, 5, 3, dk);
+      cv.Ellipse(24, 4 + r, r, r, m);
+      cv.Ellipse(24 - r - 2, 4 + r - 2, 4, 4, m); cv.Ellipse(24 + r + 2, 4 + r - 2, 4, 4, m);
+      Object.assign(A, { hx: 24, hy: 6 + r, hrx: r - 3, hry: r - 4, tailX: 24 + r, tailY: 6, backX: 24, backY: 4 + r * 1.6, faceOnBody: true });
+      return true;
+    }
+    case "ball": {   // an egg shape, taller than wide
+      const rx = 10 + k * 1.5, ry = 14 + k * 2;
+      cv.Ellipse(18, 3, 4, 2.5, dk); cv.Ellipse(30, 3, 4, 2.5, dk);
+      cv.Ellipse(24, 3 + ry, rx, ry, m);
+      Object.assign(A, { hx: 24, hy: 5 + ry, hrx: rx - 2, hry: ry - 6, tailX: 24 + rx, tailY: 8, backX: 24, backY: 3 + ry * 1.7, faceOnBody: true });
+      return true;
+    }
+    case "serpent": {   // a cobra rearing up, hood spread
+      cv.Ellipse(14, 5, 9 + k, 4, m); cv.Ellipse(24, 6, 8, 4, m);
+      cv.Ellipse(26, 15, 4 + k * 0.5, 8, m);
+      cv.Ellipse(26, 27 + k, 8 + k * 1.5, 7 + k, m);
+      Object.assign(A, { hx: 26, hy: 30 + k, hrx: 6, hry: 5, tailX: 5, tailY: 5, backX: 26, backY: 22, legs: false, hood: true });
+      return true;
+    }
+    case "ghost": {   // a wisp: a flame-shaped spirit
+      const cy = 19 + k, r = 10 + k * 2;
+      cv.Ellipse(24, cy, r, r, m);
+      cv.Tri(24 - r + 1, cy + 3, 24 + r - 1, cy + 3, 24 + 3, cy + r + 10 + k * 2, m);
+      cv.Tri(24 - r + 3, cy + 4, 24 - 2, cy + 4, 24 - r - 1, cy + r + 4, m);
+      Object.assign(A, { hx: 24, hy: cy, hrx: r - 3, hry: r - 4, tailX: 24, tailY: cy - r, backX: 24, backY: cy + 3, faceOnBody: true, floats: true, legs: false });
+      return true;
+    }
+    case "lizard": {   // a frog: squat, wide mouth, big back legs
+      const bx = 24, by = 10 + k, brx = 12 + k * 2, bry = 7 + k;
+      cv.Ellipse(bx - brx + 2, 4, 6, 3, m); cv.Ellipse(bx + brx - 2, 4, 6, 3, m);
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Ellipse(bx - 6, by + bry + 1, 4, 4, m); cv.Ellipse(bx + 6, by + bry + 1, 4, 4, m);
+      Object.assign(A, { hx: bx, hy: by + 3, hrx: brx - 3, hry: bry - 2, tailX: bx + brx, tailY: by - 3, backX: bx, backY: by + bry, faceOnBody: true, frog: true });
+      return true;
+    }
+    case "biped": {   // a bear: wide and chunky
+      const bx = 24, by = 14 + k, brx = 11 + k * 2, bry = 10 + k * 1.5;
+      cv.Ellipse(bx - 7, 4, 5, 3, dk); cv.Ellipse(bx + 7, 4, 5, 3, dk);
+      cv.Ellipse(bx, by, brx, bry, m);
+      cv.Ellipse(bx - brx, by + 2, 4, 6, m); cv.Ellipse(bx + brx, by + 2, 4, 6, m);
+      Object.assign(A, { hx: bx, hy: by + bry + 4, hrx: 8 + k, hry: 7 + k, tailX: bx + brx - 2, tailY: by - 6, backX: bx, backY: by + 5 });
+      return true;
+    }
+    case "perch": {   // a round, chubby bird
+      const r = 12 + k * 2;
+      cv.Line(20, 2, 20, 5, H("#E08A2E")); cv.Line(28, 2, 28, 5, H("#E08A2E")); cv.Rect(17, 2, 22, 2, H("#E08A2E")); cv.Rect(26, 2, 31, 2, H("#E08A2E"));
+      cv.Ellipse(24, 4 + r, r, r, m);
+      Object.assign(A, { hx: 24, hy: 6 + r, hrx: r - 3, hry: r - 4, tailX: 24 + r - 1, tailY: 4 + r * 0.6, backX: 24, backY: 4 + r, faceOnBody: true, beak: true, wingsDefault: "feather" });
+      return true;
+    }
+    case "slime": {   // a tall cone-shaped drip
+      const h = 26 + k * 4;
+      cv.Ellipse(24, 8, 12 + k * 2, 6, m); cv.Tri(24 - 11 - k * 2, 8, 24 + 11 + k * 2, 8, 24, h, m); cv.Ellipse(24, 14, 9 + k, 8, m);
+      Object.assign(A, { hx: 24, hy: 13, hrx: 8, hry: 6, tailX: 24 + 12, tailY: 4, backX: 24, backY: h - 2, faceOnBody: true, legs: false });
+      return true;
+    }
+    case "bulb": {   // a cactus: a tall column with arms
+      const h = 18 + k * 4;
+      cv.Rect(16, 2, 32, 4, dk);
+      cv.Ellipse(24, 5 + h * 0.5, 8 + k, h * 0.5 + 1, m);
+      cv.Ellipse(13, 13 + k, 3, 6, m); cv.Ellipse(35, 15 + k, 3, 6, m);
+      Object.assign(A, { hx: 24, hy: 5 + h * 0.55, hrx: 6 + k, hry: 6, tailX: 34, tailY: 6, backX: 24, backY: 5 + h, faceOnBody: true });
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------------- pieces behind the body ----------------
+function behind(cv, d, A, m, ac, dk, lt, k) {
+  const back = d.back || A.wingsDefault || "";
+  const wx = A.backX, wy = A.backY;
+  switch (back) {
+    case "feather": for (const s of [-1, 1]) { cv.Ellipse(wx + s * (9 + k), wy, 6 + k, 4 + k, ac); cv.Ellipse(wx + s * (12 + k * 2), wy - 2, 4, 3, ac); } break;
+    case "spread": for (const s of [-1, 1]) { cv.Tri(wx, wy + 3, wx + s * (21 + k), wy + 10 + k * 2, wx + s * 6, wy - 4, ac); cv.Tri(wx + s * 6, wy - 4, wx + s * (21 + k), wy + 10 + k * 2, wx + s * (18 + k), wy - 1, dk); } break;
+    case "bat": for (const s of [-1, 1]) { cv.Tri(wx, wy + 4, wx + s * (20 + k), wy + 9 + k, wx + s * 10, wy - 6, ac); cv.Tri(wx + s * 10, wy - 6, wx + s * (20 + k), wy + 9 + k, wx + s * (17 + k), wy - 3, ac); cv.Line(wx, wy + 4, wx + s * (20 + k), wy + 9 + k, dk); cv.Line(wx + s * 4, wy + 5, wx + s * 12, wy - 5, dk); } break;
+    case "bug": for (const s of [-1, 1]) { cv.Ellipse(wx + s * (10 + k), wy + 6 + k, 8 + k, 4, new Color32(225, 245, 255, 170)); cv.Ellipse(wx + s * (9 + k), wy - 1, 6, 3, new Color32(225, 245, 255, 150)); } break;
+    case "shell": if (!A.shellAt) cv.Ellipse(wx + 2, wy, 11 + k * 2, 9 + k, ac); break;
+    case "spikes": for (let i = -2; i <= 2; i++) cv.Tri(wx + i * 5 - 3, wy + 2, wx + i * 5 + 3, wy + 2, wx + i * 5, wy + 8 + k * 2 - Math.abs(i), ac); break;
+    case "fins": cv.Tri(wx - 6, wy, wx + 6, wy, wx + 2, wy + 9 + k * 2, ac); break;
+    case "leaves": for (const s of [-1, 1]) cv.Tri(wx, wy + 2, wx + s * (14 + k * 2), wy + 8 + k, wx + s * (10 + k), wy - 3, H("#4FAE4A")); break;
+    case "crystal": for (const [ox, h] of [[-6, 7], [0, 11], [6, 8]]) cv.Tri(wx + ox - 3, wy, wx + ox + 3, wy, wx + ox, wy + h + k * 2, lightOf(ac, 0.3)); break;
+    case "cloud": for (const [ox, oy] of [[-10, 2], [-4, 5], [3, 4], [9, 1]]) cv.Ellipse(wx + ox, wy + oy, 5 + k, 4 + k, H("#F4F6FB")); break;
+    case "flames": for (const [ox, h] of [[-7, 8], [-1, 12], [5, 9]]) { cv.Tri(wx + ox - 3, wy, wx + ox + 3, wy, wx + ox, wy + h + k * 2, H("#F28C28")); cv.Tri(wx + ox - 1, wy, wx + ox + 2, wy, wx + ox, wy + h * 0.6, H("#FFD54F")); } break;
+    case "plates": for (let i = -2; i <= 2; i++) cv.Ellipse(wx + i * 5, wy + 3 - Math.abs(i), 3, 4 + k, ac); break;
+  }
+  if (A.hood) { cv.Ellipse(A.hx, A.hy - 2, A.hrx + 6, A.hry + 3, ac); }
+  if (A.finsDefault && !d.back) cv.Tri(wx - 5, wy, wx + 5, wy, wx + 1, wy + 7 + k, ac);
+  // the tail
+  const tx = A.tailX, ty = A.tailY;
+  switch (d.tail) {
+    case 1: cv.Line(tx, ty, tx + 5, ty + 3, m); cv.Line(tx + 5, ty + 3, tx + 6, ty + 8, m); cv.Line(tx + 1, ty, tx + 6, ty + 3, m); break;   // thin curl
+    case 2: cv.Ellipse(tx + 4, ty + 3, 5 + k, 4 + k, m); cv.Ellipse(tx + 7, ty + 6, 3, 3, ac); break;                                             // fluffy
+    case 3: cv.Tri(tx - 1, ty - 2, tx - 1, ty + 3, tx + 8 + k, ty + 5, H("#F28C28")); cv.Tri(tx, ty - 1, tx, ty + 2, tx + 6, ty + 3, H("#FFD54F")); break;   // flame
+    case 4: cv.Line(tx, ty, tx + 4, ty + 2, m); cv.Tri(tx + 3, ty, tx + 3, ty + 5, tx + 10 + k, ty + 4, H("#4FAE4A")); break;                      // leaf
+    case 5: cv.Tri(tx - 1, ty - 1, tx + 9 + k, ty + 6 + k, tx + 9 + k, ty - 6 - k, ac); break;                                                    // tail fin
+    case 6: cv.Line(tx, ty, tx + 6, ty + 1, m); cv.Line(tx, ty + 1, tx + 6, ty + 2, m); cv.Ellipse(tx + 8, ty + 2, 3 + k, 3 + k, ac); break;        // club
+    case 7: cv.Line(tx, ty, tx + 3, ty + 4, ac); cv.Line(tx + 3, ty + 4, tx + 1, ty + 6, ac); cv.Line(tx + 1, ty + 6, tx + 6, ty + 11, ac); cv.Line(tx + 1, ty, tx + 4, ty + 4, ac); break;   // zigzag bolt
+    case 8: cv.Line(tx, ty, tx + 8, ty - 1, m); cv.Line(tx, ty + 1, tx + 8, ty, m); cv.Line(tx + 7, ty - 1, tx + 9, ty - 1, dk); break;           // long whip
+    case 9: for (let i = 0; i < 3; i++) cv.Ellipse(tx + 2 + i * 3, ty + i * 2, 2.5 - i * 0.4, 2.5 - i * 0.4, i % 2 ? ac : m); break;               // segmented
+  }
+}
+
+// ---------------- the head ----------------
+function head(cv, d, A, m, ac, dk, lt, k) {
+  if (A.faceOnBody) return;
+  const { hx, hy, hrx, hry } = A;
+  switch (d.head) {
+    case 1: cv.Ellipse(hx, hy, hrx + 2, hry - 1, m); break;                                                    // wide
+    case 2: cv.Ellipse(hx, hy, hrx, hry, m); cv.Ellipse(hx - hrx + 1, hy - 2, 4, 3, m); break;                 // snout
+    case 3: cv.Ellipse(hx, hy, hrx, hry, m); cv.Tri(hx - hrx, hy - 1, hx - hrx - 5, hy - 3, hx - hrx + 3, hy - 4, m); break;   // pointed muzzle
+    case 4: cv.Rect(hx - hrx, hy - hry + 1, hx + hrx, hy + hry - 1, m); break;                                // square
+    default: cv.Ellipse(hx, hy, hrx, hry, m);
+  }
+}
+
+// ---------------- on top of the head ----------------
+function crown(cv, d, A, m, ac, dk, lt, k) {
+  const c = d.crown || A.crownDefault || "";
+  const hx = A.hx, top = A.hy + A.hry - 1, w = A.hrx;
+  switch (c) {
+    case "ears_pointy": for (const s of [-1, 1]) { cv.Tri(hx + s * (w - 5), top - 1, hx + s * (w + 1), top - 1, hx + s * (w - 1), top + 7 + k, m); cv.Tri(hx + s * (w - 3), top, hx + s * w, top, hx + s * (w - 1), top + 4 + k, lt); } break;
+    case "ears_round": for (const s of [-1, 1]) { cv.Ellipse(hx + s * (w - 2), top + 2, 3.5, 3.5, m); cv.Ellipse(hx + s * (w - 2), top + 2, 2, 2, lt); } break;
+    case "ears_long": for (const s of [-1, 1]) { cv.Ellipse(hx + s * 4, top + 7 + k, 2.5, 8 + k, m); cv.Ellipse(hx + s * 4, top + 7 + k, 1.2, 6 + k, lt); } break;
+    case "ears_big": for (const s of [-1, 1]) { cv.Tri(hx + s * 2, top - 2, hx + s * (w + 8), top + 1, hx + s * (w + 3), top + 10 + k, m); cv.Tri(hx + s * 4, top, hx + s * (w + 5), top + 2, hx + s * (w + 3), top + 7 + k, lt); } break;
+    case "horns_small": for (const s of [-1, 1]) cv.Tri(hx + s * 3, top - 1, hx + s * 6, top - 1, hx + s * 5, top + 4 + k, H("#F2E8C9")); break;
+    case "horns_big": for (const s of [-1, 1]) { cv.Tri(hx + s * 2, top - 1, hx + s * 6, top - 2, hx + s * (9 + k), top + 8 + k * 2, H("#F2E8C9")); cv.Line(hx + s * 4, top, hx + s * (8 + k), top + 6 + k * 2, H("#C9BA8E")); } break;
+    case "horn_one": cv.Tri(hx - 2, top - 1, hx + 2, top - 1, hx, top + 8 + k * 2, H("#F2E8C9")); break;
+    case "antennae": for (const s of [-1, 1]) { cv.Line(hx + s * 2, top, hx + s * (5 + k), top + 7 + k, dk); cv.Ellipse(hx + s * (5 + k), top + 8 + k, 1.6, 1.6, ac); } break;
+    case "crest": for (let i = 0; i < 3; i++) cv.Tri(hx - 3 + i * 2, top - 1, hx - 1 + i * 2, top - 1, hx - 4 + i * 3, top + 5 + i + k, ac); break;
+    case "sprout": cv.Line(hx, top, hx, top + 4, H("#3E8E3A")); cv.Ellipse(hx - 3, top + 5, 3.5, 2, H("#5BC14F")); cv.Ellipse(hx + 3, top + 6, 3.5, 2, H("#5BC14F")); break;
+    case "flame": cv.Tri(hx - 4, top - 1, hx + 4, top - 1, hx + 1, top + 8 + k * 2, H("#F28C28")); cv.Tri(hx - 2, top - 1, hx + 2, top - 1, hx, top + 5 + k, H("#FFD54F")); break;
+    case "fin": cv.Tri(hx - 4, top - 1, hx + 4, top - 1, hx + 3, top + 7 + k, ac); break;
+    case "spikes": for (let i = -1; i <= 1; i++) cv.Tri(hx + i * 4 - 2, top - 1, hx + i * 4 + 2, top - 1, hx + i * 4, top + 4 + k - Math.abs(i), ac); break;
+    case "tuft": for (const [ox, h] of [[-2, 4], [0, 6], [2, 4]]) cv.Line(hx + ox, top, hx + ox * 2, top + h + k, ac); break;
+    case "crystal": cv.Tri(hx - 3, top - 1, hx + 3, top - 1, hx, top + 8 + k * 2, lightOf(ac, 0.4)); cv.Line(hx, top, hx, top + 6 + k, lightOf(ac, 0.7)); break;
+    case "halo": cv.Ring(hx, top + 5, 6 + k, 2, H("#FFE27A")); break;
+    case "bolt": cv.Line(hx - 1, top, hx + 2, top + 4, H("#FFD23F")); cv.Line(hx + 2, top + 4, hx - 1, top + 5, H("#FFD23F")); cv.Line(hx - 1, top + 5, hx + 3, top + 10 + k, H("#FFD23F")); cv.Line(hx, top, hx + 3, top + 4, H("#FFD23F")); break;
+  }
+  if (A.leafTop) for (const [ox, h] of [[-6, 6], [0, 9], [6, 6]]) cv.Tri(hx + ox - 3, A.backY - 2, hx + ox + 3, A.backY - 2, hx + ox, A.backY + h + k, H("#4FAE4A"));
+  if (A.antennaDefault && !d.crown) for (const s of [-1, 1]) { cv.Line(hx + s * 2, top, hx + s * 6, top + 6, dk); cv.Set(hx + s * 6, top + 7, ac); }
+}
+
+// ---------------- pattern on the body (after shading, so the pattern is shaded too) ----------------
+function pattern(cv, d, A, m, ac, dk, lt, box, back) {
+  const [x0, y0, x1, y1] = box, cx = (x0 + x1) / 2, w = x1 - x0 + 1, h = y1 - y0 + 1;
+  const sh = shadeOf(m, 0.82), hl = lightOf(m, 0.28);
+  const put = (x, y, c) => { const p = cv.Get(x, y); if (same(p, m)) cv.Set(x, y, c); else if (same(p, sh)) cv.Set(x, y, shadeOf(c, 0.82)); else if (same(p, hl)) cv.Set(x, y, lightOf(c, 0.28)); };
+  const ell = (ex, ey, rx, ry, c) => { for (let y = Math.floor(ey - ry); y <= Math.ceil(ey + ry); y++) for (let x = Math.floor(ex - rx); x <= Math.ceil(ex + rx); x++) { const a = (x + 0.5 - ex) / rx, b = (y + 0.5 - ey) / ry; if (a * a + b * b <= 1) put(x, y, c); } };
+  switch (back && d.pat === "belly" ? "none" : d.pat) {
+    case "belly": ell(A.backX, y0 + h * 0.38, w * 0.22, h * 0.24, lt); break;
+    case "spots": for (let i = 0; i < 7; i++) ell(x0 + ((i * 37 + 11) % w), y0 + ((i * 23 + 7) % h), 1.6, 1.4, ac); break;
+    case "stripes": for (let x = x0; x <= x1; x++) if (((x - x0) % 6) < 2) for (let y = y0; y <= y1; y++) put(x, y, dk); break;
+    case "bands": for (let y = y0; y <= y1; y++) if (((y - y0) % 6) < 2) for (let x = x0; x <= x1; x++) put(x, y, ac); break;
+    case "split": for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (x > cx + (y - y0) * 0.3) put(x, y, ac); break;
+    case "chevrons": for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (((y + Math.abs(x - cx)) % 7) < 2) put(x, y, ac); break;
+    case "rings": for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const r = Math.hypot(x - cx, y - (y0 + h / 2)); if (r % 6 < 1.4) put(x, y, ac); } break;
+    case "socks": for (let y = 0; y < y0 + h * 0.25; y++) for (let x = x0; x <= x1; x++) put(x, y, lt); break;
+  }
+}
+
+// ---------------- face ----------------
+function face(cv, d, A, dk, iris) {
+  const white = H("#FFFFFF"), black = H("#1A1A1A");
+  const cx = A.hx - (["fox", "lizard", "shell"].includes(d.arch) && !A.frog ? 2 : 0), ey = A.frog ? T(A.hy + A.hry + 3) : T(A.hy + (A.faceOnBody ? A.hry * 0.25 : 1)), sp = Math.max(3, Math.min(6, T(A.hrx * 0.5)));
+  if (A.stalkEyes) {
+    for (const s of [-1, 1]) { cv.Line(cx + s * 4, ey, cx + s * 5, ey + 5, dk); cv.Ellipse(cx + s * 5, ey + 7, 2.5, 2.5, white); cv.Rect(cx + s * 5 - 1, ey + 6, cx + s * 5, ey + 7, black); }
+  } else {
+    for (const s of [-1, 1]) {
+      const ex = T(cx + s * sp);
+      switch (d.eyes) {
+        case "big": cv.Ellipse(ex, ey, 3, 3.6, black); cv.Ellipse(ex, ey - 0.5, 2.2, 2.6, iris); cv.Rect(ex - 1, ey - 2, ex, ey - 1, black); cv.Set(ex - 1, ey + 1, white); cv.Set(ex, ey + 1, white); cv.Set(ex + 1, ey - 2, white); break;
+        case "sleepy": cv.Rect(ex - 2, ey, ex + 2, ey, black); cv.Set(ex - 3, ey + 1, black); cv.Set(ex + 3, ey + 1, black); break;
+        case "fierce": cv.Ellipse(ex, ey, 2.6, 2.4, white); cv.Rect(ex - 1, ey - 1, ex, ey + 1, black); cv.Line(ex - 3 * s * -1, ey + 3, ex + 3 * s * -1, ey + 1, black); break;
+        case "visor": cv.Rect(ex - 3, ey - 1, ex + 3, ey + 1, H("#7FE7FF")); cv.Rect(ex - 3, ey, ex + 3, ey, H("#C8F6FF")); break;
+        case "dot": cv.Rect(ex - 1, ey - 1, ex, ey, black); break;
+        case "glow": cv.Ellipse(ex, ey, 2.5, 2.5, H("#FFF59D")); cv.Rect(ex, ey - 1, ex, ey + 1, H("#F57F17")); break;
+        default: cv.Ellipse(ex, ey, 2.5, 3, black); cv.Ellipse(ex, ey - 0.5, 1.6, 2, iris); cv.Set(ex - 1, ey, white); cv.Set(ex - 1, ey + 1, white);
+      }
+    }
+  }
+  if ((d.stage || 1) === 1 && (d.eyes === "big" || d.eyes === "normal") && !A.stalkEyes) for (const s2 of [-1, 1]) cv.Ellipse(cx + s2 * (sp + 3), ey - 3, 1.8, 1.1, new Color32(255, 140, 150, 200));
+  if (A.beak) { cv.Tri(cx - 2, ey - 2, cx + 2, ey - 2, cx, ey - 6, H("#F2A33A")); return; }
+  const my = ey - 4 - (A.hry > 7 ? 1 : 0);
+  if (d.mouth === 1) { cv.Set(cx - 1, my, dk); cv.Set(cx + 1, my, dk); cv.Set(cx, my - 1, dk); cv.Tri(cx - 2, my, cx - 1, my, cx - 1.5, my - 2, H("#FFFFFF")); cv.Tri(cx + 1, my, cx + 2, my, cx + 1.5, my - 2, H("#FFFFFF")); }   // fangs
+  else if (d.mouth === 2) { cv.Ellipse(cx, my, 1.6, 1.2, H("#3A1E1E")); }   // little o
+  else { cv.Set(cx - 2, my + 1, dk); cv.Set(cx - 1, my, dk); cv.Set(cx, my, dk); cv.Set(cx + 1, my, dk); cv.Set(cx + 2, my + 1, dk); }
+}
+
+// ---------------- light and shade on the main colour ----------------
+function shade(cv, m, dk, lt) {
+  let x0 = 48, y0 = 48, x1 = -1, y1 = -1;
+  for (let y = 0; y < 48; y++) for (let x = 0; x < 48; x++) if (same(cv.Get(x, y), m)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+  if (x1 < 0) return [0, 0, 47, 47];
+  const w = Math.max(1, x1 - x0), h = Math.max(1, y1 - y0);
+  const sh = shadeOf(m, 0.82), hl = lightOf(m, 0.28);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    if (!same(cv.Get(x, y), m)) continue;
+    const t = (x - x0) / w * 0.45 + (y1 - y) / h * 0.55;
+    // an edge pixel facing down or right gets the shade too
+    const edge = !same(cv.Get(x + 1, y), m) && cv.Get(x + 1, y).a === 0 || !same(cv.Get(x, y - 1), m) && cv.Get(x, y - 1).a === 0;
+    if (t > 0.66 || (edge && t > 0.45)) cv.Set(x, y, sh);
+    else if (t < 0.2) cv.Set(x, y, hl);
+  }
+  return [x0, y0, x1, y1];
+}
+
+
+// ---------------- the eight legends: hand-designed, filling the frame ----------------
+// Each is inspired by a classic kind of legendary creature, made our own. Returns where the eyes go.
+function serp(cv, pts, r, c) { for (let i = 0; i < pts.length - 1; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1]; for (let t = 0; t <= 1; t += 0.12) { const rr = typeof r === "function" ? r((i + t) / (pts.length - 1)) : r; cv.Ellipse(ax + (bx - ax) * t, ay + (by - ay) * t, rr, rr, c); } } }
+export const LEGEND_ART = {
+  // Lumivale: a sky serpent of amethyst and moonlight. Crystal horns, crescent-moon fins, a starry belly.
+  Lumivale(cv, M, AC, dk, lt) {
+    const path = [[3, 7], [9, 4], [17, 4], [24, 7], [29, 12], [30, 18], [26, 23], [19, 25], [13, 28], [12, 33], [16, 37], [23, 38]];
+    const silver = AC, glint = lightOf(AC, 0.6);
+    for (const s2 of [-1, 1]) {   // crescent wing-fins off the middle of the coil
+      cv.Tri(26, 21, 26 + s2 * 0 + 16, 30, 40, 18, silver); cv.Tri(28, 21, 44, 27, 40, 19, glint);
+      break;
+    }
+    cv.Tri(14, 27, 2, 36, 6, 24, silver); cv.Tri(13, 27, 3, 34, 6, 26, glint);
+    for (let i = 1; i < path.length - 2; i += 2) { const [x, y] = path[i]; cv.Tri(x - 2, y + 3, x + 2, y + 3, x - 1, y + 7, silver); }
+    serp(cv, path, (t) => 2.6 + t * 2.6, M);
+    serp(cv, path.slice(2, 10).map(([x, y]) => [x - 1, y - 2]), 1.3, lt);                     // pale belly line
+    cv.Tri(3, 7, 0, 13, 6, 9, silver); cv.Tri(3, 7, 0, 1, 6, 5, silver);                         // crescent-moon tail fin
+    cv.Ellipse(29, 39, 8, 5, M); cv.Tri(33, 36, 33, 42, 45, 38, M); cv.Tri(34, 36, 44, 37, 34, 33, dk);   // head, snout and jaw
+    cv.Tri(24, 41, 29, 43, 11, 47, glint); cv.Tri(27, 43, 32, 44, 18, 47, silver);              // long crystal horns sweeping back
+    cv.Tri(30, 34, 35, 34, 26, 29, silver);                                                       // cheek fin
+    cv.Line(18, 26, 15, 22, dk); cv.Line(25, 22, 24, 18, dk);                                    // little claws
+    for (const [x, y] of [[20, 7], [28, 14], [23, 24], [14, 31], [20, 38]]) { cv.Set(x, y, H("#FFF3B0")); cv.Set(x + 1, y, H("#FFE27A")); }
+    return { eyes: [[33, 40]], fierce: true };
+  },
+  // Nocturnis: a shadow of the long night. Tattered wings, a black sun ring, one burning eye.
+  Nocturnis(cv, M, AC, dk, lt) {
+    cv.Ring(24, 30, 15, 15, AC); cv.Ring(24, 30, 14, 14, AC);
+    for (const s of [-1, 1]) { cv.Tri(24, 24, 24 + s * 22, 40, 24 + s * 18, 10, dk); for (let i = 0; i < 3; i++) cv.Tri(24 + s * (10 + i * 4), 14 + i * 2, 24 + s * (13 + i * 4), 14 + i * 2, 24 + s * (11 + i * 4), 6 + i * 3, dk); }
+    cv.Ellipse(24, 24, 7, 10, M); cv.Tri(18, 18, 30, 18, 24, 2, M); cv.Tri(20, 14, 23, 14, 17, 4, M); cv.Tri(25, 14, 28, 14, 31, 4, M);
+    cv.Ellipse(24, 36, 6, 6, M); cv.Tri(19, 39, 22, 40, 16, 47, M); cv.Tri(26, 40, 29, 39, 32, 47, M);
+    cv.Tri(20, 26, 28, 26, 24, 20, AC);
+    return { eyes: [[22, 37], [26, 37]], glow: true };
+  },
+  // Solarmane: a lion of the sunrise with a blazing mane and a crown of rays.
+  Solarmane(cv, M, AC, dk, lt) {
+    for (const [lx, l] of [[14, 0], [19, 0], [31, 0], [36, 0]]) cv.Rect(lx - 2, 2, lx + 1, 12, dk);
+    cv.Ellipse(27, 15, 14, 7, M); cv.Line(41, 16, 46, 24, M); cv.Line(41, 17, 46, 25, M); cv.Ellipse(46, 26, 2, 3, H("#F28C28"));
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; cv.Tri(14 + Math.cos(a) * 4, 28 + Math.sin(a) * 4, 14 + Math.cos(a + 0.4) * 4, 28 + Math.sin(a + 0.4) * 4, 14 + Math.cos(a + 0.2) * 13, 28 + Math.sin(a + 0.2) * 13, i % 2 ? H("#F28C28") : AC); }
+    cv.Ellipse(14, 28, 9, 8, H("#FFB547")); cv.Ellipse(13, 26, 6, 5, M); cv.Ellipse(9, 24, 3, 2, lt);
+    return { eyes: [[11, 28], [16, 28]], fierce: true };
+  },
+  // Stormcrown: a thunderbird with jagged wings and a crown of lightning.
+  Stormcrown(cv, M, AC, dk, lt) {
+    for (const s of [-1, 1]) { cv.Tri(24, 22, 24 + s * 23, 38, 24 + s * 8, 14, M); for (let i = 0; i < 4; i++) cv.Tri(24 + s * (9 + i * 4), 20 + i * 4, 24 + s * (13 + i * 4), 21 + i * 4, 24 + s * (12 + i * 4), 14 + i * 3, AC); }
+    cv.Ellipse(24, 20, 6, 9, M); cv.Tri(20, 12, 28, 12, 24, 2, AC); cv.Tri(21, 8, 24, 8, 18, 3, AC); cv.Tri(24, 8, 27, 8, 30, 3, AC);
+    cv.Ellipse(24, 32, 6, 5, M); cv.Tri(26, 30, 26, 33, 33, 30, H("#F2A33A"));
+    for (const [x, h] of [[19, 6], [24, 9], [29, 6]]) { cv.Line(x, 36, x + 2, 36 + h * 0.5, H("#FFE14D")); cv.Line(x + 2, 36 + h * 0.5, x, 36 + h * 0.6, H("#FFE14D")); cv.Line(x, 36 + h * 0.6, x + 2, 36 + h, H("#FFE14D")); }
+    return { eyes: [[22, 33], [26, 33]], fierce: true };
+  },
+  // Glaciel: an ancient titan of ice and steel, studded with glowing core lights.
+  Glaciel(cv, M, AC, dk, lt) {
+    cv.Rect(12, 2, 19, 8, dk); cv.Rect(29, 2, 36, 8, dk);
+    cv.Rect(11, 8, 37, 30, M); cv.Tri(11, 30, 37, 30, 24, 40, M);
+    for (const s of [-1, 1]) { cv.Ellipse(24 + s * 17, 22, 5, 8, M); cv.Tri(24 + s * 15, 14, 24 + s * 20, 14, 24 + s * 19, 4, lightOf(AC, 0.5)); cv.Tri(24 + s * 14, 29, 24 + s * 20, 30, 24 + s * 23, 40, lightOf(M, 0.5)); }
+    for (const [x, y] of [[17, 15], [24, 12], [31, 15], [24, 20]]) { cv.Ellipse(x, y, 2, 2, AC); cv.Set(x, y, H("#FFFFFF")); }
+    cv.Tri(18, 38, 30, 38, 24, 47, lightOf(M, 0.6));
+    cv.Rect(15, 33, 33, 35, H("#1E2A4A")); cv.Rect(18, 34, 30, 34, H("#9FF3FF"));   // glowing visor
+    return { eyes: [], none: true };
+  },
+  // Terragon: an armoured earth dragon with plated back and molten seams.
+  Terragon(cv, M, AC, dk, lt) {
+    for (const lx of [12, 18, 30, 36]) cv.Rect(lx - 2, 2, lx + 2, 10, dk);
+    cv.Ellipse(26, 14, 15, 8, M); cv.Line(40, 12, 47, 6, M); cv.Line(40, 13, 47, 7, M); cv.Line(40, 14, 46, 8, M);
+    for (let i = 0; i < 5; i++) cv.Tri(16 + i * 5, 20, 21 + i * 5, 20, 18 + i * 5, 28 + (i % 2) * 3, AC);
+    cv.Ellipse(10, 22, 7, 6, M); cv.Tri(4, 20, 4, 24, -1, 21, M); cv.Tri(7, 26, 11, 27, 6, 34, H("#F2E8C9")); cv.Tri(11, 27, 14, 26, 15, 33, H("#F2E8C9"));
+    cv.Line(18, 10, 34, 10, H("#FF8A3D")); cv.Line(22, 16, 30, 13, H("#FF8A3D"));
+    return { eyes: [[7, 23], [11, 23]], fierce: true };
+  },
+  // Verdantus: a forest stag whose antlers bloom with flowers.
+  Verdantus(cv, M, AC, dk, lt) {
+    for (const lx of [17, 21, 31, 35]) { cv.Line(lx, 2, lx, 15, dk); cv.Line(lx + 1, 2, lx + 1, 15, dk); }
+    cv.Ellipse(26, 18, 11, 5, M); cv.Ellipse(16, 25, 3, 6, M);
+    cv.Ellipse(14, 31, 5, 4, M); cv.Tri(10, 29, 10, 32, 6, 30, M);
+    for (const s of [-1, 1]) { cv.Line(14 + s, 34, 14 + s * 8, 44, H("#8D6E4A")); cv.Line(14 + s * 4, 38, 14 + s * 10, 39, H("#8D6E4A")); cv.Line(14 + s * 6, 41, 14 + s * 4, 47, H("#8D6E4A")); for (const [fx, fy] of [[14 + s * 8, 45], [14 + s * 10, 40], [14 + s * 4, 47]]) { cv.Ellipse(fx, fy, 2, 2, H("#F7A8D0")); cv.Set(fx, fy, H("#FFE27A")); } }
+    cv.Ellipse(37, 19, 3, 2, lt); for (const [x, y] of [[22, 20], [30, 21], [26, 16]]) cv.Ellipse(x, y, 1.5, 1.5, AC);
+    return { eyes: [[12, 32], [16, 32]] };
+  },
+  // Abyssora: a leviathan of the midnight sea, with a great fin and glowing lures.
+  Abyssora(cv, M, AC, dk, lt) {
+    cv.Ellipse(22, 20, 17, 10, M); cv.Tri(36, 18, 47, 30, 47, 10, M); cv.Tri(18, 28, 26, 28, 20, 42, M);
+    cv.Ellipse(20, 15, 13, 5, lightOf(M, 0.55));
+    for (const s of [-1, 1]) cv.Tri(14 + s * 2, 14, 18 + s * 2, 14, 10 + s * 6, 6, dk);
+    cv.Line(10, 28, 6, 36, AC); cv.Ellipse(6, 37, 2, 2, H("#B8FFF2")); cv.Line(14, 29, 13, 38, AC); cv.Ellipse(13, 39, 2, 2, H("#B8FFF2"));
+    cv.Line(6, 16, 14, 17, dk);
+    for (const [x, y] of [[26, 23], [31, 21], [21, 25]]) cv.Ellipse(x, y, 1.5, 1.5, AC);
+    return { eyes: [[9, 21]], glow: true };
+  },
+};
+function legendEyes(cv, info) {
+  if (!info || info.none) return;
+  for (const [x, y] of info.eyes) {
+    if (info.glow) { cv.Ellipse(x, y, 2.5, 2, H("#FFF59D")); cv.Rect(x, y - 1, x, y, H("#F57F17")); }
+    else { cv.Ellipse(x, y, 2.4, 2, H("#FFFFFF")); cv.Rect(x - 1, y - 1, x, y, H("#1A1A1A")); cv.Line(x - 2, y + 2, x + 2, y + 1, H("#1A1A1A")); }
+  }
+}
+
+// ---------------- the whole MonCub ----------------
+export function designCreature(cv, s, back) {
+  const d = s.Design, k = [0.9, 1.7, 2.4][Math.min(3, Math.max(1, d.stage || 1)) - 1];
+  const M = toC32(s.Main), AC = toC32(s.Accent);
+  const dk = shadeOf(M, 0.55), lt = lightOf(M, 0.5);
+  const art = d.legend && LEGEND_ART[s.Name];
+  if (art) { const info = art(cv, M, AC, dk, lt); shade(cv, M, dk, lt); if (!back) legendEyes(cv, info); return; }
+  const probe = new Canvas(48, 48);
+  probe.acc = AC; cv.acc = AC;
+  const A = body(probe, d, M, dk, k);          // where things go, so wings and tails can be drawn first, behind the body
+  behind(cv, d, A, M, AC, dk, lt, k);
+  const A2 = body(cv, d, M, dk, k);
+  head(cv, d, A2, M, AC, dk, lt, k);
+  if (A2.shellAt) {
+    const [sx, sy, rx, ry] = A2.shellAt, sd = shadeOf(AC, 0.7);
+    if (A2.dome) { cv.Ellipse(sx, sy, rx, ry, AC); for (let i = -1; i <= 1; i++) cv.Ellipse(sx + i * rx * 0.55, sy + 1, rx * 0.22, ry * 0.4, sd); }
+    else if (d.sk === 1) { cv.Tri(sx - rx, sy - ry * 0.6, sx + rx, sy - ry * 0.6, sx + rx * 0.3, sy + ry * 1.5, AC); for (let i = 1; i < 4; i++) cv.Line(sx - rx + i * rx * 0.45, sy - ry * 0.6 + i * ry * 0.5, sx + rx - i * rx * 0.2, sy - ry * 0.6 + i * ry * 0.5, sd); }
+    else if (d.sk === 2) { cv.Ellipse(sx, sy, rx, ry * 0.8, AC); for (let i = -2; i <= 2; i++) cv.Tri(sx + i * rx * 0.4 - 2, sy + ry * 0.5, sx + i * rx * 0.4 + 2, sy + ry * 0.5, sx + i * rx * 0.45, sy + ry * 0.8 + 5 - Math.abs(i), sd); cv.Ring(sx, sy, rx * 0.45, ry * 0.4, sd); }
+    else { cv.Ellipse(sx, sy, rx, ry, AC); cv.Ring(sx, sy, rx * 0.55, ry * 0.55, sd); cv.Ring(sx, sy, rx * 0.25, ry * 0.25, sd); }
+    cv.Ellipse(sx - rx * 0.35, sy + ry * 0.45, 2.5, 1.5, lightOf(AC, 0.5));
+  }
+  if (A2.wingSpots) for (const [x, y] of A2.wingSpots) { cv.Ellipse(x, y, 3, 3, lt); cv.Ellipse(x, y, 1.5, 1.5, dk); }
+  const box = shade(cv, M, dk, lt);
+  pattern(cv, d, A2, M, AC, dk, lt, box, back);
+  crown(cv, d, A2, M, AC, dk, lt, k);
+  if (!back) face(cv, d, A2, dk, shadeOf(AC, 0.6));
+  if (d.legend) for (let i = 0; i < 6; i++) cv.Set(T(6 + i * 7), T(42 - (i % 2) * 3), H("#FFE27A"));
+}
+function toC32(c) { return new Color32(T(c.r * 255), T(c.g * 255), T(c.b * 255), 255); }

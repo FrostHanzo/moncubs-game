@@ -110,7 +110,7 @@ export const Dex = {
         Body: j.body || "", Parts: j.parts || [], Pattern: j.pattern || "none",
         Eyes: j.eyes || "normal", Size: !j.size || j.size <= 0 ? 1 : j.size,
         Moves: j.moves || [], LearnAt: j.learnAt || [], LMs: j.lms || [], CatchRate: j.catchRate,
-        Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb, DexNo: j.dexNo > 0 ? j.dexNo : j.id + 1,
+        Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb, Design: j.design || null, DexNo: j.dexNo > 0 ? j.dexNo : j.id + 1,
       });
       if (s.HasType2) s.Type2 = parseType(j.type2);
       DeriveSpecialStats(s);

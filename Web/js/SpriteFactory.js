@@ -6,6 +6,7 @@ import { Dex } from "./GameData.js";
 const T = (v) => Math.trunc(v);   // C#'s (int) cast
 
 // Pixel canvas, row 0 at the bottom (like Unity textures). Colours can be Color or Color32.
+import { designCreature } from "./SpriteFactory.Design.js";
 export class Canvas {
   constructor(w, h) { this.W = w; this.Ht = h; this.Px = new Uint8ClampedArray(w * h * 4); }
 
@@ -224,7 +225,7 @@ export const SpriteFactory = {
   // =============================== MONCUBS ===============================
   Creature(s, back) {
     const cv = new Canvas(48, 48);
-    if (s.Feature) legacyCreature(cv, s, back); else partsCreature(cv, s, back);
+    if (s.Design) designCreature(cv, s, back); else if (s.Feature) legacyCreature(cv, s, back); else partsCreature(cv, s, back);
     cv.Outline(H("#1E181E"));
     if (back) cv.MirrorX();
     return cv.ToTexture();

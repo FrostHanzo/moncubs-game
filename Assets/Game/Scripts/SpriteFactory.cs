@@ -401,7 +401,8 @@ namespace MonsterGame
         public static Texture2D Creature(SpeciesData s, bool back)
         {
             var cv = new Canvas(48, 48);
-            if (!string.IsNullOrEmpty(s.Feature)) LegacyCreature(cv, s, back);
+            if (s.Design != null) DesignCreature(cv, s, back);
+            else if (!string.IsNullOrEmpty(s.Feature)) LegacyCreature(cv, s, back);
             else PartsCreature(cv, s, back);
             cv.Outline(H("#1E181E"));
             if (back) cv.MirrorX();

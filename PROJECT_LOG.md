@@ -40,7 +40,7 @@ Newest entries go at the top of the **Change log**.
 - **Encounter rate:** `EncounterChance` in `GameManager.cs` (0.12 = 12% per step in tall grass).
 - **Tweak a MonCub:** edit its entry in `moncubs.json` (name, stats, colours, body, parts, moves, evolution level).
 - Re-running the Python generators would overwrite hand edits — edit the JSON directly instead, or change the generator and re-run.
-- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → gen_dexorder → sync_web_data, then `check_world.py` and `check_playthrough.py`.
+- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → gen_dexorder → gen_designs → sync_web_data, then `check_world.py` and `check_playthrough.py`.
 
 ## MonCubs (all original)
 **312 MonCubs**: the original 8 (ids 0–7, keep these ids — saves use them) + their evolutions (12) + 108 new evolution lines
@@ -114,6 +114,13 @@ Commit after each working session so every version can be restored.
 ---
 
 ## Change log
+
+### 2026-12-24 — Every MonCub redesigned, hand-made legends (Unity + web)
+- **New MonCub designs** (`SpriteFactory.Design.js/.cs`, data from `Tools/gen_designs.py`): every one of the 124 evolution families has its own body plan, from 34 kinds (foxes, deer, lizards, frogs, slim fighters, bears, balls, eggs, perching and chubby birds, birds in flight, coil serpents, cobras, fish, bees, ladybird beetles, jellyfish, octopuses, block and boulder golems, bulbs, cacti, blob and cone slimes, crabs, scorpions, snails with three shell shapes, turtles, bats, moths, bunnies, monkeys, sheet ghosts and flame wisps). Any two families with the same body plan differ in at least 3 of head, crown, back piece, tail and pattern.
+- Evolutions keep the family look and grow, like Pokémon: bigger, upgraded horns or ears, a back piece on the final form, sharper eyes and fangs. Pokémon-style faces: eyes with a coloured iris and a shine, cheek marks on cute first stages. Shading and patterns on every body.
+- **The eight legends are hand-designed** and fill the frame: Lumivale (the cover legend: an amethyst sky serpent with crystal horns and crescent-moon fins), Nocturnis (shadow of the Long Night), Solarmane (sunrise lion), Stormcrown (thunderbird), Glaciel (ice-and-steel titan), Terragon (armoured earth dragon), Verdantus (flowering forest stag), Abyssora (midnight-sea leviathan). New colours and MonDex entries for each.
+- The opening intro and title screen use the new art (the title outline is now Lumivale).
+- Run order: ... gen_multi → gen_dexorder → gen_designs → sync_web_data.
 
 ### 2026-12-24 — First rival battle can be lost, like Gen 3-5 (Unity + web)
 - Losing the very first battle with Rook on Route 1 no longer sends you home or costs Coins: he gloats, your team is healed, and the story carries on, as in the Gen 3-5 games.

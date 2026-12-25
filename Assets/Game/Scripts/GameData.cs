@@ -106,6 +106,7 @@ namespace MonsterGame
     {
         public int Id;
         public int DexNo;                 // its number in the MonDex (families together)
+        public DesignData Design;         // its body plan (SpriteFactory.Design.cs); null = the older drawing
         public string Name;
         public ElementType Type;
         public bool HasType2;
@@ -147,6 +148,7 @@ namespace MonsterGame
         public string[] parts; public string pattern; public string eyes; public float size;
         public string[] moves; public int[] learnAt; public int[] lms;
         public float catchRate; public int rarity; public bool legendary; public string blurb;
+        public DesignData design;
     }
 
     [Serializable] class DexFile { public string[] types; public MoveJson[] moves; public SpeciesJson[] species; }
@@ -184,7 +186,7 @@ namespace MonsterGame
                     Body = j.body ?? "", Parts = j.parts ?? new string[0], Pattern = j.pattern ?? "none",
                     Eyes = j.eyes ?? "normal", Size = j.size <= 0 ? 1f : j.size,
                     Moves = j.moves, LearnAt = j.learnAt, LMs = j.lms ?? new int[0], CatchRate = j.catchRate,
-                    Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb, DexNo = j.dexNo > 0 ? j.dexNo : j.id + 1
+                    Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb, Design = j.design != null && !string.IsNullOrEmpty(j.design.arch) ? j.design : null, DexNo = j.dexNo > 0 ? j.dexNo : j.id + 1
                 };
                 if (s.HasType2) s.Type2 = ParseType(j.type2);
                 DeriveSpecialStats(s);
