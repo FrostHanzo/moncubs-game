@@ -1,0 +1,37 @@
+# Builds the MonCubs Amethyst Windows app and puts it in Releases every time the game changes on main.
+# Installed copies find the new version by themselves.
+name: Windows app
+
+on:
+  push:
+    branches: [main]
+    paths: ["Web/**", "desktop/**", ".github/workflows/windows-app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows-app
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Give this build the next version number
+        working-directory: desktop
+        run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
+      - name: Install the build tools
+        working-directory: desktop
+        run: npm ci --no-audit --no-fund
+      - name: Build and release
+        working-directory: desktop
+        run: npx electron-builder --win --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

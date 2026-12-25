@@ -1,0 +1,79 @@
+{
+  "name": "moncubs-amethyst",
+  "productName": "MonCubs Amethyst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MonCubs Amethyst for Windows",
+  "author": "Matthew Dornick",
+  "homepage": "https://github.com/FrostHanzo/moncubs-game",
+  "main": "main.js",
+  "game": {
+    "id": "moncubs-amethyst",
+    "appId": "io.github.frosthanzo.moncubsamethyst",
+    "title": "MonCubs Amethyst",
+    "color": "#1b0a33",
+    "from": "../Web"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "io.github.frosthanzo.moncubsamethyst",
+    "productName": "MonCubs Amethyst",
+    "copyright": "© 2026 Matthew Dornick",
+    "files": [
+      "main.js",
+      "icon.png",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../Web",
+        "to": "game",
+        "filter": [
+          "**/*",
+          "!sw.js"
+        ]
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "artifactName": "MonCubs-Amethyst-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "MonCubs Amethyst",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "FrostHanzo",
+      "repo": "moncubs-game",
+      "releaseType": "release"
+    }
+  }
+}
