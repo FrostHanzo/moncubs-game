@@ -40,7 +40,7 @@ Newest entries go at the top of the **Change log**.
 - **Encounter rate:** `EncounterChance` in `GameManager.cs` (0.12 = 12% per step in tall grass).
 - **Tweak a MonCub:** edit its entry in `moncubs.json` (name, stats, colours, body, parts, moves, evolution level).
 - Re-running the Python generators would overwrite hand edits — edit the JSON directly instead, or change the generator and re-run.
-- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → sync_web_data, then `check_world.py` and `check_playthrough.py`.
+- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → gen_dexorder → sync_web_data, then `check_world.py` and `check_playthrough.py`.
 
 ## MonCubs (all original)
 **312 MonCubs**: the original 8 (ids 0–7, keep these ids — saves use them) + their evolutions (12) + 108 new evolution lines
@@ -114,6 +114,11 @@ Commit after each working session so every version can be restored.
 ---
 
 ## Change log
+
+### 2026-12-24 — MonDex numbered like the Pokédex (Unity + web)
+- Every MonCub now has a regional MonDex number (`dexNo` in moncubs.json): each evolution family sits together, the three starter families come first (Grass, Fire, Water), the rest follow in the order you meet them on the journey, and the 8 legends close the MonDex. Species ids are unchanged, so saves are safe.
+- The in-game MonDex lists MonCubs in this order and shows these numbers (also on the summary screen).
+- New `Tools/gen_dexorder.py`, run after gen_multi.py. The walkthrough guide's MonDex tab uses the same order.
 
 ### 2026-12-24 — Credits file and Windows app
 - **`Web/CREDITS.txt`**: who made the game, where the art, music and lettering come from, what inspired it, and the software it uses. It ships with the website and the Windows app. Add to it whenever something made by someone else goes in the game.

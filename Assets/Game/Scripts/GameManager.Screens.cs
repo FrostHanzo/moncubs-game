@@ -34,7 +34,7 @@ namespace MonsterGame
             if (!string.IsNullOrEmpty(c.nickname)) GUI.Label(new Rect(left.x + 14, left.y + 40, 300, 22), "<size=13>" + c.Species.Name + "</size>", small);
             GUI.Label(new Rect(left.x + 240, left.y + 14, 80, 28), "Lv " + c.level, label);
             TypeBadges(left.x + 16, left.y + 300, c.Species, 92, 22);
-            GUI.Label(new Rect(left.x + 16, left.y + 332, 300, 22), "No. " + (c.speciesId + 1).ToString("000") + "   " + (c.Species.Legendary ? "Legendary MonCub" : "MonCub"), small);
+            GUI.Label(new Rect(left.x + 16, left.y + 332, 300, 22), "No. " + c.Species.DexNo.ToString("000") + "   " + (c.Species.Legendary ? "Legendary MonCub" : "MonCub"), small);
             GUI.Label(new Rect(left.x + 16, left.y + 358, 300, 22), "Holds: " + (string.IsNullOrEmpty(c.held) ? "nothing" : ItemName(c.held)), small);
             GUI.Label(new Rect(left.x + 16, left.y + 384, 300, 22), "XP: " + c.xp + " / " + c.XpToNext + " to the next level", small);
             Fill(new Rect(left.x + 16, left.y + 410, 298, 8), new Color(0.2f, 0.2f, 0.25f));

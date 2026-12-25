@@ -105,6 +105,7 @@ namespace MonsterGame
     public class SpeciesData
     {
         public int Id;
+        public int DexNo;                 // its number in the MonDex (families together)
         public string Name;
         public ElementType Type;
         public bool HasType2;
@@ -139,7 +140,7 @@ namespace MonsterGame
     [Serializable]
     class SpeciesJson
     {
-        public int id; public string name; public string type; public string type2;
+        public int id; public string name; public string type; public string type2; public int dexNo;
         public int stage; public int evolvesTo; public int evolveLevel;
         public int hp; public int atk; public int def; public int spd;
         public string main; public string accent; public string feature; public string body;
@@ -183,7 +184,7 @@ namespace MonsterGame
                     Body = j.body ?? "", Parts = j.parts ?? new string[0], Pattern = j.pattern ?? "none",
                     Eyes = j.eyes ?? "normal", Size = j.size <= 0 ? 1f : j.size,
                     Moves = j.moves, LearnAt = j.learnAt, LMs = j.lms ?? new int[0], CatchRate = j.catchRate,
-                    Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb
+                    Rarity = j.rarity, Legendary = j.legendary, Blurb = j.blurb, DexNo = j.dexNo > 0 ? j.dexNo : j.id + 1
                 };
                 if (s.HasType2) s.Type2 = ParseType(j.type2);
                 DeriveSpecialStats(s);
@@ -194,6 +195,22 @@ namespace MonsterGame
         }
 
         public static int Count { get { return Species.Count; } }
+
+        // MonDex order, like the Pokédex: families together, starters first, legends last (Tools/gen_dexorder.py)
+        static List<int> order;
+        public static List<int> Order
+        {
+            get
+            {
+                if (order == null || order.Count != Species.Count)
+                {
+                    order = new List<int>();
+                    foreach (var s in Species) order.Add(s.Id);
+                    order.Sort((a, b) => Species[a].DexNo != Species[b].DexNo ? Species[a].DexNo.CompareTo(Species[b].DexNo) : a.CompareTo(b));
+                }
+                return order;
+            }
+        }
 
         // Sp. Atk and Sp. Def for every species, from its types and its other stats (integer maths, so Unity and the web agree):
         // fire, water, grass, electric, ice, psychic, dragon, dark and fairy types lean special; fighting, rock, ground,

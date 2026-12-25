@@ -30,7 +30,7 @@ Object.assign(GameManager.prototype, {
     if (c.nickname) GUI.Label(new Rect(left.x + 14, left.y + 40, 300, 22), "<size=13>" + c.Species.Name + "</size>", this.small);
     GUI.Label(new Rect(left.x + 240, left.y + 14, 80, 28), "Lv " + c.level, this.label);
     this.TypeBadges(left.x + 16, left.y + 300, c.Species, 92, 22);
-    GUI.Label(new Rect(left.x + 16, left.y + 332, 300, 22), "No. " + String(c.speciesId + 1).padStart(3, "0") + "   " + (c.Species.Legendary ? "Legendary MonCub" : "MonCub"), this.small);
+    GUI.Label(new Rect(left.x + 16, left.y + 332, 300, 22), "No. " + String(c.Species.DexNo).padStart(3, "0") + "   " + (c.Species.Legendary ? "Legendary MonCub" : "MonCub"), this.small);
     GUI.Label(new Rect(left.x + 16, left.y + 358, 300, 22), "Holds: " + (c.held ? ItemName(c.held) : "nothing"), this.small);
     GUI.Label(new Rect(left.x + 16, left.y + 384, 300, 22), "XP: " + c.xp + " / " + c.XpToNext + " to the next level", this.small);
     this.Fill(new Rect(left.x + 16, left.y + 410, 298, 8), new Color(0.2, 0.2, 0.25, 1));

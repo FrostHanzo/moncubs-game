@@ -237,15 +237,16 @@ Object.assign(GameManager.prototype, {
     GUI.Label(new Rect(20, 10, 600, 40), "<size=28><b>MonDex</b></size>   <size=16>Caught " + save.caughtIds.length + " · Seen " + save.seenIds.length + " · Total " + Dex.Count + "</size>", this.label);
     const x0 = vw / 2 - 470, y0 = 58, cell = 66, numStyle = GUIStyle.from(this.small, { alignment: TextAnchor.MiddleCenter });
     for (let i = 0; i < per; i++) {
-      const id = this.dexPage * per + i;
-      if (id >= Dex.Count) break;
+      const slot = this.dexPage * per + i;
+      if (slot >= Dex.Count) break;
+      const id = Dex.Order[slot];
       const r = new Rect(x0 + (i % DexCols) * (cell + 4), y0 + Math.trunc(i / DexCols) * (cell + 18), cell, cell + 14);
       this.Fill(r, id === this.dexSel ? new Color(0.35, 0.45, 0.8, 1) : new Color(0.16, 0.19, 0.28, 1));
       const seen = save.Seen(id), caught = save.Caught(id), old = GUI.color;
       if (!seen) GUI.color = new Color(0, 0, 0, 0.6);
       GUI.DrawTexture(new Rect(r.x + 5, r.y + 2, cell - 10, cell - 10), this.Front(id));
       GUI.color = old;
-      GUI.Label(new Rect(r.x, r.y + cell - 10, cell, 22), "<size=11>" + (caught ? "* " : "") + "#" + pad3(id + 1) + "</size>", numStyle);
+      GUI.Label(new Rect(r.x, r.y + cell - 10, cell, 22), "<size=11>" + (caught ? "* " : "") + "#" + pad3(Dex.Species[id].DexNo) + "</size>", numStyle);
       if (GUI.Button(r, "", GUIStyle.none)) this.dexSel = id;
     }
     const d = new Rect(x0 + DexCols * (cell + 4) + 10, y0, 930 - DexCols * (cell + 4) - 10, 400);
@@ -255,7 +256,7 @@ Object.assign(GameManager.prototype, {
       if (!seen) GUI.color = new Color(0, 0, 0, 0.6);
       GUI.DrawTexture(new Rect(d.x + (d.width - 150) / 2, d.y + 8, 150, 150), this.Front(s.Id));
       GUI.color = old;
-      GUI.Label(new Rect(d.x + 10, d.y + 160, d.width - 20, 30), "<b>#" + pad3(s.Id + 1) + "  " + (seen ? s.Name : "???") + "</b>", this.labelCenter);
+      GUI.Label(new Rect(d.x + 10, d.y + 160, d.width - 20, 30), "<b>#" + pad3(s.DexNo) + "  " + (seen ? s.Name : "???") + "</b>", this.labelCenter);
       if (seen) {
         const w = s.HasType2 ? 188 : 92;
         this.TypeBadges(d.x + (d.width - w) / 2, d.y + 194, s, 92, 20);

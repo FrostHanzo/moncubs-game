@@ -1097,8 +1097,9 @@ namespace MonsterGame
             float x0 = vw / 2 - 470, y0 = 58, cell = 66;
             for (int i = 0; i < per; i++)
             {
-                int id = dexPage * per + i;
-                if (id >= Dex.Count) break;
+                int slot = dexPage * per + i;
+                if (slot >= Dex.Count) break;
+                int id = Dex.Order[slot];
                 var r = new Rect(x0 + (i % DexCols) * (cell + 4), y0 + (i / DexCols) * (cell + 18), cell, cell + 14);
                 Fill(r, id == dexSel ? new Color(0.35f, 0.45f, 0.8f) : new Color(0.16f, 0.19f, 0.28f));
                 bool seen = save.Seen(id), caught = save.Caught(id);
@@ -1106,7 +1107,7 @@ namespace MonsterGame
                 if (!seen) GUI.color = new Color(0, 0, 0, 0.6f);
                 GUI.DrawTexture(new Rect(r.x + 5, r.y + 2, cell - 10, cell - 10), Front(id));
                 GUI.color = old;
-                GUI.Label(new Rect(r.x, r.y + cell - 10, cell, 22), "<size=11>" + (caught ? "* " : "") + "#" + (id + 1).ToString("000") + "</size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
+                GUI.Label(new Rect(r.x, r.y + cell - 10, cell, 22), "<size=11>" + (caught ? "* " : "") + "#" + Dex.Species[id].DexNo.ToString("000") + "</size>", new GUIStyle(small) { alignment = TextAnchor.MiddleCenter });
                 if (GUI.Button(r, "", GUIStyle.none)) dexSel = id;
             }
 
@@ -1120,7 +1121,7 @@ namespace MonsterGame
                 if (!seen) GUI.color = new Color(0, 0, 0, 0.6f);
                 GUI.DrawTexture(new Rect(d.x + (d.width - 150) / 2, d.y + 8, 150, 150), Front(s.Id));
                 GUI.color = old;
-                GUI.Label(new Rect(d.x + 10, d.y + 160, d.width - 20, 30), "<b>#" + (s.Id + 1).ToString("000") + "  " + (seen ? s.Name : "???") + "</b>", labelCenter);
+                GUI.Label(new Rect(d.x + 10, d.y + 160, d.width - 20, 30), "<b>#" + s.DexNo.ToString("000") + "  " + (seen ? s.Name : "???") + "</b>", labelCenter);
                 if (seen)
                 {
                     float w = s.HasType2 ? 188 : 92;

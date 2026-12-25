@@ -110,7 +110,7 @@ export const Dex = {
         Body: j.body || "", Parts: j.parts || [], Pattern: j.pattern || "none",
         Eyes: j.eyes || "normal", Size: !j.size || j.size <= 0 ? 1 : j.size,
         Moves: j.moves || [], LearnAt: j.learnAt || [], LMs: j.lms || [], CatchRate: j.catchRate,
-        Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb,
+        Rarity: j.rarity | 0, Legendary: !!j.legendary, Blurb: j.blurb, DexNo: j.dexNo > 0 ? j.dexNo : j.id + 1,
       });
       if (s.HasType2) s.Type2 = parseType(j.type2);
       DeriveSpecialStats(s);
@@ -120,6 +120,12 @@ export const Dex = {
   },
 
   get Count() { return this.Species.length; },
+  // MonDex order, like the Pokédex: families together, starters first, legends last (Tools/gen_dexorder.py)
+  get Order() {
+    if (!this._order || this._order.length !== this.Species.length)
+      this._order = this.Species.map((s) => s.Id).sort((a, b) => (this.Species[a].DexNo - this.Species[b].DexNo) || (a - b));
+    return this._order;
+  },
 
   Hex(h) {
     if (!h) return Color.magenta;
