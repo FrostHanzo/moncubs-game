@@ -618,6 +618,108 @@ namespace MonsterGame
             }
         }
 
+
+        // ---------------- the starter lines: hand-designed (port of STARTER_ART in SpriteFactory.Design.js) ----------------
+        static Color32 Cream { get { return H("#F7E8C4"); } }
+        static void Flame(Canvas cv, float x, float y, float h, float w) { cv.Tri(x - w, y, x + w, y, x + w * 0.3f, y + h, H("#F28C28")); cv.Tri(x - w * 0.5f, y, x + w * 0.5f, y, x, y + h * 0.6f, H("#FFD54F")); }
+        class SEye { public float x, y; public string st; public SEye(float x, float y, string st) { this.x = x; this.y = y; this.st = st; } }
+        static SEye[] StarterArt(Canvas cv, string name, Color32 M, Color32 AC, Color32 dk, Color32 lt)
+        {
+            var leaf = H("#5BC14F"); var stem = H("#3E8E3A");
+            switch (name)
+            {
+                case "Thornling":
+                    for (int i = 0; i < 9; i++) { float a = Mathf.PI * (0.02f + i * 0.12f); cv.Tri(24 + Mathf.Cos(a - 0.12f) * 8, 12 + Mathf.Sin(a - 0.12f) * 7, 24 + Mathf.Cos(a + 0.12f) * 8, 12 + Mathf.Sin(a + 0.12f) * 7, 24 + Mathf.Cos(a) * 16, 12 + Mathf.Sin(a) * 14, i % 2 == 1 ? AC : leaf); }
+                    cv.Ellipse(17, 3, 3.5f, 2, dk); cv.Ellipse(31, 3, 3.5f, 2, dk);
+                    cv.Ellipse(24, 12, 10, 8, M);
+                    cv.Ellipse(24, 11, 6, 5, Cream);
+                    cv.Ellipse(24, 10, 1.6f, 1.1f, dk);
+                    L(cv, 24, 20, 24, 24, stem); cv.Ellipse(21, 25, 3, 1.6f, leaf); cv.Ellipse(27, 25.5f, 3, 1.6f, leaf);
+                    return new[] { new SEye(20, 14, "big"), new SEye(28, 14, "big") };
+                case "Thornback":
+                    foreach (var lx in new[] { 14, 18, 31, 35 }) R(cv, lx - 1, 2, lx + 1, 9, dk);
+                    L(cv, 38, 12, 44, 15, M); L(cv, 44, 15, 45, 20, M); cv.Tri(43, 19, 47, 21, 46, 26, leaf);
+                    for (int i = 0; i < 6; i++) cv.Tri(17 + i * 4, 16, 21 + i * 4, 16, 18 + i * 4.5f, 26 - Mathf.Abs(i - 2.5f) * 1.5f, AC);
+                    cv.Ellipse(26, 13, 13, 7, M); cv.Ellipse(26, 10, 9, 3, Cream);
+                    cv.Ellipse(12, 18, 7.5f, 6.5f, M); cv.Ellipse(10, 16, 4.5f, 3.5f, Cream); cv.Ellipse(6, 16, 1.6f, 1.2f, dk);
+                    cv.Tri(11, 23, 15, 23, 13, 29, AC);
+                    return new[] { new SEye(11, 19, "normal") };
+                case "Thorncrest":
+                    foreach (var lx in new[] { 12, 18, 32, 38 }) R(cv, lx - 2, 2, lx + 2, 10, dk);
+                    cv.Ellipse(26, 15, 16, 9, M); cv.Ellipse(26, 11, 11, 3.5f, Cream);
+                    foreach (var b in new[] { new[] { 18f, 26, 6 }, new[] { 26f, 29, 7 }, new[] { 34f, 26, 6 }, new[] { 22f, 33, 5 }, new[] { 31f, 33, 5 } }) cv.Ellipse(b[0], b[1], b[2], b[2] * 0.8f, stem);
+                    foreach (var r in new[] { new[] { 18f, 28 }, new[] { 26f, 32 }, new[] { 34f, 28 }, new[] { 22f, 35 }, new[] { 30f, 36 }, new[] { 26f, 26 } }) { cv.Ellipse(r[0], r[1], 2.6f, 2.2f, H("#F48FB1")); P(cv, r[0], r[1], H("#FFE27A")); }
+                    cv.Ellipse(10, 21, 8.5f, 7, M); cv.Ellipse(8, 19, 5, 3.5f, Cream); cv.Ellipse(3, 19, 1.8f, 1.4f, dk);
+                    cv.Tri(7, 27, 11, 27, 6, 34, AC); cv.Tri(11, 27, 15, 27, 15, 33, AC);
+                    return new[] { new SEye(9, 22, "fierce") };
+                case "Cindercub":
+                    cv.Ellipse(34, 12, 4, 7, M); Flame(cv, 36, 17, 10, 3.5f);
+                    cv.Ellipse(19, 3, 3, 2, dk); cv.Ellipse(29, 3, 3, 2, dk);
+                    cv.Ellipse(24, 11, 8, 8, M); cv.Ellipse(24, 10, 5, 6, Cream);
+                    foreach (var s2 in new[] { -1, 1 }) { cv.Tri(24 + s2 * 2, 29, 24 + s2 * 8, 28, 24 + s2 * 7, 38, M); cv.Tri(24 + s2 * 4, 30, 24 + s2 * 7, 29.5f, 24 + s2 * 6.5f, 35, dk); }
+                    cv.Ellipse(24, 25, 8.5f, 7, M); cv.Ellipse(24, 22, 4.5f, 3, Cream); cv.Ellipse(24, 23, 1.6f, 1.1f, dk);
+                    Flame(cv, 24, 31, 4, 2);
+                    return new[] { new SEye(20, 26, "big"), new SEye(28, 26, "big") };
+                case "Cinderfang":
+                    foreach (var lx in new[] { 13, 18, 31, 36 }) { R(cv, lx - 1, 3, lx + 1, 11, M); Flame(cv, lx, 1, 3, 2); }
+                    cv.Ellipse(25, 15, 12, 6, M); cv.Ellipse(23, 12, 8, 3, Cream);
+                    L(cv, 36, 17, 42, 22, M); L(cv, 36, 18, 42, 23, M); Flame(cv, 43, 21, 12, 4);
+                    cv.Ellipse(14, 20, 4, 4, Cream);
+                    cv.Ellipse(11, 25, 6, 5, M); cv.Tri(6, 24, 6, 27, 1, 24, M); cv.Ellipse(5, 24, 2, 1.5f, Cream);
+                    foreach (var ex in new[] { 9, 14 }) cv.Tri(ex - 2, 28, ex + 1, 28, ex - 1, 34, M);
+                    return new[] { new SEye(9, 26, "fierce") };
+                case "Cindermaw":
+                    Flame(cv, 36, 10, 16, 4);
+                    R(cv, 18, 2, 21, 11, M); R(cv, 27, 2, 30, 11, M); R(cv, 16, 2, 21, 3, dk); R(cv, 27, 2, 32, 3, dk);
+                    cv.Ellipse(24, 18, 8, 9, M); cv.Ellipse(24, 16, 5, 6, Cream);
+                    R(cv, 19, 12, 29, 13, AC);
+                    foreach (var s2 in new[] { -1, 1 }) { cv.Ellipse(24 + s2 * 10, 20, 3, 6, M); cv.Ellipse(24 + s2 * 11, 13, 3.2f, 3.2f, AC); Flame(cv, 24 + s2 * 11, 14, 5, 2); }
+                    for (int i = 0; i < 5; i++) Flame(cv, 17 + i * 3.5f, 31, 7 + (i % 2) * 4, 2.2f);
+                    cv.Ellipse(24, 32, 7.5f, 6.5f, M); cv.Ellipse(24, 29, 4, 2.6f, Cream); cv.Ellipse(24, 30, 1.5f, 1, dk);
+                    foreach (var s2 in new[] { -1, 1 }) cv.Tri(24 + s2 * 3, 37, 24 + s2 * 7, 36, 24 + s2 * 7, 44, M);
+                    return new[] { new SEye(21, 33, "fierce"), new SEye(27, 33, "fierce") };
+                case "Driplet":
+                    cv.Tri(31, 6, 31, 9, 40, 5, AC);
+                    cv.Ellipse(19, 3, 3, 2, dk); cv.Ellipse(29, 3, 3, 2, dk);
+                    cv.Ellipse(24, 11, 8, 8, M); cv.Ellipse(24, 10, 5, 6, Cream);
+                    cv.Ellipse(24, 24, 8.5f, 7.5f, M); cv.Tri(20, 30, 28, 30, 25, 38, M);
+                    cv.Ellipse(24, 21, 5, 3.2f, Cream); cv.Ellipse(24, 22, 1.6f, 1.1f, dk);
+                    foreach (var s2 in new[] { -1, 1 }) { cv.Ellipse(24 + s2 * 8, 28, 2, 2, M); L(cv, 24 + s2 * 3, 21, 24 + s2 * 8, 22, dk); }
+                    return new[] { new SEye(20, 25, "big"), new SEye(28, 25, "big") };
+                case "Dripfin":
+                    cv.Tri(37, 12, 47, 20, 47, 5, AC);
+                    cv.Ellipse(24, 12, 15, 6, M); cv.Ellipse(22, 9, 10, 2.6f, Cream);
+                    foreach (var lx in new[] { 14, 19, 28, 33 }) { cv.Ellipse(lx, 4, 2.5f, 3, M); cv.Ellipse(lx, 2, 3, 1.4f, dk); }
+                    cv.Tri(20, 17, 30, 17, 26, 25, AC);
+                    cv.Ellipse(9, 17, 7, 5.5f, M); cv.Ellipse(7, 15, 4, 2.6f, Cream); cv.Ellipse(3, 16, 1.5f, 1.1f, dk);
+                    cv.Tri(8, 21, 12, 21, 12, 27, AC);
+                    L(cv, 5, 14, 0, 13, dk); L(cv, 5, 15, 0, 16, dk);
+                    return new[] { new SEye(8, 18, "normal") };
+                case "Driptitan":
+                    cv.Tri(33, 4, 45, 10, 44, 0, AC);
+                    R(cv, 17, 2, 21, 10, M); R(cv, 27, 2, 31, 10, M); R(cv, 15, 2, 21, 3, dk); R(cv, 27, 2, 33, 3, dk);
+                    cv.Ellipse(24, 19, 10, 10, M); cv.Ellipse(24, 17, 6, 7, Cream);
+                    foreach (var s2 in new[] { -1, 1 }) { cv.Tri(24 + s2 * 7, 26, 24 + s2 * 15, 27, 24 + s2 * 11, 32, Lgt(AC, 0.5f)); cv.Ellipse(24 + s2 * 12, 18, 3.5f, 7, M); }
+                    cv.Ellipse(36, 15, 6, 8, Lgt(AC, 0.3f)); cv.Ring(36, 15, 3.5f, 5, Shd(AC, 0.7f));
+                    cv.Ellipse(24, 33, 8, 6.5f, M); cv.Ellipse(24, 30, 5, 3, Cream); cv.Ellipse(24, 31, 1.6f, 1.1f, dk);
+                    foreach (var s2 in new[] { -1, 1 }) cv.Tri(24 + s2 * 2, 29, 24 + s2 * 4, 29, 24 + s2 * 3, 24, H("#EAF8FF"));
+                    cv.Tri(20, 38, 28, 38, 24, 46, Lgt(AC, 0.5f)); L(cv, 24, 39, 24, 44, H("#EAF8FF"));
+                    return new[] { new SEye(21, 34, "fierce"), new SEye(27, 34, "fierce") };
+            }
+            return null;
+        }
+        static void StarterEyes(Canvas cv, SEye[] eyes)
+        {
+            var white = H("#FFFFFF"); var black = H("#1A1A1A");
+            foreach (var e in eyes)
+            {
+                int x = (int)e.x, y = (int)e.y;
+                if (e.st == "big") { cv.Ellipse(x, y, 2.2f, 2.8f, black); cv.Set(x - 1, y + 1, white); cv.Set(x, y + 1, white); cv.Set(x - 1, y, white); cv.Set(x + 1, y - 1, H("#9AA0B4")); }
+                else if (e.st == "fierce") { cv.Ellipse(x, y, 2.2f, 2, white); cv.Rect(x - 1, y - 1, x, y, black); cv.Line(x - 2, y + 2, x + 2, y + 1, black); }
+                else { cv.Ellipse(x, y, 1.8f, 2.2f, black); cv.Set(x - 1, y + 1, white); cv.Set(x - 1, y, white); }
+            }
+        }
+
         static Color32 C32(Color c) { return new Color32((byte)(int)(c.r * 255), (byte)(int)(c.g * 255), (byte)(int)(c.b * 255), 255); }
 
         static void DesignCreature(Canvas cv, SpeciesData s, bool back)
@@ -627,6 +729,10 @@ namespace MonsterGame
             float k = new[] { 0.9f, 1.7f, 2.4f }[st - 1];
             Color32 M = C32(s.Main), AC = C32(s.Accent);
             Color32 dk = Shd(M, 0.55f), lt = Lgt(M, 0.5f);
+            {
+                var probeS = new Canvas(48, 48);
+                if (StarterArt(probeS, s.Name, M, AC, dk, lt) != null) { var eyes = StarterArt(cv, s.Name, M, AC, dk, lt); DShade(cv, M); if (!back) StarterEyes(cv, eyes); return; }
+            }
             if (d.legend)
             {
                 var cv2 = new Canvas(48, 48);

@@ -115,6 +115,12 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Starter lines hand-designed, Pokémon style (Unity + web)
+- The three starter lines are now hand-designed (STARTER_ART in SpriteFactory.Design.js/.cs), each one animal + one element with evolutions that change shape:
+  - Grass: Thornling (leaf-spined hedgehog pup with a sprout) → Thornback (leafy-backed quadruped, vine tail) → Thorncrest (big beast with a rose bush on its back).
+  - Fire: Cindercub (fox kit, ember tail) → Cinderfang (running fox, flaming paws and tail) → Cindermaw (upright fox martial artist, flame mane and burning fists).
+  - Water: Driplet (otter pup with a droplet crest) → Dripfin (sleek swimming otter) → Driptitan (upright otter knight with ice armour, tusks and a shell shield).
+
 ### 2026-12-24 — Every MonCub redesigned, hand-made legends (Unity + web)
 - **New MonCub designs** (`SpriteFactory.Design.js/.cs`, data from `Tools/gen_designs.py`): every one of the 124 evolution families has its own body plan, from 34 kinds (foxes, deer, lizards, frogs, slim fighters, bears, balls, eggs, perching and chubby birds, birds in flight, coil serpents, cobras, fish, bees, ladybird beetles, jellyfish, octopuses, block and boulder golems, bulbs, cacti, blob and cone slimes, crabs, scorpions, snails with three shell shapes, turtles, bats, moths, bunnies, monkeys, sheet ghosts and flame wisps). Any two families with the same body plan differ in at least 3 of head, crown, back piece, tail and pattern.
 - Evolutions keep the family look and grow, like Pokémon: bigger, upgraded horns or ears, a back piece on the final form, sharper eyes and fangs. Pokémon-style faces: eyes with a coloured iris and a shine, cheek marks on cute first stages. Shading and patterns on every body.

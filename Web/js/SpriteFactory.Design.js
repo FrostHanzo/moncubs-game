@@ -527,11 +527,120 @@ function legendEyes(cv, info) {
   }
 }
 
+
+// ---------------- the starter lines: hand-designed like the legends ----------------
+// Pokémon-style design: one animal + one element, a few bold signature features, a cream belly, and evolutions that
+// really change shape (the final forms stand up). Returns where the eyes go: [x, y, style].
+const CREAM = () => H("#F7E8C4");
+const FLAME = () => H("#F28C28"), FLAME2 = () => H("#FFD54F");
+function flame(cv, x, y, h, w) { cv.Tri(x - w, y, x + w, y, x + w * 0.3, y + h, FLAME()); cv.Tri(x - w * 0.5, y, x + w * 0.5, y, x, y + h * 0.6, FLAME2()); }
+export const STARTER_ART = {
+  // --- Grass: a hedgehog whose spines are leaves ---
+  Thornling(cv, M, AC, dk, lt) {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * (0.02 + i * 0.12); cv.Tri(24 + Math.cos(a - 0.12) * 8, 12 + Math.sin(a - 0.12) * 7, 24 + Math.cos(a + 0.12) * 8, 12 + Math.sin(a + 0.12) * 7, 24 + Math.cos(a) * 16, 12 + Math.sin(a) * 14, i % 2 ? AC : H("#5BC14F")); }
+    cv.Ellipse(17, 3, 3.5, 2, dk); cv.Ellipse(31, 3, 3.5, 2, dk);
+    cv.Ellipse(24, 12, 10, 8, M);
+    cv.Ellipse(24, 11, 6, 5, CREAM());                                       // pale face
+    cv.Ellipse(24, 10, 1.6, 1.1, dk);                                        // little nose
+    cv.Line(24, 20, 24, 24, H("#3E8E3A")); cv.Ellipse(21, 25, 3, 1.6, H("#5BC14F")); cv.Ellipse(27, 25.5, 3, 1.6, H("#5BC14F"));   // sprout
+    return [[20, 14, "big"], [28, 14, "big"]];
+  },
+  Thornback(cv, M, AC, dk, lt) {
+    for (const lx of [14, 18, 31, 35]) cv.Rect(lx - 1, 2, lx + 1, 9, dk);
+    cv.Line(38, 12, 44, 15, M); cv.Line(44, 15, 45, 20, M); cv.Tri(43, 19, 47, 21, 46, 26, H("#5BC14F"));   // vine tail with a leaf
+    for (let i = 0; i < 6; i++) cv.Tri(17 + i * 4, 16, 21 + i * 4, 16, 18 + i * 4.5, 26 - Math.abs(i - 2.5) * 1.5, AC);   // leaf spines
+    cv.Ellipse(26, 13, 13, 7, M); cv.Ellipse(26, 10, 9, 3, CREAM());
+    cv.Ellipse(12, 18, 7.5, 6.5, M); cv.Ellipse(10, 16, 4.5, 3.5, CREAM()); cv.Ellipse(6, 16, 1.6, 1.2, dk);
+    cv.Tri(11, 23, 15, 23, 13, 29, AC);
+    return [[11, 19, "normal"]];
+  },
+  Thorncrest(cv, M, AC, dk, lt) {
+    for (const lx of [12, 18, 32, 38]) cv.Rect(lx - 2, 2, lx + 2, 10, dk);
+    cv.Ellipse(26, 15, 16, 9, M); cv.Ellipse(26, 11, 11, 3.5, CREAM());
+    for (const [x, y, r] of [[18, 26, 6], [26, 29, 7], [34, 26, 6], [22, 33, 5], [31, 33, 5]]) cv.Ellipse(x, y, r, r * 0.8, H("#3E8E3A"));   // the leafy bush on its back
+    for (const [x, y] of [[18, 28], [26, 32], [34, 28], [22, 35], [30, 36], [26, 26]]) { cv.Ellipse(x, y, 2.6, 2.2, H("#F48FB1")); cv.Set(x, y, H("#FFE27A")); }   // roses
+    cv.Ellipse(10, 21, 8.5, 7, M); cv.Ellipse(8, 19, 5, 3.5, CREAM()); cv.Ellipse(3, 19, 1.8, 1.4, dk);
+    cv.Tri(7, 27, 11, 27, 6, 34, AC); cv.Tri(11, 27, 15, 27, 15, 33, AC);    // leaf horns
+    return [[9, 22, "fierce"]];
+  },
+  // --- Fire: a fox ---
+  Cindercub(cv, M, AC, dk, lt) {
+    cv.Ellipse(34, 12, 4, 7, M); flame(cv, 36, 17, 10, 3.5);                // tail curling up with an ember tip
+    cv.Ellipse(19, 3, 3, 2, dk); cv.Ellipse(29, 3, 3, 2, dk);
+    cv.Ellipse(24, 11, 8, 8, M); cv.Ellipse(24, 10, 5, 6, CREAM());
+    for (const s2 of [-1, 1]) { cv.Tri(24 + s2 * 2, 29, 24 + s2 * 8, 28, 24 + s2 * 7, 38, M); cv.Tri(24 + s2 * 4, 30, 24 + s2 * 7, 29.5, 24 + s2 * 6.5, 35, dk); }   // big ears
+    cv.Ellipse(24, 25, 8.5, 7, M); cv.Ellipse(24, 22, 4.5, 3, CREAM()); cv.Ellipse(24, 23, 1.6, 1.1, dk);
+    flame(cv, 24, 31, 4, 2);                                                 // a little flame tuft
+    return [[20, 26, "big"], [28, 26, "big"]];
+  },
+  Cinderfang(cv, M, AC, dk, lt) {
+    for (const [lx, ly] of [[13, 0], [18, 0], [31, 0], [36, 0]]) { cv.Rect(lx - 1, 3, lx + 1, 11, M); flame(cv, lx, 1, 3, 2); }   // flaming paws
+    cv.Ellipse(25, 15, 12, 6, M); cv.Ellipse(23, 12, 8, 3, CREAM());
+    cv.Line(36, 17, 42, 22, M); cv.Line(36, 18, 42, 23, M); flame(cv, 43, 21, 12, 4);   // big flame tail
+    cv.Ellipse(14, 20, 4, 4, CREAM());                                       // neck ruff
+    cv.Ellipse(11, 25, 6, 5, M); cv.Tri(6, 24, 6, 27, 1, 24, M); cv.Ellipse(5, 24, 2, 1.5, CREAM());
+    for (const ex of [9, 14]) cv.Tri(ex - 2, 28, ex + 1, 28, ex - 1, 34, M);
+    return [[9, 26, "fierce"]];
+  },
+  Cindermaw(cv, M, AC, dk, lt) {
+    flame(cv, 36, 10, 16, 4);                                                // flame tail behind
+    cv.Rect(18, 2, 21, 11, M); cv.Rect(27, 2, 30, 11, M); cv.Rect(16, 2, 21, 3, dk); cv.Rect(27, 2, 32, 3, dk);
+    cv.Ellipse(24, 18, 8, 9, M); cv.Ellipse(24, 16, 5, 6, CREAM());
+    cv.Rect(19, 12, 29, 13, AC);                                             // belt
+    for (const s2 of [-1, 1]) { cv.Ellipse(24 + s2 * 10, 20, 3, 6, M); cv.Ellipse(24 + s2 * 11, 13, 3.2, 3.2, AC); flame(cv, 24 + s2 * 11, 14, 5, 2); }   // flaming fists
+    for (let i = 0; i < 5; i++) flame(cv, 17 + i * 3.5, 31, 7 + (i % 2) * 4, 2.2);   // flame mane
+    cv.Ellipse(24, 32, 7.5, 6.5, M); cv.Ellipse(24, 29, 4, 2.6, CREAM()); cv.Ellipse(24, 30, 1.5, 1, dk);
+    for (const s2 of [-1, 1]) cv.Tri(24 + s2 * 3, 37, 24 + s2 * 7, 36, 24 + s2 * 7, 44, M);
+    return [[21, 33, "fierce"], [27, 33, "fierce"]];
+  },
+  // --- Water: an otter ---
+  Driplet(cv, M, AC, dk, lt) {
+    cv.Tri(31, 6, 31, 9, 40, 5, AC);                                         // little fin tail
+    cv.Ellipse(19, 3, 3, 2, dk); cv.Ellipse(29, 3, 3, 2, dk);
+    cv.Ellipse(24, 11, 8, 8, M); cv.Ellipse(24, 10, 5, 6, CREAM());
+    cv.Ellipse(24, 24, 8.5, 7.5, M); cv.Tri(20, 30, 28, 30, 25, 38, M);      // droplet-shaped head
+    cv.Ellipse(24, 21, 5, 3.2, CREAM()); cv.Ellipse(24, 22, 1.6, 1.1, dk);
+    for (const s2 of [-1, 1]) { cv.Ellipse(24 + s2 * 8, 28, 2, 2, M); cv.Line(24 + s2 * 3, 21, 24 + s2 * 8, 22, dk); }   // ears, whiskers
+    return [[20, 25, "big"], [28, 25, "big"]];
+  },
+  Dripfin(cv, M, AC, dk, lt) {
+    cv.Tri(37, 12, 47, 20, 47, 5, AC);                                       // fin tail
+    cv.Ellipse(24, 12, 15, 6, M); cv.Ellipse(22, 9, 10, 2.6, CREAM());
+    for (const lx of [14, 19, 28, 33]) { cv.Ellipse(lx, 4, 2.5, 3, M); cv.Ellipse(lx, 2, 3, 1.4, dk); }
+    cv.Tri(20, 17, 30, 17, 26, 25, AC);                                      // back fin
+    cv.Ellipse(9, 17, 7, 5.5, M); cv.Ellipse(7, 15, 4, 2.6, CREAM()); cv.Ellipse(3, 16, 1.5, 1.1, dk);
+    cv.Tri(8, 21, 12, 21, 12, 27, AC);                                       // head fin
+    cv.Line(5, 14, 0, 13, dk); cv.Line(5, 15, 0, 16, dk);                   // whiskers
+    return [[8, 18, "normal"]];
+  },
+  Driptitan(cv, M, AC, dk, lt) {
+    cv.Tri(33, 4, 45, 10, 44, 0, AC);                                        // tail fin
+    cv.Rect(17, 2, 21, 10, M); cv.Rect(27, 2, 31, 10, M); cv.Rect(15, 2, 21, 3, dk); cv.Rect(27, 2, 33, 3, dk);
+    cv.Ellipse(24, 19, 10, 10, M); cv.Ellipse(24, 17, 6, 7, CREAM());
+    for (const s2 of [-1, 1]) { cv.Tri(24 + s2 * 7, 26, 24 + s2 * 15, 27, 24 + s2 * 11, 32, lightOf(AC, 0.5)); cv.Ellipse(24 + s2 * 12, 18, 3.5, 7, M); }   // ice pauldrons, arms
+    cv.Ellipse(36, 15, 6, 8, lightOf(AC, 0.3)); cv.Ring(36, 15, 3.5, 5, shadeOf(AC, 0.7));   // shell shield
+    cv.Ellipse(24, 33, 8, 6.5, M); cv.Ellipse(24, 30, 5, 3, CREAM()); cv.Ellipse(24, 31, 1.6, 1.1, dk);
+    for (const s2 of [-1, 1]) cv.Tri(24 + s2 * 2, 29, 24 + s2 * 4, 29, 24 + s2 * 3, 24, H("#EAF8FF"));   // ice tusks
+    cv.Tri(20, 38, 28, 38, 24, 46, lightOf(AC, 0.5)); cv.Line(24, 39, 24, 44, H("#EAF8FF"));   // ice crest
+    return [[21, 34, "fierce"], [27, 34, "fierce"]];
+  },
+};
+function bespokeEyes(cv, eyes, iris) {
+  const white = H("#FFFFFF"), black = H("#1A1A1A");
+  for (const [x, y, st] of eyes) {
+    if (st === "big") { cv.Ellipse(x, y, 2.2, 2.8, black); cv.Set(x - 1, y + 1, white); cv.Set(x, y + 1, white); cv.Set(x - 1, y, white); cv.Set(x + 1, y - 1, H("#9AA0B4")); }
+    else if (st === "fierce") { cv.Ellipse(x, y, 2.2, 2, white); cv.Rect(x - 1, y - 1, x, y, black); cv.Line(x - 2, y + 2, x + 2, y + 1, black); }
+    else { cv.Ellipse(x, y, 1.8, 2.2, black); cv.Set(x - 1, y + 1, white); cv.Set(x - 1, y, white); }
+  }
+}
+
 // ---------------- the whole MonCub ----------------
 export function designCreature(cv, s, back) {
   const d = s.Design, k = [0.9, 1.7, 2.4][Math.min(3, Math.max(1, d.stage || 1)) - 1];
   const M = toC32(s.Main), AC = toC32(s.Accent);
   const dk = shadeOf(M, 0.55), lt = lightOf(M, 0.5);
+  const sart = STARTER_ART[s.Name];
+  if (sart) { const eyes = sart(cv, M, AC, dk, lt); shade(cv, M, dk, lt); if (!back) bespokeEyes(cv, eyes, shadeOf(AC, 0.6)); return; }
   const art = d.legend && LEGEND_ART[s.Name];
   if (art) { const info = art(cv, M, AC, dk, lt); shade(cv, M, dk, lt); if (!back) legendEyes(cv, info); return; }
   const probe = new Canvas(48, 48);
