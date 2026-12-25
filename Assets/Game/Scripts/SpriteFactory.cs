@@ -398,8 +398,35 @@ namespace MonsterGame
         public static Texture2D Orb() { return Orb(Dex.Hex("#3D8BFF"), Dex.Hex("#BFE0FF"), ""); }
 
         // =============================== MONCUBS ===============================
+        // The web version's sprites, baked by Tools/export_sprites.py, so Unity shows exactly the same MonCubs.
+        // When a MonCub isn't in the file, it is drawn in code below instead.
+        static System.Collections.Generic.Dictionary<int, string[]> baked;
+        static Texture2D Baked(int id, bool back)
+        {
+            if (baked == null)
+            {
+                baked = new System.Collections.Generic.Dictionary<int, string[]>();
+                var ta = Resources.Load<TextAsset>("moncub_sprites");
+                if (ta != null)
+                    foreach (var line in ta.text.Split('\n'))
+                    {
+                        var parts = line.Trim().Split('|');
+                        int sid;
+                        if (parts.Length == 3 && int.TryParse(parts[0], out sid)) baked[sid] = new[] { parts[1], parts[2] };
+                    }
+            }
+            string[] pair;
+            if (!baked.TryGetValue(id, out pair)) return null;
+            var tex = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            if (!ImageConversion.LoadImage(tex, System.Convert.FromBase64String(pair[back ? 1 : 0]))) return null;
+            tex.filterMode = FilterMode.Point;
+            return tex;
+        }
+
         public static Texture2D Creature(SpeciesData s, bool back)
         {
+            var bakedTex = Baked(s.Id, back);
+            if (bakedTex != null) return bakedTex;
             var cv = new Canvas(48, 48);
             if (s.Design != null) DesignCreature(cv, s, back);
             else if (!string.IsNullOrEmpty(s.Feature)) LegacyCreature(cv, s, back);

@@ -40,7 +40,7 @@ Newest entries go at the top of the **Change log**.
 - **Encounter rate:** `EncounterChance` in `GameManager.cs` (0.12 = 12% per step in tall grass).
 - **Tweak a MonCub:** edit its entry in `moncubs.json` (name, stats, colours, body, parts, moves, evolution level).
 - Re-running the Python generators would overwrite hand edits — edit the JSON directly instead, or change the generator and re-run.
-- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → gen_dexorder → gen_designs → sync_web_data, then `check_world.py` and `check_playthrough.py`.
+- **Generator run order (current):** from `Tools/`: gen_overworld → gen_starter → gen_centers → gen_marts → gen_legends → gen_league → gen_field → gen_extras → gen_multi → gen_dexorder → gen_designs → sync_web_data → export_sprites, then `check_world.py` and `check_playthrough.py`.
 
 ## MonCubs (all original)
 **312 MonCubs**: the original 8 (ids 0–7, keep these ids — saves use them) + their evolutions (12) + 108 new evolution lines
@@ -115,6 +115,10 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — Hand-designed families, batch 1 + Unity uses the web sprites (Unity + web)
+- 15 more families hand-designed (FAMILY_ART in SpriteFactory.Design.js), MonDex 10–45 incl. Rook's team: koi → shark-fish, seal pup → narwhal-seal, seahorse → kelp knight, tadpole → horned frog → lily-pad bullfrog, duckling → swan-duck, coral polyp → coral hippo, axolotl → salamander → mud crocodile, jellyfish → jelly sea-dragon, ladybug → lightning stag beetle, pebble → rock armadillo → boulder titan, bunny → ribbon hare, mossy snail → hill-carrying tortoise, chick → rooster, ash ferret → fire weasel, leaf-eared bear cub → treant bear. Not every family changes posture.
+- **Unity now shows exactly the web art**: `Tools/export_sprites.py` bakes every MonCub's front and back sprite into `Assets/Game/Resources/moncub_sprites.txt`, and `SpriteFactory.Creature` loads from it (the C# drawing code is the fallback). Run it after any sprite change.
+
 ### 2026-12-24 — Starter lines hand-designed, Pokémon style (Unity + web)
 - The three starter lines are now hand-designed (STARTER_ART in SpriteFactory.Design.js/.cs), each one animal + one element with evolutions that change shape:
   - Grass: Thornling (leaf-spined hedgehog pup with a sprout) → Thornback (leafy-backed quadruped, vine tail) → Thorncrest (big beast with a rose bush on its back).
@@ -126,7 +130,7 @@ Commit after each working session so every version can be restored.
 - Evolutions keep the family look and grow, like Pokémon: bigger, upgraded horns or ears, a back piece on the final form, sharper eyes and fangs. Pokémon-style faces: eyes with a coloured iris and a shine, cheek marks on cute first stages. Shading and patterns on every body.
 - **The eight legends are hand-designed** and fill the frame: Lumivale (the cover legend: an amethyst sky serpent with crystal horns and crescent-moon fins), Nocturnis (shadow of the Long Night), Solarmane (sunrise lion), Stormcrown (thunderbird), Glaciel (ice-and-steel titan), Terragon (armoured earth dragon), Verdantus (flowering forest stag), Abyssora (midnight-sea leviathan). New colours and MonDex entries for each.
 - The opening intro and title screen use the new art (the title outline is now Lumivale).
-- Run order: ... gen_multi → gen_dexorder → gen_designs → sync_web_data.
+- Run order: ... gen_multi → gen_dexorder → gen_designs → sync_web_data → export_sprites.
 
 ### 2026-12-24 — First rival battle can be lost, like Gen 3-5 (Unity + web)
 - Losing the very first battle with Rook on Route 1 no longer sends you home or costs Coins: he gloats, your team is healed, and the story carries on, as in the Gen 3-5 games.
