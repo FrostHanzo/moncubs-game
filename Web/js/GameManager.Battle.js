@@ -622,6 +622,15 @@ Object.assign(GameManager.prototype, {
     if (this.Active) this.Active.AddFriendship(-2);
     if (this.save.party.some((c) => !c.Fainted)) { this.forcedSwap = true; this.menu = Menu.Swap; this.busy = false; this.battleText = "Choose your next MonCub!"; return; }
     if (this.towerRun) { yield this.TowerLost(); return; }   // the Battle Tower costs nothing to lose
+    if (this.trainer && this.trainer.D.setFlag === "rival1_done") {
+      // like Gen 3-5: losing the very first rival battle doesn't send you home, and the story carries on
+      yield this.Say("Rook: Ha! I won! ...But that was close. Next time it's for real!");
+      this.SetFlag("rival1_done");
+      for (const p of this.save.party) p.Heal();
+      this.EndBattle();
+      this.Toast("Your MonCub was healed. Rook ran on ahead toward Route 2!");
+      return;
+    }
     const lost = Math.trunc(this.save.coins / 10);
     this.save.coins -= lost;
     yield this.Say("You have no MonCubs left that can fight!");

@@ -115,6 +115,9 @@ Commit after each working session so every version can be restored.
 
 ## Change log
 
+### 2026-12-24 — First rival battle can be lost, like Gen 3-5 (Unity + web)
+- Losing the very first battle with Rook on Route 1 no longer sends you home or costs Coins: he gloats, your team is healed, and the story carries on, as in the Gen 3-5 games.
+
 ### 2026-12-24 — MonDex numbered like the Pokédex (Unity + web)
 - Every MonCub now has a regional MonDex number (`dexNo` in moncubs.json): each evolution family sits together, the three starter families come first (Grass, Fire, Water), the rest follow in the order you meet them on the journey, and the 8 legends close the MonDex. Species ids are unchanged, so saves are safe.
 - The in-game MonDex lists MonCubs in this order and shows these numbers (also on the summary screen).

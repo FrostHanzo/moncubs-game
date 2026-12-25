@@ -879,6 +879,16 @@ namespace MonsterGame
                 yield break;
             }
             if (towerRun) { yield return TowerLost(); yield break; }   // the Battle Tower costs nothing to lose
+            if (trainer != null && trainer.D.setFlag == "rival1_done")
+            {
+                // like Gen 3-5: losing the very first rival battle doesn't send you home, and the story carries on
+                yield return Say("Rook: Ha! I won! ...But that was close. Next time it's for real!");
+                SetFlag("rival1_done");
+                foreach (var p in save.party) p.Heal();
+                EndBattle();
+                Toast("Your MonCub was healed. Rook ran on ahead toward Route 2!");
+                yield break;
+            }
             int lost = save.coins / 10;
             save.coins -= lost;
             yield return Say("You have no MonCubs left that can fight!");
