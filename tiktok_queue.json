@@ -1,0 +1,23 @@
+{
+ "note": "Daily TikTok queue for lGreninja. A part is posted only when approved is true.",
+ "parts": [
+  {
+   "part": 2,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt2.mp4",
+   "caption": "Part 2: picking my starter… and getting humbled by my rival immediately 😭 Full Episode 1 on my YouTube (lGreninja). #MonCubs #indiegame #gamedev #gaming #monstercatching"
+  },
+  {
+   "part": 3,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt3.mp4",
+   "caption": "Part 3: my first catch! Welcome to the team, Sparkbeetle ⚡ Full Episode 1 on my YouTube (lGreninja). #MonCubs #indiegame #gamedev #gaming #monstercatching"
+  },
+  {
+   "part": 4,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt4.mp4",
+   "caption": "Part 4: first trainer battles. One HP and a beetle with a dream 🪲 Full Episode 1 on my YouTube (lGreninja). #MonCubs #indiegame #gamedev #gaming #monstercatching"
+  }
+ ]
+}
