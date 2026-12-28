@@ -21,6 +21,38 @@
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt4.mp4",
    "caption": "Part 4: first trainer battles. One HP and a beetle with a dream 🪲 MonCubs is a real game I'm making myself. Play it free: link in bio. Full Episode 1 on my YouTube (lGreninja). #MonCubs #indiegame #gamedev #gaming #monstercatching",
    "posted": "2026-12-28"
+  },
+  {
+   "part": 5,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt5.mp4",
+   "caption": "Part 5: Team Eventide tried to steal a kid's MonCub. Not on my watch. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 6,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt6.mp4",
+   "caption": "Part 6: my first double battle. Two vs two! MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 7,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt7.mp4",
+   "caption": "Part 7: the first Gym Leader absolutely cooked me. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 8,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt8.mp4",
+   "caption": "Part 8: my starter EVOLVED and we ran it back. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  }
+ ],
+ "youtube": [
+  {
+   "episode": 2,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep2.mp4",
+   "thumb": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep2_thumb.png"
   }
  ]
 }
