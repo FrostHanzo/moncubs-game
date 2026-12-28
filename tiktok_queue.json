@@ -24,25 +24,25 @@
   },
   {
    "part": 5,
-   "approved": false,
+   "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt5.mp4",
    "caption": "Part 5: Team Eventide tried to steal a kid's MonCub. Not on my watch. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
   },
   {
    "part": 6,
-   "approved": false,
+   "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt6.mp4",
    "caption": "Part 6: my first double battle. Two vs two! MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
   },
   {
    "part": 7,
-   "approved": false,
+   "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt7.mp4",
    "caption": "Part 7: the first Gym Leader absolutely cooked me. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
   },
   {
    "part": 8,
-   "approved": false,
+   "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt8.mp4",
    "caption": "Part 8: my starter EVOLVED and we ran it back. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
   }
@@ -50,9 +50,15 @@
  "youtube": [
   {
    "episode": 2,
-   "approved": false,
-   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep2.mp4",
-   "thumb": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep2_thumb.png"
+   "approved": true,
+   "uploaded": "2026-12-28",
+   "video_id": "AKl7is_qBbM",
+   "publish": "2026-12-29T16:00-05:00"
   }
- ]
+ ],
+ "shorts": {
+  "note": "One YouTube upload a day (Windsor free plan). Mon/Thu = next episode; other days = next Short (same clip as TikTok part).",
+  "next_part": 1,
+  "posted": []
+ }
 }
