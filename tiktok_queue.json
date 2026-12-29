@@ -45,6 +45,30 @@
    "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt8.mp4",
    "caption": "Part 8: my starter EVOLVED and we ran it back. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 9,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt9.mp4",
+   "caption": "Part 9: I was supposed to CATCH it. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 10,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt10.mp4",
+   "caption": "Part 10: two bugs vs my fire fox. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 11,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt11.mp4",
+   "caption": "Part 11: my rival came back with a whole new team. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+  },
+  {
+   "part": 12,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt12.mp4",
+   "caption": "Part 12: Tide Crash almost ended me. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
   }
  ],
  "youtube": [
@@ -54,6 +78,15 @@
    "uploaded": "2026-12-28",
    "video_id": "AKl7is_qBbM",
    "publish": "2026-12-29T16:00-05:00"
+  },
+  {
+   "episode": 3,
+   "approved": false,
+   "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep3.mp4",
+   "thumb": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep3_thumb.png",
+   "details": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/ep3_details.txt",
+   "upload_on": "2026-12-31",
+   "publish": "2027-01-01T16:00:00-05:00"
   }
  ],
  "shorts": {
