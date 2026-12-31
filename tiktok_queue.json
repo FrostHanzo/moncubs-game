@@ -40,7 +40,8 @@
    "part": 7,
    "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt7.mp4",
-   "caption": "Part 7: the first Gym Leader absolutely cooked me. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+   "caption": "Part 7: the first Gym Leader absolutely cooked me. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer",
+   "posted": "2026-12-31"
   },
   {
    "part": 8,
@@ -93,7 +94,7 @@
  ],
  "shorts": {
   "note": "One YouTube upload a day (Windsor free plan). Mon/Thu = next episode; other days = next Short (same clip as TikTok part).",
-  "next_part": 3,
+  "next_part": 4,
   "posted": [
    {
     "part": 1,
@@ -104,6 +105,11 @@
     "part": 2,
     "video_id": "v9Z6Bk6sCTU",
     "date": "2026-12-30"
+   },
+   {
+    "part": 3,
+    "video_id": "d7Zz8xuHonk",
+    "date": "2026-12-31"
    }
   ]
  }
