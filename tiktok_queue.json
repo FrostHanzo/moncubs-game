@@ -47,7 +47,8 @@
    "part": 8,
    "approved": true,
    "url": "https://raw.githubusercontent.com/FrostHanzo/moncubs-game/media/tt8.mp4",
-   "caption": "Part 8: my starter EVOLVED and we ran it back. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer"
+   "caption": "Part 8: my starter EVOLVED and we ran it back. MonCubs is a real game I'm making myself. Play it free: link in bio. #MonCubs #indiedev #gamedev #pixelart #monstertamer",
+   "posted": "2027-01-01"
   },
   {
    "part": 9,
@@ -94,7 +95,7 @@
  ],
  "shorts": {
   "note": "One YouTube upload a day (Windsor free plan). Mon/Thu = next episode; other days = next Short (same clip as TikTok part).",
-  "next_part": 4,
+  "next_part": 5,
   "posted": [
    {
     "part": 1,
@@ -110,6 +111,11 @@
     "part": 3,
     "video_id": "d7Zz8xuHonk",
     "date": "2026-12-31"
+   },
+   {
+    "part": 4,
+    "video_id": "LPwt5IjNxRw",
+    "date": "2027-01-01"
    }
   ]
  }
